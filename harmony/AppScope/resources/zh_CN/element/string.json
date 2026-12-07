@@ -1715,6 +1715,26 @@
     {
       "name": "delete_original_notes",
       "value": "删除原笔记"
+    },
+    {
+      "name": "add_attachment",
+      "value": "添加附件"
+    },
+    {
+      "name": "attachment_picture",
+      "value": "图片"
+    },
+    {
+      "name": "attachment_file",
+      "value": "文件"
+    },
+    {
+      "name": "error_attachment_copy",
+      "value": "无法复制附件"
+    },
+    {
+      "name": "open_map",
+      "value": "打开地图"
     }
   ]
 }

@@ -1763,6 +1763,26 @@
     {
       "name": "delete_original_notes",
       "value": "Delete original notes"
+    },
+    {
+      "name": "add_attachment",
+      "value": "Add attachment"
+    },
+    {
+      "name": "attachment_picture",
+      "value": "Picture"
+    },
+    {
+      "name": "attachment_file",
+      "value": "File"
+    },
+    {
+      "name": "error_attachment_copy",
+      "value": "Could not copy the attachment"
+    },
+    {
+      "name": "open_map",
+      "value": "Open map"
     }
   ]
 }

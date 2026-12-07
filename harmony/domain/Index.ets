@@ -51,6 +51,16 @@ export {
   trimTrailingPunctuation,
 } from './src/main/ets/note/LinkRules';
 export {
+  AttachmentKind,
+  areCoordinates,
+  coordinatesText,
+  formatAddress,
+  formatFileSize,
+  hasThumbnail,
+  kindOf,
+  replaceAttachment,
+} from './src/main/ets/note/Attachments';
+export {
   DiscardPlan,
   SaveBaselines,
   SaveDecision,

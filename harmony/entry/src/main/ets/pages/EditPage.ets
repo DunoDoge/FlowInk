@@ -5,7 +5,10 @@ import { AppTitleBar } from '../components/CommonComponents';
 import { ChecklistEditor } from '../components/ChecklistEditor';
 import {
   allNotes,
+  attachmentPath,
+  copyIntoAttachments,
   categories,
+  newAttachmentName,
   initializeDatabase,
   initializePreferences,
   noteById,
@@ -42,7 +45,15 @@ import {
   LinkSpan,
   findLinks,
   linkTarget,
+  Attachment,
+  AttachmentKind,
+  MIME_TYPE_FILES,
+  MIME_TYPE_IMAGE,
+  formatFileSize,
+  kindOf,
+  coordinatesText,
 } from 'domain';
+import { fileNameOfUri, getCurrentLocation, mapWant, pickFiles, pickImages, requestLocationPermission } from 'platform';
 import { deleteAttachmentFiles } from 'data';
 
 /**
@@ -78,6 +89,8 @@ struct EditPage {
   @Local links: LinkSpan[] = [];
   @Local linkVisible: boolean = false;
   @Local selectedLink: LinkSpan = new LinkSpan();
+  @Local attachmentSheetVisible: boolean = false;
+  @Local locationSheetVisible: boolean = false;
   private editor: Note = new Note();
   private baselines: SaveBaselines = new SaveBaselines(new Note());
   /** 打开编辑页时笔记的标识；新笔记为 null。 */
@@ -194,6 +207,8 @@ struct EditPage {
         .width('100%')
         .padding({ left: 16, right: 16 })
 
+        this.attachmentGrid()
+
         if (this.links.length > 0) {
           this.linkBar()
         }
@@ -240,6 +255,209 @@ struct EditPage {
         this.linkVisible = false;
       },
     })
+    .bindSheet(this.attachmentSheetVisible, this.attachmentSheet(), {
+      height: SheetSize.FIT_CONTENT,
+      onDisappear: () => {
+        this.attachmentSheetVisible = false;
+      },
+    })
+    .bindSheet(this.locationSheetVisible, this.locationSheet(), {
+      height: SheetSize.FIT_CONTENT,
+      onDisappear: () => {
+        this.locationSheetVisible = false;
+      },
+    })
+  }
+
+  @Builder
+  locationSheet() {
+    Column() {
+      Text(this.editor.address === null ? '' : this.editor.address)
+        .fontSize(16)
+        .width('100%')
+        .margin({ bottom: 16 })
+      Button($r('app.string.open_map'))
+        .width('100%')
+        .margin({ bottom: 8 })
+        .onClick(() => {
+          this.openMap();
+        })
+      Button($r('app.string.remove_location'))
+        .width('100%')
+        .fontColor($r('sys.color.ohos_id_color_warning'))
+        .onClick(() => {
+          this.editor.latitude = null;
+          this.editor.longitude = null;
+          this.editor.address = null;
+          this.locationSheetVisible = false;
+          this.save(false);
+        })
+    }
+    .width('100%')
+    .padding(24)
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  /** 位置按钮：已有位置时打开菜单，没有时申请权限并取当前位置（任务 7.9）。 */
+  private async onLocationClicked(): Promise<void> {
+    if (this.editor.latitude !== null && this.editor.longitude !== null) {
+      this.locationSheetVisible = true;
+      return;
+    }
+    if (this.context === null) {
+      return;
+    }
+    const granted = await requestLocationPermission(this.context);
+    if (!granted) {
+      promptAction.showToast({ message: $r('app.string.permission_coarse_location') });
+      return;
+    }
+    const position = await getCurrentLocation();
+    if (position === null) {
+      promptAction.showToast({ message: $r('app.string.location_not_found') });
+      return;
+    }
+    this.editor.latitude = position.latitude;
+    this.editor.longitude = position.longitude;
+    // 逆地理编码取不到地址时用坐标兜底
+    this.editor.address = position.address === ''
+      ? coordinatesText(position.latitude, position.longitude)
+      : position.address;
+    await this.save(false);
+  }
+
+  private async openMap(): Promise<void> {
+    if (this.context === null || this.editor.latitude === null || this.editor.longitude === null) {
+      return;
+    }
+    const want = mapWant(this.editor.latitude, this.editor.longitude);
+    try {
+      await this.context.startAbility({
+        action: want['action'],
+        uri: want['uri'],
+      });
+      this.locationSheetVisible = false;
+    } catch (error) {
+      promptAction.showToast({ message: $r('app.string.no_application_can_perform_this_action') });
+    }
+  }
+
+  /** 附件网格（任务 7.1）：缩略图或类别图标，长按删除；末尾加一个“+”选择附件。 */
+  @Builder
+  attachmentGrid() {
+    Grid() {
+      ForEach(this.editor.attachments, (attachment: Attachment) => {
+        GridItem() {
+          Stack({ alignContent: Alignment.BottomEnd }) {
+            if (kindOf(attachment) === AttachmentKind.Image || kindOf(attachment) === AttachmentKind.Sketch) {
+              Image(this.context === null ? ''
+                : `file://${attachmentPath(this.context, attachment.uriPath)}`)
+                .width(72)
+                .height(72)
+                .objectFit(ImageFit.Cover)
+                .borderRadius(8)
+            } else {
+              Column() {
+                Text(kindOf(attachment) === AttachmentKind.Video ? '▶'
+                  : (kindOf(attachment) === AttachmentKind.Audio ? '🎤' : '📄'))
+                  .fontSize(24)
+                Text(formatFileSize(attachment.size))
+                  .fontSize(10)
+                  .fontColor($r('sys.color.ohos_id_color_secondary'))
+              }
+              .width(72)
+              .height(72)
+              .justifyContent(FlexAlign.Center)
+              .backgroundColor($r('sys.color.ohos_id_color_sub_background'))
+              .borderRadius(8)
+            }
+          }
+          .gesture(LongPressGesture().onAction(() => {
+            this.removeAttachment(attachment);
+          }))
+        }
+      }, (attachment: Attachment) => String(attachment.id))
+
+      GridItem() {
+        Column() {
+          Text('+')
+            .fontSize(28)
+            .fontColor($r('sys.color.ohos_id_color_secondary'))
+        }
+        .width(72)
+        .height(72)
+        .justifyContent(FlexAlign.Center)
+        .backgroundColor($r('sys.color.ohos_id_color_sub_background'))
+        .borderRadius(8)
+        .onClick(() => {
+          this.attachmentSheetVisible = true;
+        })
+      }
+    }
+    .columnsTemplate('1fr 1fr 1fr 1fr')
+    .rowsGap(8)
+    .columnsGap(8)
+    .height(this.editor.attachments.length === 0 ? 80 : 160)
+    .width('100%')
+    .padding({ left: 16, right: 16, top: 8, bottom: 8 })
+  }
+
+  @Builder
+  attachmentSheet() {
+    Column() {
+      Text($r('app.string.add_attachment'))
+        .fontSize(20)
+        .fontWeight(FontWeight.Medium)
+        .width('100%')
+        .margin({ bottom: 12 })
+      Button($r('app.string.attachment_picture'))
+        .width('100%')
+        .margin({ bottom: 8 })
+        .onClick(() => {
+          this.pickAttachments(true);
+        })
+      Button($r('app.string.attachment_file'))
+        .width('100%')
+        .onClick(() => {
+          this.pickAttachments(false);
+        })
+    }
+    .width('100%')
+    .padding(24)
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  /** 选择附件并复制进沙箱（任务 7.3）。 */
+  private async pickAttachments(images: boolean): Promise<void> {
+    this.attachmentSheetVisible = false;
+    if (this.context === null) {
+      return;
+    }
+    const uris = images ? await pickImages(4) : await pickFiles(4);
+    for (const uri of uris) {
+      const mimeType = images ? MIME_TYPE_IMAGE : MIME_TYPE_FILES;
+      const sourceName = fileNameOfUri(uri);
+      const fileName = newAttachmentName(this.context, mimeType, sourceName, Date.now());
+      try {
+        copyIntoAttachments(this.context, uri, fileName);
+      } catch (error) {
+        promptAction.showToast({ message: $r('app.string.error_attachment_copy') });
+        continue;
+      }
+      let id = Date.now();
+      while (this.editor.attachments.some((candidate: Attachment) => candidate.id === id)) {
+        id++;
+      }
+      const attachment = new Attachment(id, fileName, mimeType);
+      attachment.name = sourceName;
+      this.editor.attachments.push(attachment);
+    }
+    this.save(false);
+  }
+
+  private removeAttachment(attachment: Attachment): void {
+    this.editor.attachments = this.editor.attachments.filter((candidate: Attachment) => !candidate.sameAs(attachment));
+    this.save(false);
   }
 
   /** 正文里识别出的链接（任务 6.6）：点一下弹出“打开”与“复制”。 */
@@ -324,6 +542,11 @@ struct EditPage {
         .buttonStyle(ButtonStyleMode.TEXTUAL)
         .onClick(() => {
           this.insertTimestamp();
+        })
+      Button($r('app.string.location'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.onLocationClicked();
         })
       Button($r('app.string.category'))
         .buttonStyle(ButtonStyleMode.TEXTUAL)

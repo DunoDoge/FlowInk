@@ -1,2 +1,4 @@
 // 平台适配层对外导出。每项系统能力一个文件，内部做版本降级。
 export { initializeLogging, isFileLogging, logError, logFilePath, logInfo, setFileLogging } from './src/main/ets/log/FileLogger';
+export { MAX_PICKED_IMAGES, fileNameOfUri, pickFiles, pickImages } from './src/main/ets/picker/AttachmentPicker';
+export { LocatedPosition, getCurrentLocation, mapWant, requestLocationPermission, reverseGeocode } from './src/main/ets/location/LocationService';
