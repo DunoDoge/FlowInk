@@ -4,6 +4,7 @@
     "pages/SettingsPage",
     "pages/AboutPage",
     "pages/TourPage",
-    "pages/ChangelogPage"
+    "pages/ChangelogPage",
+    "pages/EditPage"
   ]
 }

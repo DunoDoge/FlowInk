@@ -1631,6 +1631,82 @@
     {
       "name": "changelog_empty",
       "value": "暂无更新说明"
+    },
+    {
+      "name": "title_activity_detail",
+      "value": "笔记"
+    },
+    {
+      "name": "note_title",
+      "value": "标题"
+    },
+    {
+      "name": "note_content",
+      "value": "正文"
+    },
+    {
+      "name": "menu_archive",
+      "value": "归档"
+    },
+    {
+      "name": "menu_unarchive",
+      "value": "取消归档"
+    },
+    {
+      "name": "menu_trash",
+      "value": "移入回收站"
+    },
+    {
+      "name": "menu_untrash",
+      "value": "移出回收站"
+    },
+    {
+      "name": "menu_discard",
+      "value": "放弃更改"
+    },
+    {
+      "name": "note_info_category",
+      "value": "分类"
+    },
+    {
+      "name": "note_info_tags",
+      "value": "标签"
+    },
+    {
+      "name": "note_info_chars",
+      "value": "字符数"
+    },
+    {
+      "name": "note_info_words",
+      "value": "字数"
+    },
+    {
+      "name": "note_info_checklist_items",
+      "value": "清单项"
+    },
+    {
+      "name": "note_info_checklist_completed",
+      "value": "已完成"
+    },
+    {
+      "name": "note_info_images",
+      "value": "图片"
+    },
+    {
+      "name": "note_info_videos",
+      "value": "视频"
+    },
+    {
+      "name": "note_info_audiorecordings",
+      "value": "录音"
+    },
+    {
+      "name": "note_info_sketches",
+      "value": "涂鸦"
+    },
+    {
+      "name": "note_info_files",
+      "value": "文件"
     }
   ]
 }

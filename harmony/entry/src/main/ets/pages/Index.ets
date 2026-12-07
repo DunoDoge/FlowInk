@@ -146,6 +146,15 @@ struct Index {
       .width('100%')
       .height('100%')
 
+      Button('+')
+        .width(56)
+        .height(56)
+        .borderRadius(28)
+        .margin({ right: 24, bottom: 24 })
+        .onClick(() => {
+          this.openNewNote();
+        })
+
       if (this.undoMessage !== '') {
         this.undoBar()
       }
@@ -246,6 +255,8 @@ struct Index {
               this.commitUndo();
               if (this.selectedIds.length > 0) {
                 this.toggleSelection(note);
+              } else {
+                this.openNote(note);
               }
             })
             .gesture(LongPressGesture().onAction(() => {
@@ -477,6 +488,23 @@ struct Index {
       default:
         return $r('app.string.notes');
     }
+  }
+
+  /** 打开一条笔记的编辑页。 */
+  private openNote(note: Note): void {
+    this.getUIContext().getRouter().pushUrl({
+      url: 'pages/EditPage',
+      params: { noteId: note.creation ?? 0 },
+    });
+  }
+
+  /** 新建笔记；在分类分区里新建时带上分类。 */
+  private openNewNote(): void {
+    const params: Record<string, number> = {};
+    if (this.section === NoteSection.Category) {
+      params['categoryId'] = this.categoryId;
+    }
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: params });
   }
 
   private toggleSelection(note: Note): void {

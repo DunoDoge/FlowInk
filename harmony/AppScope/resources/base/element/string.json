@@ -1679,6 +1679,82 @@
     {
       "name": "changelog_empty",
       "value": "No changes to show"
+    },
+    {
+      "name": "title_activity_detail",
+      "value": "Note"
+    },
+    {
+      "name": "note_title",
+      "value": "Title"
+    },
+    {
+      "name": "note_content",
+      "value": "Content"
+    },
+    {
+      "name": "menu_archive",
+      "value": "Archive"
+    },
+    {
+      "name": "menu_unarchive",
+      "value": "Unarchive"
+    },
+    {
+      "name": "menu_trash",
+      "value": "Move to trash"
+    },
+    {
+      "name": "menu_untrash",
+      "value": "Restore from trash"
+    },
+    {
+      "name": "menu_discard",
+      "value": "Discard changes"
+    },
+    {
+      "name": "note_info_category",
+      "value": "Category"
+    },
+    {
+      "name": "note_info_tags",
+      "value": "Tags"
+    },
+    {
+      "name": "note_info_chars",
+      "value": "Characters"
+    },
+    {
+      "name": "note_info_words",
+      "value": "Words"
+    },
+    {
+      "name": "note_info_checklist_items",
+      "value": "Checklist items"
+    },
+    {
+      "name": "note_info_checklist_completed",
+      "value": "Completed"
+    },
+    {
+      "name": "note_info_images",
+      "value": "Images"
+    },
+    {
+      "name": "note_info_videos",
+      "value": "Videos"
+    },
+    {
+      "name": "note_info_audiorecordings",
+      "value": "Audio recordings"
+    },
+    {
+      "name": "note_info_sketches",
+      "value": "Sketches"
+    },
+    {
+      "name": "note_info_files",
+      "value": "Files"
     }
   ]
 }
