@@ -3,6 +3,7 @@ import onboardingTest from './model/Onboarding.test';
 import listModelTest from './model/ListModel.test';
 import undoSearchTest from './model/UndoSearch.test';
 import lockRulesTest from './model/LockRules.test';
+import reminderRulesTest from './model/ReminderRules.test';
 
 /**
  * entry 模块的本地单测入口。
@@ -17,4 +18,5 @@ export default function testsuite() {
   listModelTest();
   undoSearchTest();
   lockRulesTest();
+  reminderRulesTest();
 }
