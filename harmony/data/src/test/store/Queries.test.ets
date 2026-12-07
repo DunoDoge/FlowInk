@@ -1,7 +1,7 @@
 import { describe, it } from '@ohos/hypium';
 import { eq, ok } from '../TestSupport';
 import {
-  Section,
+  NoteSection,
   SortColumn,
   allAttachmentsQuery,
   attachmentsQuery,
@@ -26,7 +26,7 @@ export default function queriesTest() {
   describe('QueriesTest', () => {
     it('listsTheActiveSection', 0, () => {
       // DbHelper.getNotesActive
-      const query = listNotesQuery(Section.Notes, SortColumn.Title, 0, false, NOW);
+      const query = listNotesQuery(NoteSection.Notes, SortColumn.Title, 0, false, NOW);
       ok(query.sql.includes('n.archived IS NOT 1 AND n.trashed IS NOT 1'), '不含归档与回收站');
       ok(query.sql.includes('COLLATE NOCASE ASC'), '按标题不区分大小写升序');
       eq(query.args.length, 0, '没有需要绑定的参数');
@@ -34,54 +34,54 @@ export default function queriesTest() {
 
     it('listsTheArchiveSection', 0, () => {
       // DbHelper.getNotesArchived
-      const query = listNotesQuery(Section.Archive, SortColumn.Creation, 0, false, NOW);
+      const query = listNotesQuery(NoteSection.Archive, SortColumn.Creation, 0, false, NOW);
       ok(query.sql.includes('n.archived = 1 AND n.trashed IS NOT 1'), '只有归档且不在回收站');
       ok(query.sql.includes('ORDER BY n.creation DESC'), '按创建时间倒序');
     });
 
     it('listsTheTrashSection', 0, () => {
       // DbHelper.getNotesTrashed
-      const query = listNotesQuery(Section.Trash, SortColumn.LastModification, 0, false, NOW);
+      const query = listNotesQuery(NoteSection.Trash, SortColumn.LastModification, 0, false, NOW);
       ok(query.sql.includes('n.trashed = 1'), '回收站里的全部笔记');
       ok(query.sql.includes('ORDER BY n.last_modification DESC'), '按修改时间倒序');
     });
 
     it('listsRemindersSortedByAlarm', 0, () => {
       // DbHelper.getNotesWithReminder：提醒分区强制按提醒时间排序
-      const query = listNotesQuery(Section.Reminders, SortColumn.Title, 0, false, NOW);
+      const query = listNotesQuery(NoteSection.Reminders, SortColumn.Title, 0, false, NOW);
       ok(query.sql.includes('n.alarm IS NOT NULL'), '只看有提醒的');
       ok(query.sql.includes('IFNULL(n.alarm, 0) ASC'), '按提醒时间升序，没有提醒的排最后');
       ok(query.sql.includes('n.archived IS NOT 1 AND n.trashed IS NOT 1'), '不含归档与回收站');
     });
 
     it('filtersPastRemindersWhenAsked', 0, () => {
-      const query = listNotesQuery(Section.Reminders, SortColumn.Reminder, 0, true, NOW);
+      const query = listNotesQuery(NoteSection.Reminders, SortColumn.Reminder, 0, true, NOW);
       ok(query.sql.includes(`n.alarm >= ${NOW}`), '只看还没到的提醒');
     });
 
     it('listsUncategorizedNotes', 0, () => {
       // DbHelper.getNotesUncategorized
-      const query = listNotesQuery(Section.Uncategorized, SortColumn.Title, 0, false, NOW);
+      const query = listNotesQuery(NoteSection.Uncategorized, SortColumn.Title, 0, false, NOW);
       ok(query.sql.includes('(n.category_id IS NULL OR n.category_id = 0)'), '没有分类');
       ok(query.sql.includes('n.trashed IS NOT 1'), '不含回收站');
     });
 
     it('listsOneCategory', 0, () => {
       // DbHelper.getNotesByCategory
-      const query = listNotesQuery(Section.Category, SortColumn.Title, 42, false, NOW);
+      const query = listNotesQuery(NoteSection.Category, SortColumn.Title, 42, false, NOW);
       ok(query.sql.includes('n.category_id = 42'), '按分类过滤');
       ok(query.sql.includes('n.trashed IS NOT 1'), '不含回收站');
     });
 
     it('joinsCategoryColumns', 0, () => {
-      const query = listNotesQuery(Section.Notes, SortColumn.Title, 0, false, NOW);
+      const query = listNotesQuery(NoteSection.Notes, SortColumn.Title, 0, false, NOW);
       ok(query.sql.includes('LEFT JOIN categories c'), '分类一次查出');
       ok(query.sql.includes('c.name,c.description,c.color'), '带上分类的名称、描述与颜色');
     });
 
     it('searchesTitleAndContentButOnlyTheTitleOfLockedNotes', 0, () => {
       // DbHelper.getNotesByPattern
-      const query = searchQuery(Section.Notes, '购物', 0, SortColumn.Title);
+      const query = searchQuery(NoteSection.Notes, '购物', 0, SortColumn.Title);
       ok(query.sql.includes('n.locked IS NOT 1 AND (n.title LIKE ?'), '未锁定的标题与正文都匹配');
       ok(query.sql.includes('n.locked = 1 AND n.title LIKE ?'), '锁定的只匹配标题');
       ok(query.sql.includes("ESCAPE '\\'"), '反斜杠转义');

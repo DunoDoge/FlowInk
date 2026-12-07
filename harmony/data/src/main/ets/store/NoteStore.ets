@@ -4,7 +4,7 @@ import { Attachment, Category, Note } from 'domain';
 import { CREATE_STATEMENTS, DATABASE_NAME, DATABASE_VERSION, upgradeStatements } from './Schema';
 import { AttachmentRow, CategoryRow, NoteRow } from './Rows';
 import {
-  Section,
+  NoteSection,
   SortColumn,
   SqlQuery,
   allAttachmentsQuery,
@@ -153,13 +153,13 @@ async function queryNotes(query: SqlQuery): Promise<Note[]> {
 }
 
 /** 列表页的一次查询。 */
-export function listNotes(section: Section, sortColumn: SortColumn, categoryId: number,
+export function listNotes(section: NoteSection, sortColumn: SortColumn, categoryId: number,
   filterPastReminders: boolean, now: number): Promise<Note[]> {
   return queryNotes(listNotesQuery(section, sortColumn, categoryId, filterPastReminders, now));
 }
 
 /** 关键字搜索。 */
-export function searchNotes(section: Section, pattern: string, categoryId: number,
+export function searchNotes(section: NoteSection, pattern: string, categoryId: number,
   sortColumn: SortColumn): Promise<Note[]> {
   return queryNotes(searchQuery(section, pattern, categoryId, sortColumn));
 }
@@ -367,7 +367,7 @@ export async function deleteCategory(categoryId: number): Promise<void> {
 }
 
 /** 某个分区里的笔记数量，用于侧边栏的计数。 */
-export async function countNotes(section: Section, categoryId: number): Promise<number> {
+export async function countNotes(section: NoteSection, categoryId: number): Promise<number> {
   const query = listNotesQuery(section, SortColumn.Title, categoryId, false, 0);
   const resultSet = await requireStore().querySql(`SELECT COUNT(*) AS total FROM (${query.sql})`);
   try {

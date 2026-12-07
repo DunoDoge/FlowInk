@@ -1655,6 +1655,30 @@
     {
       "name": "app_name",
       "value": "FlowInk"
+    },
+    {
+      "name": "common_back",
+      "value": "Back"
+    },
+    {
+      "name": "about_version",
+      "value": "Version"
+    },
+    {
+      "name": "about_license",
+      "value": "License"
+    },
+    {
+      "name": "about_upstream",
+      "value": "Based on Omni-Notes by Federico Iosue"
+    },
+    {
+      "name": "about_source",
+      "value": "Source code"
+    },
+    {
+      "name": "changelog_empty",
+      "value": "No changes to show"
     }
   ]
 }

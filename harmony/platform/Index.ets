@@ -1,2 +1,2 @@
-// 平台适配层对外导出。提醒与通知、卡片与快捷方式、分享等封装在各任务组中加入。
-export {};
+// 平台适配层对外导出。每项系统能力一个文件，内部做版本降级。
+export { initializeLogging, isFileLogging, logError, logFilePath, logInfo, setFileLogging } from './src/main/ets/log/FileLogger';

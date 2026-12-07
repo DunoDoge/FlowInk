@@ -1,0 +1,141 @@
+import { common } from '@kit.AbilityKit';
+import { AppSettings, changeLanguage, changeSwitch, initializeSettings, loadSettings } from '../common/AppSettings';
+import { AppTitleBar } from '../components/CommonComponents';
+import {
+  SETTINGS_GROUPS,
+  SettingsGroup,
+  SettingsItem,
+  SettingsItemKind,
+} from '../model/SettingsGroups';
+
+/**
+ * 设置页（任务 4.4、4.9）。分组与条目来自 `model/SettingsGroups.ets`（有主机单测），
+ * 这里只负责渲染与把改动写回。语言切换立即生效。
+ */
+@Entry
+@ComponentV2
+struct SettingsPage {
+  @Local settings: AppSettings = new AppSettings();
+  @Local loaded: boolean = false;
+
+  aboutToAppear(): void {
+    this.load();
+  }
+
+  private async load(): Promise<void> {
+    const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    initializeSettings(context);
+    this.settings = await loadSettings();
+    this.loaded = true;
+  }
+
+  build() {
+    Column() {
+      AppTitleBar({
+        title: $r('app.string.settings'),
+        showBack: true,
+        onBack: () => {
+          this.getUIContext().getRouter().back();
+        },
+      })
+
+      if (this.loaded) {
+        List() {
+          ForEach(SETTINGS_GROUPS, (group: SettingsGroup) => {
+            ListItemGroup({ header: this.groupHeader(group) }) {
+              ForEach(group.items, (item: SettingsItem) => {
+                ListItem() {
+                  this.itemRow(item)
+                }
+              })
+            }
+          })
+        }
+        .layoutWeight(1)
+        .width('100%')
+      }
+    }
+    .width('100%')
+    .height('100%')
+  }
+
+  @Builder
+  groupHeader(group: SettingsGroup) {
+    Text($r('app.string.' + group.titleResource))
+      .fontSize(14)
+      .fontColor($r('sys.color.ohos_id_color_secondary'))
+      .padding({ left: 16, top: 16, bottom: 8 })
+  }
+
+  @Builder
+  itemRow(item: SettingsItem) {
+    Row() {
+      Text($r('app.string.' + item.titleResource))
+        .fontSize(16)
+        .layoutWeight(1)
+      if (item.kind === SettingsItemKind.Switch) {
+        Toggle({ type: ToggleType.Switch, isOn: this.switchValue(item.key) })
+          .onChange((value: boolean) => {
+            changeSwitch(this.settings, item.key, value);
+          })
+      } else {
+        Text('›')
+          .fontSize(18)
+          .fontColor($r('sys.color.ohos_id_color_secondary'))
+      }
+    }
+    .width('100%')
+    .padding({ left: 16, right: 16, top: 14, bottom: 14 })
+    .onClick(() => {
+      this.onItemClick(item);
+    })
+  }
+
+  /** 开关型设置项的当前值。 */
+  private switchValue(key: string): boolean {
+    switch (key) {
+      case 'settings_dynamic_menu':
+        return this.settings.dynamicMenu;
+      case 'settings_show_category_count':
+        return this.settings.showCategoryCount;
+      case 'settings_show_uncategorized':
+        return this.settings.showUncategorized;
+      case 'settings_navdrawer_on_exit':
+        return this.settings.openDrawerOnExit;
+      case 'settings_prettified_dates':
+        return this.settings.prettifiedDates;
+      case 'settings_attachments_on_bottom':
+        return this.settings.attachmentsOnBottom;
+      case 'settings_enable_swipe':
+        return this.settings.enableSwipe;
+      case 'settings_auto_location':
+        return this.settings.autoLocation;
+      case 'settings_enable_file_logging':
+        return this.settings.fileLogging;
+      default:
+        return false;
+    }
+  }
+
+  private onItemClick(item: SettingsItem): void {
+    if (item.kind === SettingsItemKind.Action) {
+      if (item.titleResource === 'settings_tour_show_again') {
+        this.getUIContext().getRouter().pushUrl({ url: 'pages/TourPage' });
+        return;
+      }
+      if (item.titleResource === 'settings_changelog') {
+        this.getUIContext().getRouter().pushUrl({ url: 'pages/ChangelogPage' });
+        return;
+      }
+      if (item.titleResource === 'settings_about') {
+        this.getUIContext().getRouter().pushUrl({ url: 'pages/AboutPage' });
+      }
+      return;
+    }
+    if (item.key === 'settings_language') {
+      // 语言在“界面”分组里，点一下在中文与英文之间切换；完整的 39 种语言选择在后续任务里补齐
+      const next = this.settings.language === 'zh-Hans' ? 'en' : 'zh-Hans';
+      changeLanguage(this.settings, next);
+    }
+  }
+}

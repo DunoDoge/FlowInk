@@ -1607,6 +1607,30 @@
     {
       "name": "location_not_enabled",
       "value": "设备位置已关闭"
+    },
+    {
+      "name": "common_back",
+      "value": "返回"
+    },
+    {
+      "name": "about_version",
+      "value": "版本"
+    },
+    {
+      "name": "about_license",
+      "value": "许可"
+    },
+    {
+      "name": "about_upstream",
+      "value": "基于 Federico Iosue 的 Omni-Notes"
+    },
+    {
+      "name": "about_source",
+      "value": "源代码"
+    },
+    {
+      "name": "changelog_empty",
+      "value": "暂无更新说明"
     }
   ]
 }

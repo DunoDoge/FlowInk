@@ -7,7 +7,7 @@
  */
 
 /** 列表的分区。 */
-export enum Section {
+export enum NoteSection {
   Notes = 0,
   Archive = 1,
   Trash = 2,
@@ -38,17 +38,17 @@ const NOTE_SELECT: string = `SELECT n.${NOTE_COLUMNS.replace(/,/g, ',n.')}`
   + ',c.name,c.description,c.color FROM notes n LEFT JOIN categories c ON n.category_id = c.category_id';
 
 /** 分区条件。值都写死在语句里（分区与分类标识由调用方决定，不是用户输入）。 */
-function sectionCondition(section: Section, categoryId: number): string {
+function sectionCondition(section: NoteSection, categoryId: number): string {
   switch (section) {
-    case Section.Archive:
+    case NoteSection.Archive:
       return 'n.archived = 1 AND n.trashed IS NOT 1';
-    case Section.Trash:
+    case NoteSection.Trash:
       return 'n.trashed = 1';
-    case Section.Reminders:
+    case NoteSection.Reminders:
       return 'n.archived IS NOT 1 AND n.trashed IS NOT 1';
-    case Section.Uncategorized:
+    case NoteSection.Uncategorized:
       return '(n.category_id IS NULL OR n.category_id = 0) AND n.trashed IS NOT 1';
-    case Section.Category:
+    case NoteSection.Category:
       return `n.category_id = ${categoryId} AND n.trashed IS NOT 1`;
     default:
       return 'n.archived IS NOT 1 AND n.trashed IS NOT 1';
@@ -56,16 +56,16 @@ function sectionCondition(section: Section, categoryId: number): string {
 }
 
 /** 提醒分区里是否只看还没到的提醒；安卓版的设置项默认不过滤。 */
-function remindersCondition(section: Section, filterPastReminders: boolean, now: number): string {
-  if (section !== Section.Reminders) {
+function remindersCondition(section: NoteSection, filterPastReminders: boolean, now: number): string {
+  if (section !== NoteSection.Reminders) {
     return '';
   }
   return filterPastReminders ? ` AND n.alarm >= ${now}` : ' AND n.alarm IS NOT NULL';
 }
 
 /** 排序：标题（标题拼正文）、修改时间、创建时间、提醒时间；提醒分区强制按提醒时间。 */
-function orderBy(section: Section, sortColumn: SortColumn): string {
-  const column = section === Section.Reminders ? SortColumn.Reminder : sortColumn;
+function orderBy(section: NoteSection, sortColumn: SortColumn): string {
+  const column = section === NoteSection.Reminders ? SortColumn.Reminder : sortColumn;
   switch (column) {
     case SortColumn.Creation:
       return 'ORDER BY n.creation DESC';
@@ -87,7 +87,7 @@ function orderBy(section: Section, sortColumn: SortColumn): string {
  * @param filterPastReminders 提醒分区里是否只看还没到的提醒
  * @param now                 当前时间，用于上面的过滤
  */
-export function listNotesQuery(section: Section, sortColumn: SortColumn, categoryId: number,
+export function listNotesQuery(section: NoteSection, sortColumn: SortColumn, categoryId: number,
   filterPastReminders: boolean, now: number): SqlQuery {
   const query = new SqlQuery();
   query.sql = `${NOTE_SELECT} WHERE ${sectionCondition(section, categoryId)}`
@@ -104,7 +104,7 @@ export function escapeLike(pattern: string): string {
  * 关键字搜索。锁定的笔记只匹配标题（正文是密文），未锁定的标题与正文都匹配。
  * 分区与分类条件与列表页一致。
  */
-export function searchQuery(section: Section, pattern: string, categoryId: number, sortColumn: SortColumn): SqlQuery {
+export function searchQuery(section: NoteSection, pattern: string, categoryId: number, sortColumn: SortColumn): SqlQuery {
   const query = new SqlQuery();
   const like = escapeLike(pattern);
   query.args = [`%${like}%`, `%${like}%`, `%${like}%`];
@@ -122,7 +122,7 @@ export function tagQuery(tag: string, inTrash: boolean, sortColumn: SortColumn):
   query.args = [like, like, like];
   query.sql = `${NOTE_SELECT} WHERE ((n.locked IS NOT 1 AND (n.content LIKE ? ESCAPE '\\' OR n.title LIKE ? ESCAPE '\\'))`
     + " OR (n.locked = 1 AND n.title LIKE ? ESCAPE '\\'))"
-    + ` AND n.trashed IS ${inTrash ? '1' : 'NOT 1'} ${orderBy(Section.Notes, sortColumn)}`;
+    + ` AND n.trashed IS ${inTrash ? '1' : 'NOT 1'} ${orderBy(NoteSection.Notes, sortColumn)}`;
   return query;
 }
 
@@ -130,14 +130,14 @@ export function tagQuery(tag: string, inTrash: boolean, sortColumn: SortColumn):
 export function uncompletedChecklistQuery(inTrash: boolean, sortColumn: SortColumn): SqlQuery {
   const query = new SqlQuery();
   query.sql = `${NOTE_SELECT} WHERE n.checklist = 1 AND n.content LIKE '%[ ] %'`
-    + ` AND n.trashed IS ${inTrash ? '1' : 'NOT 1'} ${orderBy(Section.Notes, sortColumn)}`;
+    + ` AND n.trashed IS ${inTrash ? '1' : 'NOT 1'} ${orderBy(NoteSection.Notes, sortColumn)}`;
   return query;
 }
 
 /** 带位置的笔记。 */
 export function notesWithLocationQuery(sortColumn: SortColumn): SqlQuery {
   const query = new SqlQuery();
-  query.sql = `${NOTE_SELECT} WHERE n.longitude IS NOT NULL AND n.longitude != 0 ${orderBy(Section.Notes, sortColumn)}`;
+  query.sql = `${NOTE_SELECT} WHERE n.longitude IS NOT NULL AND n.longitude != 0 ${orderBy(NoteSection.Notes, sortColumn)}`;
   return query;
 }
 

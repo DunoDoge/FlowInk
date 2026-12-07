@@ -1,0 +1,139 @@
+import { common } from '@kit.AbilityKit';
+import { i18n } from '@kit.LocalizationKit';
+import {
+  getBooleanSetting,
+  getSetting,
+  initializePreferences,
+  setBooleanSetting,
+  setSetting,
+} from 'data';
+import {
+  SETTING_ATTACHMENTS_ON_BOTTOM,
+  SETTING_COLORS_APP,
+  SETTING_DYNAMIC_MENU,
+  SETTING_LANGUAGE,
+  SETTING_NAVDRAWER_ON_EXIT,
+  SETTING_NOTIFICATION_SNOOZE_DELAY,
+  SETTING_PRETTIFIED_DATES,
+  SETTING_SHOW_CATEGORY_COUNT,
+  SETTING_SHOW_UNCATEGORIZED,
+  SETTING_SORTING_COLUMN,
+  SETTING_ENABLE_FILE_LOGGING,
+  SETTING_ENABLE_SWIPE,
+  SETTING_AUTO_LOCATION,
+} from 'data';
+
+/**
+ * 界面读取的设置项。值在启动时一次性读进来，改动后立即写回并更新这里的字段，
+ * 页面用 `@Local` 之外的 `AppStorageV2` 共享同一个实例（见 `pages/Index.ets`）。
+ */
+@ObservedV2
+export class AppSettings {
+  @Trace language: string = '';
+  @Trace colorScheme: string = 'strip';
+  @Trace sortingColumn: string = 'title';
+  @Trace dynamicMenu: boolean = true;
+  @Trace showCategoryCount: boolean = true;
+  @Trace showUncategorized: boolean = false;
+  @Trace openDrawerOnExit: boolean = false;
+  @Trace prettifiedDates: boolean = true;
+  @Trace attachmentsOnBottom: boolean = false;
+  @Trace enableSwipe: boolean = true;
+  @Trace autoLocation: boolean = false;
+  @Trace snoozeDelay: string = '10';
+  @Trace fileLogging: boolean = false;
+}
+
+let context: common.Context | null = null;
+
+/** 记住应用上下文，供后续写入设置用。 */
+export function initializeSettings(appContext: common.Context): void {
+  context = appContext;
+}
+
+function requireContext(): common.Context {
+  if (context === null) {
+    throw new Error('设置尚未初始化');
+  }
+  return context;
+}
+
+/** 从首选项读出全部设置项。 */
+export async function loadSettings(): Promise<AppSettings> {
+  await initializePreferences(requireContext());
+  const settings = new AppSettings();
+  settings.language = await getSetting(SETTING_LANGUAGE);
+  settings.colorScheme = await getSetting(SETTING_COLORS_APP);
+  settings.sortingColumn = await getSetting(SETTING_SORTING_COLUMN);
+  settings.dynamicMenu = await getBooleanSetting(SETTING_DYNAMIC_MENU);
+  settings.showCategoryCount = await getBooleanSetting(SETTING_SHOW_CATEGORY_COUNT);
+  settings.showUncategorized = await getBooleanSetting(SETTING_SHOW_UNCATEGORIZED);
+  settings.openDrawerOnExit = await getBooleanSetting(SETTING_NAVDRAWER_ON_EXIT);
+  settings.prettifiedDates = await getBooleanSetting(SETTING_PRETTIFIED_DATES);
+  settings.attachmentsOnBottom = await getBooleanSetting(SETTING_ATTACHMENTS_ON_BOTTOM);
+  settings.enableSwipe = await getBooleanSetting(SETTING_ENABLE_SWIPE);
+  settings.autoLocation = await getBooleanSetting(SETTING_AUTO_LOCATION);
+  settings.snoozeDelay = await getSetting(SETTING_NOTIFICATION_SNOOZE_DELAY);
+  settings.fileLogging = await getBooleanSetting(SETTING_ENABLE_FILE_LOGGING);
+  return settings;
+}
+
+/**
+ * 切换界面语言，立即生效（不需要重启）。空字符串表示跟随系统，
+ * 此时用系统的语言调 `setLanguage`，效果与跟随系统一致。
+ */
+export async function changeLanguage(settings: AppSettings, language: string): Promise<void> {
+  settings.language = language;
+  await setSetting(SETTING_LANGUAGE, language);
+  const target = language === '' ? i18n.System.getSystemLanguage() : language;
+  requireContext().getApplicationContext().setLanguage(target);
+}
+
+/** 修改一个开关型设置项。 */
+export async function changeSwitch(settings: AppSettings, key: string, value: boolean): Promise<void> {
+  await setBooleanSetting(key, value);
+  switch (key) {
+    case SETTING_DYNAMIC_MENU:
+      settings.dynamicMenu = value;
+      break;
+    case SETTING_SHOW_CATEGORY_COUNT:
+      settings.showCategoryCount = value;
+      break;
+    case SETTING_SHOW_UNCATEGORIZED:
+      settings.showUncategorized = value;
+      break;
+    case SETTING_NAVDRAWER_ON_EXIT:
+      settings.openDrawerOnExit = value;
+      break;
+    case SETTING_PRETTIFIED_DATES:
+      settings.prettifiedDates = value;
+      break;
+    case SETTING_ATTACHMENTS_ON_BOTTOM:
+      settings.attachmentsOnBottom = value;
+      break;
+    case SETTING_ENABLE_SWIPE:
+      settings.enableSwipe = value;
+      break;
+    case SETTING_AUTO_LOCATION:
+      settings.autoLocation = value;
+      break;
+    case SETTING_ENABLE_FILE_LOGGING:
+      settings.fileLogging = value;
+      break;
+    default:
+      break;
+  }
+}
+
+/** 修改排序方式。 */
+export async function changeSorting(settings: AppSettings, column: string): Promise<void> {
+  settings.sortingColumn = column;
+  await setSetting(SETTING_SORTING_COLUMN, column);
+}
+
+/** 应用启动时按设置切换语言。要在窗口与页面加载完成之后调用。 */
+export function applyLanguageSetting(settings: AppSettings): void {
+  if (settings.language !== '') {
+    requireContext().getApplicationContext().setLanguage(settings.language);
+  }
+}
