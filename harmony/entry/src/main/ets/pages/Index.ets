@@ -79,6 +79,37 @@ struct Index {
     this.bootstrap();
   }
 
+  onPageShow(): void {
+    this.consumeLaunchIntent();
+  }
+
+  /** 处理启动来源留下的意图（任务 10.2、10.3、10.4）。 */
+  private consumeLaunchIntent(): void {
+    const noteId = AppStorage.get<number>('flowink.pendingNote');
+    if (noteId !== undefined) {
+      AppStorage.delete('flowink.pendingNote');
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: { noteId: noteId } });
+      return;
+    }
+    if (AppStorage.get<boolean>('flowink.pendingNewNote') === true) {
+      AppStorage.delete('flowink.pendingNewNote');
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: {} });
+      return;
+    }
+    if (AppStorage.get<boolean>('flowink.pendingTakePhoto') === true) {
+      AppStorage.delete('flowink.pendingTakePhoto');
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: { capture: 'photo' } });
+      return;
+    }
+    const tag = AppStorage.get<string>('flowink.pendingTag');
+    if (tag !== undefined) {
+      AppStorage.delete('flowink.pendingTag');
+      this.searchText = tag;
+      this.searching = true;
+      this.reload();
+    }
+  }
+
   aboutToDisappear(): void {
     this.commitUndo();
   }

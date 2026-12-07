@@ -35,6 +35,12 @@
         "srcEntry": "./ets/entryability/EntryAbility.ets",
         "description": "$string:EntryAbility_desc",
         "icon": "$media:layered_image",
+        "metadata": [
+          {
+            "name": "ohos.ability.shortcuts",
+            "resource": "$profile:shortcuts_config"
+          }
+        ],
         "label": "$string:EntryAbility_label",
         "startWindowIcon": "$media:startIcon",
         "startWindowBackground": "$color:start_window_background",
@@ -49,9 +55,25 @@
             "actions": [
               "ohos.want.action.home"
             ]
+          },
+          {
+            "actions": [
+              "ohos.want.action.sendData",
+              "ohos.want.action.sendMultipleData"
+            ],
+            "uris": [
+              { "type": "text/plain" },
+              { "type": "image/*" },
+              { "type": "video/*" },
+              { "type": "file/*" }
+            ]
+          },
+          {
+            "actions": [ "ohos.want.action.viewData" ],
+            "uris": [ { "scheme": "flowink" } ]
           }
         ]
       }
-    ]
+    ],
   }
 }

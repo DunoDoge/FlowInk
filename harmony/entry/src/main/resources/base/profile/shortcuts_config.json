@@ -1,0 +1,30 @@
+{
+  "shortcut": [
+    {
+      "shortcutId": "newNote",
+      "label": "$string:add_note",
+      "icon": "$media:foreground",
+      "wants": [
+        {
+          "bundleName": "com.dunodoge.flowink",
+          "moduleName": "entry",
+          "abilityName": "EntryAbility",
+          "parameters": { "shortcut": "newNote" }
+        }
+      ]
+    },
+    {
+      "shortcutId": "takePhoto",
+      "label": "$string:capture_photo",
+      "icon": "$media:foreground",
+      "wants": [
+        {
+          "bundleName": "com.dunodoge.flowink",
+          "moduleName": "entry",
+          "abilityName": "EntryAbility",
+          "parameters": { "shortcut": "takePhoto" }
+        }
+      ]
+    }
+  ]
+}

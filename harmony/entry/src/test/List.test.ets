@@ -6,6 +6,7 @@ import lockRulesTest from './model/LockRules.test';
 import reminderRulesTest from './model/ReminderRules.test';
 import reminderRegistryTest from './model/ReminderRegistry.test';
 import notificationRulesTest from './model/NotificationRules.test';
+import shareRulesTest from './model/ShareRules.test';
 
 /**
  * entry 模块的本地单测入口。
@@ -23,4 +24,5 @@ export default function testsuite() {
   reminderRulesTest();
   reminderRegistryTest();
   notificationRulesTest();
+  shareRulesTest();
 }

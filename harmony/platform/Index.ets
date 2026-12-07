@@ -20,3 +20,4 @@ export {
   pinnedNotificationId,
   publishPinnedNote,
 } from './src/main/ets/notification/NoteNotification';
+export { shareFile, shareText } from './src/main/ets/share/ShareService';

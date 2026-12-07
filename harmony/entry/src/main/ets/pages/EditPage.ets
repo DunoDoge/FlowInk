@@ -81,11 +81,14 @@ import {
   publishReminder,
   requestLocationPermission,
   requestNotificationPermission,
+  shareFile,
+  shareText,
 } from 'platform';
 import { deleteAttachmentFiles } from 'data';
 import { canSaveLockedContent } from '../model/LockRules';
 import { ReminderRegistry } from '../model/ReminderRegistry';
 import { notificationText } from '../model/NotificationRules';
+import { sharePayload } from '../model/ShareRules';
 import { isAcceptableReminder, reminderOf, snoozeUntil } from '../model/ReminderRules';
 
 /**
@@ -133,6 +136,7 @@ struct EditPage {
   private recorder: AudioRecorder = new AudioRecorder();
   private player: MediaPlayer = new MediaPlayer();
   private pendingRecordingName: string = '';
+  private passwordChecked: boolean = false;
   private editor: Note = new Note();
   private baselines: SaveBaselines = new SaveBaselines(new Note());
   /** 打开编辑页时笔记的标识；新笔记为 null。 */
@@ -930,6 +934,11 @@ struct EditPage {
         .onClick(() => {
           this.insertTimestamp();
         })
+      Button($r('app.string.share'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.shareNote();
+        })
       Button($r('app.string.pined_note'))
         .buttonStyle(ButtonStyleMode.TEXTUAL)
         .onClick(() => {
@@ -1290,6 +1299,30 @@ struct EditPage {
     }
     this.editor.locked = this.locked;
     await this.save(false);
+  }
+
+  /** 分享笔记（任务 10.1）：有附件时先分享第一个附件，否则分享文字。 */
+  private async shareNote(): Promise<void> {
+    if (this.context === null) {
+      return;
+    }
+    const payload = sharePayload(this.editor, this.passwordChecked);
+    if (!payload.shareable) {
+      promptAction.showToast({ message: $r('app.string.empty_note_not_shared') });
+      return;
+    }
+    if (payload.attachments.length > 0) {
+      const attachment = this.editor.attachments[0];
+      const shared = await shareFile(this.context, attachmentPath(this.context, attachment.uriPath), attachment.mimeType);
+      if (!shared) {
+        promptAction.showToast({ message: $r('app.string.no_application_can_perform_this_action') });
+      }
+      return;
+    }
+    const shared = await shareText(this.context, payload.text);
+    if (!shared) {
+      promptAction.showToast({ message: $r('app.string.no_application_can_perform_this_action') });
+    }
   }
 
   /** 置顶通知（任务 9.8）：发布当前编辑内容，取消时撤回通知。 */
