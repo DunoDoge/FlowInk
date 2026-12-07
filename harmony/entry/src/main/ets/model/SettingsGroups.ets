@@ -151,6 +151,8 @@ export const INTERNAL_SETTING_KEYS: string[] = [
   // 清单转回文本时的两个选项，在转换弹窗里勾选，表单现在设置页
   'keep_checked',
   'show_checkmarks',
+  // 代理提醒的登记表，由提醒功能内部维护
+  'reminder_registry',
 ];
 
 /** 设置页里没有出现、但数据层定义过的键（用于检查遗漏）。 */

@@ -1843,6 +1843,22 @@
     {
       "name": "note_locked",
       "value": "This note is locked"
+    },
+    {
+      "name": "date",
+      "value": "Date"
+    },
+    {
+      "name": "time",
+      "value": "Time"
+    },
+    {
+      "name": "set_reminder",
+      "value": "Set reminder"
+    },
+    {
+      "name": "reminder_past_time",
+      "value": "The reminder time must be in the future"
     }
   ]
 }

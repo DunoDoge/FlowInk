@@ -1,6 +1,7 @@
 import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
+import { handleReminderLaunch } from './ReminderLaunch';
 
 const DOMAIN: number = 0x0000;
 const TAG: string = 'FlowInkAbility';
@@ -8,6 +9,12 @@ const TAG: string = 'FlowInkAbility';
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     hilog.info(DOMAIN, TAG, '%{public}s', 'Ability onCreate');
+    handleReminderLaunch(this.context, want);
+  }
+
+  onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    hilog.info(DOMAIN, TAG, '%{public}s', 'Ability onNewWant');
+    handleReminderLaunch(this.context, want);
   }
 
   onDestroy(): void {

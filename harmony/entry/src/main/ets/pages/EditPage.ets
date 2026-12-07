@@ -14,14 +14,16 @@ import {
   initializePreferences,
   decryptContent,
   encryptContent,
+  getSetting,
   hasPassword,
   isUnlocked,
   noteById,
   saveNote,
   setBooleanSetting,
+  setSetting,
   unlockWithPassword,
 } from 'data';
-import { SETTING_KEEP_CHECKED, SETTING_KEEP_CHECKMARKS } from 'data';
+import { SETTING_KEEP_CHECKED, SETTING_KEEP_CHECKMARKS, SETTING_REMINDER_REGISTRY } from 'data';
 import {
   Note,
   NoteInfo,
@@ -60,21 +62,28 @@ import {
   formatFileSize,
   kindOf,
   coordinatesText,
+  presetRecurrenceRule,
 } from 'domain';
 import {
   AudioRecorder,
   CaptureMode,
   MediaPlayer,
+  ReminderSpec,
+  cancelReminder,
   captureMedia,
   fileNameOfUri,
   getCurrentLocation,
   mapWant,
   pickFiles,
   pickImages,
+  publishReminder,
   requestLocationPermission,
+  requestNotificationPermission,
 } from 'platform';
 import { deleteAttachmentFiles } from 'data';
 import { canSaveLockedContent } from '../model/LockRules';
+import { ReminderRegistry } from '../model/ReminderRegistry';
+import { isAcceptableReminder, reminderOf, snoozeUntil } from '../model/ReminderRules';
 
 /**
  * 编辑页（任务组 6 的第一部分）：标题与正文编辑、离开或切后台时自动保存、空笔记不保存、
@@ -113,6 +122,9 @@ struct EditPage {
   @Local locationSheetVisible: boolean = false;
   @Local recording: boolean = false;
   @Local lockedContentHidden: boolean = false;
+  @Local reminderVisible: boolean = false;
+  @Local reminderAt: number = 0;
+  @Local reminderRepeat: string = 'NONE';
   @Local playingAttachmentId: number = 0;
   private recorder: AudioRecorder = new AudioRecorder();
   private player: MediaPlayer = new MediaPlayer();
@@ -334,12 +346,166 @@ struct EditPage {
         this.attachmentSheetVisible = false;
       },
     })
+    .bindSheet(this.reminderVisible, this.reminderSheet(), {
+      height: SheetSize.FIT_CONTENT,
+      onDisappear: () => {
+        this.reminderVisible = false;
+      },
+    })
     .bindSheet(this.locationSheetVisible, this.locationSheet(), {
       height: SheetSize.FIT_CONTENT,
       onDisappear: () => {
         this.locationSheetVisible = false;
       },
     })
+  }
+
+  @Builder
+  reminderSheet() {
+    Column() {
+      Text($r('app.string.set_reminder'))
+        .fontSize(20)
+        .fontWeight(FontWeight.Medium)
+        .width('100%')
+        .margin({ bottom: 12 })
+      Text(new Date(this.reminderAt).toLocaleString())
+        .fontSize(16)
+        .width('100%')
+      Row() {
+        Button($r('app.string.date'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .onClick(() => {
+            this.pickDate();
+          })
+        Button($r('app.string.time'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .onClick(() => {
+            this.pickTime();
+          })
+      }
+      .width('100%')
+      .margin({ top: 8 })
+      Row() {
+        ForEach(['NONE', 'DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY'], (option: string) => {
+          Button(option)
+            .buttonStyle(this.reminderRepeat === option ? ButtonStyleMode.EMPHASIZED : ButtonStyleMode.TEXTUAL)
+            .fontSize(12)
+            .onClick(() => {
+              this.reminderRepeat = option;
+            })
+        }, (option: string) => option)
+      }
+      .width('100%')
+      .margin({ top: 12 })
+      Row() {
+        Button($r('app.string.remove_reminder'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .fontColor($r('sys.color.ohos_id_color_warning'))
+          .onClick(() => {
+            this.clearReminder();
+          })
+        Blank()
+        Button($r('app.string.ok'))
+          .onClick(() => {
+            this.applyReminder();
+          })
+      }
+      .width('100%')
+      .margin({ top: 16 })
+    }
+    .width('100%')
+    .padding(24)
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  private pickDate(): void {
+    const selected = new Date(this.reminderAt);
+    DatePickerDialog.show({
+      selected: selected,
+      onDateAccept: (value: Date) => {
+        const next = new Date(this.reminderAt);
+        next.setFullYear(value.getFullYear(), value.getMonth(), value.getDate());
+        this.reminderAt = next.getTime();
+      },
+    });
+  }
+
+  private pickTime(): void {
+    const selected = new Date(this.reminderAt);
+    TimePickerDialog.show({
+      selected: selected,
+      onAccept: (value: TimePickerResult) => {
+        const next = new Date(this.reminderAt);
+        next.setHours(value.hour, value.minute, 0, 0);
+        this.reminderAt = next.getTime();
+      },
+    });
+  }
+
+  /** 应用提醒：拒绝过去的时间，保存重复规则并登记系统提醒（任务 9.2、9.3）。 */
+  private async applyReminder(): Promise<void> {
+    if (!isAcceptableReminder(this.reminderAt, Date.now())) {
+      promptAction.showToast({ message: $r('app.string.reminder_past_time') });
+      return;
+    }
+    this.editor.alarm = String(this.reminderAt);
+    this.editor.recurrenceRule = this.reminderRepeat === 'NONE'
+      ? null
+      : presetRecurrenceRule(this.reminderRepeat);
+    this.reminderVisible = false;
+    await this.save(false);
+    await this.scheduleReminder();
+  }
+
+  private async clearReminder(): Promise<void> {
+    this.editor.alarm = null;
+    this.editor.recurrenceRule = null;
+    this.reminderVisible = false;
+    await this.save(false);
+    await this.cancelScheduledReminder();
+  }
+
+  /** 登记系统代理提醒，并记下系统标识。 */
+  private async scheduleReminder(): Promise<void> {
+    if (this.context === null || this.originalCreation === null) {
+      return;
+    }
+    const granted = await requestNotificationPermission(this.context);
+    if (!granted) {
+      promptAction.showToast({ message: $r('app.string.denied_notifications_permission') });
+      return;
+    }
+    const reminder = reminderOf(this.editor);
+    if (reminder === null) {
+      return;
+    }
+    const spec = new ReminderSpec();
+    spec.at = reminder.at;
+    spec.noteId = reminder.noteId;
+    spec.title = this.editor.title === '' ? $r('app.string.app_name').toString() : this.editor.title;
+    spec.content = this.editor.content;
+    spec.expiredContent = this.editor.content;
+    const reminderId = await publishReminder(this.context, spec);
+    if (reminderId < 0) {
+      return;
+    }
+    const registry = ReminderRegistry.decode(await getSetting(SETTING_REMINDER_REGISTRY));
+    registry.put(this.originalCreation, reminderId);
+    await setSetting(SETTING_REMINDER_REGISTRY, registry.encode());
+  }
+
+  /** 取消这条笔记已登记的提醒。 */
+  private async cancelScheduledReminder(): Promise<void> {
+    if (this.originalCreation === null) {
+      return;
+    }
+    const registry = ReminderRegistry.decode(await getSetting(SETTING_REMINDER_REGISTRY));
+    const reminderId = registry.get(this.originalCreation);
+    if (reminderId !== 0) {
+      await cancelReminder(reminderId);
+      registry.remove(this.originalCreation);
+      await setSetting(SETTING_REMINDER_REGISTRY, registry.encode());
+    }
   }
 
   @Builder
@@ -760,6 +926,13 @@ struct EditPage {
         .onClick(() => {
           this.insertTimestamp();
         })
+      Button($r('app.string.reminder'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.reminderAt = this.editor.alarm === null ? Date.now() + 60 * 60 * 1000 : Number(this.editor.alarm);
+          this.reminderRepeat = this.editor.recurrenceRule === null ? 'NONE' : 'DAILY';
+          this.reminderVisible = true;
+        })
       Button(this.locked ? $r('app.string.unlock') : $r('app.string.lock'))
         .buttonStyle(ButtonStyleMode.TEXTUAL)
         .onClick(() => {
@@ -1118,6 +1291,12 @@ struct EditPage {
   private async toggleTrashed(): Promise<void> {
     this.trashed = !this.trashed;
     await this.save(false);
+    // 移入回收站时取消已登记的提醒，移出时重新登记（任务 9.6）
+    if (this.trashed) {
+      await this.cancelScheduledReminder();
+    } else {
+      await this.scheduleReminder();
+    }
   }
 
   /** 放弃更改：恢复进入编辑页时的状态，并删除这次新增的附件（任务 6.2）。 */
