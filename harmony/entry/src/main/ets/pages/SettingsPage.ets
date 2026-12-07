@@ -2,7 +2,7 @@ import { common } from '@kit.AbilityKit';
 import { fileIo } from '@kit.CoreFileKit';
 import { promptAction } from '@kit.ArkUI';
 import { AppSettings, changeLanguage, changeSwitch, initializeSettings, loadSettings } from '../common/AppSettings';
-import { AppTitleBar } from '../components/CommonComponents';
+import { AppTitleBar, setImmersiveEnabled } from '../components/CommonComponents';
 import { clearAllData, initializeDatabase } from 'data';
 import {
   SETTINGS_GROUPS,
@@ -29,6 +29,7 @@ struct SettingsPage {
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
     initializeSettings(context);
     this.settings = await loadSettings();
+    setImmersiveEnabled(this.settings.immersiveEffects);
     this.loaded = true;
   }
 
@@ -115,6 +116,8 @@ struct SettingsPage {
         return this.settings.autoLocation;
       case 'settings_enable_file_logging':
         return this.settings.fileLogging;
+      case 'settings_immersive_effects':
+        return this.settings.immersiveEffects;
       default:
         return false;
     }

@@ -1811,6 +1811,10 @@
     {
       "name": "reminder_past_time",
       "value": "提醒时间必须在将来"
+    },
+    {
+      "name": "settings_immersive_effects",
+      "value": "沉浸光感"
     }
   ]
 }

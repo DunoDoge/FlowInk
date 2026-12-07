@@ -1859,6 +1859,10 @@
     {
       "name": "reminder_past_time",
       "value": "The reminder time must be in the future"
+    },
+    {
+      "name": "settings_immersive_effects",
+      "value": "Immersive light effects"
     }
   ]
 }

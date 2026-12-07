@@ -1,5 +1,6 @@
 import { common } from '@kit.AbilityKit';
 import { i18n } from '@kit.LocalizationKit';
+import { setImmersiveEnabled } from '../components/CommonComponents';
 import {
   getBooleanSetting,
   getSetting,
@@ -22,6 +23,7 @@ import {
   SETTING_ENABLE_SWIPE,
   SETTING_AUTO_LOCATION,
   SETTING_INSTANT_SEARCH,
+  SETTING_IMMERSIVE_EFFECTS,
   SETTING_SWIPE_TO_TRASH,
   SETTING_CHECKED_ITEMS_BEHAVIOR,
   SETTING_KEEP_CHECKED,
@@ -48,6 +50,7 @@ export class AppSettings {
   @Trace snoozeDelay: string = '10';
   @Trace fileLogging: boolean = false;
   @Trace instantSearch: boolean = false;
+  @Trace immersiveEffects: boolean = true;
   @Trace swipeToTrash: boolean = false;
   @Trace checkedBehavior: string = '0';
   @Trace keepCheckedOnConvert: boolean = true;
@@ -86,6 +89,7 @@ export async function loadSettings(): Promise<AppSettings> {
   settings.snoozeDelay = await getSetting(SETTING_NOTIFICATION_SNOOZE_DELAY);
   settings.fileLogging = await getBooleanSetting(SETTING_ENABLE_FILE_LOGGING);
   settings.instantSearch = await getBooleanSetting(SETTING_INSTANT_SEARCH);
+  settings.immersiveEffects = await getBooleanSetting(SETTING_IMMERSIVE_EFFECTS);
   settings.swipeToTrash = await getBooleanSetting(SETTING_SWIPE_TO_TRASH);
   settings.checkedBehavior = await getSetting(SETTING_CHECKED_ITEMS_BEHAVIOR);
   settings.keepCheckedOnConvert = await getBooleanSetting(SETTING_KEEP_CHECKED);
@@ -137,6 +141,10 @@ export async function changeSwitch(settings: AppSettings, key: string, value: bo
       break;
     case SETTING_INSTANT_SEARCH:
       settings.instantSearch = value;
+      break;
+    case SETTING_IMMERSIVE_EFFECTS:
+      settings.immersiveEffects = value;
+      setImmersiveEnabled(value);
       break;
     case SETTING_SWIPE_TO_TRASH:
       settings.swipeToTrash = value;

@@ -1,3 +1,26 @@
+import { immersiveEnabledFor, ImmersiveSurface } from '../model/ImmersiveRules';
+
+/**
+ * 沉浸光感的全局开关（任务组 13）。设置页改动后立即生效；
+ * 只有公共组件读这个状态，页面不各自实现材质（见 docs/CONVENTIONS.md）。
+ */
+@ObservedV2
+export class ImmersiveState {
+  @Trace enabled: boolean = true;
+}
+
+export const immersiveState: ImmersiveState = new ImmersiveState();
+
+/** 设置页与启动时同步开关。 */
+export function setImmersiveEnabled(enabled: boolean): void {
+  immersiveState.enabled = enabled;
+}
+
+/** 公共组件是否该画材质：只看位置与开关。 */
+function usesMaterial(surface: ImmersiveSurface): boolean {
+  return immersiveEnabledFor(surface, immersiveState.enabled);
+}
+
 /**
  * 公共界面组件（任务 4.11）。标题栏、设置行、提示都只从这里出，
  * 日后启用沉浸光感时只改这一处（设计 D11 的单一入口）。
@@ -37,6 +60,7 @@ export struct AppTitleBar {
     .width('100%')
     .height(56)
     .padding({ left: 8, right: 8 })
+    .backgroundBlurStyle(usesMaterial(ImmersiveSurface.TitleBar) ? BlurStyle.COMPONENT_ULTRA_THICK : BlurStyle.NONE)
   }
 }
 

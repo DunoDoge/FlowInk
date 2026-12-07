@@ -10,6 +10,7 @@ import shareRulesTest from './model/ShareRules.test';
 import cardRulesTest from './model/CardRules.test';
 import cardRegistryTest from './model/CardRegistry.test';
 import backupPlanTest from './model/BackupPlan.test';
+import immersiveRulesTest from './model/ImmersiveRules.test';
 
 /**
  * entry 模块的本地单测入口。
@@ -31,4 +32,5 @@ export default function testsuite() {
   cardRulesTest();
   cardRegistryTest();
   backupPlanTest();
+  immersiveRulesTest();
 }

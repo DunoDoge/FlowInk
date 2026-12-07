@@ -22,6 +22,7 @@ import {
   SETTING_SHOW_CATEGORY_COUNT,
   SETTING_SHOW_UNCATEGORIZED,
   SETTING_SORTING_COLUMN,
+  SETTING_IMMERSIVE_EFFECTS,
   SETTING_SWIPE_TO_TRASH,
 } from 'data';
 
@@ -82,6 +83,7 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
     item(SETTING_FAB_EXPANSION_BEHAVIOR, 'settings_fab_expansion_behavior', SettingsItemKind.Switch),
     item(SETTING_ATTACHMENTS_ON_BOTTOM, 'settings_attachments_on_bottom', SettingsItemKind.Switch),
     item(SETTING_PRETTIFIED_DATES, 'settings_prettified_dates', SettingsItemKind.Switch),
+    item(SETTING_IMMERSIVE_EFFECTS, 'settings_immersive_effects', SettingsItemKind.Switch),
   ]),
   group('settings_screen_navigation', [
     item(SETTING_DYNAMIC_MENU, 'settings_dynamic_menu', SettingsItemKind.Switch),

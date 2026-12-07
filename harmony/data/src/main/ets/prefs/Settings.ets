@@ -54,6 +54,7 @@ export const SETTING_KEEP_CHECKED: string = 'keep_checked';
 export const SETTING_KEEP_CHECKMARKS: string = 'show_checkmarks';
 export const SETTING_REMINDER_REGISTRY: string = 'reminder_registry';
 export const SETTING_CARD_REGISTRY: string = 'card_registry';
+export const SETTING_IMMERSIVE_EFFECTS: string = 'settings_immersive_effects';
 
 /** 全部设置项。默认值与安卓版设置页的 `android:defaultValue` 一致；安卓版没有写默认值的按空字符串。 */
 export const SETTINGS: SettingSpec[] = [
@@ -89,6 +90,7 @@ export const SETTINGS: SettingSpec[] = [
   new SettingSpec(SETTING_KEEP_CHECKMARKS, SettingKind.Boolean, 'true'),
   new SettingSpec(SETTING_REMINDER_REGISTRY, SettingKind.String, '{}'),
   new SettingSpec(SETTING_CARD_REGISTRY, SettingKind.String, '[]'),
+  new SettingSpec(SETTING_IMMERSIVE_EFFECTS, SettingKind.Boolean, 'true'),
 ];
 
 /** 分类分区里“隐藏归档笔记”的开关键：安卓版按分类各存一份。 */

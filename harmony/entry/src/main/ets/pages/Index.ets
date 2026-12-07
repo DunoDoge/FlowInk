@@ -1,6 +1,6 @@
 import { common } from '@kit.AbilityKit';
 import { bundleManager } from '@kit.AbilityKit';
-import { AppHint, AppTitleBar } from '../components/CommonComponents';
+import { AppHint, AppTitleBar, setImmersiveEnabled } from '../components/CommonComponents';
 import {
   AppSettings,
   applyLanguageSetting,
@@ -131,6 +131,7 @@ struct Index {
     this.settings = await loadSettings();
     applyLanguageSetting(this.settings);
     setFileLogging(this.settings.fileLogging);
+    setImmersiveEnabled(this.settings.immersiveEffects);
     await initializeDatabase(context);
     logInfo('Index', '主界面已就绪');
     // 设置了密码且未允许免验证时，启动先要求输入密码（任务 8.2）
