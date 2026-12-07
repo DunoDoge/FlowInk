@@ -1,6 +1,7 @@
 import noteIdTest from './note/NoteId.test';
 import noteModelTest from './note/Note.test';
 import checklistCodecTest from './note/ChecklistCodec.test';
+import checklistOrderTest from './note/ChecklistOrder.test';
 import tagsTest from './tag/Tags.test';
 import wordCounterTest from './count/WordCounter.test';
 import dateRulesTest from './time/DateRules.test';
@@ -16,6 +17,7 @@ export default function testsuite() {
   noteIdTest();
   noteModelTest();
   checklistCodecTest();
+  checklistOrderTest();
   tagsTest();
   wordCounterTest();
   dateRulesTest();

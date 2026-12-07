@@ -33,6 +33,16 @@ export {
 } from './src/main/ets/note/ChecklistCodec';
 export { MERGED_NOTES_SEPARATOR, appendNoteContent, haveSameId, mergeNotes } from './src/main/ets/note/NoteMerge';
 export {
+  CheckedItemBehavior,
+  behaviorOf,
+  checkItem,
+  insertItem,
+  moveCheckedToBottom,
+  moveItem,
+  toggleItem,
+  uncheckItem,
+} from './src/main/ets/note/ChecklistOrder';
+export {
   DiscardPlan,
   SaveBaselines,
   SaveDecision,

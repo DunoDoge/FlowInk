@@ -23,6 +23,9 @@ import {
   SETTING_AUTO_LOCATION,
   SETTING_INSTANT_SEARCH,
   SETTING_SWIPE_TO_TRASH,
+  SETTING_CHECKED_ITEMS_BEHAVIOR,
+  SETTING_KEEP_CHECKED,
+  SETTING_KEEP_CHECKMARKS,
 } from 'data';
 
 /**
@@ -46,6 +49,9 @@ export class AppSettings {
   @Trace fileLogging: boolean = false;
   @Trace instantSearch: boolean = false;
   @Trace swipeToTrash: boolean = false;
+  @Trace checkedBehavior: string = '0';
+  @Trace keepCheckedOnConvert: boolean = true;
+  @Trace keepMarksOnConvert: boolean = true;
 }
 
 let context: common.Context | null = null;
@@ -81,6 +87,9 @@ export async function loadSettings(): Promise<AppSettings> {
   settings.fileLogging = await getBooleanSetting(SETTING_ENABLE_FILE_LOGGING);
   settings.instantSearch = await getBooleanSetting(SETTING_INSTANT_SEARCH);
   settings.swipeToTrash = await getBooleanSetting(SETTING_SWIPE_TO_TRASH);
+  settings.checkedBehavior = await getSetting(SETTING_CHECKED_ITEMS_BEHAVIOR);
+  settings.keepCheckedOnConvert = await getBooleanSetting(SETTING_KEEP_CHECKED);
+  settings.keepMarksOnConvert = await getBooleanSetting(SETTING_KEEP_CHECKMARKS);
   return settings;
 }
 
@@ -131,6 +140,12 @@ export async function changeSwitch(settings: AppSettings, key: string, value: bo
       break;
     case SETTING_SWIPE_TO_TRASH:
       settings.swipeToTrash = value;
+      break;
+    case SETTING_KEEP_CHECKED:
+      settings.keepCheckedOnConvert = value;
+      break;
+    case SETTING_KEEP_CHECKMARKS:
+      settings.keepMarksOnConvert = value;
       break;
     default:
       break;

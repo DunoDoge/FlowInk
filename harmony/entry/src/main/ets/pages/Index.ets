@@ -166,11 +166,19 @@ struct Index {
   @Builder
   sidebar() {
     Column() {
-      Text($r('app.string.app_name'))
-        .fontSize(22)
-        .fontWeight(FontWeight.Medium)
-        .width('100%')
-        .padding({ left: 20, top: 16, bottom: 8 })
+      Row() {
+        Text($r('app.string.app_name'))
+          .fontSize(22)
+          .fontWeight(FontWeight.Medium)
+          .layoutWeight(1)
+        Button($r('app.string.edit_tag'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .onClick(() => {
+            this.getUIContext().getRouter().pushUrl({ url: 'pages/CategoryPage' });
+          })
+      }
+      .width('100%')
+      .padding({ left: 20, right: 8, top: 8, bottom: 8 })
       List() {
         ListItem() {
           this.menuRow($r('app.string.notes'), this.section === NoteSection.Notes)

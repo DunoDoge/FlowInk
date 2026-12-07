@@ -1,12 +1,17 @@
 import { common } from '@kit.AbilityKit';
 import { promptAction } from '@kit.ArkUI';
 import { AppTitleBar } from '../components/CommonComponents';
+import { ChecklistEditor } from '../components/ChecklistEditor';
 import {
+  allNotes,
+  categories,
   initializeDatabase,
   initializePreferences,
   noteById,
   saveNote,
+  setBooleanSetting,
 } from 'data';
+import { SETTING_KEEP_CHECKED, SETTING_KEEP_CHECKMARKS } from 'data';
 import {
   Note,
   NoteInfo,
@@ -20,9 +25,18 @@ import {
   noteToPersist,
   parseChecklist,
   serializeChecklist,
+  ChecklistItem,
   ChecklistTextOptions,
   SAVED_CHECKLIST_OPTIONS,
   DefaultWordCounter,
+  behaviorOf,
+  toggleItem,
+  Tag,
+  planTagging,
+  preselectedTagIndexes,
+  retrieveAllTags,
+  removeTags,
+  Category,
 } from 'domain';
 import { deleteAttachmentFiles } from 'data';
 
@@ -46,6 +60,17 @@ struct EditPage {
   @Local infoVisible: boolean = false;
   @Local info: NoteInfo = new NoteInfo();
   @Local ready: boolean = false;
+  @Local items: ChecklistItem[] = [];
+  @Local conversionVisible: boolean = false;
+  @Local convertKeepChecked: boolean = true;
+  @Local convertKeepMarks: boolean = true;
+  private behavior: number = 0;
+  @Local tagsVisible: boolean = false;
+  @Local tagList: Tag[] = [];
+  @Local tagSelected: number[] = [];
+  @Local categoriesVisible: boolean = false;
+  @Local categoryOptions: Category[] = [];
+  private editorSnapshotForTags: Note = new Note();
   private editor: Note = new Note();
   private baselines: SaveBaselines = new SaveBaselines(new Note());
   /** 打开编辑页时笔记的标识；新笔记为 null。 */
@@ -101,6 +126,8 @@ struct EditPage {
     this.archived = original.archived;
     this.trashed = original.trashed;
     this.locked = original.locked;
+    this.items = parseChecklist(original.content);
+    this.behavior = behaviorOf('0');
     this.refreshInfo();
     this.ready = true;
   }
@@ -136,13 +163,24 @@ struct EditPage {
             .onChange((value: string) => {
               this.title = value;
             })
-          TextArea({ text: this.content, placeholder: $r('app.string.note_content') })
-            .layoutWeight(1)
-            .width('100%')
-            .margin({ top: 8 })
-            .onChange((value: string) => {
-              this.content = value;
+          if (this.checklist) {
+            ChecklistEditor({
+              items: this.items,
+              behavior: this.behavior,
+              onChanged: (items: ChecklistItem[]) => {
+                this.items = items;
+                this.content = serializeChecklist(items, SAVED_CHECKLIST_OPTIONS);
+              },
             })
+          } else {
+            TextArea({ text: this.content, placeholder: $r('app.string.note_content') })
+              .layoutWeight(1)
+              .width('100%')
+              .margin({ top: 8 })
+              .onChange((value: string) => {
+                this.content = value;
+              })
+          }
         }
         .layoutWeight(1)
         .width('100%')
@@ -159,6 +197,24 @@ struct EditPage {
         this.infoVisible = false;
       },
     })
+    .bindSheet(this.conversionVisible, this.conversionSheet(), {
+      height: SheetSize.FIT_CONTENT,
+      onDisappear: () => {
+        this.conversionVisible = false;
+      },
+    })
+    .bindSheet(this.categoriesVisible, this.categorySheet(), {
+      height: SheetSize.FIT_CONTENT,
+      onDisappear: () => {
+        this.categoriesVisible = false;
+      },
+    })
+    .bindSheet(this.tagsVisible, this.tagsSheet(), {
+      height: SheetSize.MEDIUM,
+      onDisappear: () => {
+        this.tagsVisible = false;
+      },
+    })
   }
 
   @Builder
@@ -173,6 +229,16 @@ struct EditPage {
         .buttonStyle(ButtonStyleMode.TEXTUAL)
         .onClick(() => {
           this.insertTimestamp();
+        })
+      Button($r('app.string.category'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.openCategories();
+        })
+      Button($r('app.string.tags'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.openTags();
         })
       Button(this.archived ? $r('app.string.menu_unarchive') : $r('app.string.menu_archive'))
         .buttonStyle(ButtonStyleMode.TEXTUAL)
@@ -227,6 +293,198 @@ struct EditPage {
     .alignItems(HorizontalAlign.Start)
   }
 
+  /** 选择分类（任务 6.8）：点一下立即保存。 */
+  private async openCategories(): Promise<void> {
+    this.categoryOptions = await categories();
+    this.categoriesVisible = true;
+  }
+
+  @Builder
+  categorySheet() {
+    Column() {
+      Text($r('app.string.categorize_as'))
+        .fontSize(20)
+        .fontWeight(FontWeight.Medium)
+        .width('100%')
+        .margin({ bottom: 12 })
+      List() {
+        ListItem() {
+          Row() {
+            Text($r('app.string.remove_category')) 
+              .fontSize(16)
+              .layoutWeight(1)
+            if (this.editor.category === null) {
+              Text('✓')
+                .fontSize(18)
+            }
+          }
+          .width('100%')
+          .padding({ top: 12, bottom: 12 })
+          .onClick(() => {
+            this.editor.category = null;
+            this.categoriesVisible = false;
+            this.save(false);
+          })
+        }
+        ForEach(this.categoryOptions, (category: Category) => {
+          ListItem() {
+            Row() {
+              Text(category.name)
+                .fontSize(16)
+                .layoutWeight(1)
+              if (this.editor.category !== null && this.editor.category.id === category.id) {
+                Text('✓')
+                  .fontSize(18)
+              }
+            }
+            .width('100%')
+            .padding({ top: 12, bottom: 12 })
+            .onClick(() => {
+              this.editor.category = category;
+              this.categoriesVisible = false;
+              this.save(false);
+            })
+          }
+        }, (category: Category) => String(category.id))
+      }
+      .layoutWeight(1)
+      .width('100%')
+    }
+    .width('100%')
+    .height(360)
+    .padding(24)
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  /** 选择标签（任务 6.9）：预选中笔记里已有的标签，确认后按 planTagging 增删。 */
+  private async openTags(): Promise<void> {
+    const notes = await allNotes();
+    this.tagList = retrieveAllTags(notes);
+    this.tagSelected = preselectedTagIndexes([this.editor], this.tagList.map((tag: Tag) => tag.text));
+    this.tagsVisible = true;
+  }
+
+  @Builder
+  tagsSheet() {
+    Column() {
+      Text($r('app.string.tags'))
+        .fontSize(20)
+        .fontWeight(FontWeight.Medium)
+        .width('100%')
+        .margin({ bottom: 12 })
+      List() {
+        ForEach(this.tagList, (tag: Tag, index: number) => {
+          ListItem() {
+            Row() {
+              Checkbox()
+                .select(this.tagSelected.includes(index))
+                .onChange((checked: boolean) => {
+                  this.toggleTag(index, checked);
+                })
+              Text(`${tag.text} (${tag.count})`)
+                .fontSize(16)
+                .layoutWeight(1)
+                .margin({ left: 8 })
+            }
+            .width('100%')
+            .padding({ top: 8, bottom: 8 })
+          }
+        }, (tag: Tag, index: number) => `${index}`)
+      }
+      .layoutWeight(1)
+      .width('100%')
+      Row() {
+        Blank()
+        Button($r('app.string.cancel'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .onClick(() => {
+            this.tagsVisible = false;
+          })
+        Button($r('app.string.ok'))
+          .onClick(() => {
+            this.applyTags();
+          })
+      }
+      .width('100%')
+      .margin({ top: 8 })
+    }
+    .width('100%')
+    .height(420)
+    .padding(24)
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  private toggleTag(index: number, checked: boolean): void {
+    if (checked) {
+      this.tagSelected = this.tagSelected.concat([index]);
+    } else {
+      this.tagSelected = this.tagSelected.filter((candidate) => candidate !== index);
+    }
+  }
+
+  private applyTags(): void {
+    const texts = this.tagList.map((tag: Tag) => tag.text);
+    const result = planTagging(texts, this.tagSelected, this.editor);
+    let content = removeTags(this.content, result.tagsToRemove) ?? this.content;
+    if (result.tagsToAdd !== '') {
+      content = `${content} ${result.tagsToAdd}`;
+    }
+    this.content = content;
+    this.tagsVisible = false;
+    this.refreshInfo();
+    this.save(false);
+  }
+
+  @Builder
+  conversionSheet() {
+    Column() {
+      Text($r('app.string.remove_checklist'))
+        .fontSize(20)
+        .fontWeight(FontWeight.Medium)
+        .width('100%')
+        .margin({ bottom: 12 })
+      Row() {
+        Text($r('app.string.checklist_keep_checked'))
+          .fontSize(16)
+          .layoutWeight(1)
+        Toggle({ type: ToggleType.Switch, isOn: this.convertKeepChecked })
+          .onChange((value: boolean) => {
+            this.convertKeepChecked = value;
+          })
+      }
+      .width('100%')
+      .padding({ top: 8, bottom: 8 })
+      Row() {
+        Text($r('app.string.checklist_keep_symbols'))
+          .fontSize(16)
+          .layoutWeight(1)
+        Toggle({ type: ToggleType.Switch, isOn: this.convertKeepMarks })
+          .onChange((value: boolean) => {
+            this.convertKeepMarks = value;
+          })
+      }
+      .width('100%')
+      .padding({ top: 8, bottom: 8 })
+      Row() {
+        Blank()
+        Button($r('app.string.cancel'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .onClick(() => {
+            this.conversionVisible = false;
+          })
+        Button($r('app.string.ok'))
+          .onClick(() => {
+            this.convertToText(this.convertKeepChecked, this.convertKeepMarks);
+          })
+      }
+      .width('100%')
+      .margin({ top: 12 })
+    }
+    .width('100%')
+    .padding(24)
+    .alignItems(HorizontalAlign.Start)
+  }
+
   @Builder
   infoRow(label: Resource, value: string) {
     Row() {
@@ -241,19 +499,38 @@ struct EditPage {
     .padding({ top: 6, bottom: 6 })
   }
 
-  /** 清单与纯文本互转（任务 6.3、6.5 的一部分）。 */
+  /**
+   * 清单与纯文本互转（任务 6.3、6.5）：清单里没有已勾选项时直接转；
+   * 有已勾选项时弹出选项，问是否保留已勾选项、是否保留勾选标记，并把选择记下来。
+   */
   private toggleChecklist(): void {
     if (this.checklist) {
-      const items = parseChecklist(this.content);
-      const plainOptions = new ChecklistTextOptions();
-      plainOptions.showChecks = false;
-      this.content = serializeChecklist(items, plainOptions);
-      this.checklist = false;
-    } else {
-      const items = parseChecklist(this.content);
-      this.content = items.length > 0 ? serializeChecklist(items, SAVED_CHECKLIST_OPTIONS) : this.content;
-      this.checklist = true;
+      const anyChecked = this.items.some((item: ChecklistItem) => item.checked);
+      if (!anyChecked) {
+        this.convertToText(true, false);
+        return;
+      }
+      this.conversionVisible = true;
+      return;
     }
+    const items = parseChecklist(this.content);
+    this.items = items;
+    this.behavior = behaviorOf('0');
+    this.content = items.length > 0 ? serializeChecklist(items, SAVED_CHECKLIST_OPTIONS) : this.content;
+    this.checklist = true;
+    this.refreshInfo();
+  }
+
+  /** 按给定选项把清单转回纯文本。 */
+  private async convertToText(keepChecked: boolean, keepMarks: boolean): Promise<void> {
+    const options = new ChecklistTextOptions();
+    options.keepChecked = keepChecked;
+    options.showChecks = keepMarks;
+    this.content = serializeChecklist(this.items, options);
+    this.checklist = false;
+    await setBooleanSetting(SETTING_KEEP_CHECKED, keepChecked);
+    await setBooleanSetting(SETTING_KEEP_CHECKMARKS, keepMarks);
+    this.conversionVisible = false;
     this.refreshInfo();
   }
 

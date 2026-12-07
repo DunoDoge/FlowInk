@@ -50,6 +50,8 @@ export const SETTING_ENABLE_FILE_LOGGING: string = 'settings_enable_file_logging
 export const SETTING_BACKUP_FOLDER_URI: string = 'backup_folder';
 export const SETTING_TOUR_COMPLETE: string = 'pref_tour_complete';
 export const SETTING_LAST_UPDATE_CHECK: string = 'last_update_check';
+export const SETTING_KEEP_CHECKED: string = 'keep_checked';
+export const SETTING_KEEP_CHECKMARKS: string = 'show_checkmarks';
 
 /** 全部设置项。默认值与安卓版设置页的 `android:defaultValue` 一致；安卓版没有写默认值的按空字符串。 */
 export const SETTINGS: SettingSpec[] = [
@@ -81,6 +83,8 @@ export const SETTINGS: SettingSpec[] = [
   new SettingSpec(SETTING_BACKUP_FOLDER_URI, SettingKind.String, ''),
   new SettingSpec(SETTING_TOUR_COMPLETE, SettingKind.Boolean, 'false'),
   new SettingSpec(SETTING_LAST_UPDATE_CHECK, SettingKind.String, '0'),
+  new SettingSpec(SETTING_KEEP_CHECKED, SettingKind.Boolean, 'true'),
+  new SettingSpec(SETTING_KEEP_CHECKMARKS, SettingKind.Boolean, 'true'),
 ];
 
 /** 分类分区里“隐藏归档笔记”的开关键：安卓版按分类各存一份。 */

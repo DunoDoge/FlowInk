@@ -6,6 +6,7 @@
     "pages/TourPage",
     "pages/ChangelogPage",
     "pages/EditPage",
-    "pages/StatsPage"
+    "pages/StatsPage",
+    "pages/CategoryPage"
   ]
 }

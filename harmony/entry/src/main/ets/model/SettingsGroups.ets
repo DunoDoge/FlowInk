@@ -148,6 +148,9 @@ export const INTERNAL_SETTING_KEYS: string[] = [
   'settings_password_answer',
   'pref_tour_complete',
   'last_update_check',
+  // 清单转回文本时的两个选项，在转换弹窗里勾选，表单现在设置页
+  'keep_checked',
+  'show_checkmarks',
 ];
 
 /** 设置页里没有出现、但数据层定义过的键（用于检查遗漏）。 */
