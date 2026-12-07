@@ -1787,6 +1787,14 @@
     {
       "name": "clear",
       "value": "Clear"
+    },
+    {
+      "name": "capture_photo",
+      "value": "Take photo"
+    },
+    {
+      "name": "capture_video",
+      "value": "Record video"
     }
   ]
 }

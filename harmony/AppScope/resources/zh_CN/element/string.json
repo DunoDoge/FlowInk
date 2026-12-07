@@ -1739,6 +1739,14 @@
     {
       "name": "clear",
       "value": "清空"
+    },
+    {
+      "name": "capture_photo",
+      "value": "拍照"
+    },
+    {
+      "name": "capture_video",
+      "value": "录像"
     }
   ]
 }

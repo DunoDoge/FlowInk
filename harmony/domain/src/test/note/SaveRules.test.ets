@@ -495,6 +495,24 @@ export default function saveRulesTest() {
       eq(editor.attachmentsOld.length, 0, '编辑笔记不被改动');
     });
 
+    it('restoresAllAttachmentsWhenEverythingWasDeletedThenDiscarded', 0, () => {
+      // 任务 7.8 / 安卓 AttachmentReaddAfterDeleteTest：
+      // 删掉全部附件后放弃更改，原有附件要全部回来，且没有要删除的新文件
+      const original = note('title', 'content');
+      original.addAttachment(attachment(1, 'one.jpg'));
+      original.addAttachment(attachment(2, 'two.jpg'));
+      const baselines = new SaveBaselines(original);
+      const editor = original.copy();
+      editor.attachments = [];
+
+      const plan = planDiscard(original, baselines.persisted, editor);
+
+      eq(plan.attachmentsToDelete.length, 0, '没有新增附件要删');
+      const restored = nonNull(plan.noteToRestore, '要写回的笔记');
+      eq(restored.attachments.length, 2, '原有附件全部回来');
+      eqList(restored.attachments.map((item) => item.uriPath), ['one.jpg', 'two.jpg'], '附件顺序不变');
+    });
+
     it('discardRestoresOriginalWithoutTouchingLastModification', 0, () => {
       const original = note('title', 'content');
       original.lastModification = 123;

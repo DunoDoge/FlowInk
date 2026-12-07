@@ -49,11 +49,21 @@ import {
   AttachmentKind,
   MIME_TYPE_FILES,
   MIME_TYPE_IMAGE,
+  MIME_TYPE_VIDEO,
   formatFileSize,
   kindOf,
   coordinatesText,
 } from 'domain';
-import { fileNameOfUri, getCurrentLocation, mapWant, pickFiles, pickImages, requestLocationPermission } from 'platform';
+import {
+  CaptureMode,
+  captureMedia,
+  fileNameOfUri,
+  getCurrentLocation,
+  mapWant,
+  pickFiles,
+  pickImages,
+  requestLocationPermission,
+} from 'platform';
 import { deleteAttachmentFiles } from 'data';
 
 /**
@@ -425,6 +435,18 @@ struct EditPage {
         .onClick(() => {
           this.pickAttachments(false);
         })
+      Button($r('app.string.capture_photo'))
+        .width('100%')
+        .margin({ bottom: 8 })
+        .onClick(() => {
+          this.capture(CaptureMode.Photo);
+        })
+      Button($r('app.string.capture_video'))
+        .width('100%')
+        .margin({ bottom: 8 })
+        .onClick(() => {
+          this.capture(CaptureMode.Video);
+        })
       Button($r('app.string.sketch'))
         .width('100%')
         .onClick(() => {
@@ -461,6 +483,33 @@ struct EditPage {
       attachment.name = sourceName;
       this.editor.attachments.push(attachment);
     }
+    this.save(false);
+  }
+
+  /** 拍照或录像后复制进沙箱（任务 7.2）。 */
+  private async capture(mode: CaptureMode): Promise<void> {
+    this.attachmentSheetVisible = false;
+    if (this.context === null) {
+      return;
+    }
+    const uri = await captureMedia(this.context, mode);
+    if (uri === '') {
+      return;
+    }
+    const mimeType = mode === CaptureMode.Photo ? MIME_TYPE_IMAGE : MIME_TYPE_VIDEO;
+    const sourceName = fileNameOfUri(uri);
+    const fileName = newAttachmentName(this.context, mimeType, sourceName, Date.now());
+    try {
+      copyIntoAttachments(this.context, uri, fileName);
+    } catch (error) {
+      promptAction.showToast({ message: $r('app.string.error_attachment_copy') });
+      return;
+    }
+    let id = Date.now();
+    while (this.editor.attachments.some((candidate: Attachment) => candidate.id === id)) {
+      id++;
+    }
+    this.editor.attachments.push(new Attachment(id, fileName, mimeType));
     this.save(false);
   }
 

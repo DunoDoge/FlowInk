@@ -2,3 +2,4 @@
 export { initializeLogging, isFileLogging, logError, logFilePath, logInfo, setFileLogging } from './src/main/ets/log/FileLogger';
 export { MAX_PICKED_IMAGES, fileNameOfUri, pickFiles, pickImages } from './src/main/ets/picker/AttachmentPicker';
 export { LocatedPosition, getCurrentLocation, mapWant, requestLocationPermission, reverseGeocode } from './src/main/ets/location/LocationService';
+export { CaptureMode, captureMedia } from './src/main/ets/capture/CameraCapture';
