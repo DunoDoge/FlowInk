@@ -8,6 +8,7 @@ import reminderRegistryTest from './model/ReminderRegistry.test';
 import notificationRulesTest from './model/NotificationRules.test';
 import shareRulesTest from './model/ShareRules.test';
 import cardRulesTest from './model/CardRules.test';
+import cardRegistryTest from './model/CardRegistry.test';
 
 /**
  * entry 模块的本地单测入口。
@@ -27,4 +28,5 @@ export default function testsuite() {
   notificationRulesTest();
   shareRulesTest();
   cardRulesTest();
+  cardRegistryTest();
 }

@@ -153,6 +153,7 @@ export const INTERNAL_SETTING_KEYS: string[] = [
   'show_checkmarks',
   // 代理提醒的登记表，由提醒功能内部维护
   'reminder_registry',
+  'card_registry',
 ];
 
 /** 设置页里没有出现、但数据层定义过的键（用于检查遗漏）。 */

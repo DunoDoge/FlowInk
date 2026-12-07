@@ -49,6 +49,7 @@ import {
 import { UndoEntry, UndoKind, UndoState, snapshotOf } from '../model/Undo';
 import { ReminderRegistry } from '../model/ReminderRegistry';
 import { isAcceptableReminder } from '../model/ReminderRules';
+import { refreshCards as refreshWidgetCards } from '../common/CardRefresh';
 
 /**
  * 主界面（任务 4.1、4.2、4.3 与任务组 5）：侧边栏加笔记列表。
@@ -81,6 +82,13 @@ struct Index {
 
   onPageShow(): void {
     this.consumeLaunchIntent();
+    this.refreshCards();
+  }
+
+  /** 数据变化后刷新已添加的卡片（任务 11.3）。 */
+  private async refreshCards(): Promise<void> {
+    const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    await refreshWidgetCards(context);
   }
 
   /** 处理启动来源留下的意图（任务 10.2、10.3、10.4）。 */
