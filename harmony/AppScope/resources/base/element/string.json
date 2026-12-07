@@ -1795,6 +1795,18 @@
     {
       "name": "capture_video",
       "value": "Record video"
+    },
+    {
+      "name": "permission_microphone",
+      "value": "Permission to use the microphone is needed to record audio"
+    },
+    {
+      "name": "record_audio",
+      "value": "Record audio"
+    },
+    {
+      "name": "stop_recording",
+      "value": "Stop recording"
     }
   ]
 }

@@ -1747,6 +1747,18 @@
     {
       "name": "capture_video",
       "value": "录像"
+    },
+    {
+      "name": "permission_microphone",
+      "value": "录音需要使用麦克风权限"
+    },
+    {
+      "name": "record_audio",
+      "value": "录音"
+    },
+    {
+      "name": "stop_recording",
+      "value": "停止录音"
     }
   ]
 }

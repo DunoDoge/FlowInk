@@ -1,5 +1,6 @@
 import { common } from '@kit.AbilityKit';
 import { pasteboard } from '@kit.BasicServicesKit';
+import { abilityAccessCtrl, Permissions } from '@kit.AbilityKit';
 import { promptAction } from '@kit.ArkUI';
 import { AppTitleBar } from '../components/CommonComponents';
 import { ChecklistEditor } from '../components/ChecklistEditor';
@@ -48,6 +49,7 @@ import {
   Attachment,
   AttachmentKind,
   MIME_TYPE_FILES,
+  MIME_TYPE_AUDIO,
   MIME_TYPE_IMAGE,
   MIME_TYPE_VIDEO,
   formatFileSize,
@@ -55,7 +57,9 @@ import {
   coordinatesText,
 } from 'domain';
 import {
+  AudioRecorder,
   CaptureMode,
+  MediaPlayer,
   captureMedia,
   fileNameOfUri,
   getCurrentLocation,
@@ -101,6 +105,11 @@ struct EditPage {
   @Local selectedLink: LinkSpan = new LinkSpan();
   @Local attachmentSheetVisible: boolean = false;
   @Local locationSheetVisible: boolean = false;
+  @Local recording: boolean = false;
+  @Local playingAttachmentId: number = 0;
+  private recorder: AudioRecorder = new AudioRecorder();
+  private player: MediaPlayer = new MediaPlayer();
+  private pendingRecordingName: string = '';
   private editor: Note = new Note();
   private baselines: SaveBaselines = new SaveBaselines(new Note());
   /** 打开编辑页时笔记的标识；新笔记为 null。 */
@@ -447,6 +456,12 @@ struct EditPage {
         .onClick(() => {
           this.capture(CaptureMode.Video);
         })
+      Button(this.recording ? $r('app.string.stop_recording') : $r('app.string.record_audio'))
+        .width('100%')
+        .margin({ bottom: 8 })
+        .onClick(() => {
+          this.toggleRecording();
+        })
       Button($r('app.string.sketch'))
         .width('100%')
         .onClick(() => {
@@ -486,6 +501,66 @@ struct EditPage {
     this.save(false);
   }
 
+  /** 录音开关（任务 7.4）：开始录到附件目录，停止时记录时长并挂到笔记上。 */
+  private async toggleRecording(): Promise<void> {
+    if (this.context === null) {
+      return;
+    }
+    if (this.recorder.isRecording()) {
+      const duration = await this.recorder.stop();
+      this.recording = false;
+      if (this.pendingRecordingName !== '') {
+        let id = Date.now();
+        while (this.editor.attachments.some((candidate: Attachment) => candidate.id === id)) {
+          id++;
+        }
+        const attachment = new Attachment(id, this.pendingRecordingName, MIME_TYPE_AUDIO);
+        attachment.length = duration;
+        this.editor.attachments.push(attachment);
+        this.pendingRecordingName = '';
+        this.save(false);
+      }
+      this.attachmentSheetVisible = false;
+      return;
+    }
+    const granted = await this.requestPermission('ohos.permission.MICROPHONE');
+    if (!granted) {
+      promptAction.showToast({ message: $r('app.string.permission_microphone') });
+      return;
+    }
+    const fileName = newAttachmentName(this.context, MIME_TYPE_AUDIO, null, Date.now());
+    const started = await this.recorder.start(attachmentPath(this.context, fileName));
+    if (!started) {
+      promptAction.showToast({ message: $r('app.string.error_saving_attachments') });
+      return;
+    }
+    this.pendingRecordingName = fileName;
+    this.recording = true;
+  }
+
+  private async requestPermission(permission: string): Promise<boolean> {
+    if (this.context === null) {
+      return false;
+    }
+    const permissions: Permissions[] = [permission as Permissions];
+    const result = await abilityAccessCtrl.createAtManager().requestPermissionsFromUser(this.context, permissions);
+    return result.authResults.length > 0 && result.authResults[0] === 0;
+  }
+
+  /** 播放或停止一段音视频（任务 7.5）。 */
+  private async togglePlayback(attachment: Attachment): Promise<void> {
+    if (this.context === null) {
+      return;
+    }
+    if (this.playingAttachmentId === (attachment.id ?? 0)) {
+      await this.player.stop();
+      this.playingAttachmentId = 0;
+      return;
+    }
+    const started = await this.player.play(attachmentPath(this.context, attachment.uriPath));
+    this.playingAttachmentId = started ? (attachment.id ?? 0) : 0;
+  }
+
   /** 拍照或录像后复制进沙箱（任务 7.2）。 */
   private async capture(mode: CaptureMode): Promise<void> {
     this.attachmentSheetVisible = false;
@@ -516,6 +591,10 @@ struct EditPage {
   /** 打开附件全屏浏览（任务 7.7）。只有图片与涂鸦能浏览。 */
   private openViewer(attachment: Attachment): void {
     const kind = kindOf(attachment);
+    if (kind === AttachmentKind.Audio || kind === AttachmentKind.Video) {
+      this.togglePlayback(attachment);
+      return;
+    }
     if (kind !== AttachmentKind.Image && kind !== AttachmentKind.Sketch) {
       return;
     }
