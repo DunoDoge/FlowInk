@@ -1783,6 +1783,10 @@
     {
       "name": "open_map",
       "value": "Open map"
+    },
+    {
+      "name": "clear",
+      "value": "Clear"
     }
   ]
 }

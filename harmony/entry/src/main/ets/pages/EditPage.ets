@@ -372,6 +372,9 @@ struct EditPage {
               .borderRadius(8)
             }
           }
+          .onClick(() => {
+            this.openViewer(attachment);
+          })
           .gesture(LongPressGesture().onAction(() => {
             this.removeAttachment(attachment);
           }))
@@ -418,8 +421,14 @@ struct EditPage {
         })
       Button($r('app.string.attachment_file'))
         .width('100%')
+        .margin({ bottom: 8 })
         .onClick(() => {
           this.pickAttachments(false);
+        })
+      Button($r('app.string.sketch'))
+        .width('100%')
+        .onClick(() => {
+          this.openSketch();
         })
     }
     .width('100%')
@@ -453,6 +462,32 @@ struct EditPage {
       this.editor.attachments.push(attachment);
     }
     this.save(false);
+  }
+
+  /** 打开附件全屏浏览（任务 7.7）。只有图片与涂鸦能浏览。 */
+  private openViewer(attachment: Attachment): void {
+    const kind = kindOf(attachment);
+    if (kind !== AttachmentKind.Image && kind !== AttachmentKind.Sketch) {
+      return;
+    }
+    const index = this.editor.attachments.findIndex((candidate: Attachment) => candidate.sameAs(attachment));
+    this.getUIContext().getRouter().pushUrl({
+      url: 'pages/ViewerPage',
+      params: { noteId: this.originalCreation ?? 0, index: index < 0 ? 0 : index },
+    });
+  }
+
+  /** 打开涂鸦页（任务 7.6）；新笔记先保存一次以得到标识。 */
+  private async openSketch(): Promise<void> {
+    this.attachmentSheetVisible = false;
+    await this.save(false);
+    if (this.originalCreation === null) {
+      return;
+    }
+    this.getUIContext().getRouter().pushUrl({
+      url: 'pages/SketchPage',
+      params: { noteId: this.originalCreation },
+    });
   }
 
   private removeAttachment(attachment: Attachment): void {

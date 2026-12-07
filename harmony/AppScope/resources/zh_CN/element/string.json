@@ -1735,6 +1735,10 @@
     {
       "name": "open_map",
       "value": "打开地图"
+    },
+    {
+      "name": "clear",
+      "value": "清空"
     }
   ]
 }
