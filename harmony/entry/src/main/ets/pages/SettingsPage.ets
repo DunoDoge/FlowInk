@@ -130,6 +130,9 @@ struct SettingsPage {
       if (item.titleResource === 'settings_about') {
         this.getUIContext().getRouter().pushUrl({ url: 'pages/AboutPage' });
       }
+      if (item.titleResource === 'settings_statistics') {
+        this.getUIContext().getRouter().pushUrl({ url: 'pages/StatsPage' });
+      }
       return;
     }
     if (item.key === 'settings_language') {

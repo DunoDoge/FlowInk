@@ -5,6 +5,7 @@
     "pages/AboutPage",
     "pages/TourPage",
     "pages/ChangelogPage",
-    "pages/EditPage"
+    "pages/EditPage",
+    "pages/StatsPage"
   ]
 }

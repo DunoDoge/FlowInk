@@ -107,6 +107,7 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
   ]),
   group('settings_category_about', [
     item('', 'settings_tour_show_again', SettingsItemKind.Action),
+    item('', 'settings_statistics', SettingsItemKind.Action),
     item('', 'settings_changelog', SettingsItemKind.Action),
     item('', 'settings_about', SettingsItemKind.Action),
   ]),
