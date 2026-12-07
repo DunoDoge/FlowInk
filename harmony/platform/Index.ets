@@ -14,3 +14,9 @@ export {
   requestNotificationPermission,
   validReminderCount,
 } from './src/main/ets/reminder/ReminderService';
+export {
+  cancelAllNotifications,
+  cancelPinnedNote,
+  pinnedNotificationId,
+  publishPinnedNote,
+} from './src/main/ets/notification/NoteNotification';

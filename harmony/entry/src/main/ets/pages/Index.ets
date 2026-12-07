@@ -7,7 +7,7 @@ import {
   initializeSettings,
   loadSettings,
 } from '../common/AppSettings';
-import { logInfo, initializeLogging, setFileLogging } from 'platform';
+import { cancelPinnedNote, logInfo, initializeLogging, setFileLogging } from 'platform';
 import {
   NoteSection,
   getBooleanSetting,
@@ -633,6 +633,11 @@ struct Index {
       note.lastModification = Date.now();
       if (this.context !== null) {
         await saveNote(this.context, note, true);
+      }
+    }
+    for (const note of notes) {
+      if (trash) {
+        await cancelPinnedNote(note.creation ?? 0);
       }
     }
     this.undoMessage = trash ? 'note_trashed' : 'note_untrashed';

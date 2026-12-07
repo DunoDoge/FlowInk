@@ -76,6 +76,8 @@ import {
   mapWant,
   pickFiles,
   pickImages,
+  cancelPinnedNote,
+  publishPinnedNote,
   publishReminder,
   requestLocationPermission,
   requestNotificationPermission,
@@ -83,6 +85,7 @@ import {
 import { deleteAttachmentFiles } from 'data';
 import { canSaveLockedContent } from '../model/LockRules';
 import { ReminderRegistry } from '../model/ReminderRegistry';
+import { notificationText } from '../model/NotificationRules';
 import { isAcceptableReminder, reminderOf, snoozeUntil } from '../model/ReminderRules';
 
 /**
@@ -125,6 +128,7 @@ struct EditPage {
   @Local reminderVisible: boolean = false;
   @Local reminderAt: number = 0;
   @Local reminderRepeat: string = 'NONE';
+  @Local pinned: boolean = false;
   @Local playingAttachmentId: number = 0;
   private recorder: AudioRecorder = new AudioRecorder();
   private player: MediaPlayer = new MediaPlayer();
@@ -926,6 +930,11 @@ struct EditPage {
         .onClick(() => {
           this.insertTimestamp();
         })
+      Button($r('app.string.pined_note'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.togglePinned();
+        })
       Button($r('app.string.reminder'))
         .buttonStyle(ButtonStyleMode.TEXTUAL)
         .onClick(() => {
@@ -1281,6 +1290,33 @@ struct EditPage {
     }
     this.editor.locked = this.locked;
     await this.save(false);
+  }
+
+  /** 置顶通知（任务 9.8）：发布当前编辑内容，取消时撤回通知。 */
+  private async togglePinned(): Promise<void> {
+    if (this.context === null) {
+      return;
+    }
+    this.pinned = !this.pinned;
+    this.editor.pinned = this.pinned;
+    await this.save(false);
+    if (this.originalCreation === null) {
+      return;
+    }
+    if (this.pinned) {
+      const granted = await requestNotificationPermission(this.context);
+      if (!granted) {
+        this.pinned = false;
+        this.editor.pinned = false;
+        await this.save(false);
+        promptAction.showToast({ message: $r('app.string.denied_notifications_permission') });
+        return;
+      }
+      const text = notificationText(this.editor, this.editor.locked);
+      await publishPinnedNote(this.context, this.originalCreation, text.title, text.body);
+    } else {
+      await cancelPinnedNote(this.originalCreation);
+    }
   }
 
   private async toggleArchived(): Promise<void> {

@@ -5,6 +5,7 @@ import undoSearchTest from './model/UndoSearch.test';
 import lockRulesTest from './model/LockRules.test';
 import reminderRulesTest from './model/ReminderRules.test';
 import reminderRegistryTest from './model/ReminderRegistry.test';
+import notificationRulesTest from './model/NotificationRules.test';
 
 /**
  * entry 模块的本地单测入口。
@@ -21,4 +22,5 @@ export default function testsuite() {
   lockRulesTest();
   reminderRulesTest();
   reminderRegistryTest();
+  notificationRulesTest();
 }
