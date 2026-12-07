@@ -7,7 +7,15 @@ import {
   initializeSettings,
   loadSettings,
 } from '../common/AppSettings';
-import { cancelPinnedNote, logInfo, initializeLogging, setFileLogging } from 'platform';
+import {
+  ReminderSpec,
+  cancelPinnedNote,
+  logInfo,
+  initializeLogging,
+  publishReminder,
+  requestNotificationPermission,
+  setFileLogging,
+} from 'platform';
 import {
   NoteSection,
   getBooleanSetting,
@@ -24,7 +32,7 @@ import {
   setSetting,
   deleteNote,
 } from 'data';
-import { SETTING_LAST_UPDATE_CHECK, SETTING_TOUR_COMPLETE } from 'data';
+import { SETTING_LAST_UPDATE_CHECK, SETTING_REMINDER_REGISTRY, SETTING_TOUR_COMPLETE } from 'data';
 import { Attachment, Note, mergeNotes } from 'domain';
 import { isDebugVersion, shouldShowChangelog, shouldShowTour } from '../model/Onboarding';
 import { shouldRequirePasswordOnStart } from '../model/LockRules';
@@ -39,6 +47,8 @@ import {
   viewModeOf,
 } from '../model/ListModel';
 import { UndoEntry, UndoKind, UndoState, snapshotOf } from '../model/Undo';
+import { ReminderRegistry } from '../model/ReminderRegistry';
+import { isAcceptableReminder } from '../model/ReminderRules';
 
 /**
  * 主界面（任务 4.1、4.2、4.3 与任务组 5）：侧边栏加笔记列表。
@@ -60,6 +70,8 @@ struct Index {
   @Local searchText: string = '';
   @Local undoMessage: string = '';
   @Local mergeVisible: boolean = false;
+  @Local bulkReminderVisible: boolean = false;
+  @Local bulkAt: number = 0;
   private undo: UndoState = new UndoState();
   private context: common.UIAbilityContext | null = null;
 
@@ -172,6 +184,12 @@ struct Index {
     }
     .width('100%')
     .height('100%')
+    .bindSheet(this.bulkReminderVisible, this.bulkReminderSheet(), {
+      height: SheetSize.FIT_CONTENT,
+      onDisappear: () => {
+        this.bulkReminderVisible = false;
+      },
+    })
     .bindSheet(this.mergeVisible, this.mergeSheet(), {
       height: SheetSize.FIT_CONTENT,
       onDisappear: () => {
@@ -356,6 +374,12 @@ struct Index {
         .onClick(() => {
           this.trashSelected(true);
         })
+      Button($r('app.string.reminder'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.bulkAt = Date.now() + 60 * 60 * 1000;
+          this.bulkReminderVisible = true;
+        })
       if (this.selectedIds.length > 1) {
         Button($r('app.string.merge'))
           .buttonStyle(ButtonStyleMode.TEXTUAL)
@@ -485,6 +509,100 @@ struct Index {
     }
     this.undoMessage = 'notes_category_removed';
     this.undo.remember(new UndoEntry(UndoKind.Uncategorize, snapshots, this.undoMessage));
+    await this.reload();
+  }
+
+  @Builder
+  bulkReminderSheet() {
+    Column() {
+      Text($r('app.string.set_reminder'))
+        .fontSize(20)
+        .fontWeight(FontWeight.Medium)
+        .width('100%')
+        .margin({ bottom: 12 })
+      Text(new Date(this.bulkAt).toLocaleString())
+        .fontSize(16)
+        .width('100%')
+      Row() {
+        Button($r('app.string.date'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .onClick(() => {
+            const selected = new Date(this.bulkAt);
+            DatePickerDialog.show({
+              selected: selected,
+              onDateAccept: (value: Date) => {
+                const next = new Date(this.bulkAt);
+                next.setFullYear(value.getFullYear(), value.getMonth(), value.getDate());
+                this.bulkAt = next.getTime();
+              },
+            });
+          })
+        Button($r('app.string.time'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .onClick(() => {
+            const selected = new Date(this.bulkAt);
+            TimePickerDialog.show({
+              selected: selected,
+              onAccept: (value: TimePickerResult) => {
+                const next = new Date(this.bulkAt);
+                next.setHours(value.hour, value.minute, 0, 0);
+                this.bulkAt = next.getTime();
+              },
+            });
+          })
+      }
+      .width('100%')
+      Row() {
+        Blank()
+        Button($r('app.string.cancel'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .onClick(() => {
+            this.bulkReminderVisible = false;
+          })
+        Button($r('app.string.ok'))
+          .onClick(() => {
+            this.applyBulkReminder();
+          })
+      }
+      .width('100%')
+      .margin({ top: 16 })
+    }
+    .width('100%')
+    .padding(24)
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  /** 给选中的笔记设置同一个提醒（任务 9.7）。 */
+  private async applyBulkReminder(): Promise<void> {
+    if (this.context === null) {
+      return;
+    }
+    if (!isAcceptableReminder(this.bulkAt, Date.now())) {
+      this.bulkReminderVisible = false;
+      return;
+    }
+    const granted = await requestNotificationPermission(this.context);
+    const registry = ReminderRegistry.decode(await getSetting(SETTING_REMINDER_REGISTRY));
+    for (const note of this.selectedNotes()) {
+      note.alarm = String(this.bulkAt);
+      await saveNote(this.context, note, true);
+      if (!granted || note.locked) {
+        continue;
+      }
+      const spec = new ReminderSpec();
+      spec.at = this.bulkAt;
+      spec.noteId = note.creation ?? 0;
+      spec.title = note.title;
+      spec.content = note.content;
+      spec.expiredContent = note.content;
+      const reminderId = await publishReminder(this.context, spec);
+      if (reminderId >= 0) {
+        registry.put(note.creation ?? 0, reminderId);
+      }
+    }
+    await setSetting(SETTING_REMINDER_REGISTRY, registry.encode());
+    this.bulkReminderVisible = false;
+    this.selectedIds = [];
     await this.reload();
   }
 

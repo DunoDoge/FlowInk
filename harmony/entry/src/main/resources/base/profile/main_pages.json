@@ -10,6 +10,7 @@
     "pages/CategoryPage",
     "pages/SketchPage",
     "pages/ViewerPage",
-    "pages/PasswordPage"
+    "pages/PasswordPage",
+    "pages/ReminderRelay"
   ]
 }
