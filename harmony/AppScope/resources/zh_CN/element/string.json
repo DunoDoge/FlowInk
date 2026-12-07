@@ -1791,6 +1791,10 @@
     {
       "name": "password_removed",
       "value": "密码已移除"
+    },
+    {
+      "name": "note_locked",
+      "value": "这条笔记已锁定"
     }
   ]
 }

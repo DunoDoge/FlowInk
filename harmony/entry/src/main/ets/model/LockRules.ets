@@ -44,3 +44,24 @@ export function shouldRequestPasswordForNote(locked: boolean, hasPassword: boole
 export function canRemovePassword(hasPassword: boolean): boolean {
   return hasPassword;
 }
+
+/** 锁定笔记的正文在存储前要加密。 */
+export function requiresEncryption(locked: boolean): boolean {
+  return locked;
+}
+
+/**
+ * 锁定的正文能不能保存：数据密钥还没解开时不能保存，
+ * 否则会把明文写进数据库，或者用空密钥覆盖掉原密文。
+ */
+export function canSaveLockedContent(locked: boolean, unlocked: boolean): boolean {
+  return !locked || unlocked;
+}
+
+/**
+ * 锁定笔记打开时要不要先显示成“已锁定”：正文是本应用加密的（ENC1: 前缀）
+ * 且数据密钥还没解开时，界面只显示一个解锁入口。
+ */
+export function shouldHideLockedContent(locked: boolean, encryptedContent: boolean, unlocked: boolean): boolean {
+  return locked && encryptedContent && !unlocked;
+}

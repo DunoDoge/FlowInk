@@ -3,6 +3,9 @@ import { ok } from '../TestSupport';
 import {
   PasswordCheck,
   canRemovePassword,
+  canSaveLockedContent,
+  requiresEncryption,
+  shouldHideLockedContent,
   shouldRequestPasswordForNote,
   shouldRequirePasswordOnStart,
   validateNewPassword,
@@ -37,6 +40,25 @@ export default function lockRulesTest() {
       ok(!shouldRequestPasswordForNote(true, true, true), '本次已验证过');
       ok(!shouldRequestPasswordForNote(false, true, false), '未锁定的笔记');
       ok(!shouldRequestPasswordForNote(true, false, false), '没有设置密码时不询问');
+    });
+
+    it('encryptsLockedContentOnly', 0, () => {
+      ok(requiresEncryption(true), '锁定的正文要加密');
+      ok(!requiresEncryption(false), '未锁定的不加密');
+    });
+
+    it('refusesToSaveLockedContentWhenStillLocked', 0, () => {
+      // 数据密钥没解开时保存会把明文写进去，必须拒绝
+      ok(!canSaveLockedContent(true, false), '未解锁时不能保存锁定正文');
+      ok(canSaveLockedContent(true, true), '解锁后可以保存');
+      ok(canSaveLockedContent(false, false), '未锁定的笔记不受影响');
+    });
+
+    it('hidesEncryptedContentUntilUnlocked', 0, () => {
+      ok(shouldHideLockedContent(true, true, false), '锁定且未解锁时隐藏正文');
+      ok(!shouldHideLockedContent(true, true, true), '解锁后显示');
+      ok(!shouldHideLockedContent(true, false, false), '不是本应用加密的内容（如安卓遗留）不隐藏');
+      ok(!shouldHideLockedContent(false, true, false), '未锁定的笔记不隐藏');
     });
 
     it('removesOnlyWhenAPasswordExists', 0, () => {

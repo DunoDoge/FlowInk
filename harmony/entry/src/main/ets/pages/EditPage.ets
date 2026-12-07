@@ -12,9 +12,14 @@ import {
   newAttachmentName,
   initializeDatabase,
   initializePreferences,
+  decryptContent,
+  encryptContent,
+  hasPassword,
+  isUnlocked,
   noteById,
   saveNote,
   setBooleanSetting,
+  unlockWithPassword,
 } from 'data';
 import { SETTING_KEEP_CHECKED, SETTING_KEEP_CHECKMARKS } from 'data';
 import {
@@ -69,6 +74,7 @@ import {
   requestLocationPermission,
 } from 'platform';
 import { deleteAttachmentFiles } from 'data';
+import { canSaveLockedContent } from '../model/LockRules';
 
 /**
  * 编辑页（任务组 6 的第一部分）：标题与正文编辑、离开或切后台时自动保存、空笔记不保存、
@@ -106,6 +112,7 @@ struct EditPage {
   @Local attachmentSheetVisible: boolean = false;
   @Local locationSheetVisible: boolean = false;
   @Local recording: boolean = false;
+  @Local lockedContentHidden: boolean = false;
   @Local playingAttachmentId: number = 0;
   private recorder: AudioRecorder = new AudioRecorder();
   private player: MediaPlayer = new MediaPlayer();
@@ -119,6 +126,29 @@ struct EditPage {
 
   aboutToAppear(): void {
     this.load();
+  }
+
+  onPageShow(): void {
+    // 从解锁页回来时把正文解密出来
+    if (this.lockedContentHidden && isUnlocked()) {
+      this.revealLockedContent();
+    }
+  }
+
+  private async revealLockedContent(): Promise<void> {
+    const stored = await noteById(this.originalCreation ?? 0);
+    if (stored === null) {
+      return;
+    }
+    const plain = await decryptContent(stored.content);
+    if (plain !== null) {
+      this.content = plain;
+      this.lockedContentHidden = false;
+      this.editor.content = plain;
+      this.baselines = new SaveBaselines(stored);
+      this.baselines.advanceTo(stored.copy());
+      this.refreshInfo();
+    }
   }
 
   onPageHide(): void {
@@ -161,6 +191,16 @@ struct EditPage {
     this.baselines = new SaveBaselines(original);
     this.title = original.title;
     this.content = original.content;
+    // 锁定笔记：本应用加密的正文在解锁后显示明文，未解锁时只显示解锁入口（任务 8.3）
+    if (original.locked && original.content.startsWith('ENC1:')) {
+      const plain = isUnlocked() ? await decryptContent(original.content) : null;
+      if (plain === null) {
+        this.lockedContentHidden = true;
+        this.content = '';
+      } else {
+        this.content = plain;
+      }
+    }
     this.checklist = original.checklist;
     this.archived = original.archived;
     this.trashed = original.trashed;
@@ -194,7 +234,21 @@ struct EditPage {
         },
       })
 
-      if (this.ready) {
+      if (this.ready && this.lockedContentHidden) {
+        Column() {
+          Text($r('app.string.note_locked'))
+            .fontSize(16)
+            .fontColor($r('sys.color.ohos_id_color_secondary'))
+            .margin({ bottom: 16 })
+          Button($r('app.string.unlock'))
+            .onClick(() => {
+              this.getUIContext().getRouter().pushUrl({ url: 'pages/PasswordPage', params: { unlock: true } });
+            })
+        }
+        .layoutWeight(1)
+        .width('100%')
+        .justifyContent(FlexAlign.Center)
+      } else if (this.ready) {
         Column() {
           TextInput({ text: this.title, placeholder: $r('app.string.note_title') })
             .fontSize(20)
@@ -706,6 +760,11 @@ struct EditPage {
         .onClick(() => {
           this.insertTimestamp();
         })
+      Button(this.locked ? $r('app.string.unlock') : $r('app.string.lock'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.toggleLock();
+        })
       Button($r('app.string.location'))
         .buttonStyle(ButtonStyleMode.TEXTUAL)
         .onClick(() => {
@@ -1028,6 +1087,29 @@ struct EditPage {
     this.refreshInfo();
   }
 
+  /** 锁定或解锁这条笔记（任务 8.2）：锁定时要求已设置密码并已解锁。 */
+  private async toggleLock(): Promise<void> {
+    if (this.context === null) {
+      return;
+    }
+    if (!this.locked) {
+      if (!(await hasPassword(this.context))) {
+        this.getUIContext().getRouter().pushUrl({ url: 'pages/PasswordPage' });
+        return;
+      }
+      if (!isUnlocked()) {
+        this.getUIContext().getRouter().pushUrl({ url: 'pages/PasswordPage', params: { unlock: true } });
+        return;
+      }
+      this.locked = true;
+    } else {
+      this.locked = false;
+      this.lockedContentHidden = false;
+    }
+    this.editor.locked = this.locked;
+    await this.save(false);
+  }
+
   private async toggleArchived(): Promise<void> {
     this.archived = !this.archived;
     await this.save(false);
@@ -1092,6 +1174,19 @@ struct EditPage {
       const toPersist = noteToPersist(this.editor, this.baselines, current, plan.updateLastModification, now);
       if (toPersist === null || this.context === null) {
         return;
+      }
+      // 锁定的正文在写库前加密（任务 8.3）：未解锁时拒绝保存，避免覆盖原密文
+      if (toPersist.locked) {
+        if (!canSaveLockedContent(true, isUnlocked())) {
+          promptAction.showToast({ message: $r('app.string.note_locked') });
+          return;
+        }
+        const cipher = await encryptContent(toPersist.content);
+        if (cipher === null) {
+          promptAction.showToast({ message: $r('app.string.note_locked') });
+          return;
+        }
+        toPersist.content = cipher;
       }
       await saveNote(this.context, toPersist, true);
       this.baselines.advanceTo(toPersist);

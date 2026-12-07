@@ -1839,6 +1839,10 @@
     {
       "name": "password_removed",
       "value": "Password removed"
+    },
+    {
+      "name": "note_locked",
+      "value": "This note is locked"
     }
   ]
 }
