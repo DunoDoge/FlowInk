@@ -1,39 +1,74 @@
 import { common } from '@kit.AbilityKit';
+import { bundleManager } from '@kit.AbilityKit';
+import { AppHint, AppTitleBar } from '../components/CommonComponents';
 import {
   AppSettings,
   applyLanguageSetting,
-  changeSwitch,
   initializeSettings,
   loadSettings,
 } from '../common/AppSettings';
-import { bundleManager } from '@kit.AbilityKit';
-import { AppHint, AppTitleBar } from '../components/CommonComponents';
 import { logInfo, initializeLogging, setFileLogging } from 'platform';
-import { NoteSection, getBooleanSetting, getSetting, initializeDatabase, initializePreferences, setSetting } from 'data';
+import {
+  NoteSection,
+  getBooleanSetting,
+  getSetting,
+  initializeDatabase,
+  initializePreferences,
+  listNotes,
+  notesByTag,
+  notesWithUncompletedChecklist,
+  saveNote,
+  searchNotes,
+  setSetting,
+} from 'data';
 import { SETTING_LAST_UPDATE_CHECK, SETTING_TOUR_COMPLETE } from 'data';
+import { Note } from 'domain';
 import { isDebugVersion, shouldShowChangelog, shouldShowTour } from '../model/Onboarding';
+import {
+  NoteListItem,
+  ListItemOptions,
+  SwipeAction,
+  colorModeOf,
+  listItemOf,
+  sortColumnOf,
+  swipeAction,
+  viewModeOf,
+} from '../model/ListModel';
+import { UndoEntry, UndoKind, UndoState, snapshotOf } from '../model/Undo';
 
 /**
- * 主界面（任务 4.1、4.2、4.3）：侧边栏加笔记列表。
+ * 主界面（任务 4.1、4.2、4.3 与任务组 5）：侧边栏加笔记列表。
  *
- * 侧边栏的入口与返回键的规则在 `model/Navigation.ets`、`model/BackNavigation.ets` 里（有主机单测）。
- * 列表内容在任务组 5 中补齐，这里先显示空状态。
+ * 列表的展示与操作规则在 `model/ListModel.ets`、`model/Undo.ets` 里（有主机单测）；
+ * 这里负责取数、渲染与把操作写回数据库。
  */
 @Entry
 @ComponentV2
 struct Index {
   @Local settings: AppSettings = new AppSettings();
-  @Local section: number = NoteSection.Notes;
+  @Local section: NoteSection = NoteSection.Notes;
   @Local categoryId: number = 0;
   @Local drawerOpen: boolean = false;
   @Local fabExpanded: boolean = false;
+  @Local notes: Note[] = [];
+  @Local selectedIds: number[] = [];
+  @Local searching: boolean = false;
+  @Local searchText: string = '';
+  @Local undoMessage: string = '';
+  private undo: UndoState = new UndoState();
+  private context: common.UIAbilityContext | null = null;
 
   aboutToAppear(): void {
-    this.load();
+    this.bootstrap();
   }
 
-  private async load(): Promise<void> {
+  aboutToDisappear(): void {
+    this.commitUndo();
+  }
+
+  private async bootstrap(): Promise<void> {
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    this.context = context;
     initializeLogging(context);
     initializeSettings(context);
     await initializePreferences(context);
@@ -43,9 +78,9 @@ struct Index {
     await initializeDatabase(context);
     logInfo('Index', '主界面已就绪');
     await this.routeOnboarding();
+    await this.reload();
   }
 
-  /** 首次启动显示引导，升级后显示更新日志（任务 4.6、4.7）。 */
   private async routeOnboarding(): Promise<void> {
     const info = bundleManager.getBundleInfoForSelfSync(bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT);
     const debug = isDebugVersion(info.versionName);
@@ -64,17 +99,57 @@ struct Index {
     }
   }
 
-  build() {
-    SideBarContainer(SideBarContainerType.Overlay) {
-      this.sidebar()
-      this.content()
+  private listOptions(): ListItemOptions {
+    const options = new ListItemOptions();
+    options.viewMode = viewModeOf(false);
+    options.colorMode = colorModeOf(this.settings.colorScheme);
+    options.prettifiedDates = this.settings.prettifiedDates;
+    options.sortColumn = sortColumnOf(this.settings.sortingColumn);
+    return options;
+  }
+
+  private itemOf(note: Note): NoteListItem {
+    return listItemOf(note, this.listOptions(), Date.now());
+  }
+
+  private async reload(): Promise<void> {
+    const sort = sortColumnOf(this.settings.sortingColumn);
+    const text = this.searchText.trim();
+    if (this.searching && text !== '') {
+      this.notes = await searchNotes(this.section, text, this.categoryId, sort);
+    } else {
+      this.notes = await listNotes(this.section, sort, this.categoryId, false, Date.now());
     }
-    .showSideBar(this.drawerOpen)
-    .onChange((shown: boolean) => {
-      this.drawerOpen = shown;
-    })
-    .sideBarWidth('72%')
-    .minContentWidth('60%')
+  }
+
+  private async changeSection(section: NoteSection, categoryId: number): Promise<void> {
+    this.commitUndo();
+    this.section = section;
+    this.categoryId = categoryId;
+    this.selectedIds = [];
+    this.drawerOpen = false;
+    await this.reload();
+  }
+
+  build() {
+    Stack({ alignContent: Alignment.Bottom }) {
+      SideBarContainer(SideBarContainerType.Overlay) {
+        this.sidebar()
+        this.content()
+      }
+      .showSideBar(this.drawerOpen)
+      .onChange((shown: boolean) => {
+        this.drawerOpen = shown;
+      })
+      .sideBarWidth('72%')
+      .minContentWidth('60%')
+      .width('100%')
+      .height('100%')
+
+      if (this.undoMessage !== '') {
+        this.undoBar()
+      }
+    }
     .width('100%')
     .height('100%')
   }
@@ -89,48 +164,32 @@ struct Index {
         .padding({ left: 20, top: 16, bottom: 8 })
       List() {
         ListItem() {
-          Column() {
-            this.menuRow($r('app.string.notes'), this.section === NoteSection.Notes)
-          }
-          .onClick(() => {
-            this.section = NoteSection.Notes;
-            this.categoryId = 0;
-            this.drawerOpen = false;
-          })
+          this.menuRow($r('app.string.notes'), this.section === NoteSection.Notes)
         }
+        .onClick(() => {
+          this.changeSection(NoteSection.Notes, 0);
+        })
 
         ListItem() {
-          Column() {
-            this.menuRow($r('app.string.reminders'), this.section === NoteSection.Reminders)
-          }
-          .onClick(() => {
-            this.section = NoteSection.Reminders;
-            this.categoryId = 0;
-            this.drawerOpen = false;
-          })
+          this.menuRow($r('app.string.reminders'), this.section === NoteSection.Reminders)
         }
+        .onClick(() => {
+          this.changeSection(NoteSection.Reminders, 0);
+        })
 
         ListItem() {
-          Column() {
-            this.menuRow($r('app.string.archive'), this.section === NoteSection.Archive)
-          }
-          .onClick(() => {
-            this.section = NoteSection.Archive;
-            this.categoryId = 0;
-            this.drawerOpen = false;
-          })
+          this.menuRow($r('app.string.archive'), this.section === NoteSection.Archive)
         }
+        .onClick(() => {
+          this.changeSection(NoteSection.Archive, 0);
+        })
 
         ListItem() {
-          Column() {
-            this.menuRow($r('app.string.trash'), this.section === NoteSection.Trash)
-          }
-          .onClick(() => {
-            this.section = NoteSection.Trash;
-            this.categoryId = 0;
-            this.drawerOpen = false;
-          })
+          this.menuRow($r('app.string.trash'), this.section === NoteSection.Trash)
         }
+        .onClick(() => {
+          this.changeSection(NoteSection.Trash, 0);
+        })
       }
       .layoutWeight(1)
     }
@@ -155,23 +214,254 @@ struct Index {
   @Builder
   content() {
     Column() {
-      AppTitleBar({
-        title: this.title(),
-        actionLabel: $r('app.string.settings'),
-        onAction: () => {
-          this.getUIContext().getRouter().pushUrl({ url: 'pages/SettingsPage' });
-        },
-      })
-
-      Column() {
-        AppHint({ text: $r('app.string.no_items_in_list') })
+      if (this.searching) {
+        this.searchBar()
+      } else if (this.selectedIds.length > 0) {
+        this.selectionBar()
+      } else {
+        AppTitleBar({
+          title: this.title(),
+          actionLabel: $r('app.string.search'),
+          onAction: () => {
+            this.searching = true;
+          },
+        })
       }
-      .layoutWeight(1)
-      .width('100%')
-      .justifyContent(FlexAlign.Center)
+
+      if (this.notes.length === 0) {
+        Column() {
+          AppHint({ text: $r('app.string.no_items_in_list') })
+        }
+        .layoutWeight(1)
+        .width('100%')
+        .justifyContent(FlexAlign.Center)
+      } else {
+        List() {
+          ForEach(this.notes, (note: Note) => {
+            ListItem() {
+              this.noteRow(note)
+            }
+            .swipeAction({ end: this.swipeBuilder(note) })
+            .onClick(() => {
+              this.commitUndo();
+              if (this.selectedIds.length > 0) {
+                this.toggleSelection(note);
+              }
+            })
+            .gesture(LongPressGesture().onAction(() => {
+              this.toggleSelection(note);
+            }))
+          }, (note: Note) => String(note.creation))
+        }
+        .layoutWeight(1)
+        .width('100%')
+        .onTouch(() => {
+          this.commitUndo();
+        })
+      }
     }
     .width('100%')
     .height('100%')
+  }
+
+  @Builder
+  searchBar() {
+    Row() {
+      TextInput({ text: this.searchText, placeholder: $r('app.string.search') })
+        .layoutWeight(1)
+        .height(40)
+        .onChange((value: string) => {
+          this.searchText = value;
+          if (this.settings.instantSearch) {
+            this.reload();
+          }
+        })
+        .onSubmit(() => {
+          this.reload();
+        })
+      Button($r('app.string.cancel'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.searching = false;
+          this.searchText = '';
+          this.reload();
+        })
+    }
+    .width('100%')
+    .height(56)
+    .padding({ left: 16, right: 8 })
+  }
+
+  @Builder
+  selectionBar() {
+    Row() {
+      Button($r('app.string.cancel'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.selectedIds = [];
+        })
+      Text(`${this.selectedIds.length}`)
+        .fontSize(18)
+        .fontWeight(FontWeight.Medium)
+        .layoutWeight(1)
+        .textAlign(TextAlign.Center)
+      Button($r('app.string.select_all'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.selectedIds = this.notes.map((note: Note) => note.creation ?? 0);
+        })
+      Button($r('app.string.archive'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.archiveSelected(true);
+        })
+      Button($r('app.string.trash'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => {
+          this.trashSelected(true);
+        })
+    }
+    .width('100%')
+    .height(56)
+    .padding({ left: 8, right: 8 })
+  }
+
+  @Builder
+  noteRow(note: Note) {
+    Row() {
+      if (this.selectedIds.length > 0) {
+        Checkbox()
+          .select(this.selectedIds.includes(note.creation ?? 0))
+          .margin({ right: 8 })
+      }
+      Column() {
+        Text(this.itemOf(note).title)
+          .fontSize(16)
+          .fontWeight(FontWeight.Medium)
+          .maxLines(1)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .width('100%')
+        if (this.itemOf(note).content !== '') {
+          Text(this.itemOf(note).content)
+            .fontSize(14)
+            .fontColor($r('sys.color.ohos_id_color_secondary'))
+            .maxLines(2)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .width('100%')
+            .margin({ top: 4 })
+        }
+        Row() {
+          Text(this.itemOf(note).timeText)
+            .fontSize(12)
+            .fontColor($r('sys.color.ohos_id_color_tertiary'))
+          if (this.itemOf(note).checklistText !== '') {
+            Text(` ☑ ${this.itemOf(note).checklistText}`)
+              .fontSize(12)
+              .fontColor($r('sys.color.ohos_id_color_tertiary'))
+          }
+          if (this.itemOf(note).reminderText !== '') {
+            Text(` ⏰ ${this.itemOf(note).reminderText}`)
+              .fontSize(12)
+              .fontColor($r('sys.color.ohos_id_color_tertiary'))
+          }
+        }
+        .margin({ top: 6 })
+        .width('100%')
+      }
+      .layoutWeight(1)
+    }
+    .width('100%')
+    .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+    .backgroundColor(this.itemOf(note).background === '' ? Color.Transparent : this.itemOf(note).background)
+  }
+
+  @Builder
+  swipeBuilder(note: Note) {
+    Row() {
+      Text(this.swipeLabel())
+        .fontSize(14)
+        .fontColor(Color.White)
+        .padding({ left: 16, right: 16 })
+    }
+    .height('100%')
+    .backgroundColor($r('sys.color.ohos_id_color_warning'))
+    .onClick(() => {
+      this.performSwipe(note);
+    })
+  }
+
+  private swipeLabel(): Resource {
+    const action = swipeAction(this.section, this.settings.enableSwipe, this.settings.swipeToTrash);
+    if (action === SwipeAction.Restore) {
+      return $r('app.string.note_untrashed');
+    }
+    if (action === SwipeAction.RemoveCategory) {
+      return $r('app.string.remove_category');
+    }
+    if (action === SwipeAction.Archive) {
+      return $r('app.string.archive');
+    }
+    return $r('app.string.trash');
+  }
+
+  private async performSwipe(note: Note): Promise<void> {
+    const action = swipeAction(this.section, this.settings.enableSwipe, this.settings.swipeToTrash);
+    if (action === SwipeAction.Archive) {
+      await this.archiveNotes([note], true);
+    } else if (action === SwipeAction.Trash) {
+      await this.trashNotes([note], true);
+    } else if (action === SwipeAction.Restore) {
+      await this.trashNotes([note], false);
+    } else if (action === SwipeAction.RemoveCategory) {
+      await this.removeCategory([note]);
+    }
+  }
+
+  private async archiveNotes(notes: Note[], archive: boolean): Promise<void> {
+    const snapshots = notes.map((note: Note) => snapshotOf(note));
+    for (const note of notes) {
+      note.archived = archive;
+      note.lastModification = Date.now();
+      if (this.context !== null) {
+        await saveNote(this.context, note, true);
+      }
+    }
+    this.undoMessage = archive ? 'note_archived' : 'note_unarchived';
+    this.undo.remember(new UndoEntry(UndoKind.Archive, snapshots, this.undoMessage));
+    await this.reload();
+  }
+
+  private async removeCategory(notes: Note[]): Promise<void> {
+    const snapshots = notes.map((note: Note) => snapshotOf(note));
+    for (const note of notes) {
+      note.category = null;
+      note.lastModification = Date.now();
+      if (this.context !== null) {
+        await saveNote(this.context, note, true);
+      }
+    }
+    this.undoMessage = 'notes_category_removed';
+    this.undo.remember(new UndoEntry(UndoKind.Uncategorize, snapshots, this.undoMessage));
+    await this.reload();
+  }
+
+  @Builder
+  undoBar() {
+    Row() {
+      Text($r('app.string.' + this.undoMessage))
+        .fontSize(14)
+        .layoutWeight(1)
+        .fontColor(Color.White)
+      Button($r('app.string.undo'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .fontColor(Color.White)
+        .onClick(() => {
+          this.undoLast();
+        })
+    }
+    .width('100%')
+    .padding({ left: 16, right: 8, top: 8, bottom: 8 })
+    .backgroundColor($r('sys.color.ohos_id_color_emphasize'))
   }
 
   private title(): Resource {
@@ -189,7 +479,89 @@ struct Index {
     }
   }
 
+  private toggleSelection(note: Note): void {
+    const id = note.creation ?? 0;
+    if (id === 0) {
+      return;
+    }
+    if (this.selectedIds.includes(id)) {
+      this.selectedIds = this.selectedIds.filter((candidate) => candidate !== id);
+    } else {
+      this.selectedIds = this.selectedIds.concat([id]);
+    }
+  }
+
+  private selectedNotes(): Note[] {
+    return this.notes.filter((note: Note) => this.selectedIds.includes(note.creation ?? 0));
+  }
+
+  private async archiveSelected(archive: boolean): Promise<void> {
+    await this.archiveNotes(this.selectedNotes(), archive);
+    this.selectedIds = [];
+  }
+
+  private async trashSelected(trash: boolean): Promise<void> {
+    const notes = this.selectedNotes();
+    await this.trashNotes(notes, trash);
+    this.selectedIds = [];
+  }
+
+  private async trashNotes(notes: Note[], trash: boolean): Promise<void> {
+    const snapshots = notes.map((note: Note) => snapshotOf(note));
+    for (const note of notes) {
+      note.trashed = trash;
+      note.lastModification = Date.now();
+      if (this.context !== null) {
+        await saveNote(this.context, note, true);
+      }
+    }
+    this.undoMessage = trash ? 'note_trashed' : 'note_untrashed';
+    this.undo.remember(new UndoEntry(UndoKind.Trash, snapshots, this.undoMessage));
+    await this.reload();
+  }
+
+  private async undoLast(): Promise<void> {
+    const entry = this.undo.undo();
+    this.undoMessage = '';
+    if (entry === null || this.context === null) {
+      return;
+    }
+    for (const snapshot of entry.snapshots) {
+      const note = this.notes.find((candidate: Note) => candidate.creation === snapshot.noteId);
+      if (note === undefined) {
+        continue;
+      }
+      note.archived = snapshot.archived;
+      note.trashed = snapshot.trashed;
+      note.alarm = snapshot.alarm;
+      note.recurrenceRule = snapshot.recurrenceRule;
+      if (snapshot.categoryId === null) {
+        note.category = null;
+      }
+      await saveNote(this.context, note, true);
+    }
+    await this.reload();
+  }
+
+  /** 提交变更：撤销条收起（变更在操作时已经写库）。 */
+  private commitUndo(): void {
+    if (this.undo.hasPending()) {
+      this.undo.commit();
+      this.undoMessage = '';
+    }
+  }
+
   onBackPress(): boolean {
+    if (this.searching) {
+      this.searching = false;
+      this.searchText = '';
+      this.reload();
+      return true;
+    }
+    if (this.selectedIds.length > 0) {
+      this.selectedIds = [];
+      return true;
+    }
     if (this.fabExpanded) {
       this.fabExpanded = false;
       return true;

@@ -21,6 +21,8 @@ import {
   SETTING_ENABLE_FILE_LOGGING,
   SETTING_ENABLE_SWIPE,
   SETTING_AUTO_LOCATION,
+  SETTING_INSTANT_SEARCH,
+  SETTING_SWIPE_TO_TRASH,
 } from 'data';
 
 /**
@@ -42,6 +44,8 @@ export class AppSettings {
   @Trace autoLocation: boolean = false;
   @Trace snoozeDelay: string = '10';
   @Trace fileLogging: boolean = false;
+  @Trace instantSearch: boolean = false;
+  @Trace swipeToTrash: boolean = false;
 }
 
 let context: common.Context | null = null;
@@ -75,6 +79,8 @@ export async function loadSettings(): Promise<AppSettings> {
   settings.autoLocation = await getBooleanSetting(SETTING_AUTO_LOCATION);
   settings.snoozeDelay = await getSetting(SETTING_NOTIFICATION_SNOOZE_DELAY);
   settings.fileLogging = await getBooleanSetting(SETTING_ENABLE_FILE_LOGGING);
+  settings.instantSearch = await getBooleanSetting(SETTING_INSTANT_SEARCH);
+  settings.swipeToTrash = await getBooleanSetting(SETTING_SWIPE_TO_TRASH);
   return settings;
 }
 
@@ -119,6 +125,12 @@ export async function changeSwitch(settings: AppSettings, key: string, value: bo
       break;
     case SETTING_ENABLE_FILE_LOGGING:
       settings.fileLogging = value;
+      break;
+    case SETTING_INSTANT_SEARCH:
+      settings.instantSearch = value;
+      break;
+    case SETTING_SWIPE_TO_TRASH:
+      settings.swipeToTrash = value;
       break;
     default:
       break;

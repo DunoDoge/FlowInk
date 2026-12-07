@@ -1,5 +1,7 @@
 import navigationTest from './model/Navigation.test';
 import onboardingTest from './model/Onboarding.test';
+import listModelTest from './model/ListModel.test';
+import undoSearchTest from './model/UndoSearch.test';
 
 /**
  * entry 模块的本地单测入口。
@@ -11,4 +13,6 @@ import onboardingTest from './model/Onboarding.test';
 export default function testsuite() {
   navigationTest();
   onboardingTest();
+  listModelTest();
+  undoSearchTest();
 }
