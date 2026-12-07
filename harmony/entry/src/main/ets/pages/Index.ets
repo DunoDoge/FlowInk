@@ -1,8 +1,9 @@
 import { common } from '@kit.AbilityKit';
 import { bundleManager } from '@kit.AbilityKit';
-import { AppHint, AppTitleBar, setImmersiveEnabled } from '../components/CommonComponents';
+import { AppHint, AppTitleBar, immersiveState, setImmersiveEnabled } from '../components/CommonComponents';
 import {
   AppSettings,
+  changeSorting,
   applyLanguageSetting,
   initializeSettings,
   loadSettings,
@@ -37,6 +38,8 @@ import { Attachment, Note, mergeNotes } from 'domain';
 import { isDebugVersion, shouldShowChangelog, shouldShowTour } from '../model/Onboarding';
 import { shouldRequirePasswordOnStart } from '../model/LockRules';
 import {
+  SORT_OPTIONS,
+  SortOption,
   NoteListItem,
   ListItemOptions,
   SwipeAction,
@@ -311,13 +314,20 @@ struct Index {
       } else if (this.selectedIds.length > 0) {
         this.selectionBar()
       } else {
-        AppTitleBar({
-          title: this.title(),
-          actionLabel: $r('app.string.search'),
-          onAction: () => {
-            this.searching = true;
-          },
-        })
+        Row() {
+          AppTitleBar({
+            title: this.title(),
+            actionLabel: $r('app.string.search'),
+            onAction: () => {
+              this.searching = true;
+            },
+          })
+            .layoutWeight(1)
+          Button($r('app.string.sort'))
+            .buttonStyle(ButtonStyleMode.TEXTUAL)
+            .bindMenu(this.sortMenu)
+        }
+        .width('100%')
       }
 
       if (this.notes.length === 0) {
@@ -358,6 +368,25 @@ struct Index {
     .height('100%')
   }
 
+  /** 排序菜单：菜单本身也按沉浸光感开关决定材质（任务 13.1）。 */
+  @Builder
+  sortMenu() {
+    Column() {
+      ForEach(SORT_OPTIONS, (option: SortOption) => {
+        Text($r('app.strarray.sortable_columns_human_readable', option.index))
+          .fontSize(15)
+          .width('100%')
+          .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+          .onClick(() => {
+            changeSorting(this.settings, option.value);
+            this.reload();
+          })
+      }, (option: SortOption) => option.value)
+    }
+    .width(200)
+    .backgroundBlurStyle(immersiveState.enabled ? BlurStyle.COMPONENT_ULTRA_THICK : BlurStyle.NONE)
+  }
+
   @Builder
   searchBar() {
     Row() {
@@ -384,6 +413,7 @@ struct Index {
     .width('100%')
     .height(56)
     .padding({ left: 16, right: 8 })
+    .backgroundBlurStyle(immersiveState.enabled ? BlurStyle.COMPONENT_ULTRA_THICK : BlurStyle.NONE)
   }
 
   @Builder

@@ -23,7 +23,7 @@ import {
   setSetting,
   unlockWithPassword,
 } from 'data';
-import { SETTING_KEEP_CHECKED, SETTING_KEEP_CHECKMARKS, SETTING_REMINDER_REGISTRY } from 'data';
+import { SETTING_COLORS_APP, SETTING_KEEP_CHECKED, SETTING_KEEP_CHECKMARKS, SETTING_REMINDER_REGISTRY } from 'data';
 import {
   Note,
   NoteInfo,
@@ -86,6 +86,7 @@ import {
 } from 'platform';
 import { deleteAttachmentFiles } from 'data';
 import { canSaveLockedContent } from '../model/LockRules';
+import { colorModeOf, parseArgb, usesCategoryStrip } from '../model/ListModel';
 import { ReminderRegistry } from '../model/ReminderRegistry';
 import { notificationText } from '../model/NotificationRules';
 import { sharePayload } from '../model/ShareRules';
@@ -132,6 +133,7 @@ struct EditPage {
   @Local reminderAt: number = 0;
   @Local reminderRepeat: string = 'NONE';
   @Local pinned: boolean = false;
+  @Local categoryStrip: string = '';
   @Local playingAttachmentId: number = 0;
   private recorder: AudioRecorder = new AudioRecorder();
   private player: MediaPlayer = new MediaPlayer();
@@ -229,6 +231,18 @@ struct EditPage {
     this.archived = original.archived;
     this.trashed = original.trashed;
     this.locked = original.locked;
+    // 标题栏上的分类颜色只以色条呈现，不铺底色（任务 13.4）
+    const colorSetting = await getSetting(SETTING_COLORS_APP);
+    if (original.category !== null && usesCategoryStrip(colorModeOf(colorSetting))) {
+      const argb = parseArgb(original.category.color);
+      if (argb !== null) {
+        let hex = (argb & 0xffffff).toString(16);
+        while (hex.length < 6) {
+          hex = `0${hex}`;
+        }
+        this.categoryStrip = `#${hex}`;
+      }
+    }
     this.items = parseChecklist(original.content);
     this.behavior = behaviorOf('0');
     this.refreshInfo();
@@ -261,6 +275,12 @@ struct EditPage {
           this.infoVisible = true;
         },
       })
+      if (this.categoryStrip !== '') {
+        Row()
+          .width('100%')
+          .height(4)
+          .backgroundColor(this.categoryStrip)
+      }
 
       if (this.ready && this.lockedContentHidden) {
         Column() {
