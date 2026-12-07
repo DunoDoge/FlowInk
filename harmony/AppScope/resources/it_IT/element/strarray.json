@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Note"
+        },
+        {
+          "value": "Archivio"
+        },
+        {
+          "value": "Promemoria"
+        },
+        {
+          "value": "Cestino"
+        },
+        {
+          "value": "Senza categoria"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Per titolo"
+        },
+        {
+          "value": "Creazione"
+        },
+        {
+          "value": "Ultima modifica"
+        },
+        {
+          "value": "Promemoria"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Mantenere la posizione"
+        },
+        {
+          "value": "Spostare in fondo all'elenco"
+        },
+        {
+          "value": "Spostare in basso ma sopra le voci già controllate"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Disattivato"
+        },
+        {
+          "value": "Solo una fascia"
+        },
+        {
+          "value": "Solo nella lista note"
+        },
+        {
+          "value": "Completo"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Disattivato"
+        },
+        {
+          "value": "Solo una fascia"
+        },
+        {
+          "value": "Lista note"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Condividi"
+        },
+        {
+          "value": "Cancella"
+        },
+        {
+          "value": "Cancella tutti"
+        },
+        {
+          "value": "Modifica"
+        }
+      ]
+    }
+  ]
+}

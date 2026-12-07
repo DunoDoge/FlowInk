@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Oharrak"
+        },
+        {
+          "value": "Artxibatu"
+        },
+        {
+          "value": "Oroigarriak"
+        },
+        {
+          "value": "Zakarrontzia"
+        },
+        {
+          "value": "Kategoriarik gabe"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Izenburua"
+        },
+        {
+          "value": "Sortze-data"
+        },
+        {
+          "value": "Azken aldaketaren data"
+        },
+        {
+          "value": "Oroigarriaren data"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Mantendu posizioa"
+        },
+        {
+          "value": "Mugitu zerrendaren amaierara"
+        },
+        {
+          "value": "Mugitu markatu gabeko elementuen amaierara"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Desgaituta"
+        },
+        {
+          "value": "Marratxoa besterik ez"
+        },
+        {
+          "value": "Ohar-zerrenda bakarrik"
+        },
+        {
+          "value": "Osoa"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Desgaituta"
+        },
+        {
+          "value": "Marratxoa besterik ez"
+        },
+        {
+          "value": "Ohar-zerrenda"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Partekatu"
+        },
+        {
+          "value": "Ezabatu"
+        },
+        {
+          "value": "Ezabatu guztiak"
+        },
+        {
+          "value": "Editatu"
+        }
+      ]
+    }
+  ]
+}

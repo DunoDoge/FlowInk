@@ -1,0 +1,1536 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Oharrak"
+    },
+    {
+      "name": "add_note",
+      "value": "Gehitu oharra"
+    },
+    {
+      "name": "title",
+      "value": "Izenburua"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Bilatu"
+    },
+    {
+      "name": "search_hint",
+      "value": "Bilatu oharretan"
+    },
+    {
+      "name": "content",
+      "value": "Edukia"
+    },
+    {
+      "name": "save",
+      "value": "Gorde"
+    },
+    {
+      "name": "share",
+      "value": "Partekatu"
+    },
+    {
+      "name": "undo",
+      "value": "Desegin"
+    },
+    {
+      "name": "trash",
+      "value": "Zakarrontzia"
+    },
+    {
+      "name": "trash_action",
+      "value": "Zakarrontzia"
+    },
+    {
+      "name": "trashed",
+      "value": "zakarrontzian"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Zakarrontzira botatako oharra(k)"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Zakarrontzitik berreskuratutako oharra(k)"
+    },
+    {
+      "name": "untrash",
+      "value": "Berreskuratu zakarrontzitik"
+    },
+    {
+      "name": "delete",
+      "value": "Ezabatu"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Behin betiko ezabatutako oharra(k)"
+    },
+    {
+      "name": "archive",
+      "value": "Artxibatu"
+    },
+    {
+      "name": "unarchive",
+      "value": "Berreskuratu artxibotik"
+    },
+    {
+      "name": "creation",
+      "value": "Sortua:"
+    },
+    {
+      "name": "last_update",
+      "value": "Eguneratua:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Berretsi oharra ezabatzea?"
+    },
+    {
+      "name": "confirm",
+      "value": "Berretsi"
+    },
+    {
+      "name": "ok",
+      "value": "Ados"
+    },
+    {
+      "name": "no",
+      "value": "Ez"
+    },
+    {
+      "name": "failed",
+      "value": "huts eginda"
+    },
+    {
+      "name": "cancel",
+      "value": "Utzi"
+    },
+    {
+      "name": "note_updated",
+      "value": "Oharra eguneratuta"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Ezin da ohar huts bat gorde"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Ezin da ohar huts bat partekatu"
+    },
+    {
+      "name": "note_archived",
+      "value": "Oharra artxibatuta"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Oharra artxibotik berreskuratua"
+    },
+    {
+      "name": "note",
+      "value": "Oharra"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Partekatu honekin"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Ordenatu"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Ordenatu honela"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Sakatu desegiteko"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Oroigarria ezarrita:"
+    },
+    {
+      "name": "starting_from",
+      "value": "hasiera"
+    },
+    {
+      "name": "at_time",
+      "value": "ordu honetan:"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Baztertu aldaketak"
+    },
+    {
+      "name": "attachment",
+      "value": "Eranskina"
+    },
+    {
+      "name": "camera",
+      "value": "Kamera"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Ezabatu hautatutako eranskina?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Ezabatu hautatutako eranskinak?"
+    },
+    {
+      "name": "gallery",
+      "value": "Galeria"
+    },
+    {
+      "name": "location",
+      "value": "Kokalekua"
+    },
+    {
+      "name": "timestamp",
+      "value": "Denbora-zigilua"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Kendu kokalekua?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Kendu oroigarria?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Gehitu oroigarria"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Ez da kokalekua aurkitu"
+    },
+    {
+      "name": "record",
+      "value": "Grabatu"
+    },
+    {
+      "name": "stop",
+      "value": "Gelditu"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Ez dago fitxategia onartzen duen aplikaziorik"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Ez dago lekurik biltegiratzean"
+    },
+    {
+      "name": "video",
+      "value": "Bideoa"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Ezaugarria ez dago eskuragarri gailu honetan, sentitzen dugu"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Errorea oharra ezabatzean"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Ez dago babeskopiarik eskuragarri"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Sartu babeskopiaren izena"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Sakatu -> berrezarri\nLuze sakatu -> ezabatu"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "ABISUA: Honek uneko datu guztiak ordezkatuko ditu!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Datuen babeskopia burutu da"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Datuen babes-kopiak huts egin du: egiaztatu logcat egunkaria xehetasunetarako"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Datuen berrezartzea burutu da"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Sakatu aplikazioa freskatzeko"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Babeskopia badago aurretik. Gainidatziko da"
+    },
+    {
+      "name": "tag",
+      "value": "Etiketa"
+    },
+    {
+      "name": "tags",
+      "value": "Etiketak"
+    },
+    {
+      "name": "add_tag",
+      "value": "Gehitu etiketak"
+    },
+    {
+      "name": "select_tags",
+      "value": "Hautatu etiketa(k)"
+    },
+    {
+      "name": "categories",
+      "value": "Kategoriak"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Editatu kategoria"
+    },
+    {
+      "name": "add_category",
+      "value": "Gehitu kategoria"
+    },
+    {
+      "name": "category_title",
+      "value": "Izenburua"
+    },
+    {
+      "name": "category_description",
+      "value": "Deskripzioa"
+    },
+    {
+      "name": "category_color",
+      "value": "Kolorea"
+    },
+    {
+      "name": "category_saved",
+      "value": "Kategoria gordeta"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Kategoria ezabatuta"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Kategoriaren izenburua falta da"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Ezabatu kategoria hau"
+    },
+    {
+      "name": "category",
+      "value": "Kategoria"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Eman kategoria hau"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Editatu kategoria"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Berretsi kategoria ezabatzea?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Kategoria hau ohar batzuetan erabiltzen da.\n Berretsi oharrei kategoria kentzea eta kategoria ezabatzea?"
+    },
+    {
+      "name": "discard",
+      "value": "Baztertu"
+    },
+    {
+      "name": "remove_category",
+      "value": "Kendu kategoria"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Ez dago etiketarik oraindik\nSor itzazu zure oharretan traolak idatziz"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Ez da kategoriarik sortu oraindik"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Kategoria oharretatik kendu da"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Oharrei kategoria hau eman zaie"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Sartu pasahitza"
+    },
+    {
+      "name": "lock",
+      "value": "Blokeatu"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Gorde oharra berau blokeatzeko"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Gorde oharra berau desblokeatzeko"
+    },
+    {
+      "name": "unlock",
+      "value": "Desblokeatu"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Aldatu segurtasun pasahitza"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Informazioa"
+    },
+    {
+      "name": "deleted",
+      "value": "ezabatuta"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Ez dago ezer hemen!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Gaitu egiaztapen-zerrenda"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Desgaitu egiaztapen-zerrenda"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Elementu berria"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Kendu egiaztapen-zerrenda?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Mantendu markatutako elementuak"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Mantendu egiaztapen markak"
+    },
+    {
+      "name": "sketch",
+      "value": "Krokisa"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Zerbait ez da behar bezala joan FlowInk aplikazioak\nBidali txosten automatikoa garatzaileari?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Txertatu iruzkina hemen (aukerazkoa):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Zerbait ez da behar bezala joan FlowInk aplikazioak\nTxosten automatikoa bidali zaio garatzaileari!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "FlowInk aplikazioaren bertsio berri bat dago, eguneratu nahi duzu?"
+    },
+    {
+      "name": "update",
+      "value": "Eguneratu eta baloratu!"
+    },
+    {
+      "name": "not_now",
+      "value": "Orain ez"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Krokisa"
+    },
+    {
+      "name": "redo",
+      "value": "Berregin"
+    },
+    {
+      "name": "colors",
+      "value": "Koloreak"
+    },
+    {
+      "name": "stroke",
+      "value": "Trazua"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Ezabatu krokisa?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Ez da oroigarririk ezarri"
+    },
+    {
+      "name": "saturation",
+      "value": "Saturazioa"
+    },
+    {
+      "name": "opacity",
+      "value": "Opakutasuna"
+    },
+    {
+      "name": "dismiss",
+      "value": "Baztertu"
+    },
+    {
+      "name": "snooze",
+      "value": "Gogorarazi geroago"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Errorea eranskinak inportatzean"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Errorea eranskinak gordetzean"
+    },
+    {
+      "name": "proceed",
+      "value": "Jarraitu"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Ikuspegi murriztua"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Ikuspegi hedatua"
+    },
+    {
+      "name": "grid_view",
+      "value": "Sareta ikuspegia"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Gehitu lasterbidea"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Lasterbidea gehitu da hasiera pantailan"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Lasterbideak ezabatutako ohar batera darama"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Trepeta sinplea botoiekin"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Korritu daiteken zerrenda eta botoiak dituen trepeta"
+    },
+    {
+      "name": "notes",
+      "value": "oharrak"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Erakutsi eranskinen iruditxoa"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Erakutsi denbora-zigiluak"
+    },
+    {
+      "name": "choose_action",
+      "value": "Aukeratu ekintza"
+    },
+    {
+      "name": "edit",
+      "value": "Editatu"
+    },
+    {
+      "name": "reminders",
+      "value": "oroigarriak"
+    },
+    {
+      "name": "not_expired",
+      "value": "iraungi gabe"
+    },
+    {
+      "name": "expired",
+      "value": "iraungitua"
+    },
+    {
+      "name": "today",
+      "value": "gaur"
+    },
+    {
+      "name": "tomorrow",
+      "value": "bihar"
+    },
+    {
+      "name": "open",
+      "value": "Ireki"
+    },
+    {
+      "name": "copy",
+      "value": "Kopiatu"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Ez da aplikaziorik aurkitu ekintza honentzat"
+    },
+    {
+      "name": "eraser",
+      "value": "Ezabagailua"
+    },
+    {
+      "name": "image",
+      "value": "Irudia"
+    },
+    {
+      "name": "error",
+      "value": "Errorea"
+    },
+    {
+      "name": "archived",
+      "value": "artxibatuta"
+    },
+    {
+      "name": "files",
+      "value": "Fitxategiak"
+    },
+    {
+      "name": "merge",
+      "value": "Bateratu"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Ezabatu jatorrizko oharrak bateratu eta gero?"
+    },
+    {
+      "name": "not_set",
+      "value": "ezarri gabea"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Hustu zakarrontzia"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Berretsi zakarrontziko ohar guztiak ezabatzea?"
+    },
+    {
+      "name": "help",
+      "value": "Laguntza"
+    },
+    {
+      "name": "online_manual",
+      "value": "Sareko eskuliburua"
+    },
+    {
+      "name": "tags_added",
+      "value": "Etiketa gehituta"
+    },
+    {
+      "name": "working",
+      "value": "Lanean..."
+    },
+    {
+      "name": "imported",
+      "value": "inportatuta"
+    },
+    {
+      "name": "synchronize",
+      "value": "Sinkronizatu"
+    },
+    {
+      "name": "extracted",
+      "value": "Erauzia"
+    },
+    {
+      "name": "select_all",
+      "value": "Hautatu denak"
+    },
+    {
+      "name": "search_location",
+      "value": "Bilatu kokapena"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Erabili uneko kokapena"
+    },
+    {
+      "name": "filter",
+      "value": "Iragazkia"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Kendu iragazkia"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Ezkutatu oroigarri zaharrak"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Erakutsi oroigarri zaharrak"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Ezkutatu artxibatutako oharrak"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Erakutsi artxibatutako oharrak"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Kanpo biltegiratzean idazteko baimena behar da babeskopiak karpeta publikoetan egin ahal izateko"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Kanpo biltegiratzea atzitzeko baimena behar da hortik fitxategiak erantsi ahal izateko"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Mikrofonoa erabiltzeko baimena behar da audio-oharrak grabatzeko"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Kokapena atzitzeko baimena behar da kokalekuaren informazioa oharretara gehitu ahal izateko"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Baimena ukatuta"
+    },
+    {
+      "name": "checklist",
+      "value": "Egiaztapen-zerrenda"
+    },
+    {
+      "name": "text_note",
+      "value": "Testu-oharra"
+    },
+    {
+      "name": "photo",
+      "value": "Argazkia"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Osatu gabeko egiaztaketak"
+    },
+    {
+      "name": "info",
+      "value": "Informazioa"
+    },
+    {
+      "name": "completed",
+      "value": "Osatuta"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Baieztatu aldaketak desegitea?"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Erakutsi FlowInk aplikazioko estatistika batzuk eta iraungitze datak"
+    },
+    {
+      "name": "settings",
+      "value": "Ezarpenak"
+    },
+    {
+      "name": "settings_about",
+      "value": "Informazioa"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Besteak"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Ezabatu datu guztiak"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Ezabatu aplikazioko datu guztiak? (babeskopiak mantenduko dira)"
+    },
+    {
+      "name": "action_settings",
+      "value": "Ezarpenak"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Sinkronizazioa eta babeskopia"
+    },
+    {
+      "name": "settings_export",
+      "value": "Babeskopia"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Sinkronizazioa eta babeskopia"
+    },
+    {
+      "name": "settings_import",
+      "value": "Berrezarri edo ezabatu babeskopiak"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Berrezarri babes-kopia zaharra"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "FlowInk 6. bertsioaren aurretik egindako babes-kopia zaharrak berrezartzea ahalbidetzen du"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Inportatu oharrak Springpad-etik"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Hautatu Springpad-etik esportatu duzun artxiboa eta baieztatu Internetera konektatuta zaudela"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Sinkronizatu Google Drive-ekin"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Erregistratu aplikazioa datuak Google Drive biltegiratze zerbitzuarekin sinkronizatzeko"
+    },
+    {
+      "name": "export_success",
+      "value": "Fitxategia ongi esportatu da karpetara"
+    },
+    {
+      "name": "export_fail",
+      "value": "Fitxategiaren esportazioak huts egin du"
+    },
+    {
+      "name": "import_success",
+      "value": "Fitxategia ongi inportatu da"
+    },
+    {
+      "name": "import_fail",
+      "value": "Fitxategiaren inportazioak huts egin du"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Ez dago inportatu nahi den fitxategia"
+    },
+    {
+      "name": "import_warning",
+      "value": "Datuak inportatzeak uneko oharrak gainidatzi litzake. Jarraitu?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Esportatutako fitxategiak aurretik dagoena gainidatziko du. Jarraitu?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Keinuak"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Gaitu hatza pasatzea"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Interfazea"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Animazioak"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Babeskopia"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Jakinarazpenak"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Bibrazioa"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Gaitu jakinarazpenen iraunkortasuna"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Baimendu aplikazioak jakinarazpenak atzitzea berrabiarazteak biziraun ditzaten"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Nabigazioa"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Aldaketen erregistroa"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Estekak antzematea"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Bideo-eranskinak"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Datuak"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Babeskopia"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Gaitu babes-kopia automatikoa"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Oharrak \"_autobackup\" babeskopia karpetan gordeko dira"
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "Ezaugarri hau aktibatuz datuen babeskopia oso bat egingo da"
+    },
+    {
+      "name": "settings_password",
+      "value": "Pasahitza"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Eskatu pasahitza sartzeko"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "Oharrak beste inork ez ikusi edo aldatzea bermatzen du pasahitzak.\n\nPasahitza berria ezartzean, aurrekoa eskatuko da."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Pasahitz okerra edo hutsa"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Sartu pasahitz berri bat"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Berretsi pasahitz berria"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Pasahitza ongi aldatu da"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Pasahitza kendu da: ohar guztiak desblokeatu dira"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Pasahitz okerra"
+    },
+    {
+      "name": "empty_password",
+      "value": "Pasahitza hutsik dago"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Kendu pasahitza\neta desblokeatu blokeatutako ohar guztiak?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Kategoria-markatzaileak"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Inportatu edo esportatu aplikazioaren datuak"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Onartutako gehienezko tamaina MB-tan"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Aldatu segurtasun pasahitza"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Gaitu/desgaitu animazioak oharren zerrendan"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Erakutsi/ezkutatu kategorien markatzaileak"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Bihurtu idatzitako URL eta e-mail helbideak klikagarriak automatikoki"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Ezabatu babeskopia benetan?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Babeskopiatik berrezarri benetan?"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Datuen ezabaketa burutu da"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Egiaztapen-zerrendak"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Zer egin elementu bat markatzean?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Hobespenak"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Beta"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "Honi buruz"
+    },
+    {
+      "name": "settings_beta",
+      "value": "Onartu"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Harpidetu beta programara azken ezaugarriak eskuratzeko"
+    },
+    {
+      "name": "donate",
+      "value": "Dohaintza"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Babestu aplikazio honen garapena irabazi asmorik gabeko dohaintza batekin"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Hizkuntza"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Dei-doinua"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Guztiz koloreztatua"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Guztiz koloreztatutako oharrak zerrenda ikuspegian eta ikuspegi zehaztuan"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Zerrenda bakarrikl"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Guztiz koloreztatzea gaitzen du zerrenda ikuspegian. Ikuspegi zehaztuan etiketaren markatzailea besterik ez da koloreztatuko"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Bigarren oroigarriaren atzerapena"
+    },
+    {
+      "name": "minutes",
+      "value": "minutu"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Egutegi eta ordu sinplea"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Erabili Android interfazea (sinpleagoa) data eta ordu aukeraketarako, Google interfazearen ordez"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Asteko lehen eguna"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Aplikazioaren erakustaldia"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Erakutsi berriro aplikazioaren erakustaldia"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Ezarpenak eta pasahitza barne"
+    },
+    {
+      "name": "settings_included",
+      "value": "ezarpenak barne"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Sartu galdera eta erantzun sekretuak pasahitza ahazten duzunerako"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Galdera"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Erantzuna"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Berretsi erantzuna"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Pasahitza ahaztu dut"
+    },
+    {
+      "name": "password_remove",
+      "value": "Kendu pasahitza"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Erantzun okerra edo hutsa"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Ez da pasahitza ezarri"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Erantzun okerra"
+    },
+    {
+      "name": "colors_app",
+      "value": "Aplikazioaren kolore eskema"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Trepetaren kolore-eskema"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Berehalako bilaketa"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Nabigazio menua irtetzean"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Oharren zerrendan \"atzera\" sakatzean nabigazio menua irekiko da aplikaziotik irten ordez"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Testuaren tamaina"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Portaerak"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Pasatu hatza oharretan"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Pasatu hatza oharretan ekintzak burutzeko"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Pasatu hatza zakarrontzira botatzeko"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Oharretan hatza pasatzean hauek artxibatuko dira"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Oharretan hatza pasatzean hauek zakarrontzira botako dira"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Taldeak ez du kategoriarik"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Gehitu elementu berria nabigazio menuan kategoriarik gabeko oharrentzat"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Ohar kopurua"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Erakutsi kategoria bakoitzeko ohar kopurua kategoriaren ondoan"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Kokaleku automatikoa"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Automatikoki gehitzen die kokalekua ohar berriei"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Menu dinamikoa"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Erabili gabeko menuko elementuak automatikoki ezkutatzen dira"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Botoi flotagarriaren ekintza"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Labur sakatzeak ekintza abiatzen du"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Labur sakatzeak aukerak txandakatzen ditu"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Eranskinak behean"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Erakutsi eranskinak oharraren edukiaren azpian"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Erakutsi eranskinak oharraren edukiaren gainean"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Data edertuak"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Datak formatu sinpleagoan erakusten dira"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Datak formatu xehetsuagoan erakusten dira"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Pribatutasuna"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Erroreen berri-ematea"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Aplikazioa kraskatzen denean garatzaileari jakinaraziko zaio zu laguntzeko"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Ez da kraskatze txostenik bidaliko. Ez kexatu zerbait gaizki badabil gero!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Partekatu datu anonimoak"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Lagundu garatzailea kontuzkoa ez den informazioa bidaliz, adibidez gailuaren modeloa, hizkuntza, maiz erabilitako aplikazioaren ezaugarriak. Datu hauek kode irekiko aplikazioa hobetzeko besterik ez dira erabiltzen."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Gorde egunkariak fitxategian"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Aplikazioaren egunkariak arazoak ikertzeko garatzailearekin partekatu ahal izango duzun fitxategi batean gordeko dira (berrabiarazi behar da)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Estatistikak"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Oharrak guztira"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Ohar aktiboak"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Artxibatutako oharrak"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Zakarrontziko oharrak"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Oroigarriak"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Etorkizuneko oroigarriak"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Egiaztapen-zerrendak"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Blokeatutako oharrak"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Kategoriak"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Etiketak"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Eranskinak"
+    },
+    {
+      "name": "stats_images",
+      "value": "Irudiak"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Bideoak"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Audio-grabaketak"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Krokisak"
+    },
+    {
+      "name": "stats_files",
+      "value": "Fitxategiak"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Kokalekuak"
+    },
+    {
+      "name": "stats_words",
+      "value": "Hitzak"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Hitzak gehienez"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Hitzak bataz-beste"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Karaktereak"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Karaktereak gehienez"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Karaktereak bataz-beste"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "FlowInk abiatzen duzun lehen aldia da, aplikazioaren erakustaldia ikusi nahi duzu?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Ongi etorri FlowInk-era!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "sakatu \"Jarraitu\" erakustaldiarekin jarraitzeko"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Ekintzak"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Sortu ohar berriak, ordenatu itzazu, sartu hobespenetan"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Nabigatu"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Nabigazio menuak oharretatik mugitzea ahalbidetzen dizu iragazki eta kategorien bidez"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Etiketak"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Gehitu kolorezko kategoriak oharrak atoan antolatzeko"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Hobetu"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Gehitu mota desberdinetako eranskinak zure oharretara!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Egin gehiago"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Partekatu, etiketatu, artxibatu, babestu eta gehiago…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Sakatu besterik gabe"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Objektu batean (eranskina, kokalekua, oroigarria) luze sakatzeak eta labur sakatzeak emaitza desberdinak dute!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Estekak"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "URL, e-mail helbideak eta telefono zenbakiak antzematea"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Pasatu hatza"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Sortu ohar berriak \naldatzen ari zarena utzi gabe"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Gorde"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "Atzera egiteko, sakatu \"gora\" nabigazio ikonoa, edo zure gailuko botoia"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Gozatu"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Eskerrik asko FlowInk erabiltzeagatik \n Produktibitatea zein aisialdirako oharrak hartzeko kode irekiko aplikazioa!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Harpidetu komunitateetara parte hartzeko!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "tiradera irekita"
+    },
+    {
+      "name": "drawer_close",
+      "value": "tiradera itxita"
+    },
+    {
+      "name": "reminder",
+      "value": "oroigarria"
+    },
+    {
+      "name": "stroke_size",
+      "value": "trazuaren tamaina"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "oharren iruditxoa"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "ohar-oroigarriaren sinboloa"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Ireki nabigazio-tiradera"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Itxi nabigazio-tiradera"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Babeskopiak"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Babeskopiaren egoeraren jakinarazpenak eta emaitzak"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Oroigarriak"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Oharren oroigarrien jakinarazpenak"
+    }
+  ]
+}

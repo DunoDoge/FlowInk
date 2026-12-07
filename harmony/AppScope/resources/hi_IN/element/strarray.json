@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "नोट्स"
+        },
+        {
+          "value": "संग्रह"
+        },
+        {
+          "value": "अनुस्मारक"
+        },
+        {
+          "value": "कचरा पेटी"
+        },
+        {
+          "value": "अवर्गीकृत"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "शीर्षक"
+        },
+        {
+          "value": "निर्माण दिनांक"
+        },
+        {
+          "value": "अंतिम संशोधन दिनांक"
+        },
+        {
+          "value": "अनुस्मारक दिनांक"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "स्थिति पर पकड़ो"
+        },
+        {
+          "value": "सभी आइटम के अंत में ले जाएँ"
+        },
+        {
+          "value": "अनचेक के बाद जगह बदलो लेकिन अनचेक पर"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "अक्षम कर दिया गया"
+        },
+        {
+          "value": "केवल स्ट्रिप"
+        },
+        {
+          "value": "केवल नोट सूची"
+        },
+        {
+          "value": "पूरा"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "अक्षम कर दिया गया"
+        },
+        {
+          "value": "केवल स्ट्रिप"
+        },
+        {
+          "value": "नोट सूची"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "शेयर"
+        },
+        {
+          "value": "हटाएँ"
+        },
+        {
+          "value": "सब मिटाएं"
+        },
+        {
+          "value": "संपादित करें"
+        }
+      ]
+    }
+  ]
+}

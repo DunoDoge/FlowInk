@@ -1,0 +1,1592 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Заметки"
+    },
+    {
+      "name": "add_note",
+      "value": "Создать заметку"
+    },
+    {
+      "name": "title",
+      "value": "Заголовок"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Поиск"
+    },
+    {
+      "name": "search_hint",
+      "value": "Поиск по заметкам"
+    },
+    {
+      "name": "content",
+      "value": "Содержание"
+    },
+    {
+      "name": "save",
+      "value": "Сохранить"
+    },
+    {
+      "name": "share",
+      "value": "Поделиться"
+    },
+    {
+      "name": "undo",
+      "value": "Отмена"
+    },
+    {
+      "name": "trash",
+      "value": "Убрать в корзину"
+    },
+    {
+      "name": "trash_action",
+      "value": "Убрать в корзину"
+    },
+    {
+      "name": "trashed",
+      "value": "перенесено в корзину"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Перенесено в корзину"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Возвращено из корзины"
+    },
+    {
+      "name": "untrash",
+      "value": "Восстановить из корзины"
+    },
+    {
+      "name": "delete",
+      "value": "Удалить"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Окончательно удалено"
+    },
+    {
+      "name": "archive",
+      "value": "Архив"
+    },
+    {
+      "name": "unarchive",
+      "value": "Восстановить из архива"
+    },
+    {
+      "name": "creation",
+      "value": "Создано:"
+    },
+    {
+      "name": "last_update",
+      "value": "Обновлено:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Удалить заметку навсегда?"
+    },
+    {
+      "name": "confirm",
+      "value": "Подтвердить"
+    },
+    {
+      "name": "ok",
+      "value": "ОК"
+    },
+    {
+      "name": "no",
+      "value": "Heт"
+    },
+    {
+      "name": "failed",
+      "value": "ошибка"
+    },
+    {
+      "name": "cancel",
+      "value": "Отмена"
+    },
+    {
+      "name": "note_updated",
+      "value": "Заметка обновлена"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Пустые заметки не сохраняются"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Нельзя поделиться пустой заметкой"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "Вложение не найдено"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "Заметка больше не существует"
+    },
+    {
+      "name": "note_archived",
+      "value": "Заметка перемещена в архив"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Заметка возвращена из архива"
+    },
+    {
+      "name": "note",
+      "value": "Заметка"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Что использовать?"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【через FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Сортировка"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Сортировать по"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Нажмите, чтобы отменить"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Сигнал установлен ​​на"
+    },
+    {
+      "name": "starting_from",
+      "value": "начиная с"
+    },
+    {
+      "name": "at_time",
+      "value": "в"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Отменить изменения"
+    },
+    {
+      "name": "attachment",
+      "value": "Прикрепить"
+    },
+    {
+      "name": "camera",
+      "value": "Фото с камеры"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Удалить выбранное вложение?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Убрать все вложения?"
+    },
+    {
+      "name": "gallery",
+      "value": "Выбрать из галереи"
+    },
+    {
+      "name": "location",
+      "value": "Размещение"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "Пожалуйста, установите в режим геолокации высокую точность, чтобы продолжить"
+    },
+    {
+      "name": "timestamp",
+      "value": "Временная метка"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Удалить размещение?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Удалить напоминание?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Добавить напоминание"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Размещение не определено"
+    },
+    {
+      "name": "record",
+      "value": "Запись"
+    },
+    {
+      "name": "stop",
+      "value": "Стоп"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Файл нечем открыть"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Хранилище недоступно"
+    },
+    {
+      "name": "video",
+      "value": "Видео с камеры"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Функция недоступна на устройстве"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Удаление не удалось"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Резервных копий нет"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Введите имя резервной копии"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Коснитесь для восстановления\nУдерживайте для удаления"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "ПРЕДУПРЕЖДЕНИЕ: Все текущие заметки будут заменены!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Рез. копирование завершено"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Ошибка резервного копирования данных: подробнее в logcat"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Импорт данных завершен"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Перезапустить приложение"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Резервная копия уже существует и будет перезаписана"
+    },
+    {
+      "name": "tag",
+      "value": "Метка"
+    },
+    {
+      "name": "tags",
+      "value": "Метки"
+    },
+    {
+      "name": "add_tag",
+      "value": "Метки"
+    },
+    {
+      "name": "select_tags",
+      "value": "Выберите метки"
+    },
+    {
+      "name": "categories",
+      "value": "Категории"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Изменить категорию"
+    },
+    {
+      "name": "add_category",
+      "value": "Создать категорию"
+    },
+    {
+      "name": "category_title",
+      "value": "Название"
+    },
+    {
+      "name": "category_description",
+      "value": "Описание"
+    },
+    {
+      "name": "category_color",
+      "value": "Цвет"
+    },
+    {
+      "name": "category_saved",
+      "value": "Категория сохранена"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Категория удалена"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Отсутствует название категории"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Удалить категорию"
+    },
+    {
+      "name": "category",
+      "value": "Категория"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Выберите категорию"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Изменение категории"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Удаление категории"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Данная категория включает несколько заметок.\nПодтвердить исключение категории из всех заметок?"
+    },
+    {
+      "name": "discard",
+      "value": "Отмена"
+    },
+    {
+      "name": "remove_category",
+      "value": "Удалить категорию"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "У вас пока нет меток.\nОни появляются, когда вы добавляете хэштэги в текст заметок"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Не создано ни одной категории"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Категория исключена из заметок"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Заметки в категории"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Введите пароль"
+    },
+    {
+      "name": "lock",
+      "value": "Защитить"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Сохраните заметку для ее блокировки"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Сохраните заметку для ее разблокировки"
+    },
+    {
+      "name": "unlock",
+      "value": "Разблокировать"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Изменить пароль безопасности"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Информация"
+    },
+    {
+      "name": "deleted",
+      "value": "удалено"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Здесь пока ничего нет!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Список дел"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Отключить список"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "Переместить отмеченные элементы в конец"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Добавить пункт"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Как убрать список?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Оставляя выделенные пункты"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Сохраняя отметки (запомнить выбранные пункты)"
+    },
+    {
+      "name": "sketch",
+      "value": "Рисунок"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "В FlowInk что-то пошло не так!\n\nВы не против отправить отчет разработчику?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "По желанию можете описать случившееся:"
+    },
+    {
+      "name": "crash_toast",
+      "value": "В FlowInk что-то пошло не так\nОтчет уже отправлен разработчику!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "Доступна новая версия FlowInk, хотите провести обновление?"
+    },
+    {
+      "name": "update",
+      "value": "Обновить и оценить!"
+    },
+    {
+      "name": "not_now",
+      "value": "Не сейчас"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Рисунок"
+    },
+    {
+      "name": "redo",
+      "value": "Отмена"
+    },
+    {
+      "name": "colors",
+      "value": "Цвета"
+    },
+    {
+      "name": "stroke",
+      "value": "Толщина"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Стереть рисунок?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Напоминаний нет"
+    },
+    {
+      "name": "saturation",
+      "value": "Насыщенность"
+    },
+    {
+      "name": "opacity",
+      "value": "Прозрачность"
+    },
+    {
+      "name": "dismiss",
+      "value": "Отклонить"
+    },
+    {
+      "name": "snooze",
+      "value": "Отложить"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Не удалось прикрепить вложения"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Не удалось сохранить вложения"
+    },
+    {
+      "name": "proceed",
+      "value": "Продолжить"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Упрощенный вид"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Развернутый вид"
+    },
+    {
+      "name": "grid_view",
+      "value": "В виде сетки"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Вывести ярлык"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Ярлык вынесен на главный экран"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "Ярлык больше не действителен"
+    },
+    {
+      "name": "pin_note",
+      "value": "Закрепить заметку"
+    },
+    {
+      "name": "pined_note",
+      "value": "Заметьте, как уведомление"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Ярлык ссылается на отсутствующую заметку"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Простой кнопочный виджет"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Прокручиваемый список с кнопками"
+    },
+    {
+      "name": "notes",
+      "value": "заметки (-ок)"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Отображать миниатюры вложений"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Показывать временные метки"
+    },
+    {
+      "name": "choose_action",
+      "value": "Выберите действие"
+    },
+    {
+      "name": "edit",
+      "value": "Редактировать"
+    },
+    {
+      "name": "reminders",
+      "value": "напоминаний"
+    },
+    {
+      "name": "not_expired",
+      "value": "не истек"
+    },
+    {
+      "name": "expired",
+      "value": "истекло"
+    },
+    {
+      "name": "today",
+      "value": "на сегодня"
+    },
+    {
+      "name": "tomorrow",
+      "value": "завтра"
+    },
+    {
+      "name": "open",
+      "value": "Перейти"
+    },
+    {
+      "name": "copy",
+      "value": "Копировать"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Нет соответсвующего приложения"
+    },
+    {
+      "name": "eraser",
+      "value": "Ластик"
+    },
+    {
+      "name": "image",
+      "value": "Изображение"
+    },
+    {
+      "name": "error",
+      "value": "Ошибка"
+    },
+    {
+      "name": "archived",
+      "value": "отправлено в архив"
+    },
+    {
+      "name": "files",
+      "value": "Файлы"
+    },
+    {
+      "name": "merge",
+      "value": "Объединить"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Удалить исходные заметки после слияния?"
+    },
+    {
+      "name": "not_set",
+      "value": "не задан"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Очистить корзину"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Вы согласны безвозвратно удалить все заметки из корзины?"
+    },
+    {
+      "name": "help",
+      "value": "Справка"
+    },
+    {
+      "name": "online_manual",
+      "value": "Онлайн руководство (на англ.)"
+    },
+    {
+      "name": "tags_added",
+      "value": "Метки добавлены"
+    },
+    {
+      "name": "working",
+      "value": "Обработка..."
+    },
+    {
+      "name": "imported",
+      "value": "импортировано"
+    },
+    {
+      "name": "synchronize",
+      "value": "Синхронизировать"
+    },
+    {
+      "name": "extracted",
+      "value": "Извлеченные"
+    },
+    {
+      "name": "select_all",
+      "value": "Выбрать все"
+    },
+    {
+      "name": "search_location",
+      "value": "Введите адрес"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Текущее местонахождение"
+    },
+    {
+      "name": "filter",
+      "value": "Фильтровать"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Убрать фильтрацию"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Скрыть старые напоминания"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Показать старые напоминания"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Скрыть архивные заметки"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Показать архивные заметки"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Разрешение на запись на внешний накопитель: создание резервных копий в пользовательских папках"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Разрешение на чтение с внешнего накопителя: прикреплять к заметкам файлы из этого источника"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Разрешение использовать микрофон: создавать аудио заметки"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Разрешение на доступ к местоположению: добавлять координаты в заметки"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Разрешение не предоставлено"
+    },
+    {
+      "name": "checklist",
+      "value": "Перечень"
+    },
+    {
+      "name": "text_note",
+      "value": "Запись"
+    },
+    {
+      "name": "photo",
+      "value": "Фотография"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Незавершенные списки дел"
+    },
+    {
+      "name": "info",
+      "value": "Информация"
+    },
+    {
+      "name": "completed",
+      "value": "Завершено"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Подтвердить отмену изменений?"
+    },
+    {
+      "name": "done",
+      "value": "Готово"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "Ничего не выбрано"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Отображает некоторую статистику и ближайшие напоминания из FlowInk"
+    },
+    {
+      "name": "settings",
+      "value": "Настройки"
+    },
+    {
+      "name": "settings_about",
+      "value": "Сведения"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Прочее"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Стереть все"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Вы согласны удалить все данные приложения? Резервные копии не будут затронуты"
+    },
+    {
+      "name": "action_settings",
+      "value": "Настройки"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Синхронизация и резервирование"
+    },
+    {
+      "name": "settings_export",
+      "value": "Создать копию"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Синхронизация и резервирование"
+    },
+    {
+      "name": "settings_import",
+      "value": "Управление копиями"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "ВНИМАНИЕ: Пароль не установлен, защищенные заметки не будут восстановлены из резервной копии по соображениям безопасности"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "Изменить папку резервного копирования"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Восстановить старую резервную копию"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Позволяет восстановить старые резервные копии, сделанные в FlowInk до версии 6"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Перенести заметки из Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Выберите экспортированный из Springpad архив и подключитесь к интернету"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Синхронизация с Google Диск"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Активируйте приложение для синхронизации заметок с облачным сервисом Google Диск"
+    },
+    {
+      "name": "export_success",
+      "value": "Файл успешно экспортирован в папку"
+    },
+    {
+      "name": "export_fail",
+      "value": "Экспорт файла не удался"
+    },
+    {
+      "name": "import_success",
+      "value": "Файл успешно импортирован"
+    },
+    {
+      "name": "import_fail",
+      "value": "Импорт файла не удался"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Импортируемый файл не существует"
+    },
+    {
+      "name": "import_warning",
+      "value": "Импорт данных может переписать существующие заметки. Продолжить?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Экспортируемый файл перезапишет текущий. Продолжить?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Жесты"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Включить Swype"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Интерфейс"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Анимации"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Резервные копии"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Уведомления"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Вибрация"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Сохранение уведомлений"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Приложение сможет оставлять пропущенные уведомления после перезагрузок"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Панель навигации"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "История изменений"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Распознавание ссылок"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Видео вложения"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Данные"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Резервные копии"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Включить автоматическое резервное копирование"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Заметки будут сохранены в директории \"_autobackup\""
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "При активации этой функции будет выполнено полное резервное копирование"
+    },
+    {
+      "name": "settings_password",
+      "value": "Пароль"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Требовать пароль при запуске"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "Пароль защитит заметки от посторонних глаз и изменений.\n\nЕсли вы захотите сменить пароль, потребуется знать нынешний."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Пароли не подходят или не совпадают"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Введите новый пароль"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Подтвердите новый пароль"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Пароль успешно изменен"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Пароль удален: все заметки разблокированы"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Пароль набран неправильно"
+    },
+    {
+      "name": "empty_password",
+      "value": "Пароль не установлен"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Удалить пароль и разблокировать заметки?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Маркеры категорий"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Импорт или экспорт данных приложения"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Максимально допустимый размер в МБ"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Изменить пароль безопасности"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Вкл. или откл. анимации в списке заметок"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Показать/скрыть цветные маркеры для категорий"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Включение или отключение автовыделения ссылок и адресов эл. почты в редакторе заметок"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Удалить резервную копию?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Начать восстановление?"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "ПРЕДУПРЕЖДЕНИЕ: Убедитесь, что вы установили пароль в настройках или заметки будут пропущены по соображениям безопасности!"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Удаление данных завершено"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Поведение выбранных пунктов"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "При выборе пункта"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Параметры"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Бета-тестирование"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "О приложении"
+    },
+    {
+      "name": "settings_beta",
+      "value": "Подписка на бета-версию"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Участвуйте в программе бета-тестирования и получайте новые возможности первыми"
+    },
+    {
+      "name": "donate",
+      "value": "Пожертвования"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Поддержать развитие приложения бескорыстным пожертвованием"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Язык"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Рингтон"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Полное окрашивание"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Заметки полностью окрашены как в списке, так и в редакторе"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Только в списке"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Окрашивать лишь список, по-прежнему использовать метки в редакторе"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Откладывать напоминания на"
+    },
+    {
+      "name": "minutes",
+      "value": "минут (-ы)"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Упрощенный выбор"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Использовать упрощенный ввод даты и времени вместо современного от Google"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Начало недели"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Обучение"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Повторно пройти обучающую инструкцию"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Запомнить настройки и пароль"
+    },
+    {
+      "name": "settings_included",
+      "value": "настройки включены"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Задайте вопрос и секретный ответ к нему для восстановления пароля в крайних случаях"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Вопрос"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Ответ"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Подтвердите ответ"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Забыли пароль?"
+    },
+    {
+      "name": "password_remove",
+      "value": "Убрать пароль"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Ответ отсутствует или не совпадает"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Пароль не установлен"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Неправильный ответ"
+    },
+    {
+      "name": "colors_app",
+      "value": "Окрашивание заметок"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Окрашивание виджета"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Мгновенный поиск"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Действие кнопки \"назад\""
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Открывать меню навигации при нажатии кнопки «Назад» вместо выхода"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Размер текста"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Взаимодействие"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Смахивание"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Сдвиг заметок позволит выполнить действие"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Жест удаления"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Сдвиг заметки отправит ее в арихив"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Сдвиг заметки отправит ее в корзину"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Группа \"Без категории\""
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Добавить элемент в меню навигации для заметок не имеющих категории"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Счетчик заметок"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Показывает количество заметок связанных с категорией"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Прикреплять размещение"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Автоматическое добавление вашего местонахождения к новым заметкам"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Гибкое меню"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Бесполезные элементы будут скрыты"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Поведение всплывающей кнопки"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Короткое касание создает заметку"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Короткое касание позволяет выбрать опции"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Вложения в конце заметок"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Вложения отображаются ниже содержаний заметок"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Вложения отображаются выше содержаний заметок"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Наглядные даты"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Даты указываются в упрощённом формате"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Даты указываются более подробно"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Конфиденциальность"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Отправка отчетов"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Разработчик будет осведомлен, если в приложении произойдёт сбой и сможет его исправить"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Отчеты не отправляются. Случится сбой - виноваты сами!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Отправка статистики"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Помочь разработчику путем отправки анонимных данных, таких как модель устройства, язык, наиболее используемые функции. Личные данные не собираются"
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Записывать логи в файл"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Логи приложения будут сохранены в файл, которым вы сможете поделиться с разработчиком для выявления возможных неполадок (требуется перезапуск)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Статистика"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Заметок всего"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Активных заметок"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Заметок в архиве"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Заметок в корзине"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Напоминания"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Грядущих напоминаний"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Поведение выбранных пунктов"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Заметок с защитой"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Категории"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Метки"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Вложения"
+    },
+    {
+      "name": "stats_images",
+      "value": "Изображений"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Видео"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Аудиозаписей"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Рисунков"
+    },
+    {
+      "name": "stats_files",
+      "value": "Файлы"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Расположений"
+    },
+    {
+      "name": "stats_words",
+      "value": "Слов"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Рекорд по словам"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Слов в среднем"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Знаков"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Рекорд по знакам"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Знаков в среднем"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Вы запустили FlowInk впервые, желаете пройти обучение?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "FlowInk приветствует Вас!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "Нажмите «Продолжить» для начала обучения"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Операции"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Создавайте новые заметки, сортируйте их и настраивайте под себя"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Навигация"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Меню навигации упрощает переход между заметками по фильтрам и категориям"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Категории"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Создавайте цветные категории, чтобы не терять заметки из виду"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Дополняйте"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Добавляя множество различных вложений!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Дальше - больше"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Делитесь, помечайте, архивируйте, скрывайте, и…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Просто коснитесь"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Длительное нажатие на обьект (вложение, местоположение, напоминание) имеет другое значение!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Ссылки"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "Распознавание ссылок, эл. адресов и телефонных номеров"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Жесты"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Создавайте новые заметки, не прекращая изменять предыдущие"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Сохранение"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "Просто нажмите на значок навигации или вернитесь с помощью клавиши устройства"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Приятного пользования!"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Спасибо за использование FlowInk\nСвободной альтернативы для производительности труда и повседневных заметок!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Подписывайтесь на сообщество и принимайте участие в развитии!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "сп. прил. открыт?"
+    },
+    {
+      "name": "drawer_close",
+      "value": "сп. прил. закрыт?"
+    },
+    {
+      "name": "reminder",
+      "value": "напоминание"
+    },
+    {
+      "name": "stroke_size",
+      "value": "Размер строки"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "предпросмотр"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "символ напоминания"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Открыть навигационную панель"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Закрыть навигационную панель"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Резервное копирование"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Уведомления о статусе и результате резервного копирования"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Напоминания"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Уведомления для напоминаний"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "Прикреплено"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "Уведомления для прикрепленных заметок"
+    }
+  ]
+}

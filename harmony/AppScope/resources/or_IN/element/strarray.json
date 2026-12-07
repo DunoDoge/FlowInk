@@ -1,0 +1,58 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notes"
+        },
+        {
+          "value": "Archive"
+        },
+        {
+          "value": "Reminders"
+        },
+        {
+          "value": "ଆଵର୍ଜନା ପାତ୍ର"
+        },
+        {
+          "value": "Uncategorized"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "ଆଖ୍ୟା"
+        },
+        {
+          "value": "Creation date"
+        },
+        {
+          "value": "Last modification date"
+        },
+        {
+          "value": "Reminder date"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Share"
+        },
+        {
+          "value": "Delete"
+        },
+        {
+          "value": "Delete All"
+        },
+        {
+          "value": "ସମ୍ପାଦନା"
+        }
+      ]
+    }
+  ]
+}

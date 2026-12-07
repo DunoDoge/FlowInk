@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notas"
+        },
+        {
+          "value": "Arquivo"
+        },
+        {
+          "value": "Recordatorios"
+        },
+        {
+          "value": "Papeleira"
+        },
+        {
+          "value": "Sen categoría"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Título"
+        },
+        {
+          "value": "Data de creación"
+        },
+        {
+          "value": "Data da última modificación"
+        },
+        {
+          "value": "Data de recordatorio"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Manter a posición"
+        },
+        {
+          "value": "Mover ao final de todos os ítems"
+        },
+        {
+          "value": "Mover aos inmediatemente despois dos non marcados"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Desactivado"
+        },
+        {
+          "value": "Só uns pequenos marcadores"
+        },
+        {
+          "value": "Só listaxe de notas"
+        },
+        {
+          "value": "Completo"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Desactivado"
+        },
+        {
+          "value": "Só uns pequenos marcadores"
+        },
+        {
+          "value": "Listaxe de notas"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Compartir"
+        },
+        {
+          "value": "Eliminar"
+        },
+        {
+          "value": "Eliminar todo"
+        },
+        {
+          "value": "Editar"
+        }
+      ]
+    }
+  ]
+}

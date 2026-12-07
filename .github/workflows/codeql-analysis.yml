@@ -3,9 +3,16 @@ name: "CodeQL"
 on:
   push:
     branches: [develop]
+    # Changes confined to harmony/ or openspec/ are covered by harmony.yml and skip the Android build.
+    paths-ignore:
+      - 'harmony/**'
+      - 'openspec/**'
   pull_request:
     # The branches below must be a subset of the branches above
     branches: [develop]
+    paths-ignore:
+      - 'harmony/**'
+      - 'openspec/**'
   schedule:
     - cron: '0 21 * * 5'
 

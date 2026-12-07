@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Poznámky"
+        },
+        {
+          "value": "Archiv"
+        },
+        {
+          "value": "Upomínky"
+        },
+        {
+          "value": "Koš"
+        },
+        {
+          "value": "Nezařazené"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Název"
+        },
+        {
+          "value": "Datum vytvoření"
+        },
+        {
+          "value": "Datum poslední změny"
+        },
+        {
+          "value": "Datum připomenutí"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Zachovat pozici"
+        },
+        {
+          "value": "Přesunout na konec seznamu"
+        },
+        {
+          "value": "Přesunout na konec zaškrtnutých položek"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Vypnuté"
+        },
+        {
+          "value": "Pouze barevný pruh"
+        },
+        {
+          "value": "Pouze v seznamu poznámek"
+        },
+        {
+          "value": "Úplné"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Vypnuté"
+        },
+        {
+          "value": "Pouze barevný pruh"
+        },
+        {
+          "value": "Seznam poznámek"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Sdílet"
+        },
+        {
+          "value": "Smazat"
+        },
+        {
+          "value": "Smazat vše"
+        },
+        {
+          "value": "Upravit"
+        }
+      ]
+    }
+  ]
+}

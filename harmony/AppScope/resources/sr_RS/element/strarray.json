@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Белешке"
+        },
+        {
+          "value": "Архива"
+        },
+        {
+          "value": "Подсетници"
+        },
+        {
+          "value": "Смеће"
+        },
+        {
+          "value": "Некатегорисано"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "по наслову"
+        },
+        {
+          "value": "по датуму стварања"
+        },
+        {
+          "value": "по датуму измене"
+        },
+        {
+          "value": "по датуму подсетника"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "задржи позицију"
+        },
+        {
+          "value": "помери на крај листе"
+        },
+        {
+          "value": "помери иза необележених"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "искључено"
+        },
+        {
+          "value": "само трака"
+        },
+        {
+          "value": "само листа белешки"
+        },
+        {
+          "value": "потпуно"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "искључено"
+        },
+        {
+          "value": "само трака"
+        },
+        {
+          "value": "Листа белешки"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Дели"
+        },
+        {
+          "value": "Обриши"
+        },
+        {
+          "value": "Обриши све"
+        },
+        {
+          "value": "Уреди"
+        }
+      ]
+    }
+  ]
+}

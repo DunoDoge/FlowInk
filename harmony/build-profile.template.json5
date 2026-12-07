@@ -1,0 +1,72 @@
+{
+  "app": {
+    // 本文件是入库的模板。调试签名由 DevEco Studio 写入同目录的 build-profile.json5（不入库），
+    // 首次构建前先复制：cp build-profile.template.json5 build-profile.json5
+    "signingConfigs": [],
+    "products": [
+      {
+        "name": "default",
+        // 最低兼容、编译与目标版本统一为 26.0.0（HarmonyOS 7.0.0），全阶段不变
+        "compileSdkVersion": "26.0.0",
+        "targetSdkVersion": "26.0.0",
+        "compatibleSdkVersion": "26.0.0",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "domain",
+      "srcPath": "./domain",
+      "targets": [
+        {
+          "name": "default"
+        }
+      ]
+    },
+    {
+      "name": "data",
+      "srcPath": "./data",
+      "targets": [
+        {
+          "name": "default"
+        }
+      ]
+    },
+    {
+      "name": "platform",
+      "srcPath": "./platform",
+      "targets": [
+        {
+          "name": "default"
+        }
+      ]
+    }
+  ]
+}

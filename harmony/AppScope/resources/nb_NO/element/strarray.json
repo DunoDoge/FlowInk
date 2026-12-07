@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notater"
+        },
+        {
+          "value": "Arkiv"
+        },
+        {
+          "value": "Påminnelser"
+        },
+        {
+          "value": "Papirkurv"
+        },
+        {
+          "value": "Ukategorisert"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Tittel"
+        },
+        {
+          "value": "Opprettelsesdato"
+        },
+        {
+          "value": "Siste endringsdato"
+        },
+        {
+          "value": "Påminnelsesdato"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Behold posisjon"
+        },
+        {
+          "value": "Flytt til slutten av listen"
+        },
+        {
+          "value": "Flytt til slutten av umerkede elementer"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Deaktivert"
+        },
+        {
+          "value": "Kun stripe"
+        },
+        {
+          "value": "Kun notatliste"
+        },
+        {
+          "value": "Fullstendig"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Deaktivert"
+        },
+        {
+          "value": "Kun stripe"
+        },
+        {
+          "value": "Notatliste"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Del"
+        },
+        {
+          "value": "Slett"
+        },
+        {
+          "value": "Slett alle"
+        },
+        {
+          "value": "Rediger"
+        }
+      ]
+    }
+  ]
+}

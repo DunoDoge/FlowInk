@@ -1,0 +1,1592 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "ملاحظات"
+    },
+    {
+      "name": "add_note",
+      "value": "إضافة نقطة"
+    },
+    {
+      "name": "title",
+      "value": "العنوان"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "أومني نوت"
+    },
+    {
+      "name": "search",
+      "value": "البحث"
+    },
+    {
+      "name": "search_hint",
+      "value": "البحث في النقط"
+    },
+    {
+      "name": "content",
+      "value": "المحتوى"
+    },
+    {
+      "name": "save",
+      "value": "حفظ"
+    },
+    {
+      "name": "share",
+      "value": "إشراك"
+    },
+    {
+      "name": "undo",
+      "value": "تراجع"
+    },
+    {
+      "name": "trash",
+      "value": "نفايات"
+    },
+    {
+      "name": "trash_action",
+      "value": "نفايات"
+    },
+    {
+      "name": "trashed",
+      "value": "تم الحذف"
+    },
+    {
+      "name": "note_trashed",
+      "value": "تم حذف المدونات"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "تم استرجاع المدونات"
+    },
+    {
+      "name": "untrash",
+      "value": "استرجاع من النفاية"
+    },
+    {
+      "name": "delete",
+      "value": "حذف"
+    },
+    {
+      "name": "note_deleted",
+      "value": "تم حذف المدونات نهائيا"
+    },
+    {
+      "name": "archive",
+      "value": "الأرشيف"
+    },
+    {
+      "name": "unarchive",
+      "value": "استعادة من الأرشيف"
+    },
+    {
+      "name": "creation",
+      "value": "تاريخ الإنشاء:"
+    },
+    {
+      "name": "last_update",
+      "value": "تمّ تحديثه في:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "تأكيد حذف نقطة؟"
+    },
+    {
+      "name": "confirm",
+      "value": "تأكيد"
+    },
+    {
+      "name": "ok",
+      "value": "موافق"
+    },
+    {
+      "name": "no",
+      "value": "لا"
+    },
+    {
+      "name": "failed",
+      "value": "فشل."
+    },
+    {
+      "name": "cancel",
+      "value": "الغاء"
+    },
+    {
+      "name": "note_updated",
+      "value": "نقطة محدثة"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "النقط الفارغة لاتحفظ"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "النقط الفارغة غير قابلة للإشراك"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "لم يتم العثور على المرفق"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "الملاحظة لم تعد موجودة بعد الآن"
+    },
+    {
+      "name": "note_archived",
+      "value": "نقطة مؤرشفة"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "نقطة مستعادة من الأرشيف"
+    },
+    {
+      "name": "note",
+      "value": "نقطة"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "إقتسام مع"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n [من طرف أومني نوت]"
+    },
+    {
+      "name": "sort",
+      "value": "ترتيب"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "الترتيب حسب"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "انقر فوق التراجع عن"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "منبه مشغل"
+    },
+    {
+      "name": "starting_from",
+      "value": "يبدأ من"
+    },
+    {
+      "name": "at_time",
+      "value": "في"
+    },
+    {
+      "name": "discard_changes",
+      "value": "إلغاء التغييرات"
+    },
+    {
+      "name": "attachment",
+      "value": "مرفق"
+    },
+    {
+      "name": "camera",
+      "value": "الكاميرا"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "حذف المرفق المحدد؟"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "حذف جميع المرفقات؟"
+    },
+    {
+      "name": "gallery",
+      "value": "معرض الصور"
+    },
+    {
+      "name": "location",
+      "value": "موقع"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "الرجاء تعيين وضع الموقع إلى درجة عالية من الدقة للمتابعة"
+    },
+    {
+      "name": "timestamp",
+      "value": "الطابع الزمني"
+    },
+    {
+      "name": "pushbullet",
+      "value": "بوشبوليت"
+    },
+    {
+      "name": "remove_location",
+      "value": "إزالة الموقع؟"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "إزالة تذكير؟"
+    },
+    {
+      "name": "add_reminder",
+      "value": "إضافة تذكير"
+    },
+    {
+      "name": "location_not_found",
+      "value": "لم يتم العثور على الموقع"
+    },
+    {
+      "name": "record",
+      "value": "تسجيل"
+    },
+    {
+      "name": "stop",
+      "value": "إيقاف"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "لا توجد تطبيقات التعامل مع الملف"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "لا تتوفر مساحة تخزين"
+    },
+    {
+      "name": "video",
+      "value": "فيديو"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "الميزة غير متوفر على هذا الجهاز"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "حدث خطأ أثناء حذف النقطة"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "لا تتوفر نسخة احتياطية"
+    },
+    {
+      "name": "data_export_message",
+      "value": "إدراج اسم النسخة الاحتياطية"
+    },
+    {
+      "name": "data_import_message",
+      "value": "انقر فوق-->نقر -> إسترجاع\n نقر طويل-> حذف"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "تحذير: سيؤدي ذلك إلى استبدال كافة البيانات الحالية!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "إكمال النسخ الاحتياطي للبيانات"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "فشل النسخ الاحتياطي للبيانات: التحقق من تسجيل الدخول للحصول على التفاصيل"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "إنتهى استيراد البيانات"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "انقر لتحديث التطبيق"
+    },
+    {
+      "name": "backup_existing",
+      "value": "توجد نسخة إحتياطية، سيتم الكتابة عليها"
+    },
+    {
+      "name": "tag",
+      "value": "وسم"
+    },
+    {
+      "name": "tags",
+      "value": "الوسوم"
+    },
+    {
+      "name": "add_tag",
+      "value": "أضف شعارات"
+    },
+    {
+      "name": "select_tags",
+      "value": "اختر شعارات"
+    },
+    {
+      "name": "categories",
+      "value": "فئات"
+    },
+    {
+      "name": "edit_tag",
+      "value": "صحح الفئة"
+    },
+    {
+      "name": "add_category",
+      "value": "اضف فئة"
+    },
+    {
+      "name": "category_title",
+      "value": "عنوان"
+    },
+    {
+      "name": "category_description",
+      "value": "تفصيل"
+    },
+    {
+      "name": "category_color",
+      "value": "لون"
+    },
+    {
+      "name": "category_saved",
+      "value": "تم حفظ الفئة"
+    },
+    {
+      "name": "category_deleted",
+      "value": "تم حذف الفئة"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "عنوان الفئة مفقود"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "حذف الفئة"
+    },
+    {
+      "name": "category",
+      "value": "فئة"
+    },
+    {
+      "name": "categorize_as",
+      "value": "صنف"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "صحح الفئة"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "تأكيد حذف الفئة؟"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "هذه الفئة مستخدمة في بعض الملاحظات. \nهل أنت متأكد من رغبتك إلغاء التصنيف وحذف الفئة؟"
+    },
+    {
+      "name": "discard",
+      "value": "رفض"
+    },
+    {
+      "name": "remove_category",
+      "value": "ازالة فئة"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "لايوجد أي وسوم حتى الآن\nأنشئ وسوماً بكتابتها مسبوقة بعلامة المربع ضمن ملاحظاتك"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "لم يتم انشاء اي فئات حتي الآن"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "تم ازالة الفئة من المدونات"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "تم تصنيف المدونات باسم"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "أدخل كلمة المرور"
+    },
+    {
+      "name": "lock",
+      "value": "قفل"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "إحفض الملاحظة لقفلها"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "إحفض الملاحظة لإلغاء القفل"
+    },
+    {
+      "name": "unlock",
+      "value": "فتح القفل"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "تحرير كلمة المرور"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "معلومات"
+    },
+    {
+      "name": "deleted",
+      "value": "حذف"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "لا شيء هنا!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "تفعيل قائمة مرجعية"
+    },
+    {
+      "name": "checklist_off",
+      "value": "تعطيل قائمة مرجعية"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "نقل العناصر المحددة إلى الأسفل"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "عنصر جديد"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "إزالة قائمة؟"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "الاحتفاظ بالعناصر المحددة"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "الحفاظ على علامات الاختيار الموجودة (للتذكر من المحفوظة منها)"
+    },
+    {
+      "name": "sketch",
+      "value": "كروكى"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "حدث خطأ في أومني نوت /n هل تريد إرسال تقرير إلى المطور؟"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "إدراج تعليق اختياري هنا:"
+    },
+    {
+      "name": "crash_toast",
+      "value": "حدث خطأ ما في أومني\nتم ارسال تقرير, أرسل إلى المطور!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "تم طرح نسخة جديدة من أومني نوت، هل تريد التحديث؟"
+    },
+    {
+      "name": "update",
+      "value": "التحديث و التعديل!"
+    },
+    {
+      "name": "not_now",
+      "value": "ليس الآن"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "كروكى"
+    },
+    {
+      "name": "redo",
+      "value": "الإعادة"
+    },
+    {
+      "name": "colors",
+      "value": "ألوان"
+    },
+    {
+      "name": "stroke",
+      "value": "جرة قلم"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "مسح المخطوط؟"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "لم يتم تعيين تذكير"
+    },
+    {
+      "name": "saturation",
+      "value": "التشبع"
+    },
+    {
+      "name": "opacity",
+      "value": "غموض"
+    },
+    {
+      "name": "dismiss",
+      "value": "إزالة"
+    },
+    {
+      "name": "snooze",
+      "value": "إلغاء"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "خطأ في ادخال الملفات"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "خطأ في حفظ المرفقات"
+    },
+    {
+      "name": "proceed",
+      "value": "نفذ"
+    },
+    {
+      "name": "contracted_view",
+      "value": "رؤية مصغرة"
+    },
+    {
+      "name": "expanded_view",
+      "value": "رؤية موسعة"
+    },
+    {
+      "name": "grid_view",
+      "value": "عرض الشبكة"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "اضف اختصار"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "تم اضافة الاختصار الي الشاشة الرئيسية"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "الاختصار غير صالح بعد الآن"
+    },
+    {
+      "name": "pin_note",
+      "value": "تثبيت ملاحظة"
+    },
+    {
+      "name": "pined_note",
+      "value": "تم تثبيت الملاحظة كإشعار"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "الاختصار ينتمي الي مدونات محذوفة"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "اداة مبسطة مع ازرار"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "اداة بتمرير القائمة مع ازرار"
+    },
+    {
+      "name": "notes",
+      "value": "مدونات"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "اظهر الصور المصغرة للملفات"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "عرض الختم الزمني"
+    },
+    {
+      "name": "choose_action",
+      "value": "اختر العمل"
+    },
+    {
+      "name": "edit",
+      "value": "صحح"
+    },
+    {
+      "name": "reminders",
+      "value": "مذكرات"
+    },
+    {
+      "name": "not_expired",
+      "value": "غير منتهية"
+    },
+    {
+      "name": "expired",
+      "value": "منتهية"
+    },
+    {
+      "name": "today",
+      "value": "اليوم"
+    },
+    {
+      "name": "tomorrow",
+      "value": "غدا"
+    },
+    {
+      "name": "open",
+      "value": "افتح"
+    },
+    {
+      "name": "copy",
+      "value": "انسخ"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "لا يوجد برنامج لهذه الوظيفة"
+    },
+    {
+      "name": "eraser",
+      "value": "ممحاة"
+    },
+    {
+      "name": "image",
+      "value": "صورة"
+    },
+    {
+      "name": "error",
+      "value": "خطأ"
+    },
+    {
+      "name": "archived",
+      "value": "تم الحفظ في الارشيف"
+    },
+    {
+      "name": "files",
+      "value": "ملفات"
+    },
+    {
+      "name": "merge",
+      "value": "دمج"
+    },
+    {
+      "name": "delete_merged",
+      "value": "حذف الملاحظات الأصلية بعد دمج؟"
+    },
+    {
+      "name": "not_set",
+      "value": "لم يتم التعيين"
+    },
+    {
+      "name": "empty_trash",
+      "value": "سلة المهملات فارغة"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "تأكيد حذف كافة الملاحظات في الحاوية؟"
+    },
+    {
+      "name": "help",
+      "value": "مساعدة"
+    },
+    {
+      "name": "online_manual",
+      "value": "الدليل علي الانترنت"
+    },
+    {
+      "name": "tags_added",
+      "value": "أضافت العلامات"
+    },
+    {
+      "name": "working",
+      "value": "جاري العمل..."
+    },
+    {
+      "name": "imported",
+      "value": "استيراد"
+    },
+    {
+      "name": "synchronize",
+      "value": "مزامنة"
+    },
+    {
+      "name": "extracted",
+      "value": "استخراج"
+    },
+    {
+      "name": "select_all",
+      "value": "أختيار الكل"
+    },
+    {
+      "name": "search_location",
+      "value": "البحث عن موقع"
+    },
+    {
+      "name": "use_current_location",
+      "value": "استخدام الموقع الحالي"
+    },
+    {
+      "name": "filter",
+      "value": "فلتر"
+    },
+    {
+      "name": "remove_filter",
+      "value": "إزالة عامل التصفية"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "إخفاء التذكيرات القديمة"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "إظهار التذكيرات القديمة"
+    },
+    {
+      "name": "filter_archived",
+      "value": "إخفاء الملاحظات المؤرشفة"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "إظهار الملاحظات المؤرشفة"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "هناك حاجة إلى الإذن للكتابة على وحدة التخزين الخارجية للسماح للنسخ الاحتياطي في المجلدات العمومية"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "مطلوب الإذن لقراءة الذاكرة الخارجية ، للسماح بإرفاق ملفات منها"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "هناك حاجة الى إذن استخدام الميكروفون لتسجيل الملاحظات الصوتية"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "هناك حاجة الى هذا الإذن للوصول إلى الموقع لإضافة معلومات الموقف إلى الملاحظات الخاصة بك"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "لم يمنح الإذن"
+    },
+    {
+      "name": "checklist",
+      "value": "قائمة التدقيق"
+    },
+    {
+      "name": "text_note",
+      "value": "ملاحظة نصية"
+    },
+    {
+      "name": "photo",
+      "value": "صور"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "قوائم التدقيق الناقصة"
+    },
+    {
+      "name": "info",
+      "value": "معلومات"
+    },
+    {
+      "name": "completed",
+      "value": "مكتمل"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "تأكيد عكس التغييرات؟"
+    },
+    {
+      "name": "done",
+      "value": "تم"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "لا شيء محدد"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "عرض بعض الاحصائيات و المذكرات المنتهية من مدونات أومني"
+    },
+    {
+      "name": "settings",
+      "value": "إعدادات"
+    },
+    {
+      "name": "settings_about",
+      "value": "معلومات"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "الأخرى"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "محو كافة البيانات"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "تأكيد إزالة كافة بيانات التطبيق (سيتم الاحتفاظ النسخ الاحتياطية)؟"
+    },
+    {
+      "name": "action_settings",
+      "value": "إعدادات"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "المزامنة والنسخ الاحتياطي"
+    },
+    {
+      "name": "settings_export",
+      "value": "النسخ الاحتياطي"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "المزامنة والنسخ الاحتياطي"
+    },
+    {
+      "name": "settings_import",
+      "value": "استعادة أو حذف النسخ الاحتياطية"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "تحذير: لم يتم تعيين كلمة المرور، لن يتم استعادة الملاحظات المحمية من النسخ الاحتياطي لأسباب أمنية"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "تغيير مجلد النسخ الاحتياطي"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "استعادة النسخ الاحتياطي القديم"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "السماح باستعادة النسخ الاحتياطية القديمة التي تم إنشاؤها مع إصدارات FlowInk قبل الإصدار 6"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "إستيراد ملاحظات من Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "حدد الأرشيف سبرينجباد تصدير الخاص بك وتأكد من أن تكون متصلاً بالإنترنت"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "مزامنة مع محرك جوجل"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "سجل التطبيق لمزامنة البيانات على محرك جوجل خدمة تخزين"
+    },
+    {
+      "name": "export_success",
+      "value": "تم تصدير الملف الى المجلد بنجاح"
+    },
+    {
+      "name": "export_fail",
+      "value": "فشل تصدير الملف"
+    },
+    {
+      "name": "import_success",
+      "value": "تم استيراد الملف بنجاح"
+    },
+    {
+      "name": "import_fail",
+      "value": "فشل استيراد الملف"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "لا يوجد الملف المراد استيراده"
+    },
+    {
+      "name": "import_warning",
+      "value": "يمكن استيراد البيانات إلى الكتابة فوق الملاحظات الحالية. هل تريد المتابعة؟"
+    },
+    {
+      "name": "export_warning",
+      "value": "سيتم الكتابة فوق الملف الذي تم تصديره في السابق. هل تريد المتابعة؟"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "الحركات"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "تمكين السوايپ"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "الواجهة"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "الرسوم المتحركة"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "النسخ الاحتياطي"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "التنبيهات"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "الاهتزاز"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "تمكين استمرار الإشعارات"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "السماح بالوصول الى الاشعارات وابقائه في المقدمة"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "تصفح"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "سِجل التغييرات"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "التعرف على الروابط"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "مرفقات الفيديو"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "بيانات"
+    },
+    {
+      "name": "settings_backup",
+      "value": "النسخ الاحتياطي"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "تمكين النسخ الاحتياطي التلقائي"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "سيتم تخزين الملاحظات في مجلد النسخ الاحتياطي \"_autobackup\""
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "بتفعيل هذه الميزة سيتم إجراء نسخة احتياطية كاملة للبيانات"
+    },
+    {
+      "name": "settings_password",
+      "value": "كلمة المرور"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "مطلوب كلمة المرور للفتح"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "تضمن كلمة المرور أن لايشاهد الملاحظات أو يعدلها أحد آخر.\n\n ستطلب كلمة المرور السابقة عند وضع كلمة جديدة."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "كلمة المرور خاطئة او غير صحيحة"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "أدخل كلمة مرور جديدة"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "تأكيد كلمة المرور الجديدة"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "تم تغيير كلمة المرور بنجاح"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "تم حذف كلمة المرور: تم فك القفل عن جميع الملاحظات"
+    },
+    {
+      "name": "wrong_password",
+      "value": "كلمة مرور خاطئة"
+    },
+    {
+      "name": "empty_password",
+      "value": "كلمة المرور فارغة"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "إزالة كلمة المرور \nفتح الملاحظات؟"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "علامات الفئات"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "استيراد أو تصدير بيانات التطبيق"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "الحد الأقصى المسموح به بالميغا بايت"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "تحرير كلمة المرور الخاصة بالتطبيق"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "تمكين/تعطيل المؤثرات البصرية في قيمة المدونات"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "اظهار/اخفاء العلامات الملونة للفئات"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "تمكين أو تعطيل تسليط الضوء تلقائياعلى الروابط والبريد الإلكتروني في المحرر"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "تأكيد إزالة النسخ الاحتياطي"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "تأكيد استعادة المدونات من النسخة الاحتياطية؟"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "تحذير: تأكد من تعيين كلمة مرور في الإعدادات أو الملاحظات المحمية سيتم تخطي لأسباب أمنية!"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "تم حذف البيانات بنجاح"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "قوائم مرجعية"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "ماهو السلوك عندما يتم إختيار عنصر؟"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "خيارات"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "الإصدار بيتا"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "حول"
+    },
+    {
+      "name": "settings_beta",
+      "value": "الاشتراك في"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "الاشتراك في البرنامج التجريبي ومواكبة أحدث الميزات"
+    },
+    {
+      "name": "donate",
+      "value": "تبرع"
+    },
+    {
+      "name": "donate_summary",
+      "value": "دعم تطوير هذا التطبيق الغير ربحي بالتبرع"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "اختر اللغة"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "النغمة"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "لون كامل"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "النقط الملونة تكون على مستوى القائمة و التفاصيل"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "قائمة فقط"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "فرض اللون فقط على قوائم النقط بينما التفاصيل فقط على مستوى العلامات"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "فترة الالغاء"
+    },
+    {
+      "name": "minutes",
+      "value": "دقائق"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "تقويم و توقيت بسيطين"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "استعمال اليومية البسيطة واداة إختيار التاريخ بدل تلك التابعة لغوغل"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "أول أيام الأسبوع"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "جولة في التطبيق"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "اظهار جولة التطبيق مرة اخري"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "تضمن الاعدادات و كلمة المرور"
+    },
+    {
+      "name": "settings_included",
+      "value": "تشمل الاعدادات"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "اضف سؤال و جواب في حالة فقدان كلمة المرور"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "سؤال"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "جواب"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "تأكيد الجواب"
+    },
+    {
+      "name": "password_forgot",
+      "value": "نسيت كلمة السر"
+    },
+    {
+      "name": "password_remove",
+      "value": "إزالة كلمة المرور"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "الجواب خاطئ او ضائع"
+    },
+    {
+      "name": "password_not_set",
+      "value": "لم يتم تعيين كلمة مرور"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "جواب خاطئ"
+    },
+    {
+      "name": "colors_app",
+      "value": "تطبيق نظام الاوان"
+    },
+    {
+      "name": "colors_widget",
+      "value": "نظام ألوان الأداة"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "البحث الفوري"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "اظهار قائمة جانبية عند اغلاق التطبيق"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "اظهار القائمة الجانبية عند الضغط على زر الرجوع قبل الخروج من التطبيق"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "حجم الخط"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "السلوكيات"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "مرر الملاحظات"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "مرر الى الجوانب لحذف الملاحظة"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "مرر إلى سلة المهملات"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "مرر لحذف الملاحظات من الارشيف"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "التمرير بإصبعك يؤدي لحذف الملاحظات"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "لم يتم تصنيف المجموعة"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "إضافة عنصر جديد في قائمة التنقل للملاحظات الغير مصنفة"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "عدّ الملاحظات"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "عرض عدد الملاحظات المرتبطة بجانب الفئة"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "تحديد المكان آلياً"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "إضافة المكان آلياً إلى الملاحظات الجديدة"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "قائمة ديناميكية"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "إخفاء تلقائي لبنود القائمة التي لا تستخدم"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "زر المهام العائم"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "لمسة قصيرة للتنفيذ"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "خيارات تبديل اللمس القصير"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "المرفقات في الأسفل"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "عرض المرفقات تحت محتوى الملاحظة"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "عرض المرفقات فوق محتوى الملاحظة"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "تواريخ جميلة"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "تعرض التواريخ بطريقة موجزة"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "تعرض التواريخ بطريقة أكثر تفصيلاً"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "الخصوصية"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "الإبلاغ عن الأخطاء"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "عندما يتوقف التطبيق سيتم إشعار المطوّر ليتمكن من مساعدتك"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "لن يتم إرسال تقارير الانهيار. لا تشتكِ إذا حدث خطأ!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "مشاركة البيانات مُغفَلَة المصدر"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "ساعد المطوّر بإرسال البيانات غير الحسّاسة كنوع الجهاز واللغة و ميزات التطبيق متكررة الاستخدام. ستستخدم هذه البيانات لتحسين التطبيق مفتوح المصدر ليس إلا."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "حفظ السجلات في ملف"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "سيتم حفظ سجلات التطبيقات في ملف ستتمكن من مشاركته مع المطور للتحقيق في المشاكل المحتملة (إعادة التشغيل مطلوبة)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "إحصاءات"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "مجموع الملاحظات"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "ملاحظات نشطة"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "ملاحظات مؤرشفة"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "ملاحظات محذوفة"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "التنبيهات"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "تذكيرات مستقبلية"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "قوائم التدقيق"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "ملاحظات مقفلة"
+    },
+    {
+      "name": "stats_categories",
+      "value": "فئات"
+    },
+    {
+      "name": "stats_tags",
+      "value": "الوسوم"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "المرفقات"
+    },
+    {
+      "name": "stats_images",
+      "value": "الصور"
+    },
+    {
+      "name": "stats_videos",
+      "value": "الفيديو"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "تسجيلات صوتية"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "مسودّات"
+    },
+    {
+      "name": "stats_files",
+      "value": "ملفات"
+    },
+    {
+      "name": "stats_locations",
+      "value": "المواقع"
+    },
+    {
+      "name": "stats_words",
+      "value": "الكلمات"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "الحد الأقصى للكلمات"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "متوسط الكلمات"
+    },
+    {
+      "name": "stats_characters",
+      "value": "حروف"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "الحد الأقصى للأحرُف"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "متوسط الأحرُف"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "هذه أول مرة تشغّل فيها تطبيق Omni Note ، هل تود أخذ جولة التطبيق ؟"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "مرحباً بك في FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "إلمس \"متابعة\" لتكمل الجولة"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "الإجراءات"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "أنشئ ملاحظات جديدة ، رتبها أو تصفح الخيارات"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "الملاحة"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "تتيح لك قائمة التصفح التنقل عبر الملاحظات باستخدام المرشحات والفئات"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "الوسوم"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "أضف تلوين الفئات لتنظيم الملاحظات بلمحة"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "تحسين"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "إضافة مرفق من عدة أنواع لملاحظاتك!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "القيام بالمزيد"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "مشاركة، علامة، أرشيف، حماية، والمزيد…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "أنقر فقط"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "الضغطات الطويلة لها تأثيرات مختلفة على عنصر (المرفقات، الموقع، التذكير) عن الضغطات القصيرة!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "روابط"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "التعرّف على عناوين URL والبريد الإلكتروني وأرقام الهاتف"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "تمرير"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "أنشئ ملاحظات جديدة\nدون ترك الملاحظة التي تحررها حالياً"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "حفظ"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "للرجوع, أنقر على أيقونة الملاحة \"أعلى\" أو زر الشاشة الرئيسية"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "استمتع"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "شكراً لاختيارك FlowInk\n تطبيق الانتاجية والملاحظات الممتع والمفتوح المصدر!"
+    },
+    {
+      "name": "tour_community",
+      "value": "اشترك في المجتمعات للمشاركة!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "درج مفتوح"
+    },
+    {
+      "name": "drawer_close",
+      "value": "درج مغلق"
+    },
+    {
+      "name": "reminder",
+      "value": "تذكير"
+    },
+    {
+      "name": "stroke_size",
+      "value": "حجم الخط"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "الصورة المصغرة للملاحظة"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "رمز تذكير الملاحظة"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "فتح قائمة الملاحة"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "إغلاق قائمة الملاحة"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "النسخ الاحتياطية"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "الإشعارات لحالة النسخ الاحتياطي والنتائج"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "التنبيهات"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "إشعارات لتذكير الملاحظات"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "مثبتة"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "إشعارات للملاحظات المثبتة"
+    }
+  ]
+}

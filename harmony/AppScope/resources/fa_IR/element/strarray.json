@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "یادداشت‌ها"
+        },
+        {
+          "value": "بایگانی"
+        },
+        {
+          "value": "یادآورها"
+        },
+        {
+          "value": "سطل زباله"
+        },
+        {
+          "value": "دسته‌بندی نشده"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "عنوان"
+        },
+        {
+          "value": "تاریخ ایجاد"
+        },
+        {
+          "value": "تاریخ آخرین تغییرات"
+        },
+        {
+          "value": "تاریخ یادآوری"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "حفظ موقعیت"
+        },
+        {
+          "value": "انتقال به انتهای سیاهه"
+        },
+        {
+          "value": "انتقال به انتهای موارد انتخاب نشده"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "غیر فعال"
+        },
+        {
+          "value": "فقط نوار"
+        },
+        {
+          "value": "فقط سیاهه یادداشت‌ها"
+        },
+        {
+          "value": "تکمیل شد"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "غیر فعال"
+        },
+        {
+          "value": "فقط نوار"
+        },
+        {
+          "value": "سیاههٔ یادداشت‌ها"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "هم‌رسانی"
+        },
+        {
+          "value": "حذف"
+        },
+        {
+          "value": "حذف همه"
+        },
+        {
+          "value": "ویرایش"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "ノート"
+        },
+        {
+          "value": "アーカイブ"
+        },
+        {
+          "value": "アラーム"
+        },
+        {
+          "value": "ごみ箱"
+        },
+        {
+          "value": "未分類"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "タイトル"
+        },
+        {
+          "value": "作成日"
+        },
+        {
+          "value": "最終更新日"
+        },
+        {
+          "value": "アラーム日付"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "位置を保持"
+        },
+        {
+          "value": "リストの末尾に移動"
+        },
+        {
+          "value": "チェックされていない項目の末尾に移動"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "無効"
+        },
+        {
+          "value": "ストリップのみ"
+        },
+        {
+          "value": "ノートのリストのみ"
+        },
+        {
+          "value": "全て"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "無効"
+        },
+        {
+          "value": "ストリップのみ"
+        },
+        {
+          "value": "ノートのリスト"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "共有"
+        },
+        {
+          "value": "削除"
+        },
+        {
+          "value": "すべて削除"
+        },
+        {
+          "value": "編集"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1580 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Poznámky"
+    },
+    {
+      "name": "add_note",
+      "value": "Pridať poznámku"
+    },
+    {
+      "name": "title",
+      "value": "Názov"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Hľadať"
+    },
+    {
+      "name": "search_hint",
+      "value": "Hľadať v poznámkach"
+    },
+    {
+      "name": "content",
+      "value": "Obsah"
+    },
+    {
+      "name": "save",
+      "value": "Uložiť"
+    },
+    {
+      "name": "share",
+      "value": "Zdieľať"
+    },
+    {
+      "name": "undo",
+      "value": "Späť"
+    },
+    {
+      "name": "trash",
+      "value": "Zahodiť do kôša"
+    },
+    {
+      "name": "trash_action",
+      "value": "Zahodiť do kôša"
+    },
+    {
+      "name": "trashed",
+      "value": "zahodené do koša"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Poznámky boli zahodené do koša"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Poznámky boli obnovené z koša"
+    },
+    {
+      "name": "untrash",
+      "value": "Obnoviť z koša"
+    },
+    {
+      "name": "delete",
+      "value": "Vymazať"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Poznámky boli natrvalo vymazané"
+    },
+    {
+      "name": "archive",
+      "value": "Archivovať"
+    },
+    {
+      "name": "unarchive",
+      "value": "Obnoviť z archívu"
+    },
+    {
+      "name": "creation",
+      "value": "Vytvorené:"
+    },
+    {
+      "name": "last_update",
+      "value": "Aktualizované:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Potvrdzujete vymazanie poznámky?"
+    },
+    {
+      "name": "confirm",
+      "value": "Potvrdiť"
+    },
+    {
+      "name": "ok",
+      "value": "OK"
+    },
+    {
+      "name": "no",
+      "value": "Nie"
+    },
+    {
+      "name": "failed",
+      "value": "neúspešné"
+    },
+    {
+      "name": "cancel",
+      "value": "Zrušiť"
+    },
+    {
+      "name": "note_updated",
+      "value": "Poznámka bola aktualizovaná"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Prázdna poznámka nebola uložená"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Prázdna poznámka nie je zdieľateľná"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "Poznámka už neexistuje"
+    },
+    {
+      "name": "note_archived",
+      "value": "Poznámka bola archivovaná"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Poznámka bola obnovená z archívu"
+    },
+    {
+      "name": "note",
+      "value": "Poznámka"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Zdielať prostredníctvom"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【z FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Zoradiť"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Zoradiť podľa"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Klepnite pre návrat"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Pripomienka bola nastavená na"
+    },
+    {
+      "name": "starting_from",
+      "value": "začína od"
+    },
+    {
+      "name": "at_time",
+      "value": "o"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Zahodiť zmeny"
+    },
+    {
+      "name": "attachment",
+      "value": "Príloha"
+    },
+    {
+      "name": "camera",
+      "value": "Fotoaparát"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Vymazať vybranú prílohu?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Vymazať všetky prílohy?"
+    },
+    {
+      "name": "gallery",
+      "value": "Galéria"
+    },
+    {
+      "name": "location",
+      "value": "Poloha"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "Pre pokračovanie, nastavte lokalizačný mód na vyššiu presnosť"
+    },
+    {
+      "name": "timestamp",
+      "value": "Časová pečiatka"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Odstrániť polohu?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Odstrániť pripomienku?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Pridať pripomienku"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Poloha nebola nájdená"
+    },
+    {
+      "name": "record",
+      "value": "Nahrávka"
+    },
+    {
+      "name": "stop",
+      "value": "Zastaviť"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Žiadne aplikácie na spracovanie súboru"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Úložisko nie je k dispozícii"
+    },
+    {
+      "name": "video",
+      "value": "Video"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Funkcia nie je k dispozícii na tomto zariadení"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Došlo k chybe pri vymazávaní poznámky"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Žiadne dostupné zálohy"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Vložte názov zálohy"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Kliknutie -> obnoviť\nDlhé kliknutie -> vymazať"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "VAROVANIE: Toto nahradí všetky aktuálne údaje!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Záloha údajov bola dokončená"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Zálohovanie dát zlyhalo: Skontrolujte logcat pre detaily"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Import údajov bol dokončený"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Kliknite pre obnovu aplikácie"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Záloha už existuje, a preto bude prepísaná"
+    },
+    {
+      "name": "tag",
+      "value": "Značka"
+    },
+    {
+      "name": "tags",
+      "value": "Značky"
+    },
+    {
+      "name": "add_tag",
+      "value": "Pridať značky"
+    },
+    {
+      "name": "select_tags",
+      "value": "Vyberte značky"
+    },
+    {
+      "name": "categories",
+      "value": "Kategórie"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Upraviť kategóriu"
+    },
+    {
+      "name": "add_category",
+      "value": "Pridať kategóriu"
+    },
+    {
+      "name": "category_title",
+      "value": "Názov"
+    },
+    {
+      "name": "category_description",
+      "value": "Popis"
+    },
+    {
+      "name": "category_color",
+      "value": "Farba"
+    },
+    {
+      "name": "category_saved",
+      "value": "Kategória bola uložená"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Kategória bola vymazaná"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Chýba názov kategórie"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Vymazať túto kategóriu"
+    },
+    {
+      "name": "category",
+      "value": "Kategória"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Kategorizovať ako"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Upraviť kategóriu"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Potvrdzujete vymazanie kategórie?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Táto kategória je použitá v niektorých poznámkach.\nPotvrdzujete zrušenie kategorizácie poznámok a vymazanie kategórie?"
+    },
+    {
+      "name": "discard",
+      "value": "Zahodiť"
+    },
+    {
+      "name": "remove_category",
+      "value": "Odstrániť kategóriu"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Nie sú k dispozícii žiadne značky.\nVytvorte ich napísaním hashtagu v poznámkach"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Zatiaľ nebola vytvorená žiadna kategória"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Kategória bola odstránená z poznámok"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Poznámky boli kategorizovaná ako"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Vložte bezpečnostné heslo"
+    },
+    {
+      "name": "lock",
+      "value": "Zamknúť"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Uložiť poznámku pre jej uzamknutie"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Uložiť poznámku pre jej odomknutie"
+    },
+    {
+      "name": "unlock",
+      "value": "Odomknúť"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Upraviť bezpečnostné heslo"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Informácie"
+    },
+    {
+      "name": "deleted",
+      "value": "vymazané"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Nič tu nie je!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Povoliť zaškrtávací zoznam"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Zakázať zaškrtávací zoznam"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "Označené položky presuň na koniec zoznamu"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Nová položka"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Odstrániť zaškrtávací zoznam?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Ponechať zaškrtnuté položky"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Ponechať zaškrtávacie značky"
+    },
+    {
+      "name": "sketch",
+      "value": "Kresba"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Niečo sa pokazilo v FlowInk\nChcete odoslať hlásenie vývojárovi?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Sem vložte nepovinný komentár:"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Vyskytol sa problém v FlowInk\nHlásenie o páde bolo odoslané vývojárovi!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "Nová verzia FlowInk je k dispozícii, aktualizovať?"
+    },
+    {
+      "name": "update",
+      "value": "Aktualizovať a ohodnotiť"
+    },
+    {
+      "name": "not_now",
+      "value": "Nie teraz"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Kresba"
+    },
+    {
+      "name": "redo",
+      "value": "Prerobiť"
+    },
+    {
+      "name": "colors",
+      "value": "Farby"
+    },
+    {
+      "name": "stroke",
+      "value": "Hrúbka"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Vymazať kresbu?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Žiadna nastavená pripomienka"
+    },
+    {
+      "name": "saturation",
+      "value": "Sýtosť"
+    },
+    {
+      "name": "opacity",
+      "value": "Nepriehľadnosť"
+    },
+    {
+      "name": "dismiss",
+      "value": "Zrušiť"
+    },
+    {
+      "name": "snooze",
+      "value": "Odložiť"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Chyba pri importe niektorých príloh"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Chyba pri ukladaní príloh"
+    },
+    {
+      "name": "proceed",
+      "value": "Pokračovať"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Zjednodušené zobrazenie"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Rozšírené zobrazenie"
+    },
+    {
+      "name": "grid_view",
+      "value": "Mriežkové zobrazenie"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Pridať odkaz"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Odkaz bol pridaný na domovskú obrazovku"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "Odkaz už nie je platný"
+    },
+    {
+      "name": "pin_note",
+      "value": "Pripnúť poznámku"
+    },
+    {
+      "name": "pined_note",
+      "value": "Pripnutá poznámka ako notifikácia"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Odkaz odkazuje na vymazanú poznámku"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Jednoduchá miniaplikácia s tlačidlami"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Miniaplikácia s posuvným zoznamom a tlačidlami"
+    },
+    {
+      "name": "notes",
+      "value": "poznámky"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Zobraziť náhľady príloh"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Zobraziť časové značky"
+    },
+    {
+      "name": "choose_action",
+      "value": "Vyberte akciu na vykonanie"
+    },
+    {
+      "name": "edit",
+      "value": "Upraviť"
+    },
+    {
+      "name": "reminders",
+      "value": "pripomienky"
+    },
+    {
+      "name": "not_expired",
+      "value": "nevypršané"
+    },
+    {
+      "name": "expired",
+      "value": "vypršané"
+    },
+    {
+      "name": "today",
+      "value": "dnes"
+    },
+    {
+      "name": "tomorrow",
+      "value": "zajtra"
+    },
+    {
+      "name": "open",
+      "value": "Otvoriť"
+    },
+    {
+      "name": "copy",
+      "value": "Kopírovať"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Žiadna aplikácia nemôže vykonať túto akciu"
+    },
+    {
+      "name": "eraser",
+      "value": "Guma"
+    },
+    {
+      "name": "image",
+      "value": "Obrázok"
+    },
+    {
+      "name": "error",
+      "value": "Chyba"
+    },
+    {
+      "name": "archived",
+      "value": "archivované"
+    },
+    {
+      "name": "files",
+      "value": "Súbory"
+    },
+    {
+      "name": "merge",
+      "value": "Spojiť"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Vymazať pôvodné poznámky po zlúčení?"
+    },
+    {
+      "name": "not_set",
+      "value": "nenastavená"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Vyprázdniť kôš"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Potvrdzujete vymazanie všetkých zahodených poznámok v koši?"
+    },
+    {
+      "name": "help",
+      "value": "Pomocník"
+    },
+    {
+      "name": "online_manual",
+      "value": "Návod na internete"
+    },
+    {
+      "name": "tags_added",
+      "value": "Značky boli pridané"
+    },
+    {
+      "name": "working",
+      "value": "Pracovanie..."
+    },
+    {
+      "name": "imported",
+      "value": "importovaných"
+    },
+    {
+      "name": "synchronize",
+      "value": "Synchronizovať"
+    },
+    {
+      "name": "extracted",
+      "value": "extrahovaných"
+    },
+    {
+      "name": "select_all",
+      "value": "Vybrať všetky"
+    },
+    {
+      "name": "search_location",
+      "value": "Hľadať polohu"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Použiť aktuálnu polohu"
+    },
+    {
+      "name": "filter",
+      "value": "Filtrovať"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Odstrániť filter"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Skryť staré pripomienky"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Zobraziť staré pripomienky"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Skryť archivované poznámky"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Zobraziť archivované poznámky"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Povolenie na zápis na externé úložisko je potrebné na ukladanie záloh do verejných priečinkov"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Povolenie na čítanie z externého úložiska je potrebné na to, aby bolo možné z neho priložiť súbory k poznámkam"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Povolenie na použitie mikrofónu je potrebné na nahrávanie zvukových poznámok"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Povolenie na prístup k polohe je potrebné na pridanie informácií o polohe do vašich poznámok"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Povolenie nebolo udelené"
+    },
+    {
+      "name": "checklist",
+      "value": "Zoznam úloh"
+    },
+    {
+      "name": "text_note",
+      "value": "Textová poznámka"
+    },
+    {
+      "name": "photo",
+      "value": "Fotografia"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "nekompletný zoznam"
+    },
+    {
+      "name": "info",
+      "value": "Informácie"
+    },
+    {
+      "name": "completed",
+      "value": "Kompletné"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Zahodiť zmeny?"
+    },
+    {
+      "name": "done",
+      "value": "Hotovo"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "Nič nie je vybrané"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Zobrazí niektoré štatistiky a blížiace sa pripomienky z FlowInk"
+    },
+    {
+      "name": "settings",
+      "value": "Nastavenia"
+    },
+    {
+      "name": "settings_about",
+      "value": "Informácie"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Ostatné"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Vymazať všetky údaje"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Potvrdzujete odstránenie všetkých údajov aplikácie (zálohy budú zachované)?"
+    },
+    {
+      "name": "action_settings",
+      "value": "Nastavenia"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Synchronizácia a zálohovanie"
+    },
+    {
+      "name": "settings_export",
+      "value": "Zálohovať"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Synchronizácia a zálohovanie"
+    },
+    {
+      "name": "settings_import",
+      "value": "Obnoviť alebo vymazať zálohy"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "UPOZORNENIE: Heslo nie je nastavené, heslom chránené poznámky nebudú obnovené kôli bezpečnosti."
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Obnoviť zálohu vytvorenú zastaranou metódou"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Umožňuje obnoviť staré zálohy vytvorené verziami FlowInk staršími ako verzia 6"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Importovať poznámky zo Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Vybrať váš exportovaný archív zo Springpad a uistiť sa, že ste pripojený k internetu"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Synchronizovať s Diskom Google"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Synchronizovať údaje na Disk Google"
+    },
+    {
+      "name": "export_success",
+      "value": "Súbor bol úspešne exportovaný do priečinka"
+    },
+    {
+      "name": "export_fail",
+      "value": "Nepodarilo sa exportovať súbor"
+    },
+    {
+      "name": "import_success",
+      "value": "Súbor bol úspešne importovaný"
+    },
+    {
+      "name": "import_fail",
+      "value": "Nepodarilo sa exportovať súbor"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Súbor, ktorý má byť importovaný, neexistuje"
+    },
+    {
+      "name": "import_warning",
+      "value": "Importovanie údajov môže prepísať aktuálne poznámky. Pokračovať?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Exportovaný súbor prepíše predchádzajúci. Pokračovať?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Gestá"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Povoliť swype"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Rozhranie"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Animácie"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Zálohovať"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Oznámenia"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Vibrácie"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Povoliť trvalé oznámenia"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Povoliť aplikácii prístup k oznámeniam pre ich zachovanie po reštartoch"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Navigácia"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Zoznam zmien"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Rozoznávanie odkazov"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Video prílohy"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Údaje"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Zálohovať"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Povoliť automatické zálohovanie"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Poznámky budú uložené do \"_autobackup\" zálohovacieho priečinku"
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "Aktiváciou tejto funkcie bude vykonaná záloha všetkých dát"
+    },
+    {
+      "name": "settings_password",
+      "value": "Heslo"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Vyžiadať heslo na prístup"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "Heslo zabezpečuje, že poznámky nebude možné zobraziť inými osobami.\n\nPri nastavovaní nového hesla bude požadované predchádzajúce heslo."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Heslá chýbajú alebo nie sa nezhodujú"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Vložte nové heslo"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Potvrďte nové heslo"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Heslo bolo úspešne zmenené"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Heslo bolo odstránené: všetky poznámky boli odomknuté"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Nesprávne heslo"
+    },
+    {
+      "name": "empty_password",
+      "value": "Heslo je prázdne"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Odstrániť heslo\na odomknúť všetky zamknuté poznámky?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Značky kategórií"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Importovať alebo exportovať údaje aplikácie"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Maximálna povolená veľkosť v MB"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Upraviť bezpečnostné heslo aplikácie"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Povoliť alebo zakázať animácie v zozname poznámok"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Zobraziť alebo skryť farebné značky pre kategórie"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Povoliť klikanie na zadané URL adresy a e-mailové adresy"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Potvrďte odstránenie zálohy"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Potvrdte obnovenie zálohy"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Vymazávanie údajov bolo dokončené"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Zaškrtávacie zoznamy"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Čo robiť, keď je položka zaškrtnutá?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Nastavenia"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Beta"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "O aplikácii"
+    },
+    {
+      "name": "settings_beta",
+      "value": "Prihlásiť sa k beta programu"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Prihlásiť sa do beta program a držať krok s najnovšími funkciami"
+    },
+    {
+      "name": "donate",
+      "value": "Darovať"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Podporiť vývoj tejto aplikácie prostredníctvom neziskového daru"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Jazyk"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Zvonenie"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Plná farba"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Plne zafarbené poznámky ako v zozname, tak aj v detaile"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Len zoznam"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Vynútiť plnú farbu iba v zozname poznámok a zároveň v detaile je len malá značka zafarbená"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Oneskorenie odloženia"
+    },
+    {
+      "name": "minutes",
+      "value": "min."
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Jednoduchý kalendár a čas"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Použiť jednoduchší dialóg na výber dátumu a času"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Prvý deň v týždni"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Prehliadka aplikácie"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Zobraziť znovu prehliadku aplikácie s pokynmi"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Zahrnúť nastavenia (s heslom)"
+    },
+    {
+      "name": "settings_included",
+      "value": "nastavenia zahrnuté"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Vložte otázku a tajnú odpoveď na obnovenie hesla v prípade zabudnutia."
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Otázka"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Odpoveď"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Potvrďte odpoveď"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Zabudnuté heslo"
+    },
+    {
+      "name": "password_remove",
+      "value": "Odstrániť heslo"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Odpoveď chýba alebo sa nezhoduje"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Heslo nie je nastavené"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Nesprávna odpoveď"
+    },
+    {
+      "name": "colors_app",
+      "value": "Farby aplikácie"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Farby miniaplikácie"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Rýchle hľadanie"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Navigačná ponuka po ukončení"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Po stlačení tlačidla \"Späť\" v zozname poznámok sa otvorí navigačná ponuka namiesto ukončenia aplikácie"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Veľkosť textu"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Správania"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Potiahnutie poznámok"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Potiahnutím poznámky vykonať akcie"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Potiahnuť pre zahodenie do koša"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Potiahnutím archivovať poznámky"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Potiahnutím zahodiť poznámky do koša"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Skupina Nekategorizované"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Pridať novú položku do navigačnej ponuky pre nekategorizované poznámky"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Počet poznámok"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Zobraziť počet priradených poznámok vedľa kategórie"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Automatická poloha"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Automaticky pridať polohu do nových poznámok"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Dynamická ponuka"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Automaticky skryť nepoužívané položky v ponuke"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Lietajúci tlačidlo akcií"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Krátky dotyk vykoná akciu"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Krátky dotyk prepína možnosti"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Prílohy na spodku"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Zobraziť prílohy pod obsahom poznámky"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Zobraziť prílohy nad obsahom poznámky"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Krajšie dátumy"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Dátumy sú uvedené v jednoduchšom formáte"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Dátumy sú zobrazené v podrobnejšom formáte"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Súkromie"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Hlásenie chýb"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Po páde aplikácie informovať vývojára o chybe, aby vám mohol pomôcť"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Neposielať žiadne hlásenia o pádoch. Nesťažujte sa, ak sa niečo pokazí!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Zdieľanie anonymných údajov"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Pomôžte vývojárovi odosielaním dát bez citlivého obsahu, ako je model zariadenia, jazyk, často používané funkcie aplikácie. Tieto údaje sa používajú len na zlepšenie open-source aplikácie."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Uložiť záznamy (logy) do súboru"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Záznamy (logy) aplikácie budú uložené do súboru takže ich bude možné zaslať vývojárovi pre riešenie možných problémov s aplikáciou (je potrebný reštart)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Štatistiky"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Poznámok celkom"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Aktívne poznámky"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Archivované poznámky"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "zmazané poznámky"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Pripomienky"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Budúce pripomienky"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Zaškrtávacie zoznamy"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Zamknuté poznámky"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Kategórie"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Značky"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Prílohy"
+    },
+    {
+      "name": "stats_images",
+      "value": "Obrázky"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Videá"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Zvukové záznamy"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Náčrty"
+    },
+    {
+      "name": "stats_files",
+      "value": "Súbory"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Miesta"
+    },
+    {
+      "name": "stats_words",
+      "value": "Slová"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Maximum slov"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Priemerne slov"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Znakov"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Maximum znakov"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Priemerne znakov"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Spustili ste FlowInk po prvý krát. Chcete si prezieť prehliadku aplikácie?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Vitajte v FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "Stlačte \"Pokračovať\" pre pokračovanie v prehliadke"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Akcie"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Vytvárajte nové poznámky, zoradujte ich, pristupujte k nastaveniam"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Navigujte"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Pomocou navigačného menu môžete pristupovať k poznámkam s filtrami a kategóriami"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Značky"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Priradte poznámky do kategórií s rôznymi farbami pre lepšiu a rýchlu orientáciu"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Zlepšite"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Pridajte mnoho rôznych typov príloh do vašich poznámok!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Urobte viac"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Zdieľajte, označujte, archivujte, chráňte a …"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Stačí stlačiť"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Dlhé stlačenie na objekt (príloha, poloha, pripomienka) má inú funkciu ako krátke stlačenie!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Odkazy"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "rozpoznávanie URL, e-mail adries a telefónnych čísel"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Potiahnite"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Vytvorte nové poznámky bez \n opustenia tej, ktorú upravujete"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Ukladajte"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "Jednoducho stlačte ikonu navigácie \"hore\" alebo použite tlačidlo Späť na vašom zariadení"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Užívajte"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Ďakujeme, že používate FlowInk. \n\nAlternatíva s otvoreným zdrojovým kódom pre produktivitu a písanie poznámok vo voľnom čase!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Prihlásiť sa ku komunite FlowInk!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "Otvoriť ponuku"
+    },
+    {
+      "name": "drawer_close",
+      "value": "Zavrieť ponuku"
+    },
+    {
+      "name": "reminder",
+      "value": "Pripomienka"
+    },
+    {
+      "name": "stroke_size",
+      "value": "Veľkosť hrúbky"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "Náhľad poznámky"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "Symbol pripomienky poznámky"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Otvoriť navigačnú ponuku"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Zatvoriť navigačnú ponuku"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Zálohy"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Notifikácie pre stav a výsledok zalohovania"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Pripomienky"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Notifikácie pre pripomienky"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "Pripnuté"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "Notifikácie pre pripnuté poznámky"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "files": [
+    "**/*.ets"
+  ],
+  "ignore": [
+    "**/src/ohosTest/**/*",
+    "**/src/test/**/*",
+    "**/src/mock/**/*",
+    "**/node_modules/**/*",
+    "**/oh_modules/**/*",
+    "**/build/**/*",
+    "**/.preview/**/*"
+  ],
+  "ruleSet": [
+    "plugin:@performance/recommended",
+    "plugin:@typescript-eslint/recommended"
+  ],
+  "rules": {
+    "@security/no-unsafe-aes": "error",
+    "@security/no-unsafe-hash": "error",
+    "@security/no-unsafe-mac": "warn",
+    "@security/no-unsafe-dh": "error",
+    "@security/no-unsafe-dsa": "error",
+    "@security/no-unsafe-ecdsa": "error",
+    "@security/no-unsafe-rsa-encrypt": "error",
+    "@security/no-unsafe-rsa-sign": "error",
+    "@security/no-unsafe-rsa-key": "error",
+    "@security/no-unsafe-dsa-key": "error",
+    "@security/no-unsafe-dh-key": "error",
+    "@security/no-unsafe-3des": "error",
+    "@typescript-eslint/no-explicit-any": "error",
+    "@typescript-eslint/no-unused-vars": "warn"
+  },
+  "reviewChecklist": [
+    "全工程仅使用 V2 状态管理（@ComponentV2 与 @Local / @Param / @Event / @Provider / @Consumer / @Trace），禁止 V1 装饰器（@State / @Observed / @ObservedObject / @Link / @Prop / @ObjectLink）",
+    "V2 装饰器成员必须显式声明类型",
+    "编译期依赖只能指向更纯的层：entry → platform → data → domain，不得反向依赖；domain 模块不依赖任何其他模块，且不得导入 ArkUI 与任何 Kit",
+    "界面文字一律使用字符串资源（$r），代码中不得硬编码用户可见文案",
+    "安卓兼容算法（不补零的 MD5、DES）只允许出现在导入导出的边界模块内，不得用于鸿蒙端自身的数据保护",
+    "笔记与附件文件名、备份数据、日志中不得出现明文口令"
+  ]
+}

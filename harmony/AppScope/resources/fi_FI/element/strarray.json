@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Merkinnät"
+        },
+        {
+          "value": "Arkisto"
+        },
+        {
+          "value": "Muistutukset"
+        },
+        {
+          "value": "Roskakori"
+        },
+        {
+          "value": "Luokittelemattomat"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Otsikko"
+        },
+        {
+          "value": "Luontipvm"
+        },
+        {
+          "value": "Viimeisin muokkauspvm"
+        },
+        {
+          "value": "Muistutuspvm"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Pidä paikallaan"
+        },
+        {
+          "value": "Siirrä luettelon loppuun"
+        },
+        {
+          "value": "Siirrä valitsemattomien kohteiden loppuun"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Pois käytöstä"
+        },
+        {
+          "value": "Vain liuska"
+        },
+        {
+          "value": "Vain merkintälista"
+        },
+        {
+          "value": "Valmis"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Pois käytöstä"
+        },
+        {
+          "value": "Vain liuska"
+        },
+        {
+          "value": "Merkintälista"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Jaa"
+        },
+        {
+          "value": "Poista"
+        },
+        {
+          "value": "Poista kaikki"
+        },
+        {
+          "value": "Muokkaa"
+        }
+      ]
+    }
+  ]
+}

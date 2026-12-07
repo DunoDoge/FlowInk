@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Note"
+        },
+        {
+          "value": "Arhivă"
+        },
+        {
+          "value": "Mementouri"
+        },
+        {
+          "value": "Coş de gunoi"
+        },
+        {
+          "value": "Necategorisite"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Titlu"
+        },
+        {
+          "value": "Data creării"
+        },
+        {
+          "value": "Data ultimei modificări"
+        },
+        {
+          "value": "Data mementoului"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Menține poziția"
+        },
+        {
+          "value": "Mută la sfârșitul listei"
+        },
+        {
+          "value": "Mută la sfârșitul elementelor nemarcate ca finalizate"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Culori dezactivate"
+        },
+        {
+          "value": "Doar bandă colorata"
+        },
+        {
+          "value": "Doar lista de note"
+        },
+        {
+          "value": "Complet"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Culori dezactivate"
+        },
+        {
+          "value": "Doar bandă colorata"
+        },
+        {
+          "value": "Listă de note"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Distribuie"
+        },
+        {
+          "value": "Șterge"
+        },
+        {
+          "value": "Șterge toate"
+        },
+        {
+          "value": "Editează"
+        }
+      ]
+    }
+  ]
+}

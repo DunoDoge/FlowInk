@@ -1,0 +1,1592 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Notater"
+    },
+    {
+      "name": "add_note",
+      "value": "Legg til notat"
+    },
+    {
+      "name": "title",
+      "value": "Tittel"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Søk"
+    },
+    {
+      "name": "search_hint",
+      "value": "Søk i notater"
+    },
+    {
+      "name": "content",
+      "value": "Innhold"
+    },
+    {
+      "name": "save",
+      "value": "Lagre"
+    },
+    {
+      "name": "share",
+      "value": "Del"
+    },
+    {
+      "name": "undo",
+      "value": "Angre"
+    },
+    {
+      "name": "trash",
+      "value": "Papirkurv"
+    },
+    {
+      "name": "trash_action",
+      "value": "Papirkurv"
+    },
+    {
+      "name": "trashed",
+      "value": "kastet"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Kastede notat(er)"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Notat(er) gjenopprettet fra papirkurven"
+    },
+    {
+      "name": "untrash",
+      "value": "Gjenopprett fra papirkurv"
+    },
+    {
+      "name": "delete",
+      "value": "Slett"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Permanent slettede notater"
+    },
+    {
+      "name": "archive",
+      "value": "Arkiv"
+    },
+    {
+      "name": "unarchive",
+      "value": "Gjenopprett fra arkiv"
+    },
+    {
+      "name": "creation",
+      "value": "Opprettet:"
+    },
+    {
+      "name": "last_update",
+      "value": "Oppdatert:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Bekreft sletting av notat?"
+    },
+    {
+      "name": "confirm",
+      "value": "Bekreft"
+    },
+    {
+      "name": "ok",
+      "value": "Ok"
+    },
+    {
+      "name": "no",
+      "value": "Nei"
+    },
+    {
+      "name": "failed",
+      "value": "feilet"
+    },
+    {
+      "name": "cancel",
+      "value": "Avbryt"
+    },
+    {
+      "name": "note_updated",
+      "value": "Notat oppdatert"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Kan ikke lagre et tomt notat"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Kan ikke dele et tomt notat"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "Vedlegget ble ikke funnet"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "Notatet finnes ikke lenger"
+    },
+    {
+      "name": "note_archived",
+      "value": "Notat arkivert"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Notat gjenopprettet fra arkiv"
+    },
+    {
+      "name": "note",
+      "value": "Notat"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Del med"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n 【av FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Sorter"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Sorter etter"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Trykk for å angre"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Påminnelse satt for"
+    },
+    {
+      "name": "starting_from",
+      "value": "starter fra"
+    },
+    {
+      "name": "at_time",
+      "value": "til"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Forkast endringene"
+    },
+    {
+      "name": "attachment",
+      "value": "Vedlegg"
+    },
+    {
+      "name": "camera",
+      "value": "Kamera"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Slett valgte vedlegg?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Slett alle vedleggene?"
+    },
+    {
+      "name": "gallery",
+      "value": "Galleri"
+    },
+    {
+      "name": "location",
+      "value": "Posisjon"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "Sett posisjonsmodus til høy nøyaktighet for å fortsette"
+    },
+    {
+      "name": "timestamp",
+      "value": "Tidsstempel"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Fjern plassering?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Fjern påminnelse?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Legg til påminnelse"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Plassering ikke funnet"
+    },
+    {
+      "name": "record",
+      "value": "Ta opp"
+    },
+    {
+      "name": "stop",
+      "value": "Stopp"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Ingen apper støtter filen"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Lagring ikke tilgjengelig"
+    },
+    {
+      "name": "video",
+      "value": "Video"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Funksjonen er ikke tilgjengelig på denne enheten"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Feil under sletting av notat"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Ingen backup tilgjengelig"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Navn for backup"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Klikk -> gjenopprett\nLangt klikk -> slett"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "ADVARSEL: Dette vil erstatte alle gjeldende data!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Backup fullført"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Backup mislyktes: se logcat for detaljer"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Gjenoppretting fullført"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Klikk for å oppfriske appen"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Backup finnes alt, den vil bli overskrevet"
+    },
+    {
+      "name": "tag",
+      "value": "Etikett"
+    },
+    {
+      "name": "tags",
+      "value": "Etiketter"
+    },
+    {
+      "name": "add_tag",
+      "value": "Ny etikett"
+    },
+    {
+      "name": "select_tags",
+      "value": "Velg etikett(er)"
+    },
+    {
+      "name": "categories",
+      "value": "Kategorier"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Rediger kategori"
+    },
+    {
+      "name": "add_category",
+      "value": "Legg til kategori"
+    },
+    {
+      "name": "category_title",
+      "value": "Tittel"
+    },
+    {
+      "name": "category_description",
+      "value": "Beskrivelse"
+    },
+    {
+      "name": "category_color",
+      "value": "Farge"
+    },
+    {
+      "name": "category_saved",
+      "value": "Kategori lagret"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Kategori slettet"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Kategori mangler tittel"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Slett kategorien"
+    },
+    {
+      "name": "category",
+      "value": "Kategori"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Kategoriser som"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Rediger kategori"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Bekreft sletting av kategori?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Kategorien brukes av noen notater.\n Vil du fjerne notatenes tilknytning og slette kategorien?"
+    },
+    {
+      "name": "discard",
+      "value": "Forkast"
+    },
+    {
+      "name": "remove_category",
+      "value": "Fjern kategori"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Ingen merker tilgjengelig enda\n Opprett nye merker ved å bruke hashtags i dine notater"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Ingen kategorier er opprettet ennå"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Kategori fjernet fra notater"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Notater kategorisert som"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Angi passord"
+    },
+    {
+      "name": "lock",
+      "value": "Lås"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Lagre notatet for å låse det"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Lagre notatet for å låse det opp"
+    },
+    {
+      "name": "unlock",
+      "value": "Lås opp"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Endre passord"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Info"
+    },
+    {
+      "name": "deleted",
+      "value": "slettet"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Ingenting her!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Aktiver sjekkliste"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Deaktiver sjekkliste"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "Flytt merkede elementer til bunnen"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Nytt element"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Fjern sjekkliste?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Behold merkede elementer"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Behold avmerkinger"
+    },
+    {
+      "name": "sketch",
+      "value": "Skisse"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Det oppstod en feil med FlowInk\nVil du sende en automatisk rapport til utvikler?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Skriv en kommentar (valgfritt):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Det oppstod en feil med FlowInk\nEn rapport har blitt sendt til utvikler!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "En ny versjon av FlowInk er tilgjengelig, vil du oppgradere nå?"
+    },
+    {
+      "name": "update",
+      "value": "Oppdater og stem!"
+    },
+    {
+      "name": "not_now",
+      "value": "Ikke nå"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Skisse"
+    },
+    {
+      "name": "redo",
+      "value": "Gjenta"
+    },
+    {
+      "name": "colors",
+      "value": "Farger"
+    },
+    {
+      "name": "stroke",
+      "value": "Strek"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Slett skisse?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Ingen påminnelse er satt"
+    },
+    {
+      "name": "saturation",
+      "value": "Metning"
+    },
+    {
+      "name": "opacity",
+      "value": "Opasitet"
+    },
+    {
+      "name": "dismiss",
+      "value": "Forkast"
+    },
+    {
+      "name": "snooze",
+      "value": "Påminn meg senere"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Feil ved importering av vedlegg"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Feil ved lagring av vedlegg"
+    },
+    {
+      "name": "proceed",
+      "value": "Fortsett"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Redusert visning"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Utvidet visning"
+    },
+    {
+      "name": "grid_view",
+      "value": "Rutenettvisning"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Legg til snarvei"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Snarvei lagt til på startskjermen"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "Snarvei ikke gyldig lenger"
+    },
+    {
+      "name": "pin_note",
+      "value": "Fest notat"
+    },
+    {
+      "name": "pined_note",
+      "value": "Festet notat som varsel"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Snarvei peker til et slettet notat"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Enkel modul med knapper"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Rullende listemodul med knapper"
+    },
+    {
+      "name": "notes",
+      "value": "notater"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Vis miniatyrbilde for vedlegg"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Vis tidsstempler"
+    },
+    {
+      "name": "choose_action",
+      "value": "Velg handling"
+    },
+    {
+      "name": "edit",
+      "value": "Rediger"
+    },
+    {
+      "name": "reminders",
+      "value": "påminnelser"
+    },
+    {
+      "name": "not_expired",
+      "value": "ikke utløpt"
+    },
+    {
+      "name": "expired",
+      "value": "utløpt"
+    },
+    {
+      "name": "today",
+      "value": "i dag"
+    },
+    {
+      "name": "tomorrow",
+      "value": "i morgen"
+    },
+    {
+      "name": "open",
+      "value": "Åpne"
+    },
+    {
+      "name": "copy",
+      "value": "Kopier"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Fant ingen apper for denne handlingen"
+    },
+    {
+      "name": "eraser",
+      "value": "Viskelær"
+    },
+    {
+      "name": "image",
+      "value": "Bilde"
+    },
+    {
+      "name": "error",
+      "value": "Feil"
+    },
+    {
+      "name": "archived",
+      "value": "arkivert"
+    },
+    {
+      "name": "files",
+      "value": "Filer"
+    },
+    {
+      "name": "merge",
+      "value": "Slå sammen"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Slett opprinnelige notater etter sammenslåing?"
+    },
+    {
+      "name": "not_set",
+      "value": "ikke angitt"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Tøm papirkurv"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Bekreft sletting av notater i papirkurven?"
+    },
+    {
+      "name": "help",
+      "value": "Hjelp"
+    },
+    {
+      "name": "online_manual",
+      "value": "Online manual"
+    },
+    {
+      "name": "tags_added",
+      "value": "Etiketter lagt til"
+    },
+    {
+      "name": "working",
+      "value": "Arbeider..."
+    },
+    {
+      "name": "imported",
+      "value": "importert"
+    },
+    {
+      "name": "synchronize",
+      "value": "Synkroniser"
+    },
+    {
+      "name": "extracted",
+      "value": "Utpakket"
+    },
+    {
+      "name": "select_all",
+      "value": "Velg alle"
+    },
+    {
+      "name": "search_location",
+      "value": "Søk plasseringer"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Bruk gjeldende plassering"
+    },
+    {
+      "name": "filter",
+      "value": "Filter"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Fjern filter"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Skjul gamle påminnelser"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Vis gamle påminnelser"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Skjul arkiverte notater"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Vis arkiverte notater"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Skrivetillatelse til ekstern lagring kreves for å sikkerhetskopiere til offentlige mapper"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Lesetillatelse fra ekstern lagring kreves for å tillate vedlegg derfra"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Tillatelse til bruk av mikrofon kreves for å ta opp lydnotater"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Tilgangstillatelse til plassering kreves for å legge til posisjonsinformasjon i notatene dine"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Tillatelse er ikke gitt"
+    },
+    {
+      "name": "checklist",
+      "value": "Sjekkliste"
+    },
+    {
+      "name": "text_note",
+      "value": "Tekstnotat"
+    },
+    {
+      "name": "photo",
+      "value": "Foto"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Ikke fullførte sjekklister"
+    },
+    {
+      "name": "info",
+      "value": "Info"
+    },
+    {
+      "name": "completed",
+      "value": "Fullført"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Bekreft angring av endringer?"
+    },
+    {
+      "name": "done",
+      "value": "Ferdig"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "Ingenting er valgt"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Viser noe statistikk og utløpende påminnelser fra FlowInk"
+    },
+    {
+      "name": "settings",
+      "value": "Innstillinger"
+    },
+    {
+      "name": "settings_about",
+      "value": "Info"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Annet"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Slett alle data"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Slett alle appens data? (backuper vil bli bevart)"
+    },
+    {
+      "name": "action_settings",
+      "value": "Innstillinger"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Synkronisering og backuper"
+    },
+    {
+      "name": "settings_export",
+      "value": "Backup"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Synkronisering og backuper"
+    },
+    {
+      "name": "settings_import",
+      "value": "Gjenopprett eller slett backuper"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "Advarsel: Ingen passord er angitt, beskyttede notater vil ikke bli gjenopprettet fra sikkerhetskopi av sikkerhetsgrunner"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "Bytt sikkerhetskopimappen"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Gjenopprett eldre backup"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Tillater å gjenopprette gamle backuper laget med versjoner av FlowInk før versjon 6"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Importer notater fra Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Velg ditt Springpad-eksporterte arkiv og vær sikker på at du er koblet til Internett"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Synkroniser med Google Disk"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Registrer appen for å synkronisere data til Google Disk"
+    },
+    {
+      "name": "export_success",
+      "value": "Filen ble vellykket eksportert til mappen"
+    },
+    {
+      "name": "export_fail",
+      "value": "Fileksportering mislyktes"
+    },
+    {
+      "name": "import_success",
+      "value": "Filimporterting fullført"
+    },
+    {
+      "name": "import_fail",
+      "value": "Filimportering mislyktes"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Filen som skal importeres finnes ikke"
+    },
+    {
+      "name": "import_warning",
+      "value": "Importering av data kan overskrive gjeldende notater. Fortsett?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Eksportert fil vil overskrive den eksisterende. Fortsett?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Gester"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Aktiver sveip"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Grensesnitt"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Animasjoner"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Backup"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Varsler"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Vibrasjon"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Aktiver vedvarende varsel"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Tillat appen å få tilgang til varsler slik at de overlever omstart"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Navigasjon"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Endringslogg"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Lenkegjenkjenning"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Videovedlegg"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Data"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Backup"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Aktiver automatisk backup"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Notater vil bli lagret i mappen «_autobackup»"
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "Ved å aktivere denne funksjonen utføres en fullstendig backup"
+    },
+    {
+      "name": "settings_password",
+      "value": "Passord"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Be om passord for å få tilgang"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "Passord sikrer at notater ikke vil bli vist eller endret av andre personer.\n\nNår du setter et nytt passord vil du bli bedt om det forrige."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Feil eller manglende passord"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Angi et nytt passord"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Bekreft det nye passordet"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Passordet er endret"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Passord fjernet: alle notater har blitt låst opp"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Feil passord"
+    },
+    {
+      "name": "empty_password",
+      "value": "Passordet er tomt"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Fjern passord\nog lås opp alle notater?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Kategorimarkører"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Importer eller eksporter appdata"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Maks tillatt størrelse i MB"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Endre passord"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Aktiver/deaktiver animasjoner i notatlisten"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Vis/skjul fargede markører for kategorier"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Gjør nettadresser og e-postadresser automatisk klikkbare"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Vil du slette backupen?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Vil du gjenopprette fra backupen?"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "ADVARSEL: Pass på at du har angitt et passord i innstillingene ellers vil beskyttede notater bli ekskludert av sikkerhetsgrunner!"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Datasletting fullført"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Sjekklister"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Hva skal gjøres når et element er merket?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Innstillinger"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Beta"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "Om"
+    },
+    {
+      "name": "settings_beta",
+      "value": "Melde deg på"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Ta del i beta-programmet for å holde deg oppdatert med de nyeste funksjonene"
+    },
+    {
+      "name": "donate",
+      "value": "Doner"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Støtt utviklingen av denne appen med en ideell donasjon"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Spåk"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Ringetone"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Helfarge"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Helfargede notater i både liste- og detaljert visning"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Kun liste"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Aktiverer helfarge i listevisning. I detaljert visning vil kun etikettmerket farges"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Utsettelse for andre påminnelse"
+    },
+    {
+      "name": "minutes",
+      "value": "minutter"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Enkel kalender og klokke"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Bruk Android-grensesnittet (enklere) for dato / klokkeslett, i stedet for Google-grensesnitt"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Første dagen i uken"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "App gjennomgang"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Vis meg appens gjennomgang igjen"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Inkluder innstillinger og passord"
+    },
+    {
+      "name": "settings_included",
+      "value": "innstillinger inkludert"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Sett inn et spørsmål og et hemmelig svar i tilfelle du glemmer passordet"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Spørsmål"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Svar"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Bekreft svar"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Glemt passord"
+    },
+    {
+      "name": "password_remove",
+      "value": "Fjern passord"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Svar feil eller mangler"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Passord ikke angitt"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Feil svar"
+    },
+    {
+      "name": "colors_app",
+      "value": "Appens fargevalg"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Modulens fargevalg"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Hurtigsøk"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Navigasjonsmeny ved avslutning"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Åpne navigasjonsmeny i stedet for å avslutte når du er i notatlisten og trykker «tilbake»"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Tekststørrelse"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Oppførsel"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Sveip notater"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Sveip notater for å utføre handlinger"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Sveip for å forkaste"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Sveip notater med fingeren for å arkivere dem"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Sveip notater med fingeren for å fjerne dem"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Gruppe ikke kategorisert"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Legger til et element i navigasjonsmenyen for ukategoriserte notater"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Antall notat"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Viser antall tilknyttede notater ved siden av kategorien"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Automatisk plassering"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Legger automatisk til plassering til nye notater"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Dynamisk meny"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Ubrukte menyelementer skjules automatisk"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Flytende handlingsknapp"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Kort berøring utfører handling"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Kort berøring veksler valg"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Vedlegg på bunnen"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Vis vedlegg nedenfor notatinnhold"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Vis vedlegg ovenfor notatinnhold"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Forskjønnede datoer"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Datoer vises i et enklere format"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Datoer vises i et mer detaljert format"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Personvern"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Feilrapportering"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Når appen krasjer vil utvikler bli informert for å hjelpe deg"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Ikke send krasjrapporter. Ikke klag om noe går feil!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Del anonyme data"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Hjelp utvikleren ved å sende ikke-sensitive data som enhetsmodell, språk, ofte brukte app-funksjoner. Disse dataene brukes kun til å forbedre denne appen med åpen kildekode."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Lagre logger til fil"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Loggene til appene vil lagres til en fil som du vil kunne dele med utvikleren for å undersøke mulige problemer (omstart nødvendig)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Statistikk"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Notater totalt"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Aktive notater"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Arkiverte notater"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Kastede notater"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Påminnelser"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Fremtidige påminnelser"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Sjekklister"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Låste notater"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Kategorier"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Etiketter"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Vedlegg"
+    },
+    {
+      "name": "stats_images",
+      "value": "Bilder"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Videoer"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Lydopptak"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Skisser"
+    },
+    {
+      "name": "stats_files",
+      "value": "Filer"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Plasseringer"
+    },
+    {
+      "name": "stats_words",
+      "value": "Ord"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Maks ord"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Gjennomsnittlige ord"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Tegn"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Maks tegn"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Gjennomsnittlige tegn"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Det er første gang du åpner FlowInk, vil du ta en gjennomgang av programmet?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Velkommen til FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "trykk «Fortsett» for fortsette gjennomgangsturen"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Handlinger"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Opprett nye notater, sorter dem, tilgang til innstillinger"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Naviger"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Navigasjonsmenyen lar deg bla gjennom notater ved hjelp av filtre og kategorier"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Etiketter"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Legg til fargede kategorier for å enkelt organisere notater"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Forbedre"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Legg til flere typer vedlegg til notatene dine!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Gjør mer"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Del, merk, arkiver, beskytt, og mer…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Kun trykk"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Lange trykk har andre virkninger på et objekt (vedlegg, plassering, påminnelse) enn korte trykk!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Lenker"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "Gjenkjenn URL, epost-adresser og telefonnumre"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Sveip"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Opprett nye notater uten \n å forlate det du redigerer"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Lagre"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "For å gå tilbake trykk på navigasjonsikonet «opp», eller enhetens tilbakeknapp"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Kos deg"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Takk for at du bruker FlowInk \nDet åpne alternativet for notater for produktivitet og fritid!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Abonner på fellesskapene for å delta!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "skuff åpen"
+    },
+    {
+      "name": "drawer_close",
+      "value": "skuff lukket"
+    },
+    {
+      "name": "reminder",
+      "value": "påminnelse"
+    },
+    {
+      "name": "stroke_size",
+      "value": "strek-størrelse"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "notat miniatyrbilde"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "notatpåminnelse symbol"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Åpne navigasjonsskuff"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Lukk navigasjonsskuff"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Backuper"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Varsler for backup og resultater"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Påminnelser"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Varsler for notat-påminnelser"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "Festet"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "Varsler for festede notater"
+    }
+  ]
+}

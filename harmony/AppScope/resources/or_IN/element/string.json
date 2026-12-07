@@ -1,0 +1,252 @@
+{
+  "string": [
+    {
+      "name": "title",
+      "value": "ଆଖ୍ୟା"
+    },
+    {
+      "name": "search",
+      "value": "ସନ୍ଧାନ"
+    },
+    {
+      "name": "undo",
+      "value": "ପୂର୍ଵଵତ୍"
+    },
+    {
+      "name": "trash",
+      "value": "ଆଵର୍ଜନ"
+    },
+    {
+      "name": "trash_action",
+      "value": "ଆଵର୍ଜନ"
+    },
+    {
+      "name": "trashed",
+      "value": "ଆଵର୍ଜନାରେ"
+    },
+    {
+      "name": "ok",
+      "value": "ଠିକ୍ ଅଛି"
+    },
+    {
+      "name": "no",
+      "value": "ନାହିଁ"
+    },
+    {
+      "name": "sort",
+      "value": "ସଜାନ୍ତୁ"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "ଏହା ଅନୁଯାୟୀ ସଜାନ୍ତୁ"
+    },
+    {
+      "name": "categories",
+      "value": "ଵର୍ଗ"
+    },
+    {
+      "name": "edit_tag",
+      "value": "ଵର୍ଗ ସମ୍ପାଦନା"
+    },
+    {
+      "name": "add_category",
+      "value": "ଵର୍ଗ ଯୋଡ଼ନ୍ତୁ"
+    },
+    {
+      "name": "category_title",
+      "value": "ଆଖ୍ୟା"
+    },
+    {
+      "name": "category_description",
+      "value": "ଵର୍ଣ୍ଣନା"
+    },
+    {
+      "name": "category_color",
+      "value": "ରଙ୍ଗ"
+    },
+    {
+      "name": "category",
+      "value": "ଵର୍ଗ"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "ଵର୍ଗ ସମ୍ପାଦନା"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "ସୂଚନା"
+    },
+    {
+      "name": "not_now",
+      "value": "ଏବେ ନୁହେଁ"
+    },
+    {
+      "name": "redo",
+      "value": "ପୁନଃକରଣ"
+    },
+    {
+      "name": "today",
+      "value": "ଆଜି"
+    },
+    {
+      "name": "tomorrow",
+      "value": "ଆସନ୍ତାକାଲି"
+    },
+    {
+      "name": "image",
+      "value": "ପ୍ରତିଛଵି"
+    },
+    {
+      "name": "error",
+      "value": "ତ୍ରୁଟି"
+    },
+    {
+      "name": "empty_trash",
+      "value": "ଆଵର୍ଜନା ପାତ୍ର ଖାଲି କରିବା"
+    },
+    {
+      "name": "help",
+      "value": "ସହାୟତା"
+    },
+    {
+      "name": "filter",
+      "value": "ଶୋଧନ"
+    },
+    {
+      "name": "photo",
+      "value": "ଫଟୋ"
+    },
+    {
+      "name": "info",
+      "value": "ସୂଚନା"
+    },
+    {
+      "name": "settings",
+      "value": "ସେଟିଂ"
+    },
+    {
+      "name": "settings_about",
+      "value": "ସୂଚନା"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "ଅନ୍ୟ"
+    },
+    {
+      "name": "action_settings",
+      "value": "ସେଟିଂ"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "ଅଙ୍ଗଭଙ୍ଗୀ"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "ଵିଜ୍ଞପ୍ତି"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "କମ୍ପନ"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "ଦିଗଚଳନ"
+    },
+    {
+      "name": "settings_password",
+      "value": "ପାସ୍‌ୱର୍ଡ଼"
+    },
+    {
+      "name": "wrong_password",
+      "value": "ଭୁଲ ପାସ୍‌ୱର୍ଡ଼"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "ଵିଷୟରେ"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "ଭାଷା"
+    },
+    {
+      "name": "minutes",
+      "value": "ମିନିଟ୍"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "ସପ୍ତାହର ପ୍ରଥମ ଵାର"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "ପ୍ରଶ୍ନ"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "ଉତ୍ତର"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "ଭୁଲ ଉତ୍ତର"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "ତତକ୍ଷଣାତ୍ ସନ୍ଧାନ"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "ପାଠ୍ୟ ଆକାର"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "ଆଚରଣ"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "ସ୍ୱାଇପ୍ କଲେ ଆଵର୍ଜନାରେ ପକାଇବା"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "ପରିସଂଖ୍ୟାନ"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "ସ୍ମାରକ"
+    },
+    {
+      "name": "stats_categories",
+      "value": "ଵର୍ଗ"
+    },
+    {
+      "name": "stats_images",
+      "value": "ପ୍ରତିଛଵି"
+    },
+    {
+      "name": "stats_videos",
+      "value": "ଵିଡ଼ିଓ"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "ଅଡ଼ିଓ ରେକର୍ଡିଂ"
+    },
+    {
+      "name": "stats_words",
+      "value": "ଶବ୍ଦ"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "ସର୍ଵାଧିକ ଶବ୍ଦ"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "ଦିଗଚଳନ ଡ୍ରର୍ ଖୋଲିବା"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "ଦିଗଚଳନ ଡ୍ରର୍ ବନ୍ଦ କରିବା"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "ସ୍ମାରକ"
+    }
+  ]
+}

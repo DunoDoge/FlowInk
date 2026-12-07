@@ -1,0 +1,11 @@
+{
+  "name": "data",
+  "version": "1.0.0",
+  "description": "数据层：关系型数据库、首选项与附件文件",
+  "main": "Index.ets",
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "domain": "file:../domain"
+  }
+}

@@ -1,5 +1,14 @@
 name: CI
-on: [push, pull_request]
+# Changes confined to harmony/ or openspec/ are covered by harmony.yml and skip the Android build.
+on:
+  push:
+    paths-ignore:
+      - 'harmony/**'
+      - 'openspec/**'
+  pull_request:
+    paths-ignore:
+      - 'harmony/**'
+      - 'openspec/**'
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true

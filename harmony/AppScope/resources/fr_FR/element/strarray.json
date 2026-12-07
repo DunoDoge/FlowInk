@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notes"
+        },
+        {
+          "value": "Archive"
+        },
+        {
+          "value": "Rappels"
+        },
+        {
+          "value": "Corbeille"
+        },
+        {
+          "value": "Sans catégorie"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Titre"
+        },
+        {
+          "value": "Date de création"
+        },
+        {
+          "value": "Date de modification"
+        },
+        {
+          "value": "Date de rappel"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Maintenir la position"
+        },
+        {
+          "value": "Déplacer à la fin de la liste"
+        },
+        {
+          "value": "Déplacer à la fin des éléments non cochés"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Désactivé"
+        },
+        {
+          "value": "Marge uniquement"
+        },
+        {
+          "value": "Liste uniquement"
+        },
+        {
+          "value": "Complet"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Désactivé"
+        },
+        {
+          "value": "Marge uniquement"
+        },
+        {
+          "value": "Liste de notes"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Partager"
+        },
+        {
+          "value": "Supprimer"
+        },
+        {
+          "value": "Tout supprimer"
+        },
+        {
+          "value": "Modifier"
+        }
+      ]
+    }
+  ]
+}

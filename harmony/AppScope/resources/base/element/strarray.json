@@ -1,0 +1,347 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notes"
+        },
+        {
+          "value": "Archive"
+        },
+        {
+          "value": "Reminders"
+        },
+        {
+          "value": "Trash"
+        },
+        {
+          "value": "Uncategorized"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Title"
+        },
+        {
+          "value": "Creation date"
+        },
+        {
+          "value": "Last modification date"
+        },
+        {
+          "value": "Reminder date"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Keep position"
+        },
+        {
+          "value": "Move to the end of the list"
+        },
+        {
+          "value": "Move to the end of unchecked items"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Disabled"
+        },
+        {
+          "value": "Strip only"
+        },
+        {
+          "value": "Notes list only"
+        },
+        {
+          "value": "Complete"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Disabled"
+        },
+        {
+          "value": "Strip only"
+        },
+        {
+          "value": "Notes list"
+        }
+      ]
+    },
+    {
+      "name": "languages",
+      "value": [
+        {
+          "value": "العربية (Arabic)"
+        },
+        {
+          "value": "Asturianu (Asturian)"
+        },
+        {
+          "value": "Euskara (Basque)"
+        },
+        {
+          "value": "မြန်မာစာ (Burmese)"
+        },
+        {
+          "value": "Català (Catalan)"
+        },
+        {
+          "value": "中文 (Chinese Simplified)"
+        },
+        {
+          "value": "臺灣話 (Chinese Traditional)"
+        },
+        {
+          "value": "Hrvatski (Croatian)"
+        },
+        {
+          "value": "Čeština (Czech)"
+        },
+        {
+          "value": "Nederlands (Dutch)"
+        },
+        {
+          "value": "English (English)"
+        },
+        {
+          "value": "Suomi (Finnish)"
+        },
+        {
+          "value": "Français (French)"
+        },
+        {
+          "value": "ភាសាខ្មែរ (Khmer)"
+        },
+        {
+          "value": "Deutsch (German)"
+        },
+        {
+          "value": "Galego (Galician)"
+        },
+        {
+          "value": "ελληνικά (Greek)"
+        },
+        {
+          "value": "עברית (Hebrew)"
+        },
+        {
+          "value": "हिंदी (Hindi)"
+        },
+        {
+          "value": "Magyar (Hungarian)"
+        },
+        {
+          "value": "Bahasa Indonesia (Indonesian)"
+        },
+        {
+          "value": "Italiano (Italian)"
+        },
+        {
+          "value": "日本語 (Japanese)"
+        },
+        {
+          "value": "ສ​ປ​ປ​ລາວ (Lao)"
+        },
+        {
+          "value": "Latviešu valoda (Latvian)"
+        },
+        {
+          "value": "فارسی (Persian)"
+        },
+        {
+          "value": "Polszczyzna (Polish)"
+        },
+        {
+          "value": "Português (Portuguese Brazil)"
+        },
+        {
+          "value": "Português (Portuguese Portugal)"
+        },
+        {
+          "value": "Românește (Romanian)"
+        },
+        {
+          "value": "Русский (Russian)"
+        },
+        {
+          "value": "Српски (Serbian Cyrillic)"
+        },
+        {
+          "value": "Slovenčina (Slovak)"
+        },
+        {
+          "value": "Slovenščina (Slovenian)"
+        },
+        {
+          "value": "Español (Spanish)"
+        },
+        {
+          "value": "Svenska (Swedish)"
+        },
+        {
+          "value": "Türkçe (Turkish)"
+        },
+        {
+          "value": "Українська (Ukrainian)"
+        },
+        {
+          "value": "اُردُو‎ (Urdu)"
+        }
+      ]
+    },
+    {
+      "name": "languages_codes",
+      "value": [
+        {
+          "value": "ar_SA"
+        },
+        {
+          "value": "es_XA"
+        },
+        {
+          "value": "eu_ES"
+        },
+        {
+          "value": "my_MM"
+        },
+        {
+          "value": "ca_ES"
+        },
+        {
+          "value": "zh_CN"
+        },
+        {
+          "value": "zh_TW"
+        },
+        {
+          "value": "hr_HR"
+        },
+        {
+          "value": "cs_CZ"
+        },
+        {
+          "value": "nl_NL"
+        },
+        {
+          "value": "en_US"
+        },
+        {
+          "value": "fi_FI"
+        },
+        {
+          "value": "fr_FR"
+        },
+        {
+          "value": "km_KH"
+        },
+        {
+          "value": "de_DE"
+        },
+        {
+          "value": "gl_ES"
+        },
+        {
+          "value": "el_GR"
+        },
+        {
+          "value": "iw_IL"
+        },
+        {
+          "value": "hi_IN"
+        },
+        {
+          "value": "hu_HU"
+        },
+        {
+          "value": "in_ID"
+        },
+        {
+          "value": "it_IT"
+        },
+        {
+          "value": "ja_JP"
+        },
+        {
+          "value": "lo_LA"
+        },
+        {
+          "value": "lv_LV"
+        },
+        {
+          "value": "fa_IR"
+        },
+        {
+          "value": "pl_PL"
+        },
+        {
+          "value": "pt_BR"
+        },
+        {
+          "value": "pt_PT"
+        },
+        {
+          "value": "ro_RO"
+        },
+        {
+          "value": "ru_RU"
+        },
+        {
+          "value": "sr_SP"
+        },
+        {
+          "value": "sk_SK"
+        },
+        {
+          "value": "sl_SI"
+        },
+        {
+          "value": "es_ES"
+        },
+        {
+          "value": "sv_SE"
+        },
+        {
+          "value": "tr_TR"
+        },
+        {
+          "value": "uk_UA"
+        },
+        {
+          "value": "ur_PK"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Share"
+        },
+        {
+          "value": "Delete"
+        },
+        {
+          "value": "Delete All"
+        },
+        {
+          "value": "Edit"
+        }
+      ]
+    }
+  ]
+}

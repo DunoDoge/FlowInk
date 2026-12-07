@@ -1,0 +1,1592 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Note"
+    },
+    {
+      "name": "add_note",
+      "value": "Adaugă o notă"
+    },
+    {
+      "name": "title",
+      "value": "Titlu"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Caută"
+    },
+    {
+      "name": "search_hint",
+      "value": "Caută în note"
+    },
+    {
+      "name": "content",
+      "value": "Conţinut"
+    },
+    {
+      "name": "save",
+      "value": "Salvează"
+    },
+    {
+      "name": "share",
+      "value": "Distribuie"
+    },
+    {
+      "name": "undo",
+      "value": "Anulează"
+    },
+    {
+      "name": "trash",
+      "value": "Aruncă în coşul de gunoi"
+    },
+    {
+      "name": "trash_action",
+      "value": "Aruncă în coşul de gunoi"
+    },
+    {
+      "name": "trashed",
+      "value": "aruncată(e) în coșul de gunoi"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Notă(e) aruncată(e) în coșul de gunoi"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Notă(e) restaurată(e) din coșul de gunoi"
+    },
+    {
+      "name": "untrash",
+      "value": "Restaurează din coșul de gunoi"
+    },
+    {
+      "name": "delete",
+      "value": "Șterge"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Notă(e) șterse permanent"
+    },
+    {
+      "name": "archive",
+      "value": "Arhivează"
+    },
+    {
+      "name": "unarchive",
+      "value": "Restaurează din arhivă"
+    },
+    {
+      "name": "creation",
+      "value": "Creare:"
+    },
+    {
+      "name": "last_update",
+      "value": "Actualizare:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Confirmi ștergerea notei?"
+    },
+    {
+      "name": "confirm",
+      "value": "Confirmă"
+    },
+    {
+      "name": "ok",
+      "value": "Ok"
+    },
+    {
+      "name": "no",
+      "value": "Nu"
+    },
+    {
+      "name": "failed",
+      "value": "a eșuat"
+    },
+    {
+      "name": "cancel",
+      "value": "Anulează"
+    },
+    {
+      "name": "note_updated",
+      "value": "Notă actualizată"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Nu se poate salva o notă goală"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Nu se poate distribui o notă goală"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "Atașamentul nu a fost găsit"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "Nota nu mai există"
+    },
+    {
+      "name": "note_archived",
+      "value": "Nota a fost arhivată"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Notă restaurată din arhivă"
+    },
+    {
+      "name": "note",
+      "value": "Notă"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Distribuie către"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【de FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Sortează"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Sortează după"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Atinge pentru a anula"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Memento setat pentru data de"
+    },
+    {
+      "name": "starting_from",
+      "value": "pornind de la"
+    },
+    {
+      "name": "at_time",
+      "value": "la"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Renunță la modificari"
+    },
+    {
+      "name": "attachment",
+      "value": "Atașament"
+    },
+    {
+      "name": "camera",
+      "value": "Cameră foto"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Șterge atașamentul selectat?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Șterge toate atașamentele?"
+    },
+    {
+      "name": "gallery",
+      "value": "Galerie"
+    },
+    {
+      "name": "location",
+      "value": "Locație"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "Vă rugăm să setați modul de localizare la precizie ridicată pentru a continua"
+    },
+    {
+      "name": "timestamp",
+      "value": "Marcaj de timp"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Șterge locația?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Șterge mementoul?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Adaugă memento"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Locația nu a fost găsită"
+    },
+    {
+      "name": "record",
+      "value": "Înregistrează"
+    },
+    {
+      "name": "stop",
+      "value": "Stop"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Nu sunt instalate aplicații care suportă acest tip de fișier"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Dispozitiv de stocare indisponibil"
+    },
+    {
+      "name": "video",
+      "value": "Video"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Funcție indisponibilă pe acest dispozitiv, ne pare rău"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Eroare la ștergerea notei"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Nu sunt disponibile copii de rezervă"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Introdu numele copiei de rezervă"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Clic -> Restaurează\nClic lung -> Șterge"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "AVERTISMENT: Datele curente vor fi înlocuite!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Crearea copie de rezervă a fost finalizată"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Crearea copiei de rezervă a eșuat: verifică jurnalul \"logcat\" pentru detalii"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Restaurarea copie de rezervă a fost finalizată"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Apasă pentru a reîmprospăta aplicația"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Copia de rezervă există deja. Va fi suprascrisă"
+    },
+    {
+      "name": "tag",
+      "value": "Etichetă"
+    },
+    {
+      "name": "tags",
+      "value": "Etichete"
+    },
+    {
+      "name": "add_tag",
+      "value": "Adaugă etichete"
+    },
+    {
+      "name": "select_tags",
+      "value": "Selectează etichetă(e)"
+    },
+    {
+      "name": "categories",
+      "value": "Categorii"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Schimbă categoria"
+    },
+    {
+      "name": "add_category",
+      "value": "Adaugă categorie"
+    },
+    {
+      "name": "category_title",
+      "value": "Titlu"
+    },
+    {
+      "name": "category_description",
+      "value": "Descriere"
+    },
+    {
+      "name": "category_color",
+      "value": "Culoare"
+    },
+    {
+      "name": "category_saved",
+      "value": "Categorie salvată"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Categorie ștearsă"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Lipsește titlul categoriei"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Șterge această categorie"
+    },
+    {
+      "name": "category",
+      "value": "Categorie"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Categorisește ca"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Schimbă categoria"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Confirmi ștergerea categoriei?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Această categorie e folosită pentru unele note.\nConfirmi dectegorisirea notelor și ștergerea categoriei?"
+    },
+    {
+      "name": "discard",
+      "value": "Renunță"
+    },
+    {
+      "name": "remove_category",
+      "value": "Șterge categoria"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Nu sunt disponibile etichete deocamdată\nCreează-le folosind caracterul hashtag(#) în notele tale"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Nicio categorie nu a fost creata deocamdată"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Categoria a fost ștearsă din note"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Notele au fost categorisite ca"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Introdu parola"
+    },
+    {
+      "name": "lock",
+      "value": "Protejează cu parolă"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Salvează nota pentru a o proteja"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Salvează nota pentru a o deproteja"
+    },
+    {
+      "name": "unlock",
+      "value": "Deblochează"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Modifică parola de securitate"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Informații"
+    },
+    {
+      "name": "deleted",
+      "value": "șters/șterse/ștearsă"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Niciun rezultat!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Activează lista de activități"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Dezactivează lista de activități"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "Mută elementele bifate în partea de jos"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Element nou"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Șterge lista de activități?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Păstrează elementele bifate"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Păstrează bifele"
+    },
+    {
+      "name": "sketch",
+      "value": "Schiță"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "A apărut o problemă de funcționare în FlowInk\nTrimite un raport automat către dezvoltator?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Inserează un comentariu aici (opțional):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "A apărut o problemă de funcționare în FlowInk\nUn raport a fost trimis către dezvoltator!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "O nouă versiune a FlowInk este disponibilă, dorești să actualizezi aplicația?"
+    },
+    {
+      "name": "update",
+      "value": "Actualizează și evaluează!"
+    },
+    {
+      "name": "not_now",
+      "value": "Nu acum"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Schițează"
+    },
+    {
+      "name": "redo",
+      "value": "Refă"
+    },
+    {
+      "name": "colors",
+      "value": "Culori"
+    },
+    {
+      "name": "stroke",
+      "value": "Trasează contur"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Șterge schița?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Niciun memento nu a fost setat"
+    },
+    {
+      "name": "saturation",
+      "value": "Saturaţie"
+    },
+    {
+      "name": "opacity",
+      "value": "Opacitate"
+    },
+    {
+      "name": "dismiss",
+      "value": "Renunță"
+    },
+    {
+      "name": "snooze",
+      "value": "Aminteşte-mi mai târziu"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Eroare la încărcarea atașamentelor"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Eroare la salvarea atașamentelor"
+    },
+    {
+      "name": "proceed",
+      "value": "Continuă"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Afișare compactă"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Afișare extinsă"
+    },
+    {
+      "name": "grid_view",
+      "value": "Afişare tip grilă"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Adaugă scurtătură"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Scurtătură adăugată la ecranul de pornire"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "Scurtătura nu mai este valabilă"
+    },
+    {
+      "name": "pin_note",
+      "value": "Fixează nota la începutul listei"
+    },
+    {
+      "name": "pined_note",
+      "value": "Notă fixată ca notificare"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Scurtătura indică spre o notă care a fost ștearsă"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Widget simplu cu butoane"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Widget tip listă derulabilă cu butoane"
+    },
+    {
+      "name": "notes",
+      "value": "note"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Arată varianta miniaturală a atașamentelor"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Arată marcajele de timp"
+    },
+    {
+      "name": "choose_action",
+      "value": "Alege acțiunea"
+    },
+    {
+      "name": "edit",
+      "value": "Modifică"
+    },
+    {
+      "name": "reminders",
+      "value": "mementouri"
+    },
+    {
+      "name": "not_expired",
+      "value": "nu a expirat"
+    },
+    {
+      "name": "expired",
+      "value": "a expirat"
+    },
+    {
+      "name": "today",
+      "value": "astăzi"
+    },
+    {
+      "name": "tomorrow",
+      "value": "mâine"
+    },
+    {
+      "name": "open",
+      "value": "Deschide"
+    },
+    {
+      "name": "copy",
+      "value": "Copiază"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Nu e instalată nicio aplicație care poate efectua această acțiune"
+    },
+    {
+      "name": "eraser",
+      "value": "Radieră"
+    },
+    {
+      "name": "image",
+      "value": "Imagine"
+    },
+    {
+      "name": "error",
+      "value": "Eroare"
+    },
+    {
+      "name": "archived",
+      "value": "arhivate"
+    },
+    {
+      "name": "files",
+      "value": "Fişiere"
+    },
+    {
+      "name": "merge",
+      "value": "Unește"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Şterge notele originale după unire?"
+    },
+    {
+      "name": "not_set",
+      "value": "nu a fost setat(ă)"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Golește coșul de gunoi"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Confirmi ștergerea tuturor notelor aruncate în coșul de gunoi?"
+    },
+    {
+      "name": "help",
+      "value": "Ajutor"
+    },
+    {
+      "name": "online_manual",
+      "value": "Manual online"
+    },
+    {
+      "name": "tags_added",
+      "value": "Etichete adăugate"
+    },
+    {
+      "name": "working",
+      "value": "Se procesează..."
+    },
+    {
+      "name": "imported",
+      "value": "importate"
+    },
+    {
+      "name": "synchronize",
+      "value": "Sincronizează"
+    },
+    {
+      "name": "extracted",
+      "value": "Extrase"
+    },
+    {
+      "name": "select_all",
+      "value": "Selectează tot"
+    },
+    {
+      "name": "search_location",
+      "value": "Caută locație"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Folosește locația curentă"
+    },
+    {
+      "name": "filter",
+      "value": "Filtrează"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Elimină filtrul"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Ascunde mementouri vechi"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Arată mementouri vechi"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Ascunde note arhivate"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Arată note arhivate"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Permisiunea de scriere pe dispozitivul de stocare extern e necesară pentru a permite crearea de copii de rezervă în directoare publice"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Permisiunea de citire pe dispozitivul de stocare extern e necesară pentru a permite atașarea de fișiere din acea locație"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Pemrisiunea de utilizare a microfonului e necesară pentru îregistrarea de note audio"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Permisiunea de acces la locație e necesară pentru a adăuga informații poziționale la note"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Permisiunea nu a fost acordată"
+    },
+    {
+      "name": "checklist",
+      "value": "Listă de activități"
+    },
+    {
+      "name": "text_note",
+      "value": "Notă de tip text"
+    },
+    {
+      "name": "photo",
+      "value": "Foto"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Liste de activități incomplete"
+    },
+    {
+      "name": "info",
+      "value": "Informații"
+    },
+    {
+      "name": "completed",
+      "value": "Finalizate"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Confirmi anularea modificărilor?"
+    },
+    {
+      "name": "done",
+      "value": "Finalizare"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "Nicio selecție"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Afișează statistici și mementouri care expiră din FlowInk"
+    },
+    {
+      "name": "settings",
+      "value": "Setări"
+    },
+    {
+      "name": "settings_about",
+      "value": "Informații"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Altele"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Șterge toate datele"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Șterge toate datele aplicației? (copiile de rezervă vor fi păstrate)"
+    },
+    {
+      "name": "action_settings",
+      "value": "Setări"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Sincronizare și Copii de rezervă"
+    },
+    {
+      "name": "settings_export",
+      "value": "Crează copii de rezervă"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Sincronizare și Copii de rezervă"
+    },
+    {
+      "name": "settings_import",
+      "value": "Restaurează sau șterge copii de rezervă"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "AVERTISMENT: Nicio parolă nu a fost setată, notele protejate nu vor fi restaurate din copia de rezervă din motive de securitate"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "Schimbă dosarul de rezervă"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Restaurează o copie de rezervă de tip vechi"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Permite restaurarea copiilor de rezervă create cu o versiune FlowInk mai veche de 6"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Importă note din Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Selectează arhiva exportată din Springpad si agură-te că dispozitivul este conectat la internet"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Sincronizare cu Google Drive"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Înregistrează aplicația pentru a putea sincroniza datele cu serviciul Google Drive"
+    },
+    {
+      "name": "export_success",
+      "value": "Fișier exportat cu succes in directorul indicat"
+    },
+    {
+      "name": "export_fail",
+      "value": "Exportul fișierului a eșuat"
+    },
+    {
+      "name": "import_success",
+      "value": "Fișier importat cu succes"
+    },
+    {
+      "name": "import_fail",
+      "value": "Importul fișierului a eșuat"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Fișierul selectat pentru import nu există"
+    },
+    {
+      "name": "import_warning",
+      "value": "Importul datelor ar putea suprascrie notele esitente. Continuă?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Fișierul exportat îl va suprascrie pe cel existent. Continuă?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Gesturi"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Activează mișcarea (notelor)"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Interfață"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Animații"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Copii de rezervă"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Notificări"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Vibrații"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Activează persistența notificărilor"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Permite aplicației accesul la notificări pentru a fi sigur(ă) că acestea sunt menținute după repornire"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Navigare"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Istoric schimbări"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Recunoaștere legături web"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Atașamente video"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Date"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Creează o copie de rezervă"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Activează crearea automata de copii de rezervă"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Notele vor fi stocate în directorul \"_autobackup\" pentru copii de rezervă"
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "Prin activarea acestei funcționalități va fi creată o copie de rezervă a tuturor datelor"
+    },
+    {
+      "name": "settings_password",
+      "value": "Parolă"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Cere parola pentru acces"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "Setarea unei parole nu va permite vizualizarea și modificarea notelor de către alte persoane.\n\nParola veche va fi solicitată la crearea unei parole noi."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Parolă este greșită sau nu a fost introdusă"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Introdu o parolă nouă"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Confirmă noua parolă"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Parola a fost schimbată cu succes"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Parola a fost eliminată: toate notele au fost deprotejate"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Parolă greșită"
+    },
+    {
+      "name": "empty_password",
+      "value": "Parola nu conține niciun caracter"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Elimină parola\nși deprotejează toate notele?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Indicatori pentru categorii"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Importă sau exportă datele aplicației"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Dimensiunea maximă permisă în MB"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Modifică parola de securitate"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Activează/dezactivează animațiile în lista de note"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Arată/ascunde indicatorii colorați pentru categorii"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Transformă auotmat adresele URL introduse manual în legături web accesabile"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Chiar dorești să ștergi copia de rezervă?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Chiar dorești să restaurezi date din copia de rezervă?"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "AVERTISMENT: Asigură-te că ai setat o parolă în setări sau notele protejate vor fi ignorate din motive de securitate!"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Ștergerea datelor a fost finalizată"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Liste de activități"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Ce acțiune dorești să fie efectuată când un element e bifat?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Preferințe"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Beta"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "Despre"
+    },
+    {
+      "name": "settings_beta",
+      "value": "De acord"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Înstrie-te în programul beta pentru a fi la curent cu cele mai noi funcții"
+    },
+    {
+      "name": "donate",
+      "value": "Donează"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Susține dezvoltarea acestei aplicații printr-o donație"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Limba"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Sunet de notificare"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Culori"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Note complet colorate în afișarea de tip listă și în afișarea detaliată"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Doar listă"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Activează culorile în afișarea de tip listă. În afișarea detaliată doar indicatorul etichetei va fi colorat"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Întârzierea alarmei mementoului când este amânat"
+    },
+    {
+      "name": "minutes",
+      "value": "minute"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Calendar și ora de tip simplificat"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Folosește interfața (mai simplă) Android pentru selecția datei și orei în locul interfeței Google"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Prima zi a săptămânii"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Ghidul aplicației"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Arată ghidul introductiv al aplicației din nou"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Include setările și parola"
+    },
+    {
+      "name": "settings_included",
+      "value": "setări incluse"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Introdu o întrebare și un răspuns secret pentru situația în care uiți parola"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Întrebare"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Răspuns"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Confirmă răspunsul"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Parolă uitată"
+    },
+    {
+      "name": "password_remove",
+      "value": "Elimină parola"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Răspunsul este greșit sau nu a fost introdus"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Parola nu a fost setată"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Răspuns greşit"
+    },
+    {
+      "name": "colors_app",
+      "value": "Schema de culori a aplicației"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Schema de culori a widgetului"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Căutare imediată"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Deschide meniul de navigare în loc de ieșirea din aplicație la prima apăsare \"Înapoi\""
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "La apăsarea \"Înapoi\" când lista de note e afișată deschide meniul de navigare în loc de ieșirea din aplicație"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Dimensiunea textului"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Comportamente"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Mișcări note"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Mișcă note pentru a efectua acțiuni"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Mișcă pentru a arunca la gunoi"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Notele mișcate cu degetul vor fi arhivate"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Notele mișcate cu degetul vor fi aruncate la gunoi"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Grupul nu a fost categorisit"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Adaugă o opțiune în meniul de navigare pentru note negategorisite"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Număr de note"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Arată numărul de note asociate lîngă categorie"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Locație automată"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Adaugă locația automat la notele noi"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Meniu dinamic"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Elementele nefolosite sunt ascunse automat"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Buton flotant de acțiuni"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Apăsarea scurtă efectuează acțiunile"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Apăsarea scurtă comută opțiunile"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Arată atașamentele în partea de jos"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Arată atașamentele sub conținutul notelor"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Arată atașamentele deasupra conținutului notelor"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Înfrumusețează formatul datelor"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Datele sunt afișate într-un format mai simplu"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Datele sunt afișate într-un format mai detaliat"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Confidențialitate"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Raportare erori"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Când aplicația întâmpină o eroare dezvoltatorul va fi informat ca să te ajute"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Nu vor fi trimise rapoarte privind erorile aplicației. Să nu te plângi dacă ceva nu funcționează cum trebuie!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Trimite date de utilizare anonimizate"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Ajută dezvoltatorul trimițând date fără caracter sensibil cum ar fi modelul dispozitivului, limba și funcționalitățile utilizate frecvent. Aceste date sunt flosite doar pentru îmbunătățirea acestei aplicații open-source."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Salvează jurnalul într-un fișier"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Jurnalele aplicației vor fi salvate într-un fișier pe care îl poți trimite dezvoltatorului pentru a investiga posibile probleme (e nevoie de repornire)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Statistici"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Note în total"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Note active"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Note arhivate"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Note aruncate la gunoi"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Mementouri"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Mementouri viitoare"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Liste de activități"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Note protejate"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Categorii"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Etichete"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Atașamente"
+    },
+    {
+      "name": "stats_images",
+      "value": "Imagini"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Video"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Înregistrări audio"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Schițe"
+    },
+    {
+      "name": "stats_files",
+      "value": "Fişiere"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Locații"
+    },
+    {
+      "name": "stats_words",
+      "value": "Cuvinte"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Număr maxim de cuvinte"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Număr mediu de cuvinte"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Caractere"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Număr maxim de caractere"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Număr mediu de caractere"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Ai lansat FlowInk pentru prima dată, ai vrea să parcurgi ghidul introductiv?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Bine ai venit în FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "apasă \"Continuă\" pentru a parcurge ghidul în continuare"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Acţiuni"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Creează, sortează și personalizează note"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Navigare"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Maniul de navigare îți permite să parcurgi notele folosind filtre și categorii"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Etichete"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Adaugă categorii colorate pentru a organiza notele dintr-o privire"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Îmbunătăţeşte"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Adaugă atașamente de mai multe tipuri notelor tale!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Fă mai mult"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Distribuie, etichetează, arhivează, protejează, și altele…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Pur și simplu apasă"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Apasarea lungă are efecte diferite asupra obiectelor (atașamentele, locații, mementouri) față de apăsarea scurtă!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Legături web"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "Recunoaștere automată a adreselor URL, a adreselor de email și a numerelor de telefon"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Mișcă"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Creează note noi fără \n a o părăsi pe cea pe care o redactezi acum"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Salvează"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "Pentru a merge înapoi apasă pictograma \"în sus\" sau butonul dispozitivului tău"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Folosește cu plăcere"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Mulțumim că utilizezi FlowInk \n Alternativa open-source pentru luat notițe atât la serviciu cât și în timpul liber!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Înscrie-te în comunitate pentru a participa!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "meniu deschis"
+    },
+    {
+      "name": "drawer_close",
+      "value": "meniu închis"
+    },
+    {
+      "name": "reminder",
+      "value": "memento"
+    },
+    {
+      "name": "stroke_size",
+      "value": "dimensiunea conturului"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "varianta miniaturală a notei"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "simbol pentru memento pentru note"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Deschide meniul de navigare"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Închide meniul de navigare"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Copii de rezervă"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Notificări pentru crearea copiilor de rezervă și a rezultatului creării lor"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Mementouri"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Notificări pentru mementourile notei"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "Fixat(ă)"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "Notificări pentru note fixate"
+    }
+  ]
+}

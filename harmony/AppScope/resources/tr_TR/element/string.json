@@ -1,0 +1,1476 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Notlar"
+    },
+    {
+      "name": "add_note",
+      "value": "Not Ekle"
+    },
+    {
+      "name": "title",
+      "value": "Not Başlığı"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Arama"
+    },
+    {
+      "name": "search_hint",
+      "value": "Notlarda ara"
+    },
+    {
+      "name": "content",
+      "value": "Neyi unutmamalısın"
+    },
+    {
+      "name": "save",
+      "value": "Kaydet"
+    },
+    {
+      "name": "share",
+      "value": "Paylaş"
+    },
+    {
+      "name": "undo",
+      "value": "Geri al"
+    },
+    {
+      "name": "trash",
+      "value": "Çöp kutusu"
+    },
+    {
+      "name": "trash_action",
+      "value": "Çöp kutusu"
+    },
+    {
+      "name": "trashed",
+      "value": "Çöp kutusuna atıldı"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Not çöp kutusuna gönderildi"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Not geri yüklendi"
+    },
+    {
+      "name": "untrash",
+      "value": "Çöp kutusundan geri yükle"
+    },
+    {
+      "name": "delete",
+      "value": "Sil"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Not(lar) kalıcı olarak silindi"
+    },
+    {
+      "name": "archive",
+      "value": "Arşivle"
+    },
+    {
+      "name": "unarchive",
+      "value": "Arşivden geri yükle"
+    },
+    {
+      "name": "creation",
+      "value": "Oluşturuldu:"
+    },
+    {
+      "name": "last_update",
+      "value": "Güncellendi:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Silme işlemini onaylıyor musunuz?"
+    },
+    {
+      "name": "confirm",
+      "value": "Onayla"
+    },
+    {
+      "name": "ok",
+      "value": "Tamam"
+    },
+    {
+      "name": "no",
+      "value": "Hayır"
+    },
+    {
+      "name": "cancel",
+      "value": "İptal"
+    },
+    {
+      "name": "note_updated",
+      "value": "Not güncellendi"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Boş not kaydedilemez"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Boş not paylaşılamaz"
+    },
+    {
+      "name": "note_archived",
+      "value": "Not arşivlendi"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Arşivden geri yüklendi"
+    },
+    {
+      "name": "note",
+      "value": "Not"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Bununla paylaş"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n 【FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Sırala"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Sırala"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Geri almak için dokunun"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Alarm zamanı"
+    },
+    {
+      "name": "starting_from",
+      "value": "itibaren"
+    },
+    {
+      "name": "at_time",
+      "value": "-"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Değişiklikleri iptal et"
+    },
+    {
+      "name": "attachment",
+      "value": "Eklenti"
+    },
+    {
+      "name": "camera",
+      "value": "Kamera"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Seçili eki sil?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Tüm ekler silinsin mi?"
+    },
+    {
+      "name": "gallery",
+      "value": "Galeri"
+    },
+    {
+      "name": "location",
+      "value": "Konum"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Konumu kaldır?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Hatırlatma kaldırılsın mı?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Hatırlatma ekle"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Konum bulunamadı"
+    },
+    {
+      "name": "record",
+      "value": "Ses Kaydı"
+    },
+    {
+      "name": "stop",
+      "value": "Dur"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Dosyayı işlemek için uygulama bulunamadı"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Depolama mevcut değil"
+    },
+    {
+      "name": "video",
+      "value": "Video"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Bu cihazda özellik desteklenmiyor"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Not silinirken hata oluştu"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Yedek yok"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Yedekleme adı gir"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Dokun-> geri yükle\nBasılı tut -> sil"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "UYARI: Bu, mevcut tüm verilerin yerini alacak!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Veri yedekleme tamamlandı"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Veri alma tamamlandı"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Uygulamayı yenilemek için dokunun"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Mevcut yedeğin üzerine yazılacak"
+    },
+    {
+      "name": "tag",
+      "value": "Etiket"
+    },
+    {
+      "name": "tags",
+      "value": "Etiketler"
+    },
+    {
+      "name": "add_tag",
+      "value": "Etiket ekle"
+    },
+    {
+      "name": "select_tags",
+      "value": "Etiket seç"
+    },
+    {
+      "name": "categories",
+      "value": "Kategoriler"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Kategoriyi düzenle"
+    },
+    {
+      "name": "add_category",
+      "value": "Kategori ekle"
+    },
+    {
+      "name": "category_title",
+      "value": "Başlık"
+    },
+    {
+      "name": "category_description",
+      "value": "Açıklama"
+    },
+    {
+      "name": "category_color",
+      "value": "Renk"
+    },
+    {
+      "name": "category_saved",
+      "value": "Kategori kaydedildi"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Kategori silindi"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Kategori başlığı yok"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Bu kategoriyi sil"
+    },
+    {
+      "name": "category",
+      "value": "Kategori"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Kategorize et"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Kategoriyi düzenle"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Kategoriyi silme işlemini onayla ?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Bu kategori bazı notlar tarafından kullanılıyor.\nNotların kategoriden çıkışını ve kategorinin silinmesini onayla?"
+    },
+    {
+      "name": "discard",
+      "value": "İptal et"
+    },
+    {
+      "name": "remove_category",
+      "value": "Kategoriyi kaldır"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Henüz etiket yok\n Notlarınıza # ekleyerek etiket oluşturabilirsiniz"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Henüz oluşturulmuş bir kategori yok"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Kategori notları kaldırıldı"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Notlar kategorize edildi"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Güvenlik şifresi giriniz"
+    },
+    {
+      "name": "lock",
+      "value": "Kilitle"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Not kilitlendi"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Not kilidi kaldırıldı"
+    },
+    {
+      "name": "unlock",
+      "value": "Kilidi kaldır"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Güvenlik şifresini düzenle"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "FlowInk'a Katkı Yapanlar"
+    },
+    {
+      "name": "deleted",
+      "value": "silindi"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Burada bir şey yok!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Listeyi etkinleştir"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Liste devre dışı"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Yeni öğe ekle"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Liste kaldırılsın mı?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "İşaretli öğeleri sakla"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Onay işaretini sakla (işaretli olanları hatırla)"
+    },
+    {
+      "name": "sketch",
+      "value": "El Yazısı"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "FlowInk'ta bir şeyler ters gitti\n Geliştiriciye rapor göndermek ister misiniz?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "İsterseniz yorum ekleyebilirsiniz:"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Uygulamada, ters giden birşeyler var.\nRapor hazırlanarak geliştiricilere gönderildi!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "FlowInk'un yeni bir sürümü yayınlandı, güncellemek istiyor musunuz?"
+    },
+    {
+      "name": "update",
+      "value": "Güncelle ve oyla!"
+    },
+    {
+      "name": "not_now",
+      "value": "Şimdi değil"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "El Yazısı"
+    },
+    {
+      "name": "redo",
+      "value": "Yinele"
+    },
+    {
+      "name": "colors",
+      "value": "Renkler"
+    },
+    {
+      "name": "stroke",
+      "value": "Yazı kalınlığı"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "El yazısını sil?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Hatırlatma ekleme"
+    },
+    {
+      "name": "saturation",
+      "value": "Doygunluk"
+    },
+    {
+      "name": "opacity",
+      "value": "Saydamlık"
+    },
+    {
+      "name": "dismiss",
+      "value": "Yoksay"
+    },
+    {
+      "name": "snooze",
+      "value": "Ertele"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Ekler yüklenirken hata oluştu"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Ekler kaydedilirken hata oluştu"
+    },
+    {
+      "name": "proceed",
+      "value": "İlerle"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Dar görünüm"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Geniş görünüm"
+    },
+    {
+      "name": "grid_view",
+      "value": "Izgara görünümü"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Kısayol ekle"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Ana ekrana kısayol eklendi"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Silinen not kısayol noktaları"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Sade widget ile butonlar"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Kaydırma listesi widget'i ile butonlar"
+    },
+    {
+      "name": "notes",
+      "value": "notlar"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Ekli dosyaların küçük resimlerini göster"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Damgaları göster"
+    },
+    {
+      "name": "choose_action",
+      "value": "Eylem seç"
+    },
+    {
+      "name": "edit",
+      "value": "Düzenle"
+    },
+    {
+      "name": "reminders",
+      "value": "hatırlatmalar"
+    },
+    {
+      "name": "not_expired",
+      "value": "süresi dolmamış"
+    },
+    {
+      "name": "expired",
+      "value": "tamamlanmış"
+    },
+    {
+      "name": "today",
+      "value": "bugün"
+    },
+    {
+      "name": "tomorrow",
+      "value": "yarın"
+    },
+    {
+      "name": "open",
+      "value": "Aç"
+    },
+    {
+      "name": "copy",
+      "value": "Kopyala"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Bu eylem için uygulama bulunamadı"
+    },
+    {
+      "name": "eraser",
+      "value": "Silgi"
+    },
+    {
+      "name": "image",
+      "value": "Görüntü"
+    },
+    {
+      "name": "error",
+      "value": "Hata"
+    },
+    {
+      "name": "archived",
+      "value": "arşivlendi"
+    },
+    {
+      "name": "files",
+      "value": "Dosya"
+    },
+    {
+      "name": "merge",
+      "value": "Birleştir"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Birleştirdikten sonra orjinal notlar silinsin mi?"
+    },
+    {
+      "name": "not_set",
+      "value": "ayarlanmamış"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Çöp kutusunu boşalt"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Çöp kutusundaki notlar tamamen silinsin mi?"
+    },
+    {
+      "name": "help",
+      "value": "Yardım Merkezi"
+    },
+    {
+      "name": "online_manual",
+      "value": "Çevrimiçi kılavuz"
+    },
+    {
+      "name": "tags_added",
+      "value": "Etiketler eklendi"
+    },
+    {
+      "name": "working",
+      "value": "İşleniyor..."
+    },
+    {
+      "name": "imported",
+      "value": "içe aktarıldı"
+    },
+    {
+      "name": "synchronize",
+      "value": "Senkronize et"
+    },
+    {
+      "name": "extracted",
+      "value": "Çıkarıldı"
+    },
+    {
+      "name": "select_all",
+      "value": "Tümünü seç"
+    },
+    {
+      "name": "search_location",
+      "value": "Konum ara"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Geçerli konumu kullan"
+    },
+    {
+      "name": "filter",
+      "value": "Filtrele"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Filtreyi kaldır"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Eski anımsatıcıları gizle"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Eski anımsatıcıları göster"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Arşivlenmiş notları gizle"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Arşivlenmiş notları göster"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Harici depolama yazma izni ortak klasörler üzerinde yedekleme izini vermek için gerekir"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Harici depolamadan dosya eklemek için, harici depolama okuma izni gereklidir"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Mikrofon kullanma izni sesli notları kaydetmek için gerekli"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Konuma erişim izni notlarınıza konum bilgisi eklemek için gerekli"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "İzin verilmedi"
+    },
+    {
+      "name": "checklist",
+      "value": "Yapılacaklar listesi"
+    },
+    {
+      "name": "text_note",
+      "value": "Metin Notu"
+    },
+    {
+      "name": "photo",
+      "value": "Fotoğraf"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Tamamlanmamış kontrol listesi"
+    },
+    {
+      "name": "info",
+      "value": "FlowInk'a Katkı Yapanlar"
+    },
+    {
+      "name": "completed",
+      "value": "Tamamlanmış"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Yapılan değişiklikler iptal edilecek. Onaylıyor musunuz?"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Yaklaşan hatırlatmalarınızı ve not sayılarınızı görüntüleyebirsiniz"
+    },
+    {
+      "name": "settings",
+      "value": "Ayarlar"
+    },
+    {
+      "name": "settings_about",
+      "value": "FlowInk'a Katkı Yapanlar"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Diğer"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Tüm verileri sil"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Bütün uygulama verilerini kaldırmayı onaylıyor musunuz? (yedekler korunacak)"
+    },
+    {
+      "name": "action_settings",
+      "value": "Ayarlar"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Senkronize et ve Yedekle"
+    },
+    {
+      "name": "settings_export",
+      "value": "Yedekle"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Senkronize et ve Yedekle"
+    },
+    {
+      "name": "settings_import",
+      "value": "Geri yükle veya yedekleri sil"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Eski sürüm yedeğinden geri yükle"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Notları Springpad'den içe aktar"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Dışa aktarılmış Springpad arşivini seçin ve internete bağlı olduğunuzdan emin olun"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Google Drive ile senkronize et"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Google Drive depolama hizmetine bağlı verileri senkronize etmek için uygulamayı kayıt edin"
+    },
+    {
+      "name": "export_success",
+      "value": "Dosya başarıyla dışa aktarıldı"
+    },
+    {
+      "name": "export_fail",
+      "value": "Dışa aktarma başarısız"
+    },
+    {
+      "name": "import_success",
+      "value": "Başarıyla içe aktarıldı"
+    },
+    {
+      "name": "import_fail",
+      "value": "İçe aktarılamadı"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "İçe aktarılacak dosya bulunamadı"
+    },
+    {
+      "name": "import_warning",
+      "value": "İçe aktarma işlemi güncel notların yerini alacak. İlerle?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Aktarılan dosya bir öncekinin yerini alacak. İlerle?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "El hareketleri"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Hareketleri etkinleştir"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Arayüz"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Animasyonlar"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Yedekle"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Bildirimler"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Titreşim"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Bildirimleri kalıcı yap"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Yeniden başlatmaları atlatması için uygulamanın bildirimlere erişimine izin ver"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Gezinti"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Değişiklik kayıtları"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Bağlantıları kabul et"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Video ekleri"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Veri"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Yedekle"
+    },
+    {
+      "name": "settings_password",
+      "value": "Güvenlik"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Parola erişim talebi"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "Parola ayarlanırken, notlar görüntülenemez veya diğer kişiler tarafından değiştirilemez.\n\nYeni parola oluşturulurken bir önceki parola istenecektir."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Şifre eşlemesi veya eksik"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Yeni şifre ekle"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Yeni şifreyi onayla"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Şifre başarıyla değiştirildi"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Şifre kaldırıldı: tüm notların kilidi açıldı"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Yanlış şifre"
+    },
+    {
+      "name": "empty_password",
+      "value": "Parola boş"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Parolayı kaldır\nve bütün kilitli notların kilidini aç?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Kategori işaretleyicileri"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Yedekleri içe veya dışa aktar"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "İzin verilen maksimum boyut (MB)"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Güvenlik şifresini düzenle"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Liste animasyonlarını aç veya kapat"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Kategoriler için renkli işaretleyicileri göster/gizle"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Editörde link ve mail adreslerini otomatik belirtmeyi yönet"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Yedeği kaldır"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Geri yüklemeyi onayla"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Veri silme işlemi tamamlandı"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Yapılacaklar listesi"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Öğe işaretlendiğinde ne yapılacağını seç"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Tercihler"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Beta"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "Hakkında"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "En son özellikleri ile güncel tutmak için beta programına abone ol"
+    },
+    {
+      "name": "donate",
+      "value": "Bağış Yap"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Kar amacı gütmeyen bu uygulamayı bağış ile gelişimini destekle"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Dil seç"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Bildirim sesi seç"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Tamamı renkli"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Listelenmiş notların tamamen renkli görünmesini sağlar"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Sadece liste"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Notları tam renkli gösterime zorlayın"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Erteleme süresi"
+    },
+    {
+      "name": "minutes",
+      "value": "dakika"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Sade takvim ve saat"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Daha sade ve basit olan Android takvim ve saat gösterimini kullanın"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Haftanın ilk günü"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Uygulamayı keşfet"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Uygulamayı bir kez daha keşfe çık"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Ayarları içerir (şifreler ile)"
+    },
+    {
+      "name": "settings_included",
+      "value": "ayarlar dahil"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Şİfrenizi unutma ihtimaline karşı bir güvenlik sorusu ve yanıtı ekleyin"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Güvenlik sorusu"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Yanıt"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Yanıtı onayla"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Parolamı unuttum"
+    },
+    {
+      "name": "password_remove",
+      "value": "Parolayı kaldır"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Yanıt yanlış veya eksik"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Şifre ayarlanmamış"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Yanlış cevap"
+    },
+    {
+      "name": "colors_app",
+      "value": "Uygulama renkleri"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Widget renkleri"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Hızlı ara"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Çıkışta navigasyon menüsü"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Notlar listesindeyken \"geri\" tuşuna basıldığında çıkış yerine gezinti menüsü açılır"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Metin boyutu"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Davranışlar"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Kaydırma notları"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Eylemleri gerçekleştirmek için notlar üzerinde kaydır"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Çöpe kaydır"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Notları kaydırarak arşive gönderin"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Notları kaydırarak çöp kutusuna gönderin"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Grup kategorize değil"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Kategorize olmamış notlar için gezinti menüsünde yeni bir öğe ekler"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Not sayısı"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Kategorinin yanında ilişkilendirilmiş not sayısını gösterir"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Otomatik konum"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Yeni notlara konumu otomatik olarak ekler"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Dinamik menü"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Kullanılmayan menü öğeleri otomatik olarak gizlenir"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Kayan eylem butonu"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Kısa dokunma, eylemi gerçekleştirir"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Kısa dokunma seçeneklerini değiştirir"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Alttaki ekler"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Not içeriği aşağıdaki ekleri gösterir"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Ekleri not içeriğinin üstünde gösterir"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Süslenmiş tarihler"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Tarihler daha kolay bir biçimde gösterilir"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Tarihler daha detaylı bir biçimde gösterilir"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Gizlilik"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Hata bildirimi"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Uygulama çökerse, geliştiricinin yardımcı olabilmesi için çökme rapor edilir"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Çökme olmayan raporlar gönderilecek . Birşeyler yanlış giderse şikayet etmeyin!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "İsimsiz veri paylaş"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Aygıt modeli, dili, sık kullanılan uygulama özellikleri gibi hassas olamayan bilgileri göndererek geliştiriciye yardım edin. Bu veriler yalnızca açık kaynaklı uygulamayı iyileştirmek için kullanılır."
+    },
+    {
+      "name": "settings_statistics",
+      "value": "İstatistikler"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Toplam notlar"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Etkin notlar"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Arşivlenmiş notlar"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Çöpteki notlar"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Hatırlatmalar"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Gelecekteki hatırlatmalar"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Yapılacaklar listesi"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Kilitli notlar"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Kategoriler"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Etiketler"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Ekler"
+    },
+    {
+      "name": "stats_images",
+      "value": "Resimler"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Videolar"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Ses kayıtları"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Çizimler"
+    },
+    {
+      "name": "stats_files",
+      "value": "Dosyalar"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Konumlar"
+    },
+    {
+      "name": "stats_words",
+      "value": "Kelimeler"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Maks. kelime"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Ortalama kelime"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Karakter"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Maks. karakter"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Ortalama karakter"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "FlowInk'u yeni yükledin, uygulamayı keşfetmeye ne dersin?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "FlowInk'a hoş geldiniz!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "Devam etmek için \"İlerle'ye\" dokun"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Eylemler"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Yeni not oluştur, sırala ve tercihlere git"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Ana Menü"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Gezinme menüsü, filtreler ve kategoriler içeren notlarda gezinmenizi sağlar"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Etiketler"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Bir bakışta notları düzenlemek için renk kategorileri ekleyin"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Geliştir"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Notlarınıza farklı ekler ekliyebilirsiniz"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Daha fazla"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Paylaş, etiketle, arşivle ve koru..."
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Sadece dokunun"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Bağlantılar"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "URL, e-posta adresleri ve telefon numaraları tanıma"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Kaydır"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Düzenlediğiniz bir nottan ayrılmadan \n yeni notlar oluştur"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Kaydet"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "Geri dönmek için \"yukarı\" navigasyon simgesine veya aygıt düğmesine basın"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Keyfini Çıkarın"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "FlowInk uygulamasını kullandığınız için teşekkürler \nVerimlilik ve eğlenceli not alma için açık kaynaklı bir alternatif uygulama!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "çekmece açık"
+    },
+    {
+      "name": "drawer_close",
+      "value": "çekmece kapalı"
+    },
+    {
+      "name": "reminder",
+      "value": "hatırlatma"
+    },
+    {
+      "name": "stroke_size",
+      "value": "Çizgi kalınlığı"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "not mini resmi"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "hatırlatma simgesi"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Navigasyon çekmecesini aç"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Navigasyon çekmecesini kapat"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Hatırlatmalar"
+    }
+  ]
+}

@@ -1,0 +1,1592 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "ノート"
+    },
+    {
+      "name": "add_note",
+      "value": "ノートを追加"
+    },
+    {
+      "name": "title",
+      "value": "タイトル"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "検索"
+    },
+    {
+      "name": "search_hint",
+      "value": "ノート内を検索"
+    },
+    {
+      "name": "content",
+      "value": "内容"
+    },
+    {
+      "name": "save",
+      "value": "保存"
+    },
+    {
+      "name": "share",
+      "value": "共有"
+    },
+    {
+      "name": "undo",
+      "value": "元に戻す"
+    },
+    {
+      "name": "trash",
+      "value": "ごみ箱"
+    },
+    {
+      "name": "trash_action",
+      "value": "ごみ箱"
+    },
+    {
+      "name": "trashed",
+      "value": "ごみ箱に移動しました"
+    },
+    {
+      "name": "note_trashed",
+      "value": "ノートをゴミ箱に移動しました"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "ノートをごみ箱から元に戻しました"
+    },
+    {
+      "name": "untrash",
+      "value": "ごみ箱から元に戻す"
+    },
+    {
+      "name": "delete",
+      "value": "削除"
+    },
+    {
+      "name": "note_deleted",
+      "value": "ノートを完全に削除しました"
+    },
+    {
+      "name": "archive",
+      "value": "アーカイブ"
+    },
+    {
+      "name": "unarchive",
+      "value": "アーカイブから復元"
+    },
+    {
+      "name": "creation",
+      "value": "作成:"
+    },
+    {
+      "name": "last_update",
+      "value": "更新:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "ノートを削除してもよろしいですか?"
+    },
+    {
+      "name": "confirm",
+      "value": "確認"
+    },
+    {
+      "name": "ok",
+      "value": "OK"
+    },
+    {
+      "name": "no",
+      "value": "いいえ"
+    },
+    {
+      "name": "failed",
+      "value": "失敗しました"
+    },
+    {
+      "name": "cancel",
+      "value": "キャンセル"
+    },
+    {
+      "name": "note_updated",
+      "value": "ノートを更新しました"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "空のノートを保存できません"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "空のノートを共有できません"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "添付ファイルが見つかりません"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "メモはもう存在しません"
+    },
+    {
+      "name": "note_archived",
+      "value": "ノートをアーカイブしました"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "ノートをアーカイブから復元しました"
+    },
+    {
+      "name": "note",
+      "value": "ノート"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "...で共有"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【by FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "並べ替え"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "並べ替え方法"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "タップすると元に戻します"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "アラームの設定"
+    },
+    {
+      "name": "starting_from",
+      "value": "始まり"
+    },
+    {
+      "name": "at_time",
+      "value": "時間"
+    },
+    {
+      "name": "discard_changes",
+      "value": "変更を破棄"
+    },
+    {
+      "name": "attachment",
+      "value": "添付"
+    },
+    {
+      "name": "camera",
+      "value": "カメラ"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "選択した添付ファイルを削除しますか?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "すべての添付ファイルを削除しますか?"
+    },
+    {
+      "name": "gallery",
+      "value": "ギャラリー"
+    },
+    {
+      "name": "location",
+      "value": "場所"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "続行するには位置情報モードを高精度に設定してください"
+    },
+    {
+      "name": "timestamp",
+      "value": "タイムスタンプ"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "場所を削除しますか?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "アラームを削除しますか?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "アラームを追加"
+    },
+    {
+      "name": "location_not_found",
+      "value": "場所が見つかりません"
+    },
+    {
+      "name": "record",
+      "value": "記録"
+    },
+    {
+      "name": "stop",
+      "value": "停止"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "ファイルを処理するアプリケーションがありません"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "ストレージが利用できません"
+    },
+    {
+      "name": "video",
+      "value": "ビデオ"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "このデバイスでは使用できない機能です。申し訳ありません"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "ノートの削除中にエラー"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "利用可能なバックアップはありません"
+    },
+    {
+      "name": "data_export_message",
+      "value": "バックアップ名を入力してください"
+    },
+    {
+      "name": "data_import_message",
+      "value": "クリック -> 復元\n長押し -> 削除"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "警告: これは現在のデータをすべて置き換えます!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "データのバックアップが完了しました"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "データのバックアップに失敗しました: 詳細は logcat を確認してください"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "データの復元が完了しました"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "クリックするとアプリケーションを更新します"
+    },
+    {
+      "name": "backup_existing",
+      "value": "バックアップは既に存在します。上書きされます"
+    },
+    {
+      "name": "tag",
+      "value": "タグ"
+    },
+    {
+      "name": "tags",
+      "value": "タグ"
+    },
+    {
+      "name": "add_tag",
+      "value": "タグを追加"
+    },
+    {
+      "name": "select_tags",
+      "value": "タグを選択"
+    },
+    {
+      "name": "categories",
+      "value": "カテゴリー"
+    },
+    {
+      "name": "edit_tag",
+      "value": "カテゴリーを編集"
+    },
+    {
+      "name": "add_category",
+      "value": "カテゴリーを追加"
+    },
+    {
+      "name": "category_title",
+      "value": "タイトル"
+    },
+    {
+      "name": "category_description",
+      "value": "説明"
+    },
+    {
+      "name": "category_color",
+      "value": "色"
+    },
+    {
+      "name": "category_saved",
+      "value": "カテゴリーを保存しました"
+    },
+    {
+      "name": "category_deleted",
+      "value": "カテゴリを削除しました"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "カテゴリーのタイトルが見つかりません"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "このカテゴリーを削除"
+    },
+    {
+      "name": "category",
+      "value": "カテゴリー"
+    },
+    {
+      "name": "categorize_as",
+      "value": "...のカテゴリーに分類"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "カテゴリーを編集"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "カテゴリーを削除してもよろしいですか?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "このカテゴリーはいくつかのノートで使用されています。\nノートのカテゴリーを未分類にして、カテゴリーを削除してもよろしいですか?"
+    },
+    {
+      "name": "discard",
+      "value": "破棄"
+    },
+    {
+      "name": "remove_category",
+      "value": "カテゴリーを削除"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "まだタグは利用できません\nノートにハッシュタグを書いて作成してください"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "カテゴリーはまだ作成されていません"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "ノートからカテゴリーを削除"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "ノートを...のカテゴリーに分類"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "パスワードを入力してください"
+    },
+    {
+      "name": "lock",
+      "value": "ロック"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "ノートをロックして保存"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "ノートをロック解除して保存"
+    },
+    {
+      "name": "unlock",
+      "value": "ロック解除"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "セキュリティ パスワードを編集"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "情報"
+    },
+    {
+      "name": "deleted",
+      "value": "削除しました"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "何もありません!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "チェックリストを有効にする"
+    },
+    {
+      "name": "checklist_off",
+      "value": "チェックリストを無効にする"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "チェックした項目を下に移動"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "新しい項目"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "チェックリストを削除しますか?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "チェックした項目を保持"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "チェック マークを保持"
+    },
+    {
+      "name": "sketch",
+      "value": "スケッチ"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "FlowInk に何か問題があります\n開発者へ自動的にレポートを送信しますか?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "ここにコメントを入力してください (オプション):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "FlowInk に何か問題がありました\n開発者にレポートを送信しました!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "新しいバージョンの FlowInk が利用可能です。更新しますか?"
+    },
+    {
+      "name": "update",
+      "value": "更新して評価する!"
+    },
+    {
+      "name": "not_now",
+      "value": "今はしない"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "スケッチ"
+    },
+    {
+      "name": "redo",
+      "value": "やり直し"
+    },
+    {
+      "name": "colors",
+      "value": "色"
+    },
+    {
+      "name": "stroke",
+      "value": "ストローク"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "スケッチを消去しますか?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "アラームは設定されていません"
+    },
+    {
+      "name": "saturation",
+      "value": "彩度"
+    },
+    {
+      "name": "opacity",
+      "value": "透明度"
+    },
+    {
+      "name": "dismiss",
+      "value": "破棄"
+    },
+    {
+      "name": "snooze",
+      "value": "後で通知する"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "添付ファイルのインポート エラー"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "添付ファイルの保存エラー"
+    },
+    {
+      "name": "proceed",
+      "value": "続行"
+    },
+    {
+      "name": "contracted_view",
+      "value": "縮小表示"
+    },
+    {
+      "name": "expanded_view",
+      "value": "展開表示"
+    },
+    {
+      "name": "grid_view",
+      "value": "グリッド表示"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "ショートカットを追加"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "ホーム画面にショートカットを追加しました"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "ショートカットはもう有効ではありません"
+    },
+    {
+      "name": "pin_note",
+      "value": "メモをピン留めする"
+    },
+    {
+      "name": "pined_note",
+      "value": "通知としてピン留めされたノート"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "ショートカットは削除済のノートを指しています"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "ボタンのあるシンプルなウィジェット"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "ボタンのあるスクロール リスト ウィジェット"
+    },
+    {
+      "name": "notes",
+      "value": "ノート"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "添付ファイルのサムネイルを表示"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "更新日時を表示"
+    },
+    {
+      "name": "choose_action",
+      "value": "アクションの選択"
+    },
+    {
+      "name": "edit",
+      "value": "ドキュメント編集"
+    },
+    {
+      "name": "reminders",
+      "value": "アラーム"
+    },
+    {
+      "name": "not_expired",
+      "value": "期限内"
+    },
+    {
+      "name": "expired",
+      "value": "期限切れ"
+    },
+    {
+      "name": "today",
+      "value": "今日"
+    },
+    {
+      "name": "tomorrow",
+      "value": "明日"
+    },
+    {
+      "name": "open",
+      "value": "開く"
+    },
+    {
+      "name": "copy",
+      "value": "コピー"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "このアクションのアプリケーションが見つかりません"
+    },
+    {
+      "name": "eraser",
+      "value": "消しゴム"
+    },
+    {
+      "name": "image",
+      "value": "画像"
+    },
+    {
+      "name": "error",
+      "value": "エラー"
+    },
+    {
+      "name": "archived",
+      "value": "アーカイブ"
+    },
+    {
+      "name": "files",
+      "value": "ファイル"
+    },
+    {
+      "name": "merge",
+      "value": "結合"
+    },
+    {
+      "name": "delete_merged",
+      "value": "結合した後に、元のノートを削除しますか?"
+    },
+    {
+      "name": "not_set",
+      "value": "未設定"
+    },
+    {
+      "name": "empty_trash",
+      "value": "ごみ箱を空にする"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "ごみ箱のノートをすべて削除してもよろしいですか?"
+    },
+    {
+      "name": "help",
+      "value": "ヘルプ"
+    },
+    {
+      "name": "online_manual",
+      "value": "オンライン マニュアル"
+    },
+    {
+      "name": "tags_added",
+      "value": "タグを追加しました"
+    },
+    {
+      "name": "working",
+      "value": "処理中..."
+    },
+    {
+      "name": "imported",
+      "value": "インポートしました"
+    },
+    {
+      "name": "synchronize",
+      "value": "同期"
+    },
+    {
+      "name": "extracted",
+      "value": "抽出しました"
+    },
+    {
+      "name": "select_all",
+      "value": "すべて選択"
+    },
+    {
+      "name": "search_location",
+      "value": "場所を検索"
+    },
+    {
+      "name": "use_current_location",
+      "value": "現在の場所を使用"
+    },
+    {
+      "name": "filter",
+      "value": "フィルター"
+    },
+    {
+      "name": "remove_filter",
+      "value": "フィルターを削除"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "古いアラームを非表示"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "古いアラームを表示"
+    },
+    {
+      "name": "filter_archived",
+      "value": "アーカイブしたノートを非表示"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "アーカイブしたノートを表示"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "パブリック フォルダーのバックアップを許可するために、外部ストレージに書き込みのアクセス許可が必要です"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "そこからの添付を可能にするために、外部ストレージの読み込みアクセス許可が必要です"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "オーディオ ノートを録音するために、マイクを使用するアクセス許可が必要です"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "ノートに位置情報を追加するために、場所にアクセスするアクセス許可が必要です"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "アクセス許可が与えられていません"
+    },
+    {
+      "name": "checklist",
+      "value": "チェックリスト"
+    },
+    {
+      "name": "text_note",
+      "value": "テキスト ノート"
+    },
+    {
+      "name": "photo",
+      "value": "写真"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "チェックリストが未完です"
+    },
+    {
+      "name": "info",
+      "value": "情報"
+    },
+    {
+      "name": "completed",
+      "value": "完了"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "変更の取り消しますか?"
+    },
+    {
+      "name": "done",
+      "value": "完了"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "何も選択されていません"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "統計情報と FlowInk から期限切れのアラームを表示します"
+    },
+    {
+      "name": "settings",
+      "value": "設定"
+    },
+    {
+      "name": "settings_about",
+      "value": "情報"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "その他"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "データをすべて消去"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "アプリのデータをすべて消去しますか? (バックアップは保持されます)"
+    },
+    {
+      "name": "action_settings",
+      "value": "設定"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "同期とバックアップ"
+    },
+    {
+      "name": "settings_export",
+      "value": "バックアップ"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "同期とバックアップ"
+    },
+    {
+      "name": "settings_import",
+      "value": "バックアップを復元または削除"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "警告: パスワードが設定されていません。セキュリティ上の理由から、保護されたメモはバックアップから復元されません"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "バックアップフォルダの変更"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "従来のバックアップを復元"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "FlowInk のバージョン 6 より前のバージョンで作成された、古いバックアップを復元することができます"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Springpad からノートをインポート"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Springpad でエクスポートしたアーカイブを選択して、インターネットに接続されていることを確認してください"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Google ドライブと同期"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "アプリケーションを登録して、Google ドライブ ストレージ サービスのデータと同期します"
+    },
+    {
+      "name": "export_success",
+      "value": "フォルダーに、ファイルを正常にエクスポートしました"
+    },
+    {
+      "name": "export_fail",
+      "value": "ファイルのエクスポートに失敗しました"
+    },
+    {
+      "name": "import_success",
+      "value": "ファイルを正常にインポートしました"
+    },
+    {
+      "name": "import_fail",
+      "value": "ファイルのインポートに失敗しました"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "インポートするファイルが存在しません"
+    },
+    {
+      "name": "import_warning",
+      "value": "インポートするデータが現在のノートを上書きする可能性があります。続行しますか?"
+    },
+    {
+      "name": "export_warning",
+      "value": "エクスポートしたファイルは既存のファイルを上書きします。続行しますか?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "ジェスチャー"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "スワイプを有効にする"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "インターフェイス"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "アニメーション"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "バックアップ"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "通知"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "バイブレーション"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "通知の永続化を有効にする"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "再起動しても残る通知に、アプリがアクセスできるようにします"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "ナビゲーション"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "変更履歴"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "リンクの認識"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "ビデオの添付"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "データ"
+    },
+    {
+      "name": "settings_backup",
+      "value": "バックアップ"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "自動バックアップを有効にする"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "ノートは \"_autobackup\" バックアップフォルダーに格納されます"
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "この機能を有効にすると全てのデータのバックアップが実行されます"
+    },
+    {
+      "name": "settings_password",
+      "value": "パスワード"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "アクセス時にパスワードを要求"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "パスワードにより、他の人がノートを表示または更新できないようにします。 \n\n新しいパスワードを設定する時に、以前のパスワードが要求されます。"
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "パスワードが正しくないか、入力されていません"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "新しいパスワードを入力してください"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "新しいパスワードをもう一度入力してください"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "パスワードが正常に変更されました"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "パスワードを削除しました: すべてのノートがロックされています"
+    },
+    {
+      "name": "wrong_password",
+      "value": "パスワードが正しくありません"
+    },
+    {
+      "name": "empty_password",
+      "value": "パスワードが空です"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "パスワードを削除して\nロックされているノートをすべてロック解除しますか?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "カテゴリー マーカー"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "アプリのデータをインポートまたはエクスポートします"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "最大サイズ (MB)"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "セキュリティ パスワードを編集"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "ノート リストのアニメーションを有効/無効にします"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "カテゴリーの色マーカーを表示/非表示します"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "入力した URL とメールアドレスを自動的にクリック可能にします"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "バックアップを削除してもよろしいですか?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "バックアップから復元してもよろしいですか?"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "警告：セキュリティ上の理由により、設定または保護されたメモにパスワードを設定していることを確認してください！"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "データの消去が完了しました"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "チェックリスト"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "項目がチェックされたときにどうしますか?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "プリファレンス"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "ベータ"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "...について"
+    },
+    {
+      "name": "settings_beta",
+      "value": "オプトイン"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "最新の機能に保つためにベータプログラムに登録します"
+    },
+    {
+      "name": "donate",
+      "value": "寄付"
+    },
+    {
+      "name": "donate_summary",
+      "value": "非営利の寄付でこのアプリの開発をサポートします"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "言語"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "着信音"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "フルカラー"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "リスト表示と詳細表示でノートにフルカラーを使用します"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "リストのみ"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "リスト表示でフルカラーにします。詳細表示はタグマーカーのみ色を付けます"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "2 番目のアラームの間隔"
+    },
+    {
+      "name": "minutes",
+      "value": "分"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "シンプルなカレンダーと時間"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "日付/時刻の選択に、Google インターフェイスの代わりに、(シンプルな) Android インターフェイスを使用します"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "週の開始日"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "アプリ ツアー"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "もう一度、アプリケーション ツアーを表示します"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "設定およびパスワードを含める"
+    },
+    {
+      "name": "settings_included",
+      "value": "設定を含む"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "パスワードを忘れた場合の、質問と秘密の答えを入力してください"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "質問"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "答え"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "答えををもう一度入力してください"
+    },
+    {
+      "name": "password_forgot",
+      "value": "パスワードを忘れました"
+    },
+    {
+      "name": "password_remove",
+      "value": "パスワードを削除"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "答えが正しくないか、入力されていません"
+    },
+    {
+      "name": "password_not_set",
+      "value": "パスワードが設定されていません"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "答えが正しくありません"
+    },
+    {
+      "name": "colors_app",
+      "value": "アプリケーションの配色"
+    },
+    {
+      "name": "colors_widget",
+      "value": "ウィジェットの配色"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "クイック検索"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "終了時にナビゲーション メニュー"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "ノート リストで \"戻る\" を押すと、終了ではなくナビゲーション メニューを表示します"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "テキストサイズ"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "動作"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "ノートをスワイプ"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "ノートの上でスワイプして、アクションを実行します"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "ごみ箱にスワイプ"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "指でノートをスワイプすると、ノートをアーカイブします"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "指でノートをスワイプすると、ノートをごみ箱に入れます"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "未分類のグループ"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "未分類のノートはナビゲーション メニューに新しい項目を追加します"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "ノートの数"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "カテゴリーの横に関連するノートの数を表示します"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "自動で場所"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "自動的に、新しいノートに場所を追加します"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "動的メニュー"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "未使用のメニュー項目を自動的に非表示にします"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "フローティング アクションバー"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "短いタッチでアクションを実行します"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "短いタッチでオプションを切り替えます"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "下に添付ファイル"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "ノート内容の下に添付ファイルを表示します"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "ノート内容の上に添付ファイルを表示します"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "装飾された日付"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "シンプルな形式で日付を表示します"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "詳細な形式で日付を表示します"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "プライバシー"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "エラー報告"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "アプリがクラッシュした時に、あなたの役に立つように開発者に通知されます"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "クラッシュ レポートは送信されません。何か問題があっても文句を言わないでくださいね!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "匿名データを共有"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "デバイスのモデル、言語、よく使われるアプリの機能など、機密ではないデータを送信することで開発者を支援します。このデータはオープンソース アプリの改善にのみ使用されます。"
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "ログをファイルに保存"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "アプリのログがファイルに保存され、開発者と共有して、問題の可能性を調査できます (再起動が必要です)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "統計情報"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "合計ノート"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "アクティブなノート"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "アーカイブされたノート"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "ごみ箱のノート"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "アラーム"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "将来のアラーム"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "チェックリスト"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "ロックされたノート"
+    },
+    {
+      "name": "stats_categories",
+      "value": "カテゴリー"
+    },
+    {
+      "name": "stats_tags",
+      "value": "タグ"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "添付"
+    },
+    {
+      "name": "stats_images",
+      "value": "画像"
+    },
+    {
+      "name": "stats_videos",
+      "value": "ビデオ"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "オーディオの録音"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "スケッチ"
+    },
+    {
+      "name": "stats_files",
+      "value": "ファイル"
+    },
+    {
+      "name": "stats_locations",
+      "value": "場所"
+    },
+    {
+      "name": "stats_words",
+      "value": "語数"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "最大語数"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "平均語数"
+    },
+    {
+      "name": "stats_characters",
+      "value": "文字数"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "最大文字数"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "平均文字数"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "FlowInk をはじめて起動しました。アプリケーション ツアーを表示しますか?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "FlowInk へようこそ!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "\"続行\" を押すと、ツアーを続行します"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "アクション"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "新しいノートの作成、並べ替え、プリファレンスにアクセス"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "ナビゲーション"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "ナビゲーション メニューでは、フィルターとカテゴリーでノートを移動することができます"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "タグ"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "色付きのカテゴリーを追加してノートを一目で整理します"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "改善"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "ノートにいくつかの種類の添付ファイルを追加します!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "さらに"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "共有、タグ、アーカイブ、保護、その他…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "押すだけで"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "オブジェクト (添付、場所、アラーム) を長押しすると、短く押した時とは異なる効果があります!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "リンク"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "URL、メールアドレス、電話番号の認識"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "スワイプ"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "編集中のノートから離れることなく\n新しいノートを作成することができます"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "保存"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "\"上\" のナビゲーション アイコン、またはデバイスのボタンを押すと、戻ることができます"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "お楽しみください"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "FlowInk をご利用ありがとうございます \n効率的かつ快適にノートをとることができるオープン ソースです!"
+    },
+    {
+      "name": "tour_community",
+      "value": "コミュニティに登録して、参加します!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "ドロワーを開く"
+    },
+    {
+      "name": "drawer_close",
+      "value": "ドロワーを閉じる"
+    },
+    {
+      "name": "reminder",
+      "value": "アラーム"
+    },
+    {
+      "name": "stroke_size",
+      "value": "ストローク サイズ"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "ノートのサムネイル"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "ノートのアラーム記号"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "ナビゲーション ドロワーを開く"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "ナビゲーション ドロワーを閉じる"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "バックアップ"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "バックアップの状態と結果の通知"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "アラーム"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "ノートのアラームの通知"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "ピン留めしました"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "ピン留めされたノートの通知"
+    }
+  ]
+}

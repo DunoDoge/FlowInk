@@ -1,0 +1,628 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "កំណត់ត្រា"
+    },
+    {
+      "name": "add_note",
+      "value": "បង្កើត"
+    },
+    {
+      "name": "title",
+      "value": "ចំណងជើង"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "កំណត់ត្រា"
+    },
+    {
+      "name": "search",
+      "value": "ស្វែងរក"
+    },
+    {
+      "name": "search_hint",
+      "value": "ស្វែងរកក្នុងអត្ថបទ"
+    },
+    {
+      "name": "content",
+      "value": "អត្ថបទ"
+    },
+    {
+      "name": "save",
+      "value": "រក្សាទុក"
+    },
+    {
+      "name": "share",
+      "value": "ចែករំលែក"
+    },
+    {
+      "name": "undo",
+      "value": "ត្រលប់ដើម"
+    },
+    {
+      "name": "trash",
+      "value": "លុប"
+    },
+    {
+      "name": "trash_action",
+      "value": "លុប"
+    },
+    {
+      "name": "trashed",
+      "value": "ដែលបានលប់"
+    },
+    {
+      "name": "note_trashed",
+      "value": "អត្ថបទដែលបានលប់"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "អត្ថបទដែលបានទាញមកវិញ"
+    },
+    {
+      "name": "untrash",
+      "value": "ទាញពីធុងសំរាមវិញ"
+    },
+    {
+      "name": "delete",
+      "value": "លប់"
+    },
+    {
+      "name": "note_deleted",
+      "value": "អត្ថបទលប់ជារៀងរហូត"
+    },
+    {
+      "name": "archive",
+      "value": "រក្សាទុកជាឯកសារ"
+    },
+    {
+      "name": "unarchive",
+      "value": "ទាញយកពីអត្ថបទ​ចាសៗមកវិញ"
+    },
+    {
+      "name": "creation",
+      "value": "បង្កើត:"
+    },
+    {
+      "name": "last_update",
+      "value": "កែ:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "បព្ជាក់ពីការលប់?"
+    },
+    {
+      "name": "confirm",
+      "value": "យល់ព្រម"
+    },
+    {
+      "name": "ok",
+      "value": "យល់ព្រម"
+    },
+    {
+      "name": "no",
+      "value": "បដិសេច"
+    },
+    {
+      "name": "cancel",
+      "value": "បោះចោល"
+    },
+    {
+      "name": "note_updated",
+      "value": "អត្ថបទបានត្រូវធ្វើអោយទាន់សម័យ"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "មិនអាចរក្សារទុក​អត្ថបទដែលទទេឡើយ"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "មិនអាច​ចែករំលែក​អត្ថបទដែលទទេឡើយ"
+    },
+    {
+      "name": "note_archived",
+      "value": "អត្ថបទត្រូវបាន រុញចូលក្នុង អត្ថបទចាសៗ"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "អត្ថបទត្រូវបានទាញពី អត្ថបទចាស់ៗ"
+    },
+    {
+      "name": "note",
+      "value": "កំណត់ត្រា"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "ចែករំលែកជាមួយ"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\" 【by Khmer Notes】\""
+    },
+    {
+      "name": "sort",
+      "value": "តំរៀប"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "តំរៀបតាម"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "ប៉ះដើម្បី បកក្រោយ"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "ការកំនត់ក្រើនរំលឹក សម្រាប់"
+    },
+    {
+      "name": "starting_from",
+      "value": "កំពុងចាប់ផ្ដើមពី"
+    },
+    {
+      "name": "at_time",
+      "value": "នៅ"
+    },
+    {
+      "name": "discard_changes",
+      "value": "លះបង់ការ កែ"
+    },
+    {
+      "name": "attachment",
+      "value": "ឯកសារ ភ្ជាប់"
+    },
+    {
+      "name": "camera",
+      "value": "ម៉ាស៊ីនថត"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "លប់ ឯកសារ ភ្ជាប់?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "លប់ ឯកសារដែលភ្ជាប់ទាំងអស់?"
+    },
+    {
+      "name": "gallery",
+      "value": "វិចិត្រសាល"
+    },
+    {
+      "name": "location",
+      "value": "ទីតាំង"
+    },
+    {
+      "name": "remove_location",
+      "value": "លប់ ទីតាំង?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "លប់ ការ រំលឹក?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "បង្កើត ការរំលឹក"
+    },
+    {
+      "name": "location_not_found",
+      "value": "រកទីតាំងតំបន់ មិនឃើញ"
+    },
+    {
+      "name": "record",
+      "value": "ថត"
+    },
+    {
+      "name": "stop",
+      "value": "ឈប់"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "ឃ្លាំងស្តុក មិនអាចប្រើបាន"
+    },
+    {
+      "name": "video",
+      "value": "វីដេអូ"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "លក្ខណះពិសេសមិនអាចប្រើបាន លើឧបករណ៍នេះទេ, សូមអភ័យទោស។"
+    },
+    {
+      "name": "data_import_message",
+      "value": "\"Click -> restore Long-click -> delete\""
+    },
+    {
+      "name": "tag",
+      "value": "ពាក្យគន្លឺះ"
+    },
+    {
+      "name": "tags",
+      "value": "ពាក្យគន្លឺះ"
+    },
+    {
+      "name": "add_tag",
+      "value": "ថែម ពាក្យគន្លឺះ"
+    },
+    {
+      "name": "select_tags",
+      "value": "រើស ពាក្យគន្លឺះ"
+    },
+    {
+      "name": "categories",
+      "value": "ជំពូក"
+    },
+    {
+      "name": "edit_tag",
+      "value": "កែជំពូក"
+    },
+    {
+      "name": "add_category",
+      "value": "ថែម ជំពូក"
+    },
+    {
+      "name": "category_title",
+      "value": "ចំណងជើង"
+    },
+    {
+      "name": "category_description",
+      "value": "អធិប្បាយ"
+    },
+    {
+      "name": "category_color",
+      "value": "ពណ៏"
+    },
+    {
+      "name": "category_saved",
+      "value": "ជំពូកនេះ ត្រូវបានរក្សាទុក"
+    },
+    {
+      "name": "category_deleted",
+      "value": "ជំពូកនេះ ត្រូវបានលប់"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "លប់ ជំពូកនេះ"
+    },
+    {
+      "name": "category",
+      "value": "ជំពូក"
+    },
+    {
+      "name": "categorize_as",
+      "value": "ចាត់ចូលក្នុងជំពូក"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "កែ ជំពូក"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "អះអាងពីការ លប់ជំពូក?"
+    },
+    {
+      "name": "discard",
+      "value": "បោះបង់"
+    },
+    {
+      "name": "remove_category",
+      "value": "លប់ជំពូក"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "បញ្ចូលពាក្យសំងាត់"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "កែពាក្យសំងាត់"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "អំពី"
+    },
+    {
+      "name": "checklist_on",
+      "value": "បង្កើតជា បញ្ជី"
+    },
+    {
+      "name": "checklist_off",
+      "value": "បិទ បញ្ជី"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "ថ្មី ...."
+    },
+    {
+      "name": "remove_checklist",
+      "value": "លប់ បញ្ជី?"
+    },
+    {
+      "name": "sketch",
+      "value": "គូស"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "\"Something went wrong in Khmer Notes Send automatic report to developer?\""
+    },
+    {
+      "name": "new_update_available",
+      "value": "A new version of Khmer Notes is available, would you like to update?"
+    },
+    {
+      "name": "not_now",
+      "value": "មិនចាំបាច់"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "គូស"
+    },
+    {
+      "name": "redo",
+      "value": "ធ្វើឡើងវិញ"
+    },
+    {
+      "name": "colors",
+      "value": "ពណ៌"
+    },
+    {
+      "name": "stroke",
+      "value": "ចុងប៊ិច"
+    },
+    {
+      "name": "dismiss",
+      "value": "បោះបង់"
+    },
+    {
+      "name": "proceed",
+      "value": "បន្ត"
+    },
+    {
+      "name": "contracted_view",
+      "value": "បង្ហាញសង្ខេបខ្លី"
+    },
+    {
+      "name": "expanded_view",
+      "value": "បង្ហាញពេញ"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "ថែម shortcut នៅលើ Screen"
+    },
+    {
+      "name": "notes",
+      "value": "កំណត់ចំណាំ"
+    },
+    {
+      "name": "choose_action",
+      "value": "ជ្រើសសកម្មភាព"
+    },
+    {
+      "name": "edit",
+      "value": "កែ"
+    },
+    {
+      "name": "reminders",
+      "value": "ក្រើនរំលឹក"
+    },
+    {
+      "name": "not_expired",
+      "value": "មិនផុតកំណត់"
+    },
+    {
+      "name": "expired",
+      "value": "ផុតកំណត់"
+    },
+    {
+      "name": "today",
+      "value": "ថ្ងៃនេះ"
+    },
+    {
+      "name": "tomorrow",
+      "value": "ថ្ងៃស្អែក"
+    },
+    {
+      "name": "open",
+      "value": "បើក"
+    },
+    {
+      "name": "copy",
+      "value": "ចម្លង"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "គ្មានកម្មវិធីដែលរកឃើញ សម្រាប់សកម្មភាពនេះ"
+    },
+    {
+      "name": "eraser",
+      "value": "ប្រដាប់លប់"
+    },
+    {
+      "name": "image",
+      "value": "រូបភាព"
+    },
+    {
+      "name": "error",
+      "value": "កំហុស"
+    },
+    {
+      "name": "archived",
+      "value": "បណ្ណសារ"
+    },
+    {
+      "name": "files",
+      "value": "ឯកសារ"
+    },
+    {
+      "name": "merge",
+      "value": "រួមបញ្ចូល"
+    },
+    {
+      "name": "help",
+      "value": "ជំនួយ"
+    },
+    {
+      "name": "info",
+      "value": "អំពី"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Displays some statistics and expiring reminders from Khmer Notes"
+    },
+    {
+      "name": "settings",
+      "value": "ការកំណត់"
+    },
+    {
+      "name": "settings_about",
+      "value": "អំពី"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "ផ្សេងៗ"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "លប់ទិន្នន័យទាំងអស់"
+    },
+    {
+      "name": "action_settings",
+      "value": "ការកំណត់"
+    },
+    {
+      "name": "settings_export",
+      "value": "រក្សាទុក(Backup)"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Enable swipe"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "រក្សាទុក(Backup)"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "ទិន្នន័យ"
+    },
+    {
+      "name": "settings_backup",
+      "value": "រក្សាទុក(Backup)"
+    },
+    {
+      "name": "settings_password",
+      "value": "ពាក្យសំងាត់"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "ត្រូវការ ពាក្យសំងាត់ទើបអាចប្រើបាន"
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "ពាក្យសំងាត់ខុស"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "បញ្ចូលពាក្យសំងាត់ថ្មី"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "បញ្ចូលពាក្យសំងាត់ម្តងទៀត"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "ពាក្យសំងាត់ត្រូវបានប្តូរដោយជោគជ័យ"
+    },
+    {
+      "name": "wrong_password",
+      "value": "ពាក្យសំងាត់ខុស"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "កែពាក្យសំងាត់"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "ការណែនាំ"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "បង្ហាញពីរបៀបប្រើម្តងទៀត"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "សំនួរ និងចំលើយ សំងាត់ សំរាប់ប្រើនៅពេលអ្នកភ្លេច ពាក្យសំងាត់"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "សំនួរ"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "ចំលើយ"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "ចំលើយម្តងទៀត"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "ចំលើយខុស"
+    },
+    {
+      "name": "password_not_set",
+      "value": "មិនបានកំណត់ ពាក្យសំងាត់"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "ចំលើយខុស"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "ទំហំអក្សរ"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "រម្លឹក"
+    },
+    {
+      "name": "stats_categories",
+      "value": "ជំពូក"
+    },
+    {
+      "name": "stats_tags",
+      "value": "ពាក្យគន្លឺះ"
+    },
+    {
+      "name": "stats_files",
+      "value": "ឯកសារ"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "អ្នកប្រើ កម្មវិធីនេះជាលើកទី១ តើអ្នក តើអ្នកចង់មើលការណែនាំសង្ខេប ពី របៀបប្រើដែលឬទេ?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Khmer Note សូមស្វាគមន៍ !"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "ចុច\"បន្ត\" ដើម្បីបន្ត ការណែនាំ"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "ពាក្យគន្លឺះ"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "\"Create new notes without leaving the one you're editing\""
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "រក្សាទុក"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "រម្លឹក"
+    }
+  ]
+}

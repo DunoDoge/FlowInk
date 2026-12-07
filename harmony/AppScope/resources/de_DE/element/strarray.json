@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notizen"
+        },
+        {
+          "value": "Archiv"
+        },
+        {
+          "value": "Erinnerungen"
+        },
+        {
+          "value": "Papierkorb"
+        },
+        {
+          "value": "Nicht zugeordnet"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Titel"
+        },
+        {
+          "value": "Erstellt am"
+        },
+        {
+          "value": "Geändert am"
+        },
+        {
+          "value": "Erinnerungsdatum"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Position des Eintrages beibehalten"
+        },
+        {
+          "value": "Ans Ende der Einträge verschieben"
+        },
+        {
+          "value": "Setze Eintrag an die erste Stelle der (bereits) markierten Einträge"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Deaktiviert"
+        },
+        {
+          "value": "Nur Streifen"
+        },
+        {
+          "value": "Nur Notizliste"
+        },
+        {
+          "value": "Vollständig"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Deaktiviert"
+        },
+        {
+          "value": "Nur Streifen"
+        },
+        {
+          "value": "Notizliste"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Teilen"
+        },
+        {
+          "value": "Löschen"
+        },
+        {
+          "value": "Alles löschen"
+        },
+        {
+          "value": "Bearbeiten"
+        }
+      ]
+    }
+  ]
+}

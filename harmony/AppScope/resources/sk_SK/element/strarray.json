@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Poznámky"
+        },
+        {
+          "value": "Archív"
+        },
+        {
+          "value": "Pripomienky"
+        },
+        {
+          "value": "Kôš"
+        },
+        {
+          "value": "Nekategorizované"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Názov"
+        },
+        {
+          "value": "Dátum vytvorenia"
+        },
+        {
+          "value": "Dátum poslednej zmeny"
+        },
+        {
+          "value": "Dátum pripomenky"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Podržať pozíciu"
+        },
+        {
+          "value": "Presunúť na koniec všetkých položiek"
+        },
+        {
+          "value": "Presunúť navrch nezaškrtnutých"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Zakázané"
+        },
+        {
+          "value": "Iba pás"
+        },
+        {
+          "value": "Iba zoznam poznámok"
+        },
+        {
+          "value": "Kompletné"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Zakázané"
+        },
+        {
+          "value": "Iba pás"
+        },
+        {
+          "value": "Zoznam poznámok"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Zdieľať"
+        },
+        {
+          "value": "Vymazať"
+        },
+        {
+          "value": "Vymazať všetky"
+        },
+        {
+          "value": "Upraviť"
+        }
+      ]
+    }
+  ]
+}

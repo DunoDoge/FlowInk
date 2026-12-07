@@ -1,0 +1,1592 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Σημειώσεις"
+    },
+    {
+      "name": "add_note",
+      "value": "Προσθήκη σημείωσης"
+    },
+    {
+      "name": "title",
+      "value": "Τίτλος"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "Σημειώσεις Omni"
+    },
+    {
+      "name": "search",
+      "value": "Αναζήτηση"
+    },
+    {
+      "name": "search_hint",
+      "value": "Αναζήτηση στις σημειώσεις"
+    },
+    {
+      "name": "content",
+      "value": "Περιεχόμενο"
+    },
+    {
+      "name": "save",
+      "value": "Αποθήκευση"
+    },
+    {
+      "name": "share",
+      "value": "Κοινή χρήση"
+    },
+    {
+      "name": "undo",
+      "value": "Αναίρεση"
+    },
+    {
+      "name": "trash",
+      "value": "Διαγραμμένα"
+    },
+    {
+      "name": "trash_action",
+      "value": "Διαγραμμένα"
+    },
+    {
+      "name": "trashed",
+      "value": "στο καλάθι διεγραμμένων"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Σημείωση (εις) στα διεγραμμένα"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Σημείωση(εις) που επαναφέρθηκαν από τα διεγραμμένα"
+    },
+    {
+      "name": "untrash",
+      "value": "Επαναφορά από διεγραμμένα"
+    },
+    {
+      "name": "delete",
+      "value": "Διαγραφή"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Σημείωση (εις) διαγράμμένες οριστικά"
+    },
+    {
+      "name": "archive",
+      "value": "Αρχείο"
+    },
+    {
+      "name": "unarchive",
+      "value": "Επαναφορά από το αρχείο"
+    },
+    {
+      "name": "creation",
+      "value": "Δημιουργήθηκε:"
+    },
+    {
+      "name": "last_update",
+      "value": "Ενημερώθηκε:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Επιβεβαίωση διαγραφής σημείωσης;"
+    },
+    {
+      "name": "confirm",
+      "value": "Επιβεβαίωση"
+    },
+    {
+      "name": "ok",
+      "value": "ΟΚ"
+    },
+    {
+      "name": "no",
+      "value": "όχι"
+    },
+    {
+      "name": "failed",
+      "value": "απέτυχαν"
+    },
+    {
+      "name": "cancel",
+      "value": "Άκυρο"
+    },
+    {
+      "name": "note_updated",
+      "value": "Η σημείωση ενημερώθηκε"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Δεν είναι δυνατή η αποθήκευση κενής σημείωσης"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Δεν είναι δυνατός ο διαμοιρασμός κενής σημείωσης"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "Δεν βρέθηκε συνημμένο"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "Η σημείωση δεν υπάρχει πια"
+    },
+    {
+      "name": "note_archived",
+      "value": "Αρχειοθετημένη σημείωση"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Σημείωση που επαναφέρθηκε από το αρχείο"
+    },
+    {
+      "name": "note",
+      "value": "Σημείωση"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Κοινή χρήση με"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【by FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Ταξινόμηση"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Ταξινόμηση κατά"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Πατήστε για αναίρεση"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Υπενθύμιση στις"
+    },
+    {
+      "name": "starting_from",
+      "value": "έναρξη στις"
+    },
+    {
+      "name": "at_time",
+      "value": "στις"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Απόρριψη αλλαγών"
+    },
+    {
+      "name": "attachment",
+      "value": "Συνημμένο"
+    },
+    {
+      "name": "camera",
+      "value": "Φωτογραφική μηχανή"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Διαγραφή επιλεγμένου συνημμένου;"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Διαγραφή όλων των συνημμένων;"
+    },
+    {
+      "name": "gallery",
+      "value": "Φωτογραφική Συλλογή"
+    },
+    {
+      "name": "location",
+      "value": "Τοποθεσία"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "Ορίστε τη λειτουργία τοποθεσίας σε υψηλή ακρίβεια για να συνεχίσετε"
+    },
+    {
+      "name": "timestamp",
+      "value": "Χρονοσήμανση"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Αφαίρεση τοποθεσίας;"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Αφαίρεση υπενθύμισης;"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Προσθήκη υπενθύμισης"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Η τοποθεσία δεν βρέθηκε"
+    },
+    {
+      "name": "record",
+      "value": "Ηχογράφηση"
+    },
+    {
+      "name": "stop",
+      "value": "Παύση"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Δεν υπάρχει εφαρμογή για το χειρισμό του αρχείου"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Ο αποθηκευτικός χώρος δεν είναι διαθέσιμος"
+    },
+    {
+      "name": "video",
+      "value": "Βίντεο"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Μη διαθέσιμο χαρακτηριστικό για αυτή τη συσκευή, λυπάμαι"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Σφάλμα κατά τη διαγραφή Σημείωσης"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Δεν υπάρχουν αντίγραφα ασφαλείας"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Εισαγωγή ονόματος αντιγράφου ασφαλείας"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Πάτημα -> Επαναφορά\nΠαρατεταμένο-πάτημα -> Διαγραφή"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "ΠΡΟΣΟΧΗ: Αυτό θα αντικαταστήσει όλα τα δεδομένα!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Η δημιουργία αντιγράφου ασφαλείας δεδομένων ολοκληρώθηκε"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Αποτυχία αντιγράφου ασφαλείας δεδομένων: ελέγξτε το logcat για λεπτομέρειες"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Η επαναφορά δεδομένων από αντίγραφο ασφαλείας ολοκληρώθηκε"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Κάντε κλικ για να ανανεώσετε την εφαρμογή"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Το αντίγραφο ασφαλείας υπάρχει ήδη. Θα αντικατασταθεί"
+    },
+    {
+      "name": "tag",
+      "value": "Ετικέτα"
+    },
+    {
+      "name": "tags",
+      "value": "Ετικέτες"
+    },
+    {
+      "name": "add_tag",
+      "value": "Προσθήκη ετικετών"
+    },
+    {
+      "name": "select_tags",
+      "value": "Επιλέξτε ετικέτα (ες)"
+    },
+    {
+      "name": "categories",
+      "value": "Κατηγορίες"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Επεξεργασία κατηγορίας"
+    },
+    {
+      "name": "add_category",
+      "value": "Προσθήκη κατηγορίας"
+    },
+    {
+      "name": "category_title",
+      "value": "Τίτλος"
+    },
+    {
+      "name": "category_description",
+      "value": "Περιγραφή"
+    },
+    {
+      "name": "category_color",
+      "value": "Χρώμα"
+    },
+    {
+      "name": "category_saved",
+      "value": "Η κατηγορία αποθηκεύθηκε"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Η κατηγορία διαγράφηκε"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Λείπει ο τίτλος κατηγορίας"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Διαγραφή αυτής της κατηγορίας"
+    },
+    {
+      "name": "category",
+      "value": "Κατηγορία"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Κατηγοριοποίηση ως"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Επεξεργασία κατηγορίας"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Επιβεβαίωση διαγραφής κατηγορίας;"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Αυτή η κατηγορία χρησιμοποιείται από ορισμένες σημειώσεις. \nΕγκρίνετε απο-κατηγοριοποίηση και διαγραφή κατηγορίας;"
+    },
+    {
+      "name": "discard",
+      "value": "Απόρριψη"
+    },
+    {
+      "name": "remove_category",
+      "value": "Αφαίρεση κατηγορίας"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Δεν υπάρχει ακόμη ετικέτα\nΔημιουργήστε με το σύμβολο δίεσης μέσα στις σημειώσεις"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Δεν έχουν ακόμη δημιουργηθεί κατηγορίες ακόμη"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Η κατηγορία αφαιρέθηκε από τις σημειώσεις"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Σημειώσεις κατηγοριοποιημένες ως"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Εισαγωγή κωδικού πρόσβασης"
+    },
+    {
+      "name": "lock",
+      "value": "Κλείδωμα"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Αποθηκεύσετε τη σημείωση για να την κλειδώσετε"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Αποθηκεύσετε τη σημείωση για να την ξεκλειδώσετε"
+    },
+    {
+      "name": "unlock",
+      "value": "Ξεκλείδωμα"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Επεξεργασία κωδικού ασφαλείας"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Πληροφορίες"
+    },
+    {
+      "name": "deleted",
+      "value": "διαγράφτηκε"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Δεν υπάρχει τίποτα εδώ!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Ενεργοποίηση λίστας ελέγχου"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Απενεργοποίηση λίστας ελέγχου"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "Μετακίνηση επιλεγμένων αντικειμένων στο κάτω μέρος"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Νέο στοιχείο"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Κατάργηση λίστας ελέγχου;"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Διατήρηση επιλεγμένων στοιχείων"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Διατήρηση επισημάνσεων"
+    },
+    {
+      "name": "sketch",
+      "value": "Σκίτσο"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Κάτι πήγε λάθος στο FlowInk\nΝα σταλεί αυτόματη αναφορά στον προγραμματιστή;"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Εισαγωγή σχολίου εδώ (προαιρετικό):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Κάτι πήγε λάθος στο FlowInk\nΜια αναφορά έχει σταλεί στον προγραμματιστή!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "Μια νέα έκδοση του FlowInk είναι διαθέσιμη, Να γίνει ενημέρωση;"
+    },
+    {
+      "name": "update",
+      "value": "Ενημέρωση και αξιολόγηση!"
+    },
+    {
+      "name": "not_now",
+      "value": "Όχι τώρα"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Σκίτσο"
+    },
+    {
+      "name": "redo",
+      "value": "Ακύρωση Αναίρεσης"
+    },
+    {
+      "name": "colors",
+      "value": "Χρώματα"
+    },
+    {
+      "name": "stroke",
+      "value": "Πάχος μολυβιού"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Διαγραφή σκίτσου;"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Χωρίς υπενθύμιση"
+    },
+    {
+      "name": "saturation",
+      "value": "Κορεσμός"
+    },
+    {
+      "name": "opacity",
+      "value": "Διαφάνεια"
+    },
+    {
+      "name": "dismiss",
+      "value": "Απόρριψη"
+    },
+    {
+      "name": "snooze",
+      "value": "Υπενθύμιση αργότερα"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Σφάλμα κατά την εισαγωγή συνημμένων"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Σφάλμα κατά την αποθήκευση συνημμένων"
+    },
+    {
+      "name": "proceed",
+      "value": "Συνέχεια"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Μειωμένη προβολή"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Εκτεταμένη προβολή"
+    },
+    {
+      "name": "grid_view",
+      "value": "Προβολή πλέγματος"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Προσθήκη συντόμευσης"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Η συντόμευση προστέθηκε στην αρχική οθόνη"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "Μη έγκυρη συντόμευση"
+    },
+    {
+      "name": "pin_note",
+      "value": "Καρφίτσωμα σημείωσης"
+    },
+    {
+      "name": "pined_note",
+      "value": "Καρφιτσωμένη σημείωση ως ειδοποίηση"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Η συντόμευση παραπέμπει σε διεγραμμένη σημείωση"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Απλό γραφικό οθόνης με κουμπιά"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Γραφικό οθόνης κυλιόμενης λίστας με κουμπιά"
+    },
+    {
+      "name": "notes",
+      "value": "σημειώσεις"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Εμφάνιση μικρογραφιών του συνημμένου"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Εμφάνιση χρονικής σήμανσης"
+    },
+    {
+      "name": "choose_action",
+      "value": "Επιλέξτε ενέργεια"
+    },
+    {
+      "name": "edit",
+      "value": "Επεξεργασία"
+    },
+    {
+      "name": "reminders",
+      "value": "υπενθυμίσεις"
+    },
+    {
+      "name": "not_expired",
+      "value": "δεν έχει λήξει"
+    },
+    {
+      "name": "expired",
+      "value": "έληξε"
+    },
+    {
+      "name": "today",
+      "value": "σήμερα"
+    },
+    {
+      "name": "tomorrow",
+      "value": "αύριο"
+    },
+    {
+      "name": "open",
+      "value": "Άνοιγμα"
+    },
+    {
+      "name": "copy",
+      "value": "Αντιγραφή"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Δε βρέθηκε εφαρμογή για αυτή την ενέργεια"
+    },
+    {
+      "name": "eraser",
+      "value": "Γόμα"
+    },
+    {
+      "name": "image",
+      "value": "Εικόνα"
+    },
+    {
+      "name": "error",
+      "value": "Σφάλμα"
+    },
+    {
+      "name": "archived",
+      "value": "αρχειοθετημένα"
+    },
+    {
+      "name": "files",
+      "value": "Αρχεία"
+    },
+    {
+      "name": "merge",
+      "value": "Συγχώνευση"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Διαγραφή των αυθεντικών σημειώσεων μετά τη συγχώνευση;"
+    },
+    {
+      "name": "not_set",
+      "value": "δεν έχει οριστεί"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Άδειασμα κάδου διεγραμμένων"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Επιβεβαίωση διαγραφής όλων των σημειώσεων;"
+    },
+    {
+      "name": "help",
+      "value": "Βοήθεια"
+    },
+    {
+      "name": "online_manual",
+      "value": "Online Ηλεκτρονικό εγχειρίδιο"
+    },
+    {
+      "name": "tags_added",
+      "value": "Οι ετικέτες προστέθηκαν"
+    },
+    {
+      "name": "working",
+      "value": "Απασχολημένο..."
+    },
+    {
+      "name": "imported",
+      "value": "εισαγόμενα"
+    },
+    {
+      "name": "synchronize",
+      "value": "Συγχρονισμός"
+    },
+    {
+      "name": "extracted",
+      "value": "Εξαγόμενα"
+    },
+    {
+      "name": "select_all",
+      "value": "Επιλογή όλων"
+    },
+    {
+      "name": "search_location",
+      "value": "Αναζήτηση τοποθεσίας"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Χρήση τρέχουσας τοποθεσίας"
+    },
+    {
+      "name": "filter",
+      "value": "Φίλτρο"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Αφαίρεση φίλτρου"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Απόκρυψη παλαιών υπενθυμίσεων"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Εμφάνιση παλαιών υπενθυμίσεων"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Απόκρυψη αρχειοθετημένων σημειώσεων"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Εμφάνιση αρχειοθετημένων σημειώσεων"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Δικαίωμα εγγραφής σε εξωτερικό χώρο αποθήκευσης είναι απαραίτητη για να επιτρέψει τα αντίγραφα ασφαλείας σε δημόσιους φακέλους"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Η άδεια ανάγνωσης σε εξωτερικό χώρο αποθήκευσης είναι απαραίτητη για να επιτρέψει την επισύναψη αρχείων από εκεί"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Απαιτείται άδεια για να χρησιμοποιήσετε μικρόφωνο για την καταγραφή σημειώσεων ήχου"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Άδεια πρόσβασης στην τοποθεσία είναι απαραίτητη για να προσθέσετε πληροφορίες θέσης στις σημειώσεις σας"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Δεν χορηγήθηκαν δικαιώματα"
+    },
+    {
+      "name": "checklist",
+      "value": "Λίστα ελέγχου"
+    },
+    {
+      "name": "text_note",
+      "value": "Σημείωση κειμένου"
+    },
+    {
+      "name": "photo",
+      "value": "Φωτογραφία"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Μη ολοκληρωμένες λίστες"
+    },
+    {
+      "name": "info",
+      "value": "Πληροφορίες"
+    },
+    {
+      "name": "completed",
+      "value": "Ολοκληρωμένες"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Επιβεβαίωση αναίρεσης αλλαγών;"
+    },
+    {
+      "name": "done",
+      "value": "Ολοκληρώθηκε"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "Τίποτα δεν επιλέχθηκε"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Εμφανίζει κάποια στατιστικά στοιχεία και ληγμένες υπενθυμίσεις από τις σημειώσεις Omni"
+    },
+    {
+      "name": "settings",
+      "value": "Ρυθμίσεις"
+    },
+    {
+      "name": "settings_about",
+      "value": "Πληροφορίες"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Άλλα"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Διαγραφή όλων των δεδομένων"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Διαγραφή όλων των δεδομένων της εφαρμογής; (τα αντίγραφα ασφαλείας θα διατηρηθούν)"
+    },
+    {
+      "name": "action_settings",
+      "value": "Ρυθμίσεις"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Συγχρονισμός και αντίγραφα ασφαλείας"
+    },
+    {
+      "name": "settings_export",
+      "value": "Δημιουργία αντιγράφου ασφαλείας"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Συγχρονισμός και αντίγραφα ασφαλείας"
+    },
+    {
+      "name": "settings_import",
+      "value": "Επαναφορά ή διαγραφή αντιγράφων ασφαλείας"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Δεν έχει οριστεί κωδικός πρόσβασης, οι προστατευμένες σημειώσεις δεν θα αποκατασταθούν από αντίγραφα ασφαλείας για λόγους ασφαλείας"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "Αλλαγή φακέλου αντιγράφου ασφαλείας"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Επαναφορά αντιγράφου ασφαλείας παλαιού τύπου"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Επιτρέπει την επαναφορά παλαιών αντιγράφων ασφαλείας που έγιναν με τις εκδόσεις των FlowInk πριν από την έκδοση 6"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Εισαγωγή σημειώσεων από Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Επιλέξτε το εξαγόμενο αρχείο Springpad και βεβαιωθείτε ότι είστε συνδεδεμένοι στο Διαδίκτυο"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Συγχρονισμός με Google Drive"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Καταχωρίστε την εφαρμογή για να κάνετε συγχρονισμό δεδομένων στην υπηρεσία αποθήκευσης Google Drive"
+    },
+    {
+      "name": "export_success",
+      "value": "Το αρχείο εξάχθηκε επιτυχώς στο φάκελο"
+    },
+    {
+      "name": "export_fail",
+      "value": "Η εξαγωγή του αρχείου απέτυχε"
+    },
+    {
+      "name": "import_success",
+      "value": "Το αρχείο εισάχθηκε με επιτυχία"
+    },
+    {
+      "name": "import_fail",
+      "value": "Η εισαγωγή αρχείου απέτυχε"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Το προς εισαγωγή αρχείο δεν υπάρχει"
+    },
+    {
+      "name": "import_warning",
+      "value": "Η εισαγωγή δεδομένων μπορεί να επικαλύψει τρέχουσες σημειώσεις. Συνέχεια;"
+    },
+    {
+      "name": "export_warning",
+      "value": "Το εξαγόμενο αρχείο θα επικαλύψει το υπάρχον. Συνέχεια;"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Χειρονομίες"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Ενεργοποίηση swype"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Περιβάλλον Χρήσης"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Εφέ Κίνησης"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Αντίγραφο ασφαλείας"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Ειδοποιήσεις"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Δόνηση"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Ενεργοποίηση επίμονων ειδοποιήσεων"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Επιτρέπει στην εφαρμογή την πρόσβαση ειδοποιήσεων για να επιβιώσουν στις επανεκκινήσεις"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Πλοήγησης"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Καταγραφή αλλαγών"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Αναγνώριση συνδέσμων"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Συνημμένα Βίντεο"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Δεδομένα"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Αντίγραφο ασφαλείας"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Ενεργοποίηση αυτόματου αντιγράφου ασφαλείας"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Οι σημειώσεις θα αποθηκευτούν στο φάκελο αντιγράφων ασφαλείας \"_autobackup\""
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "Με την ενεργοποίηση αυτής της δυνατότητας θα πραγματοποιηθεί ένα πλήρες αντίγραφο ασφαλείας δεδομένων"
+    },
+    {
+      "name": "settings_password",
+      "value": "Κωδικός πρόσβασης"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Αίτηση κωδικού για πρόσβαση"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "Ο κωδικός πρόσβασης εξασφαλίζει ότι οι σημειώσεις δεν θα εμφανίζονται σε, ή τροποποιούνται από άλλα άτομα.\n\nΌταν ορίζετε ένα νέο κωδικό πρόσβασης, θα απαιτείται ο προηγούμενος."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Λάθος ή ελλειπής κωδικός πρόσβασης"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Εισαγάγετε ένα νέο κωδικό πρόσβασης"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Επιβεβαιώστε το νέο κωδικό πρόσβασης"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Ο κωδικός πρόσβασης άλλαξε επιτυχώς"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Ο κωδικός αφαιρέθηκε: Όλες οι σημειώσεις έχουν ξεκλειδωθεί"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Λάθος κωδικός"
+    },
+    {
+      "name": "empty_password",
+      "value": "Ο κωδικός πρόσβασης είναι κενός"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Αφαίρεση κωδικού και\n ξεκλείδωμα όλων των κλειδωμένων σημειώσεων;"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Δείκτες κατηγορίας"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Εισαγωγή ή εξαγωγή δεδομένων εφαρμογής"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Μέγιστο επιτρεπόμενο μέγεθος σε MB"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Επεξεργασία κωδικού ασφαλείας"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Ενεργοποίηση/απενεργοποίηση εφέ κίνησης στη λίστα σημειώσεων"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Εμφάνιση/απόκρυψη έγχωμων σημαδιών για τις κατηγορίες"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Να γίνονται οι διευθύνσεις ιστότοπων και ηλεκτρονικού ταχυδρομείου αυτόματα ενεργές"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Να γίνει πραγματικά διαγραφή του αντιγράφου ασφαλείας;"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Να γίνει πραγματικά επαναφορά από το αντίγραφο ασφαλείας;"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Βεβαιωθείτε ότι έχετε ορίσει έναν κωδικό πρόσβασης στις ρυθμίσεις ή ότι οι προστατευμένες σημειώσεις θα παραλειφθούν για λόγους ασφαλείας!"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Η διαγραφή δεδομένων ολοκληρώθηκε"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Λίστες ελέγχου"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Τι να γίνεται όταν ένα στοιχείο είναι επιλεγμένο;"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Προτιμήσεις"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Beta (Δοκιμαστική)"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "Σχετικά"
+    },
+    {
+      "name": "settings_beta",
+      "value": "Συγκατάθεση"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Εγγραφείτε στο πρόγραμμα δοκιμών για να είστε ενημερωμένοι για τις τελευταίες δυνατότητες"
+    },
+    {
+      "name": "donate",
+      "value": "Κάντε δωρεά"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Υποστήριξη της ανάπτυξης, αυτό της εφαρμογής με μια μη κερδοσκοπική δωρεά"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Γλώσσα"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Ήχος κλήσης"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Πλήρες χρώμα"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Πλήρως έγχρωμες σημειώσεις στην προβολή λίστας και την προβολή λεπτομερειών"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Μόνο λίστα"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Επιτρέπει πλήρη χρώματα στην προβολή λίστας. Στην προβολή \"Λεπτομέρειες\" θα είναι χρωματισμένος μόνο ο δείκτης ετικέτας"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Καθυστέρηση δεύτερης υπενθύμισης"
+    },
+    {
+      "name": "minutes",
+      "value": "λεπτά"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Απλό ημερολόγιο και ώρα"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Χρήση διεπαφής Android (απλό) για την επιλογή ημερομηνίας/ώρα, αντί της διεπαφής Google"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Πρώτη ημέρα της εβδομάδας"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Περιήγηση στην εφαρμογή"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Δείξε μου την περιήγηση στην εφαρμογή ξανα"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Συμπερίληψη ρυθμίσεων και κωδικού πρόσβασης"
+    },
+    {
+      "name": "settings_included",
+      "value": "οι ρυθμίσεις συμπεριλαμβάνονται"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Εισαγάγετε ένα ερώτημα και μια μυστική απάντηση σε περίπτωση που ξεχάσετε τον κωδικό πρόσβασης"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Ερώτηση"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Απάντηση"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Επιβεβαίωση απάντησης"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Ξεχασμένος Κωδικός"
+    },
+    {
+      "name": "password_remove",
+      "value": "Αφαίρεση κωδικού πρόσβασης"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Λάθος ή ελλείπής απάντηση"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Δεν έχει οριστεί κωδικός πρόσβασης"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Λάθος απάντηση"
+    },
+    {
+      "name": "colors_app",
+      "value": "Σχήμα χρωμάτων εφαρμογής"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Σχήμα χρωμάτων γραφικού οθόνης"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Άμεση αναζήτηση"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Μενού πλοήγησης κατά την έξοδο"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Πιέζοντας το πλήκτρο \"πίσω\", στη λίστα σημειώσεων ανοίγει το μενού πλοήγησης, αντί για έξοδο"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Μέγεθος κειμένου"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Συμπεριφορές"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Swipe σημειώσεων"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Swipe στις σημειώσεις για την εκτέλεση ενεργειών"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Swipe για τον κάδο απορριμμάτων"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Σύροντας τις σημειώσεις με το δάχτυλο, εκτελείται αρχειοθέτηση τους"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Σύροντας τις σημειώσεις με δάχτυλο αποστέλλονται στα διεγραμμένα"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Η ομάδα δεν κατηγοριοποιήθηκε"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Προσθέτει ένα νέο στοιχείο στο μενού πλοήγησης για μη κατηγοριοποιημένες σημειώσεις"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Μετρητής σημειώσεων"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Εμφανίζει τον αριθμό των συσχετισμένων σημειώσεων δίπλα από την κατηγορία"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Αυτόματη τοποθεσία"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Προσθέτει αυτόματα την τοποθεσία στις νέες σημειώσεις"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Δυναμικό μενού"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Αχρησιμοποίητα στοιχεία του μενού αποκρύπτονται αυτόματα"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Πλωτή μπάρα ενεργειών"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Το σύντομο άγγιγμα εκτελεί την ενέργεια"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Το σύντομο άγγιγμα εναλλάσσει τις επιλογές"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Συνημμένα στο κάτω μέρος"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Εμφανίζει τα συνημμένα κάτω από το περιεχόμενο των σημειώσεων"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Εμφανίζει τα συνημμένα πάνω από το περιεχόμενο των σημειώσεων"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Ευπρεπείς ημερομηνίες"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Οι ημερομηνίες εμφανίζονται σε μια πιο απλή μορφή"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Οι ημερομηνίες εμφανίζονται σε λεπτομερή μορφή"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Ιδιωτικότητα"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Αναφορά σφάλματος"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Όταν η εφαρμογή καταρεύσει, θα είδοποιηθεί ο προγραμματιστής για να σας βοηθήσει"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Δε θα σταλεί καμία αναφορά κατάρευσης. Μην παραπονεθείτε αν κάτι πάει στραβά!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Διαμοιρασμός ανώνυμων δεδομένων"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Βοηθήστε τον προγραμματιστή με την αποστολή μη-ευαίσθητων δεδομένων όπως μοντέλο συσκευής, γλώσσα, λειτουργίες της εφαρμογής που χρησιμοποιούνται συχνά. Αυτά τα δεδομένα χρησιμοποιούνται μόνο για την βελτίωση της εφαρμογής ανοιχτού κώδικα."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Αποθήκευση αρχείων καταγραφής σε ένα αρχείο"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Τα αρχεία καταγραφής των εφαρμογών θα αποθηκευτούν σε ένα αρχείο που θα μπορείτε να μοιραστείτε με τον προγραμματιστή για να ερευνήσετε πιθανά προβλήματα (απαιτείται επανεκκίνηση)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Στατιστικά"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Σύνολο σημειώσεων"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Ενεργές σημειώσεις"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Αρχειοθετημένες σημειώσεις"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Διεγραμμένες σημειώσεις"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Υπενθυμίσεις"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Μελλοντικές υπενθυμίσεις"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Λίστες ελέγχου"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Κλειδωμένες σημειώσεις"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Κατηγορίες"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Ετικέτες"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Συνημμένα Αρχεία"
+    },
+    {
+      "name": "stats_images",
+      "value": "Εικόνες"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Βίντεο"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Ηχογραφήσεις"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Σκίτσα"
+    },
+    {
+      "name": "stats_files",
+      "value": "Αρχεία"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Τοποθεσίες"
+    },
+    {
+      "name": "stats_words",
+      "value": "Λέξεις"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Μέγ. πλήθος λέξεων"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Μέσος όρος λέξεων"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Χαρακτήρες"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Μέγιστοι χαρακτήρες"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Μέσος όρος χαρακτήρων"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Ξεκινήσατε τις Σημειώσεις Omni για πρώτη φορά, θα θέλατε να γίνει μια περιήγηση στην εφαρμογή;"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Καλώς ήλθατε στις Σημειώσεις Omni!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "πατήστε \"Συνέχεια\" για να συνεχίστει η περιήγηση"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Ενέργειες"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Δημιουργία νέων σημειώσεων, ταξινόμησή τους, πρόσβαση στις προτιμήσεις"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Πλοήγηση"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Το μενού πλοήγησης σας επιτρέπει να μετακινηθείτε μεταξύ σημειώσεων με φίλτρα και κατηγοριών"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Ετικέτες"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Προσθήκη έγχρωμων κατηγοριών για να βρίσκετε σημειώσεις με μια ματιά"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Βελτίωση"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Προσθήκη συνημμένων διαφόρων ειδών στις σημειώσεις σας!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Κάντε περισσότερα"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Κοινή χρήση, ετικέτες, αρχεία, προστασία και άλλα πολλά…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Απλά πατήστε το πλήκτρο"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Το παρατεταμένο πάτημα έχει διαφορετικό αποτέλεσμα σε ένα αντικείμενο(συνημμένο, τοποθεσία, υπενθύμιση) από το απλό πάτημα!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Σύνδεσμοι"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "Αναγνώριση διευθύνσεων URL, email και τηλεφ. αριθμών"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Σύρσιμο"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Δημιουργία νέων σημειώσεων χωρίς \n να αφήσετε αυτο που επεξεργάζεστε"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Αποθήκευση"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "Για να επιστρέψετε, πιέστε το \"επάνω\" εικονίδιο πλοήγησης, ή το κουμπί της συσκευής σας"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Καλή Διασκέδαση"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Ευχαριστούμε που χρησιμοποιείτε τις Σημειώσεις Omni \n Η εναλλακτική επιλογή ανοικτού κώδικα, για παραγωγικότητα και ευχάριστη εισαγωγή σημειώσεων!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Εγγραφείτε στις κοινότητες για να συμμετάσχετε!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "μενού ανοικτό"
+    },
+    {
+      "name": "drawer_close",
+      "value": "μενού κλειστό"
+    },
+    {
+      "name": "reminder",
+      "value": "υπενθύμιση"
+    },
+    {
+      "name": "stroke_size",
+      "value": "μέγεθος μολυβιάς"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "μικρογραφία σημείωσης"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "σύμβολο υπενθύμισης σημείωσης"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Άνοιγμα μενού πλοήγησης"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Κλείσιμο μενού πλοήγησης"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Αντίγραφα ασφαλείας"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Ειδοποιήσεις για κατάσταση αντιγράφων ασφαλείας και αποτελέσματα"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Υπενθυμίσεις"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Ειδοποιήσεις για υπενθυμίσεις σημειώσεων"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "Καρφιτσωμένο"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "Ειδοποιήσεις για καρφιτσωμένες σημειώσεις"
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "نوٹ"
+    },
+    {
+      "name": "add_note",
+      "value": "نوٹ شامل کریں"
+    },
+    {
+      "name": "title",
+      "value": "عنوان"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "اومنی نوٹس"
+    },
+    {
+      "name": "search",
+      "value": "تلاش کیجئے"
+    },
+    {
+      "name": "search_hint",
+      "value": "نوٹس تلاش کریں"
+    },
+    {
+      "name": "content",
+      "value": "اجزاء:"
+    },
+    {
+      "name": "save",
+      "value": "محفوظ"
+    },
+    {
+      "name": "share",
+      "value": "بانٹیں"
+    },
+    {
+      "name": "undo",
+      "value": "واپس لے آو"
+    },
+    {
+      "name": "trash",
+      "value": "ردی ی ٹوکری"
+    },
+    {
+      "name": "trash_action",
+      "value": "ردی کی ٹوکری"
+    },
+    {
+      "name": "trashed",
+      "value": "ردی کی ٹوکری میں"
+    },
+    {
+      "name": "note_trashed",
+      "value": "نوٹس ردی کی ٹوکری میں"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "نوٹس ردی کی ٹوکری سے وآپس محفوظ ہوگئے"
+    },
+    {
+      "name": "untrash",
+      "value": "ردی کی ٹوکری سے وآپس محفوظ کریں"
+    },
+    {
+      "name": "delete",
+      "value": "حذف کریں"
+    },
+    {
+      "name": "note_deleted",
+      "value": "نوٹس مستقل طور پر حذف ہوگئے"
+    },
+    {
+      "name": "archive",
+      "value": "محفوظ شدہ دستاويزات"
+    },
+    {
+      "name": "unarchive",
+      "value": "ردی کی ٹوکری سے وآپس محفوظ کریں"
+    },
+    {
+      "name": "creation",
+      "value": "تشکیل دیا"
+    },
+    {
+      "name": "last_update",
+      "value": "اپ ڈیٹ کریں"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "نوٹ حذف ہونے کی تصدیق کریں؟"
+    },
+    {
+      "name": "confirm",
+      "value": "تصدیق کریں"
+    },
+    {
+      "name": "ok",
+      "value": "Ok"
+    },
+    {
+      "name": "no",
+      "value": "نہیں"
+    },
+    {
+      "name": "failed",
+      "value": "ناکام"
+    },
+    {
+      "name": "cancel",
+      "value": "منسوخ کریں"
+    },
+    {
+      "name": "note_updated",
+      "value": "نوٹ اپ ڈیٹ ہوگیا"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "خالی نوٹ محفوظ نہیں کرسکتے ہیں"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "خالی نوٹ شیئر نہیں کرسکتے ہیں"
+    },
+    {
+      "name": "note_archived",
+      "value": "نوٹ محفوظ شدہ"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "محفوظ شدہ دستاویزات سے نوٹ کو بحال کریں"
+    },
+    {
+      "name": "note",
+      "value": "نوٹ"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "کسی کے ساتھ شیئر کریں"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【by FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "ترتیب دیں"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "بہ ترتیب"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "واپس آنے کے لئے تھپتھپائیں"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "ریمائنڈر سیٹنگز"
+    },
+    {
+      "name": "starting_from",
+      "value": "سے شروع ہو رہا ہے"
+    },
+    {
+      "name": "at_time",
+      "value": "میں"
+    },
+    {
+      "name": "discard_changes",
+      "value": "تبدیلیاں مسترد کریں"
+    },
+    {
+      "name": "attachment",
+      "value": "منسلکہ"
+    },
+    {
+      "name": "camera",
+      "value": "کیمرا"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "منتخب کردہ اٹیچمنٹ کو حذف کریں؟"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "تمام منسلکات کو حذف کریں؟"
+    },
+    {
+      "name": "gallery",
+      "value": "گیلری"
+    },
+    {
+      "name": "location",
+      "value": "مقام"
+    },
+    {
+      "name": "timestamp",
+      "value": "وقت مہر"
+    },
+    {
+      "name": "pushbullet",
+      "value": "بٹن دباؤ"
+    },
+    {
+      "name": "remove_location",
+      "value": "مقام ہٹائیں؟"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "یاد دہانی ہٹائیں؟"
+    },
+    {
+      "name": "add_reminder",
+      "value": "یاد دہانی شامل کریں"
+    },
+    {
+      "name": "location_not_found",
+      "value": "مقام نہیں ملا"
+    },
+    {
+      "name": "record",
+      "value": "ریکارڈ کریں"
+    },
+    {
+      "name": "stop",
+      "value": "روکیں"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "فائل کو ہینڈل کرنے کیلئے کوئی ایپلیکیشنز نہیں ہیں"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "اسٹوریج دستیاب نہیں ہے"
+    },
+    {
+      "name": "video",
+      "value": "ویڈیوز"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "معذرت ، اس آلہ پر فیچر دستیاب نہیں ہے"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "نوٹ حذف کرتے وقت خامی"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "کوئی بیک اپ دستیاب نہیں ہے"
+    },
+    {
+      "name": "data_export_message",
+      "value": "بیک اپ کا نام داخل کریں"
+    },
+    {
+      "name": "data_import_message",
+      "value": "کلک کریں - & gt؛ بحال کریں  طویل کلک کریں - & gt؛ حذف کریں"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "انتباہ: یہ تمام موجودہ اعداد و شمار کی جگہ لے لے گا!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "ڈیٹا بیک اپ مکمل ہوگیا"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "ڈیٹا بیک اپ ناکام ہوگیا: تفصیلات کیلئے لاک کیٹ چیک کریں"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "ڈیٹا کی بحالی مکمل"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "درخواست کو تازہ دم کرنے کے لئے دبائیں"
+    },
+    {
+      "name": "backup_existing",
+      "value": "بیک اپ پہلے ہی موجود ہے۔ یہ اوور رائٹ ہو جائے گا"
+    },
+    {
+      "name": "tag",
+      "value": "ٹیگ"
+    },
+    {
+      "name": "tags",
+      "value": "ٹیگز"
+    },
+    {
+      "name": "add_tag",
+      "value": "ٹیگ شامل کریں"
+    },
+    {
+      "name": "select_tags",
+      "value": "ٹیگ منتخب کریں"
+    },
+    {
+      "name": "categories",
+      "value": "اقسام"
+    },
+    {
+      "name": "edit_tag",
+      "value": "زمرہ تدوین کریں"
+    },
+    {
+      "name": "add_category",
+      "value": "کیٹگیری بڑھائیں"
+    },
+    {
+      "name": "category_title",
+      "value": "عنوان"
+    },
+    {
+      "name": "category_description",
+      "value": "تفصیل (وضاحت)"
+    },
+    {
+      "name": "category_color",
+      "value": "رنگ"
+    },
+    {
+      "name": "category_saved",
+      "value": "زمرہ محفوظ ہوا"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "زمرہ تدوین کریں"
+    },
+    {
+      "name": "grid_view",
+      "value": "گرڈ ویو"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "شارٹ کٹ شامل کریں"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "ہوم اسکرین میں شارٹ کٹ شامل کیا گیا."
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "حذف شدہ نوٹ کی طرف شارٹ کٹ پوائنٹس"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "بٹن کے ساتھ سادہ ویجیٹ"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "بٹن کے ساتھ فہرست ویجیٹ طومار کر رہا ہے"
+    },
+    {
+      "name": "notes",
+      "value": "نوٹ"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "منسلکہ تمبنےل دکھائیں"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "ٹائم اسٹیمپس دکھائیں"
+    },
+    {
+      "name": "choose_action",
+      "value": "کارروائی چنیں"
+    },
+    {
+      "name": "edit",
+      "value": "ترمیم"
+    },
+    {
+      "name": "reminders",
+      "value": "یاددہانیاں"
+    },
+    {
+      "name": "not_expired",
+      "value": "میعاد ختم نہیں ہوئی"
+    },
+    {
+      "name": "expired",
+      "value": "میعاد ختم ہوگئی"
+    },
+    {
+      "name": "today",
+      "value": "آج"
+    },
+    {
+      "name": "tomorrow",
+      "value": "کل"
+    },
+    {
+      "name": "open",
+      "value": "کھولیں"
+    },
+    {
+      "name": "copy",
+      "value": "نقل"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "اس کارروائی کو نمٹانےکے لیے کوئی اپلیکیشن نہیں ملا۔"
+    },
+    {
+      "name": "eraser",
+      "value": "مٹائیں"
+    },
+    {
+      "name": "image",
+      "value": "تصاوير"
+    },
+    {
+      "name": "error",
+      "value": "خرابی"
+    },
+    {
+      "name": "archived",
+      "value": "محفوظ شدہ دستاويزات"
+    },
+    {
+      "name": "files",
+      "value": "فائلز"
+    },
+    {
+      "name": "merge",
+      "value": "ضم کریں"
+    },
+    {
+      "name": "delete_merged",
+      "value": "انضمام کے بعد اصل نوٹوں کو حذف کریں؟"
+    },
+    {
+      "name": "not_set",
+      "value": "سیٹ نہیں ہے"
+    },
+    {
+      "name": "empty_trash",
+      "value": "خالی ردی کی ٹوکری؟"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "تمام کوڑے دان کے نوٹ کو حذف کرنے کی تصدیق کریں؟"
+    },
+    {
+      "name": "help",
+      "value": "مدد"
+    },
+    {
+      "name": "online_manual",
+      "value": "آن لائن دستی"
+    },
+    {
+      "name": "tags_added",
+      "value": "ٹیگز شامل"
+    },
+    {
+      "name": "working",
+      "value": "کام جاری ہے..."
+    },
+    {
+      "name": "imported",
+      "value": "درآمد شدہ"
+    },
+    {
+      "name": "synchronize",
+      "value": "ہم وقت سازی کریں"
+    },
+    {
+      "name": "extracted",
+      "value": "اقتباس:"
+    },
+    {
+      "name": "select_all",
+      "value": "تمام منتخب کریں"
+    },
+    {
+      "name": "search_location",
+      "value": "تلاش مقام"
+    },
+    {
+      "name": "use_current_location",
+      "value": "موجودہ مقام استعمال کریں"
+    },
+    {
+      "name": "filter",
+      "value": "فلٹر کریں"
+    },
+    {
+      "name": "remove_filter",
+      "value": "فلٹر کو ہٹا دیں"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "پرانے یاددہانی چھپائیں"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "پرانی یاددہانی دکھائیں"
+    },
+    {
+      "name": "filter_archived",
+      "value": "محفوظ شدہ دستاویزات نوٹ چھپائیں"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "محفوظ شدہ دستاویزات دکھائیں"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "بیرونی اسٹوریج پر لکھنے کی اجازت عوامی فولڈروں پر بیک اپ کی اجازت دینے کی ضرورت ہے"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "بیرونی اسٹوریج پر پڑھنے کی اجازت کی ضرورت ہے تاکہ وہاں سے فائلوں کو منسلک کیا جاسکے"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "آڈیو نوٹ کو ریکارڈ کرنے کیلئے مائکروفون کے استعمال کی اجازت درکار ہے"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "اپنے نوٹوں میں پوزیشن کی معلومات شامل کرنے کے لئے مقام تک رسائی کی ضرورت ہے"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "اجازت نہیں دی گئی"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "یاددہانی"
+    },
+    {
+      "name": "stats_categories",
+      "value": "اقسام"
+    },
+    {
+      "name": "stats_tags",
+      "value": "ٹیگز"
+    },
+    {
+      "name": "stats_files",
+      "value": "فائلز"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "ٹیگز"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "محفوظ"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "یاددہانی"
+    }
+  ]
+}

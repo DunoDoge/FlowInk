@@ -1,0 +1,1612 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Notes"
+    },
+    {
+      "name": "add_note",
+      "value": "Afegeix una nota"
+    },
+    {
+      "name": "title",
+      "value": "Títol"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Cerca"
+    },
+    {
+      "name": "search_hint",
+      "value": "Cerca a les notes"
+    },
+    {
+      "name": "content",
+      "value": "Contingut"
+    },
+    {
+      "name": "save",
+      "value": "Desa"
+    },
+    {
+      "name": "share",
+      "value": "Comparteix"
+    },
+    {
+      "name": "undo",
+      "value": "Desfés"
+    },
+    {
+      "name": "trash",
+      "value": "Paperera"
+    },
+    {
+      "name": "trash_action",
+      "value": "Paperera"
+    },
+    {
+      "name": "trashed",
+      "value": "moguda a la paperera"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Notes mogudes a la paperera"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Notes recuperades de la paperera"
+    },
+    {
+      "name": "untrash",
+      "value": "Recupera de la paperera"
+    },
+    {
+      "name": "delete",
+      "value": "Suprimeix"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Notes suprimides definitivament"
+    },
+    {
+      "name": "archive",
+      "value": "Arxiva"
+    },
+    {
+      "name": "unarchive",
+      "value": "Recupera de l'arxiu"
+    },
+    {
+      "name": "creation",
+      "value": "Creada:"
+    },
+    {
+      "name": "last_update",
+      "value": "Actualitzada:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Esteu segur de voler suprimir la nota?"
+    },
+    {
+      "name": "confirm",
+      "value": "Ho confirmo"
+    },
+    {
+      "name": "ok",
+      "value": "D'acord"
+    },
+    {
+      "name": "no",
+      "value": "No"
+    },
+    {
+      "name": "failed",
+      "value": "ha fallat"
+    },
+    {
+      "name": "cancel",
+      "value": "Cancel·la"
+    },
+    {
+      "name": "note_updated",
+      "value": "S'ha actualitzat la nota"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "No es pot desar una nota buida"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "No es pot compartir una nota buida"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "No s'ha trobat el fitxer adjunt"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "La nota ja no existeix"
+    },
+    {
+      "name": "note_archived",
+      "value": "S'ha arxivat la nota"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "S'ha recuperat la nota de l'arxiu"
+    },
+    {
+      "name": "note",
+      "value": "Nota"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Comparteix amb"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【per l'FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Ordena"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Ordena per"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Feu un toc per a desfer"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Recordatori definit per a"
+    },
+    {
+      "name": "starting_from",
+      "value": "començant des de"
+    },
+    {
+      "name": "at_time",
+      "value": "a"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Descarta els canvis"
+    },
+    {
+      "name": "attachment",
+      "value": "Adjunt"
+    },
+    {
+      "name": "camera",
+      "value": "Càmera"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Voleu suprimir l'adjunt seleccionat?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Voleu suprimir tots els fitxers adjunts?"
+    },
+    {
+      "name": "gallery",
+      "value": "Galeria"
+    },
+    {
+      "name": "location",
+      "value": "Ubicació"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "Configureu el mode d'ubicació acurada per continuar"
+    },
+    {
+      "name": "timestamp",
+      "value": "Marca de temps"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Notificació Push"
+    },
+    {
+      "name": "remove_location",
+      "value": "Voleu treure la ubicació?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Voleu treure el recordatori?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Afegeix un recordatori"
+    },
+    {
+      "name": "location_not_found",
+      "value": "No s'ha trobat la ubicació"
+    },
+    {
+      "name": "record",
+      "value": "Enregistra"
+    },
+    {
+      "name": "stop",
+      "value": "Atura"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "No hi ha cap aplicació per a gestionar el fitxer"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "No hi ha espai d'emmagatzematge disponible"
+    },
+    {
+      "name": "video",
+      "value": "Vídeo"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Aquesta característica no és disponible en aquest dispositiu"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "S'ha produït un error en suprimir una nota"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "No hi ha cap còpia de seguretat disponible"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Inseriu un nom per a la còpia de seguretat"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Restaura"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "ATENCIÓ: això substituirà totes les dades actuals!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "La còpia de seguretat ha finalitzat"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Ha fallat la còpia de seguretat. Veieu el registre amb logcat per a més detalls"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "La restauració de dades ha finalitzat"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Feu clic per a actualitzar l'aplicació"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Ja existeix una còpia de seguretat. Se sobreescriurà"
+    },
+    {
+      "name": "tag",
+      "value": "Etiqueta"
+    },
+    {
+      "name": "tags",
+      "value": "Etiquetes"
+    },
+    {
+      "name": "add_tag",
+      "value": "Afegeix etiquetes"
+    },
+    {
+      "name": "select_tags",
+      "value": "Seleccioneu etiquetes"
+    },
+    {
+      "name": "categories",
+      "value": "Categories"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Edita la categoria"
+    },
+    {
+      "name": "add_category",
+      "value": "Afegeix una categoria"
+    },
+    {
+      "name": "category_title",
+      "value": "Títol"
+    },
+    {
+      "name": "category_description",
+      "value": "Descripció"
+    },
+    {
+      "name": "category_color",
+      "value": "Color"
+    },
+    {
+      "name": "category_saved",
+      "value": "S'ha desat la categoria"
+    },
+    {
+      "name": "category_deleted",
+      "value": "S'ha suprimit la categoria"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Manca el títol de la categoria"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Suprimeix aquesta categoria"
+    },
+    {
+      "name": "category",
+      "value": "Categoria"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Categoritza com a"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Edita la categoria"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Segur que voleu suprimir la categoria?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Aquesta categoria és usada per algunes notes.\nConfirmeu que voleu treure la categoria de les notes i suprimir la categoria?"
+    },
+    {
+      "name": "discard",
+      "value": "Descarta"
+    },
+    {
+      "name": "remove_category",
+      "value": "Suprimeix la categoria"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "No hi ha etiquetes disponibles\nCreeu-les inserint etiquetes a les vostres notes"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Encara no s'han creat categories"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "S'ha suprimit la categoria de les notes"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Notes categoritzades com a"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Inseriu una contrasenya"
+    },
+    {
+      "name": "lock",
+      "value": "Bloca"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Deseu la nota per a blocar-la"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Deseu la nota per a desblocar-la"
+    },
+    {
+      "name": "unlock",
+      "value": "Desbloca"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Edita la contrasenya de seguretat"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Informació"
+    },
+    {
+      "name": "deleted",
+      "value": "suprimida"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Cap contingut!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Activa la llista de comprovació"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Desactiva la llista de comprovació"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "Mou els elements verificats a la part inferior"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Element nou"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Voleu suprimir la llista de comprovació?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Conserva els elements marcats"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Conserva les marques de verificació"
+    },
+    {
+      "name": "sketch",
+      "value": "Esbós"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Quelcom no ha anat bé a l'FlowInk\nVoleu enviar un informe automàtic al desenvolupador?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Inseriu un comentari aquí (opcional):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Quelcom no ha anat bé a l'FlowInk\nS'ha enviat un informe al desenvolupador!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "Hi ha disponible una versió nova de l'FlowInk, voleu actualitzar-la?"
+    },
+    {
+      "name": "update",
+      "value": "Actualitza i puntua!"
+    },
+    {
+      "name": "not_now",
+      "value": "Ara no"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Esbós"
+    },
+    {
+      "name": "redo",
+      "value": "Refés"
+    },
+    {
+      "name": "colors",
+      "value": "Colors"
+    },
+    {
+      "name": "stroke",
+      "value": "Traç"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Voleu esborrar l'esbós?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "No hi ha cap recordatori definit"
+    },
+    {
+      "name": "saturation",
+      "value": "Saturació"
+    },
+    {
+      "name": "opacity",
+      "value": "Opacitat"
+    },
+    {
+      "name": "dismiss",
+      "value": "Descarta"
+    },
+    {
+      "name": "snooze",
+      "value": "Recorda-m'ho més tard"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "S'ha produït un error en importar adjunts"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "S'ha produït un error en desar els adjunts"
+    },
+    {
+      "name": "proceed",
+      "value": "Continua"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Visualització reduïda"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Visualització ampliada"
+    },
+    {
+      "name": "grid_view",
+      "value": "Vista de graella"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Afegeix una drecera"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "S'ha afegit una drecera a la pantalla d'inici"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "La drecera ja no és vàlida"
+    },
+    {
+      "name": "pin_note",
+      "value": "Fixa la nota"
+    },
+    {
+      "name": "pined_note",
+      "value": "Nota fixada com a notificació"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "La drecera apunta a una nota suprimida"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Giny simple amb botons"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Giny de llistat desplaçable amb botons"
+    },
+    {
+      "name": "notes",
+      "value": "notes"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Mostra les imatges dels adjunts en miniatura"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Mostra l'hora"
+    },
+    {
+      "name": "choose_action",
+      "value": "Trieu una acció"
+    },
+    {
+      "name": "edit",
+      "value": "Edita"
+    },
+    {
+      "name": "reminders",
+      "value": "recordatoris"
+    },
+    {
+      "name": "not_expired",
+      "value": "no ha expirat"
+    },
+    {
+      "name": "expired",
+      "value": "ha expirat"
+    },
+    {
+      "name": "today",
+      "value": "avui"
+    },
+    {
+      "name": "tomorrow",
+      "value": "demà"
+    },
+    {
+      "name": "open",
+      "value": "Obre"
+    },
+    {
+      "name": "copy",
+      "value": "Copia"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "No s'ha trobat cap aplicació per a aquesta acció"
+    },
+    {
+      "name": "eraser",
+      "value": "Goma d'esborrar"
+    },
+    {
+      "name": "image",
+      "value": "Imatge"
+    },
+    {
+      "name": "error",
+      "value": "Error"
+    },
+    {
+      "name": "archived",
+      "value": "arxivades"
+    },
+    {
+      "name": "files",
+      "value": "Fitxers"
+    },
+    {
+      "name": "merge",
+      "value": "Fusiona"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Voleu suprimir les notes original després de la fusió?"
+    },
+    {
+      "name": "not_set",
+      "value": "sense definir"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Buida la paperera"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Esteu segur de suprimir totes les notes de la paperera?"
+    },
+    {
+      "name": "help",
+      "value": "Ajuda"
+    },
+    {
+      "name": "online_manual",
+      "value": "Manual en línia"
+    },
+    {
+      "name": "tags_added",
+      "value": "S'han afegit etiquetes"
+    },
+    {
+      "name": "working",
+      "value": "S'hi està treballant..."
+    },
+    {
+      "name": "imported",
+      "value": "importades"
+    },
+    {
+      "name": "synchronize",
+      "value": "Sincronitza"
+    },
+    {
+      "name": "extracted",
+      "value": "Extretes"
+    },
+    {
+      "name": "select_all",
+      "value": "Selecciona-ho tot"
+    },
+    {
+      "name": "search_location",
+      "value": "Cerca la ubicació"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Usa la ubicació actual"
+    },
+    {
+      "name": "filter",
+      "value": "Filtra"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Treu el filtre"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Amaga els recordatoris antics"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Mostra els recordatoris antics"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Amaga les notes arxivades"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Mostra les notes arxivades"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Cal permís d'escriptura a l'emmagatzematge extern per crear còpies de seguretat en carpetes públiques"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Cal permís per a llegir l'emmagatzematge extern per a permetre adjuntar fitxers des d'aquí"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Cal permís d'ús del micròfon per a enregistrar notes d'àudio"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Cal permís d'accés a la ubicació per afegir la informació de la posició a les notes"
+    },
+    {
+      "name": "permission_camera",
+      "value": "Es requereixen permisos de la càmera per fer fotos o vídeos"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "No s'ha concedit el permís"
+    },
+    {
+      "name": "checklist",
+      "value": "Llista de verificació"
+    },
+    {
+      "name": "text_note",
+      "value": "Nota de text"
+    },
+    {
+      "name": "photo",
+      "value": "Foto"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Llistes incompletes"
+    },
+    {
+      "name": "info",
+      "value": "Informació"
+    },
+    {
+      "name": "completed",
+      "value": "Completades"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Realment voleu desfer els canvis?"
+    },
+    {
+      "name": "done",
+      "value": "Fet"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "Cap selecció"
+    },
+    {
+      "name": "insecure_content_found",
+      "value": "Part del contingut rebut era perillós i s'ha ignorat"
+    },
+    {
+      "name": "denied_notifications_permission",
+      "value": "En rebutjar la notificació de permisos, no es tornarà a mostrar cap recordatori"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Mostra algunes estadístiques i recordatoris expirats de l'FlowInk"
+    },
+    {
+      "name": "settings",
+      "value": "Configuració"
+    },
+    {
+      "name": "settings_about",
+      "value": "Informació"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Altres"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Esborra totes les dades"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Voleu suprimir totes les dades de l'aplicació? (es conservaran les còpies de seguretat)"
+    },
+    {
+      "name": "action_settings",
+      "value": "Configuració"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Sincronització i còpies de seguretat"
+    },
+    {
+      "name": "settings_export",
+      "value": "Còpia de seguretat"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Sincronització i còpies de seguretat"
+    },
+    {
+      "name": "settings_import",
+      "value": "Restaura o suprimeix còpies de seguretat"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "ATENCIÓ: Si no establiu una contrasenya, per seguretat no es restauraran les notes protegides"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "Canvia la carpeta de còpies de seguretat"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Restaura una còpia de seguretat"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Permet restaurar còpies antigues realitzades amb versions anteriors a la 6 de l'FlowInk"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Importa les notes des de l'Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Seleccioneu el fitxer exportat de l'Springpad i assegureu-vos que teniu connexió a internet"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Sincronitza amb el Google Drive"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Registra l'aplicació per a sincronitzar dades al servei d'emmagatzematge Google Drive"
+    },
+    {
+      "name": "export_success",
+      "value": "El fitxer s'ha exportat correctament a la carpeta"
+    },
+    {
+      "name": "export_fail",
+      "value": "Ha fallat l'exportació del fitxer"
+    },
+    {
+      "name": "import_success",
+      "value": "S'ha importat el fitxer correctament"
+    },
+    {
+      "name": "import_fail",
+      "value": "Ha fallat la importació del fitxer"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "No existeix el fitxer a importar"
+    },
+    {
+      "name": "import_warning",
+      "value": "La importació de dades podria sobreescriure les notes actuals. Voleu procedir?"
+    },
+    {
+      "name": "export_warning",
+      "value": "El fitxer exportat sobreescriurà un d'existent. Voleu procedir?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Gestos"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Activa el «swype»"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Interfície"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Animacions"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Còpia de seguretat"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Notificacions"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Vibració"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Habilita la persistència de notificacions"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Permet l'accés a les notificacions perquè l'aplicació continuï funcionant en reiniciar"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Navegació"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Registre de canvis"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Reconeixement d'enllaços"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Vídeos adjunts"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Dades"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Còpia de seguretat"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Habilita la còpia de seguretat automàtica"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Les notes s'emmagatzemaran a la carpeta «_autobackup»"
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "Activant aquesta característica es crearà una còpia de seguretat completa de les dades"
+    },
+    {
+      "name": "settings_password",
+      "value": "Contrasenya"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Demana una contrasenya en accedir"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "La contrasenya assegura que cap persona no autoritzada accedeixi o modifiqui les notes.\n\nEn establir una contrasenya, si us demanarà la contrasenya anterior."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "No s'ha trobat la contrasenya o no és vàlida"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Introduïu una contrasenya nova"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Confirmeu la contrasenya nova"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "S'ha canviat la contrasenya correctament"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "S'ha suprimit la contrasenya; s'han desblocat totes les notes"
+    },
+    {
+      "name": "wrong_password",
+      "value": "La contrasenya no és vàlida"
+    },
+    {
+      "name": "empty_password",
+      "value": "La contrasenya és buida"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Suprimeix la contrasenya\ni desbloca totes les notes blocades?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Marcadors de categoria"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Importa o exporta les dades de l'aplicació"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Mida màxima autoritzada en MB"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Edita la contrasenya de seguretat"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Activa o desactiva les animacions en la llista de notes"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Mostra o amaga les marques de color a les categories"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Fes que els URL i adreces de correu escrites siguin clicables automàticament"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Segur que voleu suprimir la còpia de seguretat?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Segur que voleu recuperar la còpia de seguretat?"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "ATENCIÓ: Assegureu-vos que heu definit una contrasenya a la configuració o, per seguretat, no es restauraran les notes protegides!"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Ha finalitzat la supressió de dades"
+    },
+    {
+      "name": "data_deletion_error",
+      "value": "S'ha produït un error durant la supressió de dades"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Llistes de comprovació"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Què cal fer en marcar un element?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Preferències"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Beta"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "Quant a"
+    },
+    {
+      "name": "settings_beta",
+      "value": "Participació"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Subscriviu-vos al programa beta per a estar al dia de les darreres característiques"
+    },
+    {
+      "name": "donate",
+      "value": "Feu un donatiu"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Doneu suport al desenvolupament d'aquesta aplicació amb un donatiu sense afany de lucre"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Llengua"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "To de trucada"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Color"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Notes de colors a les visualitzacions de llista i detallada"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Només llista"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Habilita el color a la visualització de llista. En la visualització detallada només el marcador de l'etiqueta tindrà color"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Retard fins al segon recordatori"
+    },
+    {
+      "name": "minutes",
+      "value": "minuts"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Calendari i rellotge simple"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Utilitza la interfície (bàsica) d'Android per a la selecció de data i hora, en comptes de la interfície de Google"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Primer dia de la setmana"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Com funciona?"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Mostra novament l'ús de l'aplicació"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Inclou la configuració i la contrasenya"
+    },
+    {
+      "name": "settings_included",
+      "value": "configuració inclosa"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Indiqueu una pregunta i resposta secretes, en cas que oblideu la contrasenya"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Pregunta"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Resposta"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Confirmeu la resposta"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Contrasenya oblidada"
+    },
+    {
+      "name": "password_remove",
+      "value": "Suprimeix la contrasenya"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Manca la resposta o no és vàlida"
+    },
+    {
+      "name": "password_not_set",
+      "value": "No s'ha definit cap contrasenya"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "La resposta no és vàlida"
+    },
+    {
+      "name": "colors_app",
+      "value": "Esquema de color de l'aplicació"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Giny d'esquema de color"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Cerca instantània"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Menú de navegació en sortir"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Prémer «Enrere» a la llista de notes obre el menú de navegació en comptes de sortir"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Mida del text"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Comportaments"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Lliscat de notes"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Llisqueu les notes per realitzar accions"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Llisqueu per suprimir"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Feu lliscar el dit a les notes per a arxivar-les"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Llisqueu el dit sobre les notes per enviar-les a la paperera"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Grup sense categoria"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Afegeix un element nou al menú de navegació per a les notes sense categoria"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Comptador de notes"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Mostra el nombre de notes associades al costat de la categoria"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Ubicació automàtica"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Afegeix la ubicació a les notes noves automàticament"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Menú dinàmic"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Els elements del menú poc usats s'oculten automàticament"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Botó d'acció flotant"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Toc curt realitza l'acció"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Toc llarg canvia les opcions"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Adjunts a la part inferior"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Mostra els adjunts sota el contingut de la nota"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Mostra els adjunts per sobre del contingut de la nota"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Format de la data"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Les dates es mostren en un format més bàsic"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Les dates es mostren en un format més detallat"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Privadesa"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Informe d'errors"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Si l'aplicació dóna un error s'informarà al desenvolupador per a poder-vos ajudar"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "No s'enviarà cap informe d'error. No us queixeu si quelcom va malament!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Comparteix dades anònimes"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Ajudeu al desenvolupador enviant informació no sensible, com ara el model del dispositiu, idioma i programari d'ús freqüent. Aquesta informació s'utilitza només per millorar l'aplicació."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Desa els registres a un fitxer"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Els registres de l'aplicació es desaran en un fitxer que podreu compartir amb el desenvolupador per investigar els possibles problemes (es requereix reiniciar)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Estadístiques"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Notes totals"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Notes actives"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Notes arxivades"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Notes suprimides"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Recordatoris"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Propers recordatoris"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Llistes de comprovació"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Notes blocades"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Categories"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Etiquetes"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Adjunts"
+    },
+    {
+      "name": "stats_images",
+      "value": "Imatges"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Vídeos"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Enregistraments d'àudio"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Esbossos"
+    },
+    {
+      "name": "stats_files",
+      "value": "Fitxers"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Ubicacions"
+    },
+    {
+      "name": "stats_words",
+      "value": "Paraules"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Paraules màx."
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Mitjana de paraules"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Caràcters"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Caràcters màx."
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Mitjana de caràcters"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Heu executat l'FlowInk per primera vegada. Voleu veure com funciona?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Us donem la benvinguda a l'FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "toqueu «Continua» per avançar"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Accions"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Creeu notes noves, ordeneu-les, accediu a les preferències"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Navega"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "El menú de navegació us permet moure per les notes amb filtres i categories"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Etiquetes"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Afegiu categories amb colors per organitzar les notes fàcilment"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Millora"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Afegiu adjunts de diferents tipus a les notes!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Feu més"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Compartiu, etiqueteu, arxiveu, protegiu i més..."
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Només cal que pitgeu"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Un toc llarg té efectes diferents en un objecte (adjunt, ubicació, recordatori) que no pas un toc curt!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Enllaços"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "Reconeixement d'URL, correus electrònics i números de telèfon"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Llisqueu"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Crea notes noves sense \n deixar la que esteu editant"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Desa"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "Per anar enrere, premeu la icona de navegació «amunt» o el botó del dispositiu"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Gaudiu-ne"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Gràcies per usar l'FlowInk \nL'alternativa de codi obert que us permet prendre notes de forma productiva i entretinguda!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Uniu-vos a la comunitat i participeu!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "obre el tauler"
+    },
+    {
+      "name": "drawer_close",
+      "value": "tanca el tauler"
+    },
+    {
+      "name": "reminder",
+      "value": "recordatori"
+    },
+    {
+      "name": "stroke_size",
+      "value": "mida del traç"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "miniatura de la nota"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "símbol de recordatori de nota"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Obre el tauler de navegació"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Tanca el tauler de navegació"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Còpies de seguretat"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Notificacions de resultat de les còpies de seguretat"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Recordatoris"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Notificacions dels recordatoris"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "Fixada"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "Notificacions de notes fixades"
+    },
+    {
+      "name": "location_not_enabled",
+      "value": "S'ha desactivat la ubicació del dispositiu"
+    }
+  ]
+}

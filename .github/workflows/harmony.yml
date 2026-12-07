@@ -1,0 +1,108 @@
+name: HarmonyOS CI
+# Runs only when the HarmonyOS project, its tooling or the plan change; omniNotes/ is covered by CI (main.yml).
+on:
+  push:
+    paths:
+      - 'harmony/**'
+      - 'openspec/**'
+      - '.github/workflows/harmony.yml'
+  pull_request:
+    paths:
+      - 'harmony/**'
+      - 'openspec/**'
+      - '.github/workflows/harmony.yml'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  tooling-checks:
+    name: Tooling checks
+    # Only Node.js is needed here, so these can run anywhere.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: harmony
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Layer dependency check
+        run: node tools/check-layers.mjs
+
+      - name: Unit tests of the tooling scripts
+        run: node --test "tools/test/*.test.mjs"
+
+      - name: Generated string resources are up to date
+        run: node tools/migrate-strings.mjs --check
+
+  build-and-unit-test:
+    name: Build and local unit tests
+    needs: tooling-checks
+    # hvigorw test (local unit tests) is not supported on Linux, so the build runs on Windows.
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: harmony
+    env:
+      COMMANDLINE_TOOLS_URL: ${{ vars.HARMONYOS_COMMANDLINE_TOOLS_URL }}
+      COMMANDLINE_TOOLS_SHA256: ${{ secrets.HARMONYOS_COMMANDLINE_TOOLS_SHA256 }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Check toolchain configuration
+        run: |
+          if (-not $env:COMMANDLINE_TOOLS_URL) {
+            Write-Error "::error::Repository variable HARMONYOS_COMMANDLINE_TOOLS_URL is not set. It must point to a Command Line Tools zip for Windows; see harmony/docs/CONVENTIONS.md."
+            exit 1
+          }
+
+      - name: Download and unpack Command Line Tools
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'commandline-tools.zip'
+          curl.exe -fL --retry 3 -o $zip $env:COMMANDLINE_TOOLS_URL
+          if ($env:COMMANDLINE_TOOLS_SHA256) {
+            $actual = (Get-FileHash $zip -Algorithm SHA256).Hash
+            if ($actual -ne $env:COMMANDLINE_TOOLS_SHA256) {
+              Write-Error "SHA256 mismatch for Command Line Tools: expected $env:COMMANDLINE_TOOLS_SHA256, got $actual"
+              exit 1
+            }
+          }
+          $unpackRoot = Join-Path $env:RUNNER_TEMP 'harmonyos'
+          Expand-Archive -Path $zip -DestinationPath $unpackRoot
+          $launcher = Get-ChildItem -Path $unpackRoot -Filter 'hvigorw.bat' -Recurse | Select-Object -First 1
+          if (-not $launcher) {
+            Write-Error 'hvigorw.bat was not found inside the Command Line Tools archive'
+            exit 1
+          }
+          $toolsDir = Split-Path (Split-Path $launcher.FullName -Parent) -Parent
+          Add-Content $env:GITHUB_PATH (Join-Path $toolsDir 'bin')
+          Add-Content $env:GITHUB_ENV "DEVECO_SDK_HOME=$(Join-Path $toolsDir 'sdk')"
+
+      - name: Use a JDK supported by hvigor when the runner provides one
+        run: |
+          if ($env:JAVA_HOME_21_X64) {
+            Add-Content $env:GITHUB_ENV "JAVA_HOME=$env:JAVA_HOME_21_X64"
+            Add-Content $env:GITHUB_PATH "$env:JAVA_HOME_21_X64\bin"
+          }
+
+      - name: Prepare build profile from the committed template
+        run: Copy-Item build-profile.template.json5 build-profile.json5
+
+      - name: Install dependencies
+        run: ohpm install --all
+
+      - name: Build the unsigned HAP
+        run: hvigorw --mode module -p product=default -p module=entry@default assembleHap --no-daemon
+
+      - name: Local unit tests
+        # hvigorw test exits with 0 even when cases fail; the wrapper parses the result files instead.
+        run: node tools/test.mjs
+
+      - name: Upload the unsigned HAP
+        uses: actions/upload-artifact@v4
+        with:
+          name: entry-default-unsigned
+          path: harmony/entry/build/default/outputs/default/entry-default-unsigned.hap
+          if-no-files-found: error

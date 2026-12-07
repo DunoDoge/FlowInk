@@ -1,0 +1,1592 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Нотатки"
+    },
+    {
+      "name": "add_note",
+      "value": "Додати нотатку"
+    },
+    {
+      "name": "title",
+      "value": "Назва"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Пошук"
+    },
+    {
+      "name": "search_hint",
+      "value": "Пошук у нотатках"
+    },
+    {
+      "name": "content",
+      "value": "Вміст"
+    },
+    {
+      "name": "save",
+      "value": "Зберегти"
+    },
+    {
+      "name": "share",
+      "value": "Поділитись"
+    },
+    {
+      "name": "undo",
+      "value": "Скасувати"
+    },
+    {
+      "name": "trash",
+      "value": "Сміття"
+    },
+    {
+      "name": "trash_action",
+      "value": "Сміття"
+    },
+    {
+      "name": "trashed",
+      "value": "у смітнику"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Нотатка(-и) у смітнику"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Нотатку(-и) відновлено зі смітника"
+    },
+    {
+      "name": "untrash",
+      "value": "Відновити зі смітника"
+    },
+    {
+      "name": "delete",
+      "value": "Видалити"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Нотатку(-и) видалено назавжди"
+    },
+    {
+      "name": "archive",
+      "value": "Архівувати"
+    },
+    {
+      "name": "unarchive",
+      "value": "Відновити з архіву"
+    },
+    {
+      "name": "creation",
+      "value": "Створено:"
+    },
+    {
+      "name": "last_update",
+      "value": "Оновлено:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Ви дійсно хочете видалити нотатку?"
+    },
+    {
+      "name": "confirm",
+      "value": "Підтвердити"
+    },
+    {
+      "name": "ok",
+      "value": "Гаразд"
+    },
+    {
+      "name": "no",
+      "value": "Ні"
+    },
+    {
+      "name": "failed",
+      "value": "невдало"
+    },
+    {
+      "name": "cancel",
+      "value": "Скасувати"
+    },
+    {
+      "name": "note_updated",
+      "value": "Нотатку оновлено"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Порожні нотатки не зберігаються"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Порожніми нотатками неможливо ділитися"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "Вкладення не знайдено"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "Замітки більше не існує"
+    },
+    {
+      "name": "note_archived",
+      "value": "Нотатку заархівовано"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Нотатку відновлено з архіву"
+    },
+    {
+      "name": "note",
+      "value": "Нотатка"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Поділитися через"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【через FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Сортування"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Сортувати за"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Торкніться, щоб скасувати"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Сигнал встановлений на"
+    },
+    {
+      "name": "starting_from",
+      "value": "Починати з"
+    },
+    {
+      "name": "at_time",
+      "value": "о"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Відхилити зміни"
+    },
+    {
+      "name": "attachment",
+      "value": "Вкладення"
+    },
+    {
+      "name": "camera",
+      "value": "Камера"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Видалити вибране вкладення?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Видалити всі вкладення?"
+    },
+    {
+      "name": "gallery",
+      "value": "Галерея"
+    },
+    {
+      "name": "location",
+      "value": "Розташування"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "Для продовження увімкніть високу точність геопозиції"
+    },
+    {
+      "name": "timestamp",
+      "value": "Відмітка часу"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Видалити розташування?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Видалити нагадування?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Додати нагадування"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Розташування не знайдено"
+    },
+    {
+      "name": "record",
+      "value": "Запис"
+    },
+    {
+      "name": "stop",
+      "value": "Зупинити"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Немає програм для відкриття файлу"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Сховище недоступне"
+    },
+    {
+      "name": "video",
+      "value": "Відео"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Ця функція недоступна на цьому пристрої"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Виникла помилка під час видалення нотатки"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Немає доступних резервних копій"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Введіть назву резервної копії"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Торкніться для відновлення\nУтримуйте для видалення"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "УВАГА: Поточні дані будуть замінені!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Резервування даних завершене"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Резервування даних не виконано: детальна інформація в лозі"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Імпортування даних завершено"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Торкніться, щоб оновити програму"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Резервна копія вже існує, вона буде перезаписана"
+    },
+    {
+      "name": "tag",
+      "value": "Ярличок"
+    },
+    {
+      "name": "tags",
+      "value": "Ярлички"
+    },
+    {
+      "name": "add_tag",
+      "value": "Додавання тегів"
+    },
+    {
+      "name": "select_tags",
+      "value": "Вибрати тег(и)"
+    },
+    {
+      "name": "categories",
+      "value": "Категорії"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Змінити категорію"
+    },
+    {
+      "name": "add_category",
+      "value": "Додати категорію"
+    },
+    {
+      "name": "category_title",
+      "value": "Назва"
+    },
+    {
+      "name": "category_description",
+      "value": "Опис"
+    },
+    {
+      "name": "category_color",
+      "value": "Колір"
+    },
+    {
+      "name": "category_saved",
+      "value": "Категорію збережено"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Категорію видалено"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Вкажіть назву категорії"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Видалити цю категорію"
+    },
+    {
+      "name": "category",
+      "value": "Категорія"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Класифікувати за"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Змінити категорію"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Ви дійсно хочете видалити категорію?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Ця категорія використовується деякими нотатками.\nПідтверджуєте видалення категорії?"
+    },
+    {
+      "name": "discard",
+      "value": "Відхилити"
+    },
+    {
+      "name": "remove_category",
+      "value": "Вилучити категорію"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Немає доступних тегів\nстворити їх за допомогою хештеґів у ваші нотатки"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Поки що категорії відсутні"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Категорію вилучено з нотаток"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Нотататки класифіковані як"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Введіть пароль безпеки"
+    },
+    {
+      "name": "lock",
+      "value": "Заблокувати"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Збережіть нотатку, щоб заблокувати її"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Збережіть нотатку, щоб розблокувати її"
+    },
+    {
+      "name": "unlock",
+      "value": "Розблокувати"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Зміна паролю безпеки"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Інформація"
+    },
+    {
+      "name": "deleted",
+      "value": "видалено"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Поки що тут порожньо!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Увімкнути список"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Вимкнути список"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "Перемістити відмічені елементи вниз"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Новий елемент"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Яким чином вилучити список?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Залишити відзначені пункти"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Залишити відмітки (запам'ятати вибрані елементи)"
+    },
+    {
+      "name": "sketch",
+      "value": "Малюнок"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Виникла помилка під час роботи FlowInk\n Бажаєте надіслати звіт розробнику?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Додайте необов'язковий коментар тут:"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Виникла помилка під час роботи FlowInk\nБуло надіслано звіт розробнику!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "Доступна оновлена версія FlowInk, бажаєте оновитись?"
+    },
+    {
+      "name": "update",
+      "value": "Оновити й оцінити!"
+    },
+    {
+      "name": "not_now",
+      "value": "Не зараз"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Малюнок"
+    },
+    {
+      "name": "redo",
+      "value": "Повторити"
+    },
+    {
+      "name": "colors",
+      "value": "Кольори"
+    },
+    {
+      "name": "stroke",
+      "value": "Закреслення"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Очистити контур?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Нагадування відсутнє"
+    },
+    {
+      "name": "saturation",
+      "value": "Насиченість"
+    },
+    {
+      "name": "opacity",
+      "value": "Прозорість"
+    },
+    {
+      "name": "dismiss",
+      "value": "Відхилити"
+    },
+    {
+      "name": "snooze",
+      "value": "Відкласти"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Помилка при імпорті деяких вкладень"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Помилка при збереженні вкладень"
+    },
+    {
+      "name": "proceed",
+      "value": "Продовжити"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Компактний вигляд"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Розширений вигляд"
+    },
+    {
+      "name": "grid_view",
+      "value": "У вигляді сітки"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Додати ярличок"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Ярличок додано на робочий стіл"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "Ярлик не дійсний"
+    },
+    {
+      "name": "pin_note",
+      "value": "Закріпити записку"
+    },
+    {
+      "name": "pined_note",
+      "value": "Закріплена нотатка як сповіщення"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Ярличок пов'язаний із видаленою нотаткою"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Зручний віджет з кнопками"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Прокручуваний віджет з кнопками"
+    },
+    {
+      "name": "notes",
+      "value": "нотатки"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Показувати ескізи вкладених файлів"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Показувати час"
+    },
+    {
+      "name": "choose_action",
+      "value": "Виберіть дію"
+    },
+    {
+      "name": "edit",
+      "value": "Редагувати"
+    },
+    {
+      "name": "reminders",
+      "value": "нагадування"
+    },
+    {
+      "name": "not_expired",
+      "value": "не завершено"
+    },
+    {
+      "name": "expired",
+      "value": "закінчився термін"
+    },
+    {
+      "name": "today",
+      "value": "сьогодні"
+    },
+    {
+      "name": "tomorrow",
+      "value": "завтра"
+    },
+    {
+      "name": "open",
+      "value": "Відкрити"
+    },
+    {
+      "name": "copy",
+      "value": "Копіювати"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Немає програм для цієї дії"
+    },
+    {
+      "name": "eraser",
+      "value": "Очищувач"
+    },
+    {
+      "name": "image",
+      "value": "Зображення"
+    },
+    {
+      "name": "error",
+      "value": "Помилка"
+    },
+    {
+      "name": "archived",
+      "value": "архівовано"
+    },
+    {
+      "name": "files",
+      "value": "Файли"
+    },
+    {
+      "name": "merge",
+      "value": "Об'єднати"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Видалити оригінальні нотатки після злиття?"
+    },
+    {
+      "name": "not_set",
+      "value": "не встановлено"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Спорожнити смітник"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Підтверджуєте видалення усіх нотаток зі смітника?"
+    },
+    {
+      "name": "help",
+      "value": "Довідка"
+    },
+    {
+      "name": "online_manual",
+      "value": "Онлайн допомога"
+    },
+    {
+      "name": "tags_added",
+      "value": "Теги додано"
+    },
+    {
+      "name": "working",
+      "value": "Працюємо..."
+    },
+    {
+      "name": "imported",
+      "value": "імпортовано"
+    },
+    {
+      "name": "synchronize",
+      "value": "Синхронізувати"
+    },
+    {
+      "name": "extracted",
+      "value": "Розпаковано"
+    },
+    {
+      "name": "select_all",
+      "value": "Вибрати всі"
+    },
+    {
+      "name": "search_location",
+      "value": "Пошук місцезнаходження"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Use current location"
+    },
+    {
+      "name": "filter",
+      "value": "Фільтр"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Видалити фільтр"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Сховати старі нагадування"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Показати старі нагадування"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Сховати архівовані нотатки"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Показати архівовані нотатки"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Дозвіл на запис на зовнішній носій потрібен для дозволу резервних копій у публічних теках"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Дозвіл на читання з зовнішньої пам'яті необхідний для дозволу прив'язування файлів"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Для використання мікрофону потрібен аудіонотатки"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Дозвіл на доступ до місцезнаходження необхідний, щоб додати інформацію про позицію до ваших нотаток"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Дозвіл не надано"
+    },
+    {
+      "name": "checklist",
+      "value": "Список"
+    },
+    {
+      "name": "text_note",
+      "value": "Текстова нотатка"
+    },
+    {
+      "name": "photo",
+      "value": "Фото"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Незавершені контрольні списки"
+    },
+    {
+      "name": "info",
+      "value": "Інформація"
+    },
+    {
+      "name": "completed",
+      "value": "Завершені"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Підтвердити скасування змін?"
+    },
+    {
+      "name": "done",
+      "value": "Виконано"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "Нічого не вибрано"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Відображає деяку статистику і найближчі події в FlowInk"
+    },
+    {
+      "name": "settings",
+      "value": "Налаштування"
+    },
+    {
+      "name": "settings_about",
+      "value": "Інформація"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Інше"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Очищення всіх даних"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Підтверджуєте очищення всіх даних програми (резервні копії будуть збережені)?"
+    },
+    {
+      "name": "action_settings",
+      "value": "Налаштування"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Синхронізація і резервне копіювання"
+    },
+    {
+      "name": "settings_export",
+      "value": "Резервування"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Синхронізація і резервне копіювання"
+    },
+    {
+      "name": "settings_import",
+      "value": "Відновлення/видалення резервних копій"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "УВАГА: Не встановлено пароль, захищені нотатки не будуть відновлені з резервної копії з міркувань безпеки"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "Змінити папку з резервними копіями"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Відновити збережену резервну копію"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Дозволяє відновити старі резервні копії, зроблені за допомогою версій FlowInk перед версії 6"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Імпорт нотаток зі Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Виберіть експортований зі Springpad архів і переконайтеся, що ви під'єднані до інтернету"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Синхр. з Google Drive"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Зарєєструвати програму для синхроніхації з Google Drive"
+    },
+    {
+      "name": "export_success",
+      "value": "Файл експортовано успішно в папку"
+    },
+    {
+      "name": "export_fail",
+      "value": "Не вдалося експортувати файл"
+    },
+    {
+      "name": "import_success",
+      "value": "Файл успішно імпортовано"
+    },
+    {
+      "name": "import_fail",
+      "value": "Не вдалося імпортувати файл"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Не існує файлу для імпортування"
+    },
+    {
+      "name": "import_warning",
+      "value": "Імпорт даних може перезаписати існуючі нотатки. Продовжити?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Експортований файл перезапише попередній. Продовжити?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Жести"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Увімкнути Swype"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Інтерфейс"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Анімації"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Резервні копії"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Сповіщення"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Вібрація"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Увімкнути збереження сповіщень"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Дозволити застосунку доступ до сповіщень, щоб дозволити їх перезавантаженню"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Навігація"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Історія змін"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Розпізнавання посилань"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Вкладені відеофайли"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Дані"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Резервні копії"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Автоматичне резервне копіювання"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Нотатки будуть зберігатися в теці з резервної копії \"_autobackup\""
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "При активації цієї функції буде виконано повне резервне копіювання даних"
+    },
+    {
+      "name": "settings_password",
+      "value": "Пароль"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Запитувати пароль при вході"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "\"Пароль безпеки використовується, щоб захищені нотатки не можна було переглядати чи редагувати без дозволу. Щоразу, коли ви намагатиметеся змінити пароль безпеки, необхідно буде ввести попередній. Вкажіть порожній пароль, щоб видалити його.\""
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Пароль відсутній або не збігається"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Введіть новий пароль"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Підтвердіть новий пароль"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Пароль змінено успішно"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Пароль вилучено: всі нотатки були розблоковані"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Неправильний пароль"
+    },
+    {
+      "name": "empty_password",
+      "value": "Пароль пустий"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "\"Ви згодні вилучити пароль безпеки і відкрити всі заблоковані нотатки?\""
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Маркери категорії"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Імпорт або експорт даних програми"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Макс. дозволений розмір в МБ"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Змінити пароль безпеки"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Увімкніть чи вимкніть анімацію в списку нотаток"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Показувати/приховувати кольорові маркери категорій"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Увімкнути або вимкнути підсвічування посилань та адрес електронної пошти в редакторі"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Видалити резервну копію?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Підтвердження відновлення"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "УВАГА: Не забудьте встановити пароль у налаштування або захищені нотатки будуть пропущені з міркувань безпеки!"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Видалення даних завершене"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Контрольні списки"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Що виконувати, коли елемент позначений?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Параметри"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Бета-тестування"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "Про програму"
+    },
+    {
+      "name": "settings_beta",
+      "value": "За заявкою"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Підпишіться на бета-програму, щоб бути в курсі останніх можливостей"
+    },
+    {
+      "name": "donate",
+      "value": "Підтримати"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Підтримайте розробку цієї програми некомерційною пожертвою"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Вибір мови"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Рингтон"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Повноколірна"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Нотатки повністю кольорові"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Лише список"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Примусово застосовувати повний колір лише в списку нотаток, в той час як для деталей замальовувати лише маленький маркер"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Затримка"
+    },
+    {
+      "name": "minutes",
+      "value": "хвилин"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Простий календар і час"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Використовуйте простий календар і час Android замість аналогів від Google"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Перший день тижня"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Довідник"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Показати довідник програми ще раз"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Включаючи налаштування (з паролем)"
+    },
+    {
+      "name": "settings_included",
+      "value": "налаштування включені"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Вставте запитання і секретну відповідь для відновлення забутого паролю"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Запитання"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Відповідь"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Підтвердіть відповідь"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Забули пароль?"
+    },
+    {
+      "name": "password_remove",
+      "value": "Видалити пароль"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Відповідь відсутня чи неправильна"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Пароль не встановлено"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Неправильна відповідь"
+    },
+    {
+      "name": "colors_app",
+      "value": "Кольори програми"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Кольори віджета"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Миттєвий пошук"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Панель навігації при виході"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Натиснення кнопки \"назад\" у списку нотаток відкриває панель навігації замість виходу з програми"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Розмір тексту"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Поведінка"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Провести нотатки"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Проведіть по нотатках, щоб виконати дії"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Перетягувати у сміття"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Протягуйте по нотатках пальцем, щоб заархівувати їх"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Протягуйте по нотатках пальцем, щоб видалити їх"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Групувати без категорій"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Додати нову категорію в бокове меню для нотаток без категорії"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Лічильник нотаток"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Відображення кількості пов'язаних нотаток із категорією"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Автоматичне місцезнаходження"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Автоматично додавати локацію до нотаток"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Динамічне меню"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Пункти, що не використовуються не відобажатимуться в боковому меню"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Плаваюча кнопка \"+\""
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Утримуйте кнопку \"+\" для додаткових дій"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Жодних додаткових дій при утриманні"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Вкладення зверху"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Показувати вкладення під вмістом нотаток"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Показувати вкладення над вмістом нотаток"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Кращі дати"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Показувати дати в простішому форматі"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Показувати дати в більш детальному форматі"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Приватність"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Звітувати про помилки"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Коли програма видасть помилку розробник про це дізнається"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Ніякі дані про помилки не будуть надсилатися"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Надсилати анонімні дані"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Допоможіть розробникові шляхом відправлення неконфіденційних даних, таких як модель пристроїв, мова, часто використовуваних функцій додатка. Ці дані використовуються лише для покращення програми з відкритим вихідним кодом."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Зберегти журнали у файл"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Журнали додатків будуть збережені у файл, яким ви зможете поділитися з розробником для дослідження можливих проблем (необхідно перезапуску)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Статистика"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Всього нотаток"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Активних нотаток"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Архівованих нотаток"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Видалених нотаток"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Нагадування"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Нагадувань"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Контрольні списки"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Заблокованих нотаток"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Категорії"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Ярлички"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Вкладення"
+    },
+    {
+      "name": "stats_images",
+      "value": "Зображення"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Відео"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Аудіозаписи"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Ескізи"
+    },
+    {
+      "name": "stats_files",
+      "value": "Файли"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Місця"
+    },
+    {
+      "name": "stats_words",
+      "value": "Слова"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Максимум слів"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Середні слова"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Шар"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Максимум символів"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Середні символи"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Ви запустили FlowInk вперше, бажаєте ознайомитись з коротким довідником?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Ласкаво просимо до FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "натисніть \"Продовжити\", щоб ознайомитися з програмою"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Дії"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Створюйте нові нотатки, сортуйте їх, налаштовуйте"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Навігація"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Меню навігації дозволяє вам переглядати нотатки за допомогою фільтрів та категорій"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Ярлички"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Додати кольорові категорії для організації нотаток відблиском"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Покращення"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Додавайте різноманітні вкладення до ваших нотаток!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Ще більше"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Обмінюйтеся, відзначайте, архівуйте, захищайте і…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Просто натисніть"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Тривале натискання має різні ефекти на об'єкт (вкладення, розташування, нагадування), ніж короткий тиск!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Посилання"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "URL, email адреси та розпізнавання телефонів"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Провести пальцем"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Створюйте нові нататки \n без потреби збереження попередньої"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Збереження"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "Лише натисніть навігаційну іконку \"вгору\" чи натисніть кнопку \"назад\" на вашому пристрої"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Насолоджуйтесь"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Дякуємо за використання FlowInk \nАльтернатива створення нотаток з відкритим кодом для продуктивності та зберігання інформації про дозвіл!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Підпишіться на спільноти, щоб прийняти участь!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "сп. програм відкритий"
+    },
+    {
+      "name": "drawer_close",
+      "value": "сп. програм закритий"
+    },
+    {
+      "name": "reminder",
+      "value": "нагадування"
+    },
+    {
+      "name": "stroke_size",
+      "value": "розмір окреслення"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "мініатюра нотатки"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "Символ нагадування"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Відкрити панель навігації"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Закрити панель навігації"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Резервні копії"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Оповіщення про статус резервної копії та результати"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Нагадування"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Оповіщення для нагадувань нотаток"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "Закріплено"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "Сповіщення для прикріплених нотаток"
+    }
+  ]
+}

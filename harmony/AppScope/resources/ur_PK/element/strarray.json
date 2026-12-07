@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "نوٹ"
+        },
+        {
+          "value": "محفوظ شدہ دستاويزات"
+        },
+        {
+          "value": "یاددہانی"
+        },
+        {
+          "value": "ردی ی ٹوکری"
+        },
+        {
+          "value": "غیر زمرہ بند"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "عنوان"
+        },
+        {
+          "value": "تاریخ اندراج"
+        },
+        {
+          "value": "تاریخِ تبدیلی"
+        },
+        {
+          "value": "یاد دھانی کی تاریخ"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "آپنی جگہ قائم"
+        },
+        {
+          "value": "فہرست کے آخر میں منتقل کریں"
+        },
+        {
+          "value": "غیر چیک شدہ اشیاء کے آخری پر جائیں"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "غیر فعال کریں"
+        },
+        {
+          "value": "صرف پٹی"
+        },
+        {
+          "value": "نوٹ کی فہرست"
+        },
+        {
+          "value": "مكمل"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "غیر فعال کریں"
+        },
+        {
+          "value": "صرف پٹی"
+        },
+        {
+          "value": "نوٹ کی فہرست"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "بانٹیں"
+        },
+        {
+          "value": "حذف کریں"
+        },
+        {
+          "value": "سب حذف کریں"
+        },
+        {
+          "value": "ترمیم"
+        }
+      ]
+    }
+  ]
+}

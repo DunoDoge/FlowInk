@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notas"
+        },
+        {
+          "value": "Arquivo"
+        },
+        {
+          "value": "Alertas"
+        },
+        {
+          "value": "Lixo"
+        },
+        {
+          "value": "Sem categoria"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Título"
+        },
+        {
+          "value": "Data de criação"
+        },
+        {
+          "value": "Data da última modificação"
+        },
+        {
+          "value": "Data do alerta"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Manter na posição"
+        },
+        {
+          "value": "Mover para o final da lista"
+        },
+        {
+          "value": "Mover ao desmarcar para o topo das desmarcadas"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Desactivado"
+        },
+        {
+          "value": "Apenas uma tira"
+        },
+        {
+          "value": "Lista de notas apenas"
+        },
+        {
+          "value": "Completo"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Desactivado"
+        },
+        {
+          "value": "Apenas uma tira"
+        },
+        {
+          "value": "Lista de notas"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Partilhar"
+        },
+        {
+          "value": "Eliminar"
+        },
+        {
+          "value": "Apagar tudo"
+        },
+        {
+          "value": "Editar"
+        }
+      ]
+    }
+  ]
+}

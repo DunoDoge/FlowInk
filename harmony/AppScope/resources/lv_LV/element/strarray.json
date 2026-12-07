@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Piezīmes"
+        },
+        {
+          "value": "Arhīvs"
+        },
+        {
+          "value": "Atgādinājumi"
+        },
+        {
+          "value": "Miskaste"
+        },
+        {
+          "value": "Bez kategorijas"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Nosaukums"
+        },
+        {
+          "value": "Izveidošanas datums"
+        },
+        {
+          "value": "Modificēšanas datums"
+        },
+        {
+          "value": "Atgādinājuma datums"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Paturēt pozīciju"
+        },
+        {
+          "value": "Pārvietot uz saraksta beigām"
+        },
+        {
+          "value": "Pārvietot zem neatzīmētajiem vienumiem"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Atspējota"
+        },
+        {
+          "value": "Tikai sāna strēmelē"
+        },
+        {
+          "value": "Tikai piezīmju sarakstā"
+        },
+        {
+          "value": "Visur"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Atspējota"
+        },
+        {
+          "value": "Tikai sāna strēmelē"
+        },
+        {
+          "value": "Piezīmju saraksts"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Kopīgot"
+        },
+        {
+          "value": "Dzēst"
+        },
+        {
+          "value": "Dzēst visus"
+        },
+        {
+          "value": "Rediģēt"
+        }
+      ]
+    }
+  ]
+}

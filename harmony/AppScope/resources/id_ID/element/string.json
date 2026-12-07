@@ -1,0 +1,1536 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Catatan"
+    },
+    {
+      "name": "add_note",
+      "value": "Tambahkan Catatan"
+    },
+    {
+      "name": "title",
+      "value": "Judul"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Cari"
+    },
+    {
+      "name": "search_hint",
+      "value": "Cari didalam catatan"
+    },
+    {
+      "name": "content",
+      "value": "Konten"
+    },
+    {
+      "name": "save",
+      "value": "Simpan"
+    },
+    {
+      "name": "share",
+      "value": "Bagi"
+    },
+    {
+      "name": "undo",
+      "value": "Batalkan"
+    },
+    {
+      "name": "trash",
+      "value": "Buang"
+    },
+    {
+      "name": "trash_action",
+      "value": "Buang"
+    },
+    {
+      "name": "trashed",
+      "value": "dibuang"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Catatan telah dibuang"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Catatan telah dipulihkan dari tempat sampah"
+    },
+    {
+      "name": "untrash",
+      "value": "Pulihkan dari tempat sampah"
+    },
+    {
+      "name": "delete",
+      "value": "Hapus"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Catatan terhapus permanen"
+    },
+    {
+      "name": "archive",
+      "value": "Arsipkan"
+    },
+    {
+      "name": "unarchive",
+      "value": "Pulihkan dari arsip"
+    },
+    {
+      "name": "creation",
+      "value": "Dibuat:"
+    },
+    {
+      "name": "last_update",
+      "value": "Diperbaharui:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Konfirmasi penghapusan catatan?"
+    },
+    {
+      "name": "confirm",
+      "value": "Konfirmasi"
+    },
+    {
+      "name": "ok",
+      "value": "Ok"
+    },
+    {
+      "name": "no",
+      "value": "Tidak"
+    },
+    {
+      "name": "failed",
+      "value": "galat"
+    },
+    {
+      "name": "cancel",
+      "value": "Batal"
+    },
+    {
+      "name": "note_updated",
+      "value": "Catatan telah diperbaharui"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Tidak dapat menyimpan catatan kosong"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Tidak dapat berbagi catatan kosong"
+    },
+    {
+      "name": "note_archived",
+      "value": "Catatan telah diarsipkan"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Catatan dipulihkan dari arsip"
+    },
+    {
+      "name": "note",
+      "value": "Catatan"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Bagi dengan"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n 【by FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Urutkan"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Urutkan sesuai"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Sentuh untuk membatalkan"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Pengingat diatur untuk"
+    },
+    {
+      "name": "starting_from",
+      "value": "mulai dari"
+    },
+    {
+      "name": "at_time",
+      "value": "di"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Batalkan perubahan"
+    },
+    {
+      "name": "attachment",
+      "value": "Lampiran"
+    },
+    {
+      "name": "camera",
+      "value": "Kamera"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Hapus lampiran yang dipilih?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Menghapus semua penambahan?"
+    },
+    {
+      "name": "gallery",
+      "value": "Galeri"
+    },
+    {
+      "name": "location",
+      "value": "Lokasi"
+    },
+    {
+      "name": "timestamp",
+      "value": "Timestamp"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Hapus lokasi?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Hapus pengingat?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Tambahkan pengingat"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Lokasi tidak ditemukan"
+    },
+    {
+      "name": "record",
+      "value": "Rekam"
+    },
+    {
+      "name": "stop",
+      "value": "Berhenti"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Tidak ada aplikasi yang mengatur berkas"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Penyimpanan tidak tersedia"
+    },
+    {
+      "name": "video",
+      "value": "Video"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Fitur tidak tersedia diperangkat ini, maaf"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Galat ketika menghapus catatan"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Backup tidak tersedia"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Masukkan nama cadangan"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Klik -> kembalikan\nKlik-lama -> hapus"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "PERINGATAN: Ini akan menggantikan semua data yang sudah ada!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Mencadangkan data telah selesai"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Gagal mencadangkan data: periksa logcat untuk rincian"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Pemulihan data telah selesai"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Klik untuk menyegarkan aplikasi"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Cadangan sudah ada. Hal itu akan ditimpa"
+    },
+    {
+      "name": "tag",
+      "value": "Tag"
+    },
+    {
+      "name": "tags",
+      "value": "Tag"
+    },
+    {
+      "name": "add_tag",
+      "value": "Tambah tag"
+    },
+    {
+      "name": "select_tags",
+      "value": "Pilih tag(s)"
+    },
+    {
+      "name": "categories",
+      "value": "Kategori"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Sunting kategori"
+    },
+    {
+      "name": "add_category",
+      "value": "Tambah kategori"
+    },
+    {
+      "name": "category_title",
+      "value": "Judul"
+    },
+    {
+      "name": "category_description",
+      "value": "Deskripsi"
+    },
+    {
+      "name": "category_color",
+      "value": "Warna"
+    },
+    {
+      "name": "category_saved",
+      "value": "Kategori disimpan"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Kategori dihapus"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Judul kategori tidak ada"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Hapus kategori ini"
+    },
+    {
+      "name": "category",
+      "value": "Kategori"
+    },
+    {
+      "name": "categorize_as",
+      "value": "kategorikan sebagai"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Sunting kategori"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Konfirmasikan penghapusan kategori?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Katagori ini digunakan dengan beberapa catatan.\nmengkonfirmasi catatan yang tidak berkatagori dan penghapusan katagori?"
+    },
+    {
+      "name": "discard",
+      "value": "Buang"
+    },
+    {
+      "name": "remove_category",
+      "value": "Hapus kategori"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Tanda belum tersedia\nBuatlah dengan menulis hastgs di dalam catatan anda"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Tidak ada kategori yang sudah dibuat"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Kategori terhapus dari catatan"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Kategorikan catatan sebagai"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Masukkan sandi"
+    },
+    {
+      "name": "lock",
+      "value": "Kunci"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Simpan catatan untuk mengunci"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Simpan catatan untuk membuka"
+    },
+    {
+      "name": "unlock",
+      "value": "Buka"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Sunting kata sandi keamanan"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Info"
+    },
+    {
+      "name": "deleted",
+      "value": "terhapus"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Tidak ada disini!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Tampilkan kotak centang"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Sembunyikan kotak centang"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Item baru"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Hapus daftar?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Pertahankan item yang dicentang"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Pertahankan tanda centang"
+    },
+    {
+      "name": "sketch",
+      "value": "Sketsa"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Terjadi sesuatu yang salah di FlowInk\nKirim laporan otomatis ke pengembang?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Masukkan komentar disini (opsional):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Telah terjadi kesalahan pada FlowInk\nLaporan telah dikirim ke pengembang!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "Versi FlowInk yang baru telah tersedia, apakah kamu ingin memperbaharuinya?"
+    },
+    {
+      "name": "update",
+      "value": "Perbaharui dan beri rating!"
+    },
+    {
+      "name": "not_now",
+      "value": "Tidak sekarang"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Sketsa"
+    },
+    {
+      "name": "redo",
+      "value": "Mengulang"
+    },
+    {
+      "name": "colors",
+      "value": "Warna"
+    },
+    {
+      "name": "stroke",
+      "value": "Tebal"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Hapus sketsa?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Tidak ada pengatur pengingat"
+    },
+    {
+      "name": "saturation",
+      "value": "Saturasi"
+    },
+    {
+      "name": "opacity",
+      "value": "Kepekatan"
+    },
+    {
+      "name": "dismiss",
+      "value": "Buang"
+    },
+    {
+      "name": "snooze",
+      "value": "Ingatkan saya nanti"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Galat mengimpor lampiran"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Galat menyimpan lampiran"
+    },
+    {
+      "name": "proceed",
+      "value": "Diproses"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Kurangi penglihatan"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Perluas penglihatkan"
+    },
+    {
+      "name": "grid_view",
+      "value": "Tampilan berkisi"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Tambahkan jalan pintas"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Jalan pintas ditambahkan ke homescreen"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Titik jalan pintas untuk menghapus catatan"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Widget simpel dengan tombol"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Daftar widget menggulir dengan tombol"
+    },
+    {
+      "name": "notes",
+      "value": "catatan"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Tampilkan lampiran thumbnail"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Tampilkan tanda waktu"
+    },
+    {
+      "name": "choose_action",
+      "value": "Pilih aksi"
+    },
+    {
+      "name": "edit",
+      "value": "Sunting"
+    },
+    {
+      "name": "reminders",
+      "value": "pengingat"
+    },
+    {
+      "name": "not_expired",
+      "value": "tidak kadaluarsa"
+    },
+    {
+      "name": "expired",
+      "value": "kadaluarsa"
+    },
+    {
+      "name": "today",
+      "value": "hari ini"
+    },
+    {
+      "name": "tomorrow",
+      "value": "besok"
+    },
+    {
+      "name": "open",
+      "value": "Buka"
+    },
+    {
+      "name": "copy",
+      "value": "Salin"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Tidak ditemukan aplikasi untuk aksi ini"
+    },
+    {
+      "name": "eraser",
+      "value": "Penghapus"
+    },
+    {
+      "name": "image",
+      "value": "Gambar"
+    },
+    {
+      "name": "error",
+      "value": "Galat"
+    },
+    {
+      "name": "archived",
+      "value": "terarsip"
+    },
+    {
+      "name": "files",
+      "value": "Berkas"
+    },
+    {
+      "name": "merge",
+      "value": "Gabungkan"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Hapus catatan asli setelah penggabungan?"
+    },
+    {
+      "name": "not_set",
+      "value": "tidak diatur"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Kosongkan tempat sampah"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Konfirmasi penghapusan semua catatan yang ada ditempat sampah?"
+    },
+    {
+      "name": "help",
+      "value": "Bantuan"
+    },
+    {
+      "name": "online_manual",
+      "value": "Petunjuk online"
+    },
+    {
+      "name": "tags_added",
+      "value": "Tag telah ditambahkan"
+    },
+    {
+      "name": "working",
+      "value": "Sedang bekerja..."
+    },
+    {
+      "name": "imported",
+      "value": "Terimpor"
+    },
+    {
+      "name": "synchronize",
+      "value": "Sinkronisasi"
+    },
+    {
+      "name": "extracted",
+      "value": "Terekstrak"
+    },
+    {
+      "name": "select_all",
+      "value": "Pilih semua"
+    },
+    {
+      "name": "search_location",
+      "value": "Cari lokasi"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Gunakan lokasi saat ini"
+    },
+    {
+      "name": "filter",
+      "value": "Saring"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Hapus filter"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Sembunyikan pengingat lama"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Tampilkan pengingat lama"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Sembunyikan catatan yang di arsipkan"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Tampilkan catatan yang di arsipkan"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Perizinan untuk menulis dalam penyimpanan eksternal diperlukan untuk memberikan backup di folder umum"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Diperlukan izin untuk membaca penyimpanan eksternal agar dapat menambah file dari sana"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Perizinan untuk menggunakan microphone diperlukan untuk merekam catatan audio"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Perizinan untuk mengakses ke lokasi diperlukan untuk menambah informasi posisi ke dalam catatan anda"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Izin tidak diberikan"
+    },
+    {
+      "name": "checklist",
+      "value": "Daftar nama"
+    },
+    {
+      "name": "text_note",
+      "value": "Catatan teks"
+    },
+    {
+      "name": "photo",
+      "value": "Foto"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Daftar cek tidak lengkap"
+    },
+    {
+      "name": "info",
+      "value": "Info"
+    },
+    {
+      "name": "completed",
+      "value": "Selesai"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Konfirmasi perurungan perubahan?"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Tampilkan beberapa statistik dan mengakhiri pengingat dari FlowInk"
+    },
+    {
+      "name": "settings",
+      "value": "Setelan"
+    },
+    {
+      "name": "settings_about",
+      "value": "Info"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Lainnya"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Hapus semua data"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Hapus semua app data? (cadangan akan dipertahankan)"
+    },
+    {
+      "name": "action_settings",
+      "value": "Setelan"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Sinkron dan cadangan"
+    },
+    {
+      "name": "settings_export",
+      "value": "Cadangan"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Sinkron dan cadangan"
+    },
+    {
+      "name": "settings_import",
+      "value": "Memulihkan atau menghapus cadangan"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Pulihkan cadangan lawas"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Izinkan untuk memulihkan cadangan lawas yang dibuat dengan versi FlowInk sebelumnya ke versi 6"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Impor catatan dari Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Pilih arsip Springpad anda yang sudah diekspor dan pastikan untuk terhubung ke internet"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Sinkron dengan Google Drive"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Daftarkan aplikasi untuk menyinkron data di penyimpanan Google Drive"
+    },
+    {
+      "name": "export_success",
+      "value": "File berhasil diekspor ke folder"
+    },
+    {
+      "name": "export_fail",
+      "value": "Gagal mengekspor file"
+    },
+    {
+      "name": "import_success",
+      "value": "File berhasil diimpor"
+    },
+    {
+      "name": "import_fail",
+      "value": "Gagal mengimpor file"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "File yang diimpor sudah tidak ada"
+    },
+    {
+      "name": "import_warning",
+      "value": "Mengimpor data bisa menimpa catatan saat ini. Lanjutkan?"
+    },
+    {
+      "name": "export_warning",
+      "value": "File yang diekspor akan menimpa yang sudah ada. Lanjutkan?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Isyarat"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Aktifkan swype"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Antarmuka"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Animasi"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Cadangan"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Pemberitahuan"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Getaran"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Mengaktifkan pemberitahuan terus menerus"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Ijinkan aplikasi untuk mengakses notifikasi untuk tetap aktif hingga reboot"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Navigasi"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Log perubahan"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Pendeteksi tautan"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Lampiran video"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Data"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Cadangan"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Aktifkan cadangan otomatis"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Catatan akan disimpan ke folder cadangan \"_autobackup\""
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "Dengan mengaktifkan fitur ini, pencadangan data secara penuh akan dilakukan"
+    },
+    {
+      "name": "settings_password",
+      "value": "Kata sandi"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Permintaan kata sandi sedang diproses"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "Sandi memsatikan bahwa catatan tidak dapat dilihat atau diubah oleh orang lain.\n\nSaat melakukan perubahan sandi baru, sandi sebelumnya akan diminta."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Kata sandi salah atau ada yang kurang"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Masukkan kata sandi baru"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Konfirmasi kata sandi yang baru"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Kata sandi berhasil diubah"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Kata sandi dihapus: semua catatan telah terbuka"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Kata sandi salah"
+    },
+    {
+      "name": "empty_password",
+      "value": "Sandi kosong"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Hapus sandi\ndan buka seluruh catatan terkunci?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Kategori penanda"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Impor atau ekspor data aplikasi"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Ukuran maksimum yang diizinkan adalah MB"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Sunting kata sandi keamanan"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Aktifkan/nonaktifkan animasi di daftar catatan"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Tampilkan/sembunyikan penanda berwarna untuk kategori"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Buat URL dan alamat email bisa diklik"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Yakin menghapus backup?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Yakin memulihkan dari backup?"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Penghapusan data selesai"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Daftar centang"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Apa yang dilakukan ketika item dicentang?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Pengaturan"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Beta"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "Tentang"
+    },
+    {
+      "name": "settings_beta",
+      "value": "Opsional"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Berlangganan ke program beta agar tetap update dengan fitur-fitur terbaru"
+    },
+    {
+      "name": "donate",
+      "value": "Donasi"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Dukung pengembangan aplikasi ini dengan donasi non-profit"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Bahasa"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Nada dering"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Warna penuh"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Catatan diwarnai penuh di daftar tampilan dan detail tampilan"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Hanya daftar"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Ijinkan warna penuh di tampilan daftar. Di tampilan detail hanya penanda tag akan diberi warna"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Penunda pengingat kedua"
+    },
+    {
+      "name": "minutes",
+      "value": "menit"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "waktu dan kalender simpel"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Gunakan antarmuka Android yang lebih simpel untuk pilihan waktu, daripada antarmuka Google"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Hari pertama dalam Minggu"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Tur aplikasi"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Tunjukkan saya tur aplikasi lagi"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Termasuk pengaturan dan sandi"
+    },
+    {
+      "name": "settings_included",
+      "value": "Termasuk pengaturan"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Masukkan pertanyaan dan jawaban rahasia jika anda lupa sandi"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Pertanyaan"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Jawaban"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Konfirmasi jawaban"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Lupa sandi"
+    },
+    {
+      "name": "password_remove",
+      "value": "Hapus sandi"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Jawaban salah atau hilang"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Sandi belum diatur"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Jawaban salah"
+    },
+    {
+      "name": "colors_app",
+      "value": "Skema aplikasi warna"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Skema warna widget"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Cari cepat"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Menu navigasi pada tombol keluar"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Menekan \"kembali\" ketika dalam daftar catatan membuka menu navigasi bukan keluar"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Ukuran teks"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Perilaku"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Gesek pada catatan"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Gesek pada catatan untuk melakukan tindakan"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Gesek untuk membuang"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Geser catatan dengan jari akan mengarsipkannya"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Geser catatan dengan jari akan membuangnya"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Kelompok tidak dikategorikan"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Tambah item baru pada menu navigasi untuk catatan yang tidak dikelompokkan"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Penghitung catatan"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Menampilkan jumlah catatan yang terkait di sebelah Kategori"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Lokasi otomatis"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Otomatis menambahkan lokasi pada catatan baru"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Menu dinamis"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Menu tak terpakai otomatis tersembunyi"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Bar aksi mengambang"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Sentuhan singkat menjalankan aksi"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Sentuhan singkat beralih pilihan"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Lampiran di bagian bawah"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Tampilkan lampiran dibawah konten catatan"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Tampilkan lampiran di atas konten catatan"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Tanggal tertentu"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Tampilan tanggal dalam bentuk simpel"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Tampilan tanggal dalam bentuk lebih detail"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Privasi"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Pelaporan kesalahan"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Ketika apl berhenti dg tidak wajar pengembang akan memberi informasi untuk membantu Anda"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Tidak ada laporan kerusakan akan dikirim. Jangan mengeluh jika terjadi sesuatu kesalahan!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Kirim data anonim"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Bantu pengembang dengan mengirimkan data yang tidak sensitif seperti model perangkat, bahasa, fitur aplikasi yang sering digunakan. Data ini hanya digunakan untuk memperbaiki aplikasi open-source."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Simpan file log"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Log dari aplikasi akan disimpan ke file yang mana dapat anda bagikan dengan pengembang untuk meneliti kemungkinan masalah (memuat ulang dibutuhkan)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Statistik"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Total nota"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Catatan Aktif"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Catatan yang diarsipkan"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Membuang nota"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Pengingat"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Pengingat masa depan"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Daftar centang"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Nota terkunci"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Kategori"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Tag"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Lampiran"
+    },
+    {
+      "name": "stats_images",
+      "value": "Gambar"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Video"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Rekaman audio"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Sketsa"
+    },
+    {
+      "name": "stats_files",
+      "value": "Berkas"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Lokasi"
+    },
+    {
+      "name": "stats_words",
+      "value": "Kata-kata"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Kata-kata max"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Kata rata-rata"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Huruf/Angka/Tanda"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Char Maximal"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Char rata-rata"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Anda meluncurkan Omni Note untuk pertama kali, Anda ingin mengambil tur dalam aplikasi?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Selamat datang di FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "Tekan \"Lanjut\" untuk melanjutkan tur"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Tindakan"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Buat catatan baru, urutkan, dan akses ke preferensi"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Navigasi"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Navigasi menu mengizinkan anda untuk memindahkan semua catatan dengan filter dan kategori"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Tag"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Tambah kategori berwarna untuk mengorganisaskan catatan"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Tingkatkan"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Tambahkan lampiran dari beberapa jenis untuk catatan anda!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Lakukan lebih banyak"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Berbagi, tag, arsip, keamanan, dan banyak lagi…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Hanya klik"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Menekan lama memiliki efek yang berbeda pada objek (lampiran, lokasi, pengingat) dibanding dengan menekan singkat!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Tautan"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "Mengenali URL, alamat e-mail dan nomor telepon"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Geser"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Buat catatan baru tanpa \n meninggalkan apa yang anda ubah"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Simpan"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "Untuk kembali, tekan ikon navigasi \"up\", atau tombol kembali di perangkat Anda"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Enjoy"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Terima kasih telah menggunakan FlowInk \nAplikasi catatan alternatif bersumber terbuka yang cocok untuk kerja maupun rekreasi!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Berlangganan ke komunitas untuk berpartisipasi!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "drawer terbuka"
+    },
+    {
+      "name": "drawer_close",
+      "value": "drawer tertutup"
+    },
+    {
+      "name": "reminder",
+      "value": "pengingat"
+    },
+    {
+      "name": "stroke_size",
+      "value": "Ukuran stroke"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "thumbnail catatan"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "simbol pengingat catatan"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Buka drawer navigasi"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Tutup drawer navigasi"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Cadangan"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Pemberitahuan untuk status dan hasil pencadangan"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Pengingat"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Pemberitahuna untuk catatan pengingat"
+    }
+  ]
+}

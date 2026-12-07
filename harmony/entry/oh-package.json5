@@ -1,0 +1,13 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "界面层：ArkUI 页面、Ability 与应用级编排",
+  "main": "",
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "domain": "file:../domain",
+    "data": "file:../data",
+    "platform": "file:../platform"
+  }
+}

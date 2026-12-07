@@ -1,0 +1,1088 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Piezīmes"
+    },
+    {
+      "name": "add_note",
+      "value": "Pievienot piezīmi"
+    },
+    {
+      "name": "title",
+      "value": "Nosaukums"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Meklēt"
+    },
+    {
+      "name": "search_hint",
+      "value": "Meklēt piezīmēs"
+    },
+    {
+      "name": "content",
+      "value": "Saturs"
+    },
+    {
+      "name": "save",
+      "value": "Saglabāt"
+    },
+    {
+      "name": "share",
+      "value": "Kopīgot"
+    },
+    {
+      "name": "undo",
+      "value": "Atsaukt"
+    },
+    {
+      "name": "trash",
+      "value": "Pārvietot uz miskasti"
+    },
+    {
+      "name": "trash_action",
+      "value": "Pārvietot uz miskasti"
+    },
+    {
+      "name": "trashed",
+      "value": "pārvietota uz miskasti"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Piezīme(s) pārvietota(s) uz miskasti"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Piezīme(s) atjaunota(s) no miskastes"
+    },
+    {
+      "name": "untrash",
+      "value": "Atjaunot no miskastes"
+    },
+    {
+      "name": "delete",
+      "value": "Dzēst"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Piezīme(s) neatgriezeniski izdzēsta(s)"
+    },
+    {
+      "name": "archive",
+      "value": "Arhivēt"
+    },
+    {
+      "name": "unarchive",
+      "value": "Atjaunot no arhīva"
+    },
+    {
+      "name": "creation",
+      "value": "Izveidota:"
+    },
+    {
+      "name": "last_update",
+      "value": "Rediģēta:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Apstiprināt piezīmes dzēšanu?"
+    },
+    {
+      "name": "confirm",
+      "value": "Apstiprināt"
+    },
+    {
+      "name": "ok",
+      "value": "Labi"
+    },
+    {
+      "name": "no",
+      "value": "Nē"
+    },
+    {
+      "name": "cancel",
+      "value": "Atcelt"
+    },
+    {
+      "name": "note_updated",
+      "value": "Piezīme saglabāta"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Nevar saglabāt tukšu piezīmi"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Nevar kopīgot tukšu piezīmi"
+    },
+    {
+      "name": "note_archived",
+      "value": "Piezīme arhivēta"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Piezīme atjaunota no arhīva"
+    },
+    {
+      "name": "note",
+      "value": "Piezīme"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Kopīgot ar"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【ar FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Kārtot"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Kārtot pēc"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Nospiediet, lai atsauktu"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Atgādinājums iestatīts"
+    },
+    {
+      "name": "starting_from",
+      "value": "sākoties no"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Atmest izmaiņas"
+    },
+    {
+      "name": "attachment",
+      "value": "Pielikums"
+    },
+    {
+      "name": "camera",
+      "value": "Kamera"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Dzēst atlasīto pielikumu?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Dzēst visus pielikumus?"
+    },
+    {
+      "name": "gallery",
+      "value": "Galerija"
+    },
+    {
+      "name": "location",
+      "value": "Atrašanās vieta"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Noņemt atrašanās vietu?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Noņemt atgādinājumu?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Pievienot atgādinājumu"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Atrašanās vieta netika atrasta"
+    },
+    {
+      "name": "record",
+      "value": "Ierakstīt"
+    },
+    {
+      "name": "stop",
+      "value": "Apturēt"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Nav aplikāciju, kas varētu atvērt šo failu"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Krātuve nav pieejama"
+    },
+    {
+      "name": "video",
+      "value": "Video"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Atvainojiet, šī iespēja nav pieejama uz šīs ierīces"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Radās kļūda, dzēšot piezīmi"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Nav pieejama neviena dublējumkopija"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Ievadiet dublējumkopijas nosaukumu"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Nospiediet -> atjaunot\nNospiediet un turiet -> dzēst"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "BRĪDINĀJUMS: Tiks aizstāti visi pašreizējie dati!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Datu dublējumkopēšana pabeigta"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Datu atjaunošana pabeigta"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Nospiediet, lai atsvaidzinātu lietotni"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Dublējumkopija jau eksistē. Tā tiks pārrakstīta"
+    },
+    {
+      "name": "tag",
+      "value": "Birka"
+    },
+    {
+      "name": "tags",
+      "value": "Birkas"
+    },
+    {
+      "name": "add_tag",
+      "value": "Pievienot birku"
+    },
+    {
+      "name": "select_tags",
+      "value": "Atlasīt birku(-as)"
+    },
+    {
+      "name": "categories",
+      "value": "Kategorijas"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Labot kategoriju"
+    },
+    {
+      "name": "add_category",
+      "value": "Pievienot kategoriju"
+    },
+    {
+      "name": "category_title",
+      "value": "Nosaukums"
+    },
+    {
+      "name": "category_description",
+      "value": "Apraksts"
+    },
+    {
+      "name": "category_color",
+      "value": "Krāsa"
+    },
+    {
+      "name": "category_saved",
+      "value": "Kategorija saglabāta"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Kategorija izdzēsta"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Kategorijas nosaukums ir tukšs"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Dzēst šo kategoriju"
+    },
+    {
+      "name": "category",
+      "value": "Kategorija"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Pārvietot zem kategorijas"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Labot kategoriju"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Apstiprināt kategorijas dzēšanu?"
+    },
+    {
+      "name": "discard",
+      "value": "Atmest"
+    },
+    {
+      "name": "remove_category",
+      "value": "Noņemt kategoriju"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Neviena kategorija vēl nav izveidota"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Kategorija noņemta no piezīmēm"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Piezīmes atrodas zem šādām kategorijām"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Ievadiet paroli"
+    },
+    {
+      "name": "lock",
+      "value": "Aizslēgt"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Saglabāt piezīmi, lai to aizslēgtu"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Saglabāt piezīmi, lai to atslēgtu"
+    },
+    {
+      "name": "unlock",
+      "value": "Atslēgt"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Rediģēt drošības paroli"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Informācija"
+    },
+    {
+      "name": "deleted",
+      "value": "izdzēsta"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Te nekā nav!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Iespējot sarakstu"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Atspējot sarakstu"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Jauns vienums"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Noņemt sarakstu?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Paturēt atzīmētos vienumus"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Paturēt ķekšus"
+    },
+    {
+      "name": "sketch",
+      "value": "Zīmējums"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Kaut kas nogāja greizi lietotnē FlowInk\nVai nosūtīt automātisku ziņojumu izstrādātājam?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Pievienojiet komentāru šeit (nav obligāts):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Kaut kas nogāja greizi lietotnē FlowInk\nKļūdas ziņojums ir nosūtīts izstrādātājam!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "Ir pieejama jauna lietotnes FlowInk versija, vai vēlaties atjaunināt?"
+    },
+    {
+      "name": "update",
+      "value": "Atjauniniet un novērtējiet!"
+    },
+    {
+      "name": "not_now",
+      "value": "Ne tagad"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Zīmējums"
+    },
+    {
+      "name": "redo",
+      "value": "Atcelt atsaukšanu"
+    },
+    {
+      "name": "colors",
+      "value": "Krāsas"
+    },
+    {
+      "name": "stroke",
+      "value": "Biezums"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Notīrīt zīmējumu?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Atgādinājums nav uzstādīts"
+    },
+    {
+      "name": "saturation",
+      "value": "Piesātinājums"
+    },
+    {
+      "name": "opacity",
+      "value": "Necaurredzamība"
+    },
+    {
+      "name": "dismiss",
+      "value": "Atmest"
+    },
+    {
+      "name": "snooze",
+      "value": "Atgādināt vēlāk"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Kļūda, importējot pielikumus"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Kļūda, saglabājot pielikumus"
+    },
+    {
+      "name": "proceed",
+      "value": "Turpināt"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Vienkāršs skats"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Izvērsts skats"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Pievienot saīsni"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Saīsne pievienota sākuma ekrānam"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Saīsne norāda uz izdzēstu piezīmi"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Vienkāršs logrīks ar pogām"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Ritināma saraksta logrīks ar pogām"
+    },
+    {
+      "name": "notes",
+      "value": "piezīmes"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Rādīt pielikumu sīktēlus"
+    },
+    {
+      "name": "choose_action",
+      "value": "Izvēlēties darbību"
+    },
+    {
+      "name": "edit",
+      "value": "Rediģēt"
+    },
+    {
+      "name": "reminders",
+      "value": "atgādinājumi"
+    },
+    {
+      "name": "not_expired",
+      "value": "nav izbeidzies"
+    },
+    {
+      "name": "expired",
+      "value": "izbeidzies"
+    },
+    {
+      "name": "today",
+      "value": "šodien"
+    },
+    {
+      "name": "tomorrow",
+      "value": "rīt"
+    },
+    {
+      "name": "open",
+      "value": "Atvērt"
+    },
+    {
+      "name": "copy",
+      "value": "Kopēt"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Nav atrasta lietotne, kas varētu veikt šo darbību"
+    },
+    {
+      "name": "eraser",
+      "value": "Dzēšgumija"
+    },
+    {
+      "name": "image",
+      "value": "Attēls"
+    },
+    {
+      "name": "error",
+      "value": "Kļūda"
+    },
+    {
+      "name": "archived",
+      "value": "arhivētas"
+    },
+    {
+      "name": "files",
+      "value": "Faili"
+    },
+    {
+      "name": "merge",
+      "value": "Apvienot"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Dzēst sākotnējās piezīmes pēc apvienošanas?"
+    },
+    {
+      "name": "not_set",
+      "value": "nav iestatīts"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Iztukšot miskasti"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Apstiprināt visu miskastes piezīmju dzēšanu?"
+    },
+    {
+      "name": "help",
+      "value": "Palīdzība"
+    },
+    {
+      "name": "online_manual",
+      "value": "Tiešsaistes rokasgrāmata"
+    },
+    {
+      "name": "tags_added",
+      "value": "Pievienotās birkas"
+    },
+    {
+      "name": "working",
+      "value": "Strādā..."
+    },
+    {
+      "name": "imported",
+      "value": "importētas"
+    },
+    {
+      "name": "synchronize",
+      "value": "Sinhronizēt"
+    },
+    {
+      "name": "select_all",
+      "value": "Atlasīt visas"
+    },
+    {
+      "name": "search_location",
+      "value": "Meklēt atrašanās vietu"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Lietot pašreizējo atrašanās vietu"
+    },
+    {
+      "name": "filter",
+      "value": "Filtrēt"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Noņemt filtru"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Paslēpt vecus atgādinājumus"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Radīt vecus atgādinājumus"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Paslēpt arhivētās piezīmes"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Rādīt arhivētās piezīmes"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Atļauja rakstīt ārējā atmiņā ir vajadzīga, lai veiktu dublējumkopijas publiskās mapēs"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Atļauja izmantot mikrofonu ir vajadzīga, lai ierakstītu audio piezīmes"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Atļauja piekļūt atrašanās vietai ir vajadzīga, lai pievienotu atrašanās vietas informāciju piezīmēm"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Atļauja nav piešķirta"
+    },
+    {
+      "name": "checklist",
+      "value": "Saraksts"
+    },
+    {
+      "name": "text_note",
+      "value": "Teksta piezīme"
+    },
+    {
+      "name": "photo",
+      "value": "Fotoattēls"
+    },
+    {
+      "name": "info",
+      "value": "Informācija"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Parāda nedaudz statistikas un izbeigušos atgādinājumus no FlowInk"
+    },
+    {
+      "name": "settings",
+      "value": "Iestatījumi"
+    },
+    {
+      "name": "settings_about",
+      "value": "Informācija"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Citi"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Dzēst visus datus"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Dzēst visus lietotnes datus? (dublējumkopijas tiks saglabātas)"
+    },
+    {
+      "name": "action_settings",
+      "value": "Iestatījumi"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Sinhronizācija un dublējumkopijas"
+    },
+    {
+      "name": "settings_export",
+      "value": "Izveidot dublējumkopiju"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Sinhronizācija un dublējumkopijas"
+    },
+    {
+      "name": "settings_import",
+      "value": "Atjaunot vai dzēst dublējumkopijas"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Importēt piezīmes no Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Atlasiet eksportētu Springpad arhīvu un pārliecinieties, ka esat pieslēdzies internetam"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Sinhronizēt ar Google disku"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Reģistrējiet lietotni, lai sinhronizētu datus ar Google disku"
+    },
+    {
+      "name": "export_success",
+      "value": "Fails veiksmīgi eksportēts uz mapi"
+    },
+    {
+      "name": "export_fail",
+      "value": "Faila eksportēšana neizdevās"
+    },
+    {
+      "name": "import_success",
+      "value": "Fails veiksmīgi importēts"
+    },
+    {
+      "name": "import_fail",
+      "value": "Faila importēšana neizdevās"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Importējamais fails neeksistē"
+    },
+    {
+      "name": "import_warning",
+      "value": "Datu importēšana var pārrakstīt pašreizējās piezīmes. Vai turpināt?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Eksportējamais fails pārrakstīs esošo. Vai turpināt?"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Saskarne"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Animācijas"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Izveidot dublējumkopiju"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Paziņojumi"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Izmaiņu žurnāls"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Video pielikumi"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Izveidot dublējumkopiju"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Rediģēt drošības paroli"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Valoda"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Iespējo visas krāsas saraksta skatā. Detalizētajā skatā tikai birku marķieri būs iekrāsoti"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Otrā atgādinājuma aizkave"
+    },
+    {
+      "name": "minutes",
+      "value": "minūtes"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Vienkāršs kalendārs un laiks"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Lietot (vienkāršāko) Android saskarni datuma/laika izvēlei Google saskarnes vietā"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Lietotnes ekskursija"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Vēlreiz parādīt lietotnes lietošanas pamācību"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Iekļaut iestatījumus un paroli"
+    },
+    {
+      "name": "settings_included",
+      "value": "iestatījumi iekļauti"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Ievadiet jautājumu un slepenu atbildi gadījumam, ja aizmirsīsiet paroli"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Jautājums"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Atbilde"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Apstiprināt atbildi"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Aizmirsu paroli"
+    },
+    {
+      "name": "password_remove",
+      "value": "Noņemt paroli"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Atbilde ir nepareiza vai tukša"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Parole nav iestatīta"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Nepareiza atbilde"
+    },
+    {
+      "name": "colors_app",
+      "value": "Lietotnes krāsu shēma"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Logrīka krāsu shēma"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Tūlītēja meklēšana"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Rādīt navigācijas izvēlni izejot"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Nospiežot \"atpakaļ\", kad ir atvērts piezīmju saraksts, atver navigācijas izvēlni tā vietā, lai izietu no lietotnes"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Teksta lielums"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Rīcība"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Piezīmju vilkšana"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Ļaut vilkt piezīmes uz sāniem, lai veiktu darbības ar tām"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Vilkt, lai pārvietotu uz miskasti"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Velkot piezīmes ar pirkstu, tās tiks arhivētas"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Velkot piezīmes ar pirkstu, tās tiks pārvietotas uz miskasti"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Grupai nav kategorijas"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Pievieno jaunu sadaļu navigācijas izvēlnē piezīmēm, kuras nav zem nevienas kategorijas"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Piezīmju skaits"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Parāda saistīto piezīmju skaitu blakus kategorijas nosaukumam"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Automātiska atrašanās vieta"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Automātiski pievieno atrašanās vietu jaunām piezīmēm"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Dinamiska izvēlne"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Neizmantotas izvēlnes sadaļas tiek automātiski paslēptas"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Peldošā darbības poga"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Īss pieskāriens veic darbību"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Īss pieskāriens parāda iespējamās darbības"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Pielikumi apakšā"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Rāda pielikumus zem piezīmes satura"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Rāda pielikumus virs piezīmes satura"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Privātums"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Kļūdu ziņojumu sūtīšana"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Kad lietotne avarē, izstrādātājam tas tiks paziņots, lai varētu Jums palīdzēt"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Kļūdu ziņojumi netiks sūtīti. Nesūdzieties, ja kaut kas noiet greizi!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Kopīgot anonīmus datus"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Palīdzēt izstrādātājam, sūtot tādus nesensitīvus datus kā ierīces modelis, valoda, bieži lietotas lietotnes iespējas. Šī informācija tiks lietota tikai, lai uzlabotu šo atvērtā koda lietotni."
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Statistika"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Atgādinājumi"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Kategorijas"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Birkas"
+    },
+    {
+      "name": "stats_files",
+      "value": "Faili"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Jūs esat pirmo reizi atvēris lietotni FlowInk. Vai vēlaties veikt lietotnes ekskursiju?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Esat sveicināti FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "spiediet \"Turpināt\", lai dotos tālāk"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Darbības"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Veidojiet jaunas piezīmes, kārtojiet tās, piekļūstiet iestatījumiem"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Birkas"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Saglabāt"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Atgādinājumi"
+    }
+  ]
+}

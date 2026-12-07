@@ -1,0 +1,58 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "កំណត់ហេតុ"
+        },
+        {
+          "value": "រក្សាទុកជាឯកសារ"
+        },
+        {
+          "value": "រម្លឹក"
+        },
+        {
+          "value": "ធុងសំរាម"
+        },
+        {
+          "value": "Uncategorized"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "ចំណងជើង"
+        },
+        {
+          "value": "ពេលដែលបង្កើត"
+        },
+        {
+          "value": "ពេលដែលកែចុងក្រោយ"
+        },
+        {
+          "value": "ពេលវេលារំលឹក"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "ចែករំលែក"
+        },
+        {
+          "value": "លប់"
+        },
+        {
+          "value": "Delete All"
+        },
+        {
+          "value": "កែ"
+        }
+      ]
+    }
+  ]
+}

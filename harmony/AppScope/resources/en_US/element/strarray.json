@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notes"
+        },
+        {
+          "value": "Archive"
+        },
+        {
+          "value": "Reminders"
+        },
+        {
+          "value": "Trash"
+        },
+        {
+          "value": "Uncategorized"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Title"
+        },
+        {
+          "value": "Creation date"
+        },
+        {
+          "value": "Last modification date"
+        },
+        {
+          "value": "Reminder date"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Keep position"
+        },
+        {
+          "value": "Move to the end of the list"
+        },
+        {
+          "value": "Move to the end of unchecked items"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Disabled"
+        },
+        {
+          "value": "Strip only"
+        },
+        {
+          "value": "Notes list only"
+        },
+        {
+          "value": "Complete"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Disabled"
+        },
+        {
+          "value": "Strip only"
+        },
+        {
+          "value": "Notes list"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Share"
+        },
+        {
+          "value": "Delete"
+        },
+        {
+          "value": "Delete All"
+        },
+        {
+          "value": "Edit"
+        }
+      ]
+    }
+  ]
+}

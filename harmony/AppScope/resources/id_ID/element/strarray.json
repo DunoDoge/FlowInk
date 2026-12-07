@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Catatan"
+        },
+        {
+          "value": "Arsip"
+        },
+        {
+          "value": "Pengingat"
+        },
+        {
+          "value": "Sampah"
+        },
+        {
+          "value": "Tidak terkategori"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Judul"
+        },
+        {
+          "value": "Tanggal dibuat"
+        },
+        {
+          "value": "Tanggal terakhir dimodifikasi"
+        },
+        {
+          "value": "Tanggal pengingat"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Jaga posisi"
+        },
+        {
+          "value": "Pindah ke daftar terakhir"
+        },
+        {
+          "value": "Pindah ke item yang belum dicek terakhir"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Dinonaktifkan"
+        },
+        {
+          "value": "Hanya strip"
+        },
+        {
+          "value": "Hanya daftar catatan"
+        },
+        {
+          "value": "Lengkap"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Dinonaktifkan"
+        },
+        {
+          "value": "Hanya strip"
+        },
+        {
+          "value": "Daftar catatan"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Bagi"
+        },
+        {
+          "value": "Hapus"
+        },
+        {
+          "value": "Hapus semua"
+        },
+        {
+          "value": "Sunting"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "ບັນທຶກ"
+        },
+        {
+          "value": "ເກັບຮັກສາ"
+        },
+        {
+          "value": "ໂຕເຕືອນຄວາມຈຳ"
+        },
+        {
+          "value": "ຖັງຂີ້ເຫຍື່ອ"
+        },
+        {
+          "value": "Uncategorized"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "ຫົວຂໍ້"
+        },
+        {
+          "value": "ວັນ​ທີ​ສ້າງ"
+        },
+        {
+          "value": "ວັນ​ທີ​ດັດ​ແກ້​ຫຼ້າ​ສຸດ"
+        },
+        {
+          "value": "ວັນທີເຕືອນຄວາມຈຳ"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "ຢຸດຢູ່ຕຳແໜ່ງນີ້"
+        },
+        {
+          "value": "ຍ້າຍໄປທ້າຍຂອງລາຍການທັງໝົດ"
+        },
+        {
+          "value": "ຍ້າຍຫຼັງຖືກເຊົາເລືອກແຕ່ໃຫ້ຢູ່ເໜືອອັນທີ່ເຊົາເລືອກ"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "ປິດໃຊ້"
+        },
+        {
+          "value": "ແຖບເທົ່ານັ້ນ"
+        },
+        {
+          "value": "ລາຍການບັນທຶກເທົ່ານັ້ນ"
+        },
+        {
+          "value": "ທັງໝົດ"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "ປິດໃຊ້"
+        },
+        {
+          "value": "ແຖບເທົ່ານັ້ນ"
+        },
+        {
+          "value": "ລາຍການບັນທຶກ"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "ແບ່ງປັນ"
+        },
+        {
+          "value": "ລຶບ"
+        },
+        {
+          "value": "Delete All"
+        },
+        {
+          "value": "ແກ້ໄຂ"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1188 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "הערות"
+    },
+    {
+      "name": "add_note",
+      "value": "הוספת הערה"
+    },
+    {
+      "name": "title",
+      "value": "כותרת"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "חיפוש"
+    },
+    {
+      "name": "search_hint",
+      "value": "חיפוש בהערות"
+    },
+    {
+      "name": "content",
+      "value": "תוכן"
+    },
+    {
+      "name": "save",
+      "value": "שמירה"
+    },
+    {
+      "name": "share",
+      "value": "שיתוף"
+    },
+    {
+      "name": "undo",
+      "value": "שחזור"
+    },
+    {
+      "name": "trash",
+      "value": "אשפה"
+    },
+    {
+      "name": "trash_action",
+      "value": "אשפה"
+    },
+    {
+      "name": "trashed",
+      "value": "הושלך"
+    },
+    {
+      "name": "note_trashed",
+      "value": "הערות הושלכו"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "הערות שוחזרו מהאשפה"
+    },
+    {
+      "name": "untrash",
+      "value": "שחזור מהאשפה"
+    },
+    {
+      "name": "delete",
+      "value": "מחיקה"
+    },
+    {
+      "name": "note_deleted",
+      "value": "הערות נמחקו לצמיתות"
+    },
+    {
+      "name": "archive",
+      "value": "ארכוב"
+    },
+    {
+      "name": "unarchive",
+      "value": "שחזור מהארכיון"
+    },
+    {
+      "name": "creation",
+      "value": "יצירה:"
+    },
+    {
+      "name": "last_update",
+      "value": "עידכון:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "אישור מחיקת הערה?"
+    },
+    {
+      "name": "confirm",
+      "value": "אישור"
+    },
+    {
+      "name": "ok",
+      "value": "המשך"
+    },
+    {
+      "name": "no",
+      "value": "לא"
+    },
+    {
+      "name": "cancel",
+      "value": "ביטול"
+    },
+    {
+      "name": "note_updated",
+      "value": "הערה עודכנה"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "לא ניתן לשמור הערה ריקה"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "לא ניתן לשתף הערה ריקה"
+    },
+    {
+      "name": "note_archived",
+      "value": "הערה הועברה לארכיון"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "הערה שוחזרה מהארכיון"
+    },
+    {
+      "name": "note",
+      "value": "הערה"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "שיתוף עם"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n 】ע\"י FlowInk【"
+    },
+    {
+      "name": "sort",
+      "value": "מיון"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "מיון לפי"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "לחיצה לשחזור"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "התראה נקבעה ל"
+    },
+    {
+      "name": "at_time",
+      "value": "ב"
+    },
+    {
+      "name": "discard_changes",
+      "value": "ביטול השינויים"
+    },
+    {
+      "name": "attachment",
+      "value": "קובץ מצורף"
+    },
+    {
+      "name": "camera",
+      "value": "מצלמה"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "הסרת הקבצים המצורפים שנבחרו?"
+    },
+    {
+      "name": "gallery",
+      "value": "גלריה"
+    },
+    {
+      "name": "location",
+      "value": "מיקום"
+    },
+    {
+      "name": "remove_location",
+      "value": "הסרת מיקום?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "הסרת תזכורת?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "הוספת תזכורת"
+    },
+    {
+      "name": "location_not_found",
+      "value": "המיקום לא נמצא"
+    },
+    {
+      "name": "record",
+      "value": "הקלטה"
+    },
+    {
+      "name": "stop",
+      "value": "עצירה"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "לא נמצאה אפליקציה לטיפול בקובץ"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "אחסון איננו זמין"
+    },
+    {
+      "name": "video",
+      "value": "וידיאו"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "תכונה זו איננה זמינה במכשיר זה"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "התרחשה שגיאה במחיקת ההערה"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "אין גיבויים זמינים"
+    },
+    {
+      "name": "data_export_message",
+      "value": "הזנת שם לגיבוי"
+    },
+    {
+      "name": "data_import_message",
+      "value": "לחיצה -> שחזור\nלחיצה ארוכה -> מחיקה"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "אזהרה: פעולה זו תחליף את כל המידע הנוכחי!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "גיבוי מידע הושלם"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "שחזור מידע הושלם"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "לחיצה לרענון אפליקציה"
+    },
+    {
+      "name": "backup_existing",
+      "value": "ישנו גיבוי קיים. הוא יוחלף"
+    },
+    {
+      "name": "tag",
+      "value": "תגית"
+    },
+    {
+      "name": "tags",
+      "value": "תגיות"
+    },
+    {
+      "name": "add_tag",
+      "value": "הוספת תגיות"
+    },
+    {
+      "name": "select_tags",
+      "value": "בחירת תגיות"
+    },
+    {
+      "name": "categories",
+      "value": "קטגוריות"
+    },
+    {
+      "name": "edit_tag",
+      "value": "עריכת קטגוריה"
+    },
+    {
+      "name": "add_category",
+      "value": "הוספת קטגוריה"
+    },
+    {
+      "name": "category_title",
+      "value": "כותרת"
+    },
+    {
+      "name": "category_description",
+      "value": "תיאור"
+    },
+    {
+      "name": "category_color",
+      "value": "צבע"
+    },
+    {
+      "name": "category_saved",
+      "value": "קטגוריה נשמרה"
+    },
+    {
+      "name": "category_deleted",
+      "value": "קטגוריה נמחקה"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "כותרת קטגוריה חסרה"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "מחיקת קטגוריה זו"
+    },
+    {
+      "name": "category",
+      "value": "קטגוריה"
+    },
+    {
+      "name": "categorize_as",
+      "value": "סווג כ"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "עריכת קטגוריה"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "וידוא מחיקת קטגוריה?"
+    },
+    {
+      "name": "discard",
+      "value": "ביטול"
+    },
+    {
+      "name": "remove_category",
+      "value": "הסרת קטגוריה"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "לא נוצרו קטגוריות עדיין"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "קטגוריה הוסרה מההערות"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "הערות סווגו כ"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "הזנת סיסמה"
+    },
+    {
+      "name": "lock",
+      "value": "נעול"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "שמירת הערה כדי לנעול אותה"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "שמירת הערה לביטול הנעילה שלה"
+    },
+    {
+      "name": "unlock",
+      "value": "בטל נעילה"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "עריכת סיסמת האבטחה"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "מידע"
+    },
+    {
+      "name": "deleted",
+      "value": "נמחק"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "שום דבר כאן!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "אפשור רשימת סימון"
+    },
+    {
+      "name": "checklist_off",
+      "value": "נטרול רשימת סימון"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "פריט חדש"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "הסרת רשימת סימון?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "שמירת פריטים מסומנים"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "השארת סימונים (זכירת אלו שמסומנים)"
+    },
+    {
+      "name": "sketch",
+      "value": "שרטוט"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "התרחשה שגיאה ב-FlowInk\n לשלוח דיווח למפתח?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "ניתן להוסיף הערה כאן:"
+    },
+    {
+      "name": "new_update_available",
+      "value": "גרסה חדשה של FlowInk זמינה, האם לעדכן?"
+    },
+    {
+      "name": "update",
+      "value": "עדכון ודירוג!"
+    },
+    {
+      "name": "not_now",
+      "value": "לא כעת"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "שרטוט"
+    },
+    {
+      "name": "redo",
+      "value": "שחזור פעולה"
+    },
+    {
+      "name": "colors",
+      "value": "צבעים"
+    },
+    {
+      "name": "stroke",
+      "value": "הקשה"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "מחיקת שרטוט?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "לא נקבעה תזכורת"
+    },
+    {
+      "name": "saturation",
+      "value": "רוויה"
+    },
+    {
+      "name": "opacity",
+      "value": "אטימות"
+    },
+    {
+      "name": "dismiss",
+      "value": "ביטול"
+    },
+    {
+      "name": "snooze",
+      "value": "נודניק"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "שגיאה ביבוא חלק מהקבצים המצורפים"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "שגיאה בשמירת הקבצים המצורפים"
+    },
+    {
+      "name": "proceed",
+      "value": "הבא"
+    },
+    {
+      "name": "contracted_view",
+      "value": "תצוגה מצומצמת"
+    },
+    {
+      "name": "expanded_view",
+      "value": "תצוגה מורחבת"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "הוספת קיצור דרך"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "קיצור דרך התווסף לעמוד הבית"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "קיצור הדרך מוביל להערה שנמחקה"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "וידג'ט פשוט עם כפתורים"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "וידג'ט עם כפתורים ורשימה נגללת"
+    },
+    {
+      "name": "notes",
+      "value": "הערות"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "הצגת תמונות ממוזערות לקבצים המצורפים"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "הצג חותמות זמן"
+    },
+    {
+      "name": "choose_action",
+      "value": "בחירת פעולה לביצוע"
+    },
+    {
+      "name": "edit",
+      "value": "עריכה"
+    },
+    {
+      "name": "reminders",
+      "value": "תזכורות"
+    },
+    {
+      "name": "not_expired",
+      "value": "לא פג"
+    },
+    {
+      "name": "expired",
+      "value": "פג"
+    },
+    {
+      "name": "today",
+      "value": "היום"
+    },
+    {
+      "name": "tomorrow",
+      "value": "מחר"
+    },
+    {
+      "name": "open",
+      "value": "פתיחה"
+    },
+    {
+      "name": "copy",
+      "value": "העתקה"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "לא נמצאה אפליקציה שיכולה לבצע פעולה זו"
+    },
+    {
+      "name": "eraser",
+      "value": "מחק"
+    },
+    {
+      "name": "image",
+      "value": "תמונה"
+    },
+    {
+      "name": "error",
+      "value": "שגיאה"
+    },
+    {
+      "name": "archived",
+      "value": "בארכיון"
+    },
+    {
+      "name": "files",
+      "value": "קבצים"
+    },
+    {
+      "name": "merge",
+      "value": "איחוד"
+    },
+    {
+      "name": "not_set",
+      "value": "לא נקבע"
+    },
+    {
+      "name": "empty_trash",
+      "value": "ריקון אשפה"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "האם לרוקן את כל ההערות מהאשפה?"
+    },
+    {
+      "name": "help",
+      "value": "עזרה"
+    },
+    {
+      "name": "online_manual",
+      "value": "מדריך מקוון"
+    },
+    {
+      "name": "tags_added",
+      "value": "תגיות התווספו"
+    },
+    {
+      "name": "working",
+      "value": "עובד..."
+    },
+    {
+      "name": "imported",
+      "value": "מיובאים"
+    },
+    {
+      "name": "synchronize",
+      "value": "סנכרן"
+    },
+    {
+      "name": "extracted",
+      "value": "חולץ"
+    },
+    {
+      "name": "select_all",
+      "value": "בחר הכל"
+    },
+    {
+      "name": "search_location",
+      "value": "חפש מיקום"
+    },
+    {
+      "name": "use_current_location",
+      "value": "השתמש במיקום הנוכחי"
+    },
+    {
+      "name": "filter",
+      "value": "סינון"
+    },
+    {
+      "name": "remove_filter",
+      "value": "הסר מסנן"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "הסתר תזכורות ישנות"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "הצג תזכורות ישנות"
+    },
+    {
+      "name": "checklist",
+      "value": "רשימות סימון"
+    },
+    {
+      "name": "photo",
+      "value": "תמונה"
+    },
+    {
+      "name": "info",
+      "value": "מידע"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "הצגת נתונים סטטיסטיים ותזכורות שתוקפן עומד לפוג מ-FlowInk"
+    },
+    {
+      "name": "settings",
+      "value": "הגדרות"
+    },
+    {
+      "name": "settings_about",
+      "value": "מידע"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "אחר"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "מחיקת כל המידע"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "אישור הסרת כל מידע האפליקציה (הגיבויים ישמרו)?"
+    },
+    {
+      "name": "action_settings",
+      "value": "הגדרות"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "סנכרון וגיבויים"
+    },
+    {
+      "name": "settings_export",
+      "value": "גיבוי"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "סנכרון וגיבויים"
+    },
+    {
+      "name": "settings_import",
+      "value": "שחזר או מחק גיבויים"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "ייבוא הערות מ- Springpad"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "סנכרן עם Google Drive"
+    },
+    {
+      "name": "export_success",
+      "value": "קובץ יוצא בהצלחה אל תיקייה"
+    },
+    {
+      "name": "export_fail",
+      "value": "יצוא הקובץ נכשל"
+    },
+    {
+      "name": "import_success",
+      "value": "קובץ יובא בהצלחה"
+    },
+    {
+      "name": "import_fail",
+      "value": "יבוא קובץ נכשל"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "קובץ לייבוא איננו קיים"
+    },
+    {
+      "name": "import_warning",
+      "value": "מידע מיובא יכול להחליף את מידע ההערות הנוכחיות. להמשיך?"
+    },
+    {
+      "name": "export_warning",
+      "value": "קובץ מיוצא יחליף את הקודם. להמשיך?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "מחוות"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "אפשור כתיבה בהחלקה (Swipe)"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "ממשק"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "אנימציות"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "גיבוי"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "התראות"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "רטט"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "ניווט"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "רשימת שינויים"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "זיהוי קישורים"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "קבצי וידיאו מצורפים"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "נתונים"
+    },
+    {
+      "name": "settings_backup",
+      "value": "גיבוי"
+    },
+    {
+      "name": "settings_password",
+      "value": "סיסמה"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "בקשת סיסמה כאשר נכנסים"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "הסיסמה מבטיחה שאנשים אחרים לא יצפו או ישנו הערות.\n\nכאשר מגדירים סיסמה חדשה, הסיסמה הקודמת תידרש."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "ססמה ריקה או שגויה"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "הזנת סיסמה חדשה"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "וידוא הסיסמה החדשה"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "סיסמה שונתה בהצלחה"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "סיסמא הוסרה: כל הפתקים נפתחו"
+    },
+    {
+      "name": "wrong_password",
+      "value": "סיסמה שגויה"
+    },
+    {
+      "name": "empty_password",
+      "value": "הסיסמה ריקה"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "קטגוריות מסומנות"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "ייבוא או ייצוא נתוני האפליקציה"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "גודל מירבי מותר ב-MB"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "עריכת סיסמת האבטחה"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "אפשור/נטרול אנימציות ברשימת ההערות"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "הפיכת קישורים ואימיילים כתובים ללחיצים אוטומטית"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "אישור הסרת גיבוי?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "אישור שחזור מהגיבוי?"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "מחיקת נתונים הושלמה"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "רשימות סימון"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "מה לעשות כאשר פריט מסומן?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "העדפות"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "בטא"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "אודות"
+    },
+    {
+      "name": "donate",
+      "value": "תרומה"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "שפה"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "רינגטון"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "צבע מלא"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "הערות צבועות במלואן גם בתצוגת רשימת וגם בתצוגה מפורטת"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "רק רשימה"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "אפשור צבע מלא בתצוגת רשימה. בתצוגה מפורטת בלבד סמן התגית יהיה צבוע"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "השהיית נודניק"
+    },
+    {
+      "name": "minutes",
+      "value": "דקות"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "לוח שנה וזמן פשוטים"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "שימוש בממשק (פשוט יותר) של אנדרואיד עבור תאריך/שעה, במקום הממשק של גוגל"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "היום הראשון בשבוע"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "סיור באפליקציה"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "הצגת סיור האפליקציה שוב"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "לכלול הגדרות וסיסמה"
+    },
+    {
+      "name": "settings_included",
+      "value": "אפשרויות כלולות"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "הכנסת שאלה ותשובה סודית לאיפוס ססמה נשכחת"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "שאלה"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "תשובה"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "וידוא התשובה"
+    },
+    {
+      "name": "password_forgot",
+      "value": "שכחתי סיסמה"
+    },
+    {
+      "name": "password_remove",
+      "value": "הסר סיסמה"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "תשובה שגויה או חסרה"
+    },
+    {
+      "name": "password_not_set",
+      "value": "לא נקבעה סיסמה"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "תשובה שגויה"
+    },
+    {
+      "name": "colors_app",
+      "value": "ערכת צבע האפליקציה"
+    },
+    {
+      "name": "colors_widget",
+      "value": "ערכת צבע הוידג'ט"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "חיפוש מהיר"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "תפריט ניווט ביציאה"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "לחיצה על \"חזרה\" כאשר נמצאים ברשימת ההערות תפתח את תפריט הניווט במקום לצאת"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "גודל הטקסט"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "התנהגויות"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "החלק להעברה לאשפה"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "קבוצה ללא קטגוריה"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "מספר ההערות"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "מיקום אוטומטי"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "הוסף באופן אוטומטי את נתוני המיקום להערות חדשות"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "תפריט דינמי"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "תזכורות"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "רשימות סימון"
+    },
+    {
+      "name": "stats_categories",
+      "value": "קטגוריות"
+    },
+    {
+      "name": "stats_tags",
+      "value": "תגיות"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "קבצים מצורפים"
+    },
+    {
+      "name": "stats_files",
+      "value": "קבצים"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "זוהי הפעם הראשונה שאתם משתמשים ב-Omni Note, ברצונכם לעשות סיור באפליקציה?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "ברוך הבא ל-FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "לחצו על \"הבא\" להמשך הסיור"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "פעולות"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "יצירת הערות חדשות, סידורן, גישה להעדפות"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "ניווט"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "תגיות"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "שיפור"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "הוספת מספר סוגים של קבצים מצורפים להערות שלכם!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "עשו עוד"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "שיתוף, תיוג, שליחה לארכיון, הגנה, ועוד…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "פשוט לחצו"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "קישורים"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "סחיבה (swipe)"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "יצירת הערות חדשות מבלי \n לעזוב את אלו שאתם עורכים"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "שמירה"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "כדי לחזור, הקישו על אייקון הניווט \"למעלה\", או על הכפתור במכשיר שלכם"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "תהנו"
+    },
+    {
+      "name": "drawer_open",
+      "value": "המגירה פתוחה"
+    },
+    {
+      "name": "drawer_close",
+      "value": "המגירה סגורה"
+    },
+    {
+      "name": "reminder",
+      "value": "תזכורת"
+    },
+    {
+      "name": "stroke_size",
+      "value": "גודל הקשה"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "תמונה מוקטנת של הערה"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "סימון תזכורת הערה"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "פתיחת מגירת הניווט"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "סגירת מגירת הניווט"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "תזכורות"
+    }
+  ]
+}

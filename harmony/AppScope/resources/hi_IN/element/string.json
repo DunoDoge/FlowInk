@@ -1,0 +1,1468 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "नोट्स"
+    },
+    {
+      "name": "add_note",
+      "value": "नोट जोड़ें"
+    },
+    {
+      "name": "title",
+      "value": "शीर्षक"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "ओमनी नोट्स"
+    },
+    {
+      "name": "search",
+      "value": "खोज"
+    },
+    {
+      "name": "search_hint",
+      "value": "नोट्स में खोजें"
+    },
+    {
+      "name": "content",
+      "value": "सामग्री"
+    },
+    {
+      "name": "save",
+      "value": "संचय"
+    },
+    {
+      "name": "share",
+      "value": "शेयर"
+    },
+    {
+      "name": "undo",
+      "value": "पूर्ववत् करें"
+    },
+    {
+      "name": "trash",
+      "value": "कचरा पेटी"
+    },
+    {
+      "name": "trash_action",
+      "value": "कचरा पेटी"
+    },
+    {
+      "name": "trashed",
+      "value": "मिटाए गए"
+    },
+    {
+      "name": "note_trashed",
+      "value": "ट्रैश किए गए note(s)"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Note(s) कचरा से लौटी"
+    },
+    {
+      "name": "untrash",
+      "value": "कचरे से पुनर्स्थापित करें"
+    },
+    {
+      "name": "delete",
+      "value": "हटाएँ"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Note(s) स्थायी रूप से हटाए गए"
+    },
+    {
+      "name": "archive",
+      "value": "संग्रह"
+    },
+    {
+      "name": "unarchive",
+      "value": "संग्रह से पुनर्स्थापित करें"
+    },
+    {
+      "name": "creation",
+      "value": "बनाया गया:"
+    },
+    {
+      "name": "last_update",
+      "value": "अद्यतन:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "नोट हटाए जाने की पुष्टि करें?"
+    },
+    {
+      "name": "confirm",
+      "value": "पुष्टि करें"
+    },
+    {
+      "name": "ok",
+      "value": "ठीक है"
+    },
+    {
+      "name": "no",
+      "value": "नहीं"
+    },
+    {
+      "name": "cancel",
+      "value": "रद्द करें"
+    },
+    {
+      "name": "note_updated",
+      "value": "नोट अद्यतन किया"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "खाली नोट संचय नहीं किया गया"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "खाली नोट शेयर नहीं कर शकते"
+    },
+    {
+      "name": "note_archived",
+      "value": "नोट का संग्रह हो गया"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "नोट संग्रह से लौटी"
+    },
+    {
+      "name": "note",
+      "value": "नोट"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "के साथ शेयर"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【ओमनी नोट्स कि और से 】"
+    },
+    {
+      "name": "sort",
+      "value": "सॉर्ट करें"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "इससे सॉर्ट करें"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "पूर्ववत् करने के लिए टैप करें"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "अलार्म सेट हो गया"
+    },
+    {
+      "name": "starting_from",
+      "value": "शूरवातसे"
+    },
+    {
+      "name": "at_time",
+      "value": "पर"
+    },
+    {
+      "name": "discard_changes",
+      "value": "परिवर्तन छोड़ें"
+    },
+    {
+      "name": "attachment",
+      "value": "अटैचमेंट"
+    },
+    {
+      "name": "camera",
+      "value": "कैमरा"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "सेलेक्ट कि हुयी अटैचमेंट डिलीट करे ?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "सभी अटैचमेंट डिलीट करे ?"
+    },
+    {
+      "name": "gallery",
+      "value": "गैलरी"
+    },
+    {
+      "name": "location",
+      "value": "स्थान"
+    },
+    {
+      "name": "pushbullet",
+      "value": "पुश बुलेट"
+    },
+    {
+      "name": "remove_location",
+      "value": "स्थान निकालें?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "रिमाइंडर डिलीट करे ?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "रिमाइंडर जोड़ें"
+    },
+    {
+      "name": "location_not_found",
+      "value": "स्थान नहीं मिला"
+    },
+    {
+      "name": "record",
+      "value": "रिकॉर्ड"
+    },
+    {
+      "name": "stop",
+      "value": "रुको"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "कोई एप्लीकेशन नहीं जो ये फ़ाइल खोल सके"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "संग्रहण उपलब्ध नहीं है"
+    },
+    {
+      "name": "video",
+      "value": "वीडियो"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "इस डिवाइस पर सुविधा उपलब्ध नहीं"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "डिलीट करने के समय कुछ गलत हुआ"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "कोई भी बैकअप नाई है"
+    },
+    {
+      "name": "data_export_message",
+      "value": "दूसरा नाम डालिये"
+    },
+    {
+      "name": "data_import_message",
+      "value": "क्लिक करे -> वापस ले \n लम्बा क्लिक करे -> डिलीट करे"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "चेतावनी: ये सारे डेटा को बदल देगा"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "डेटा बैकअप पूर्ण"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "डेटा आयात पूर्ण"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "एप्लीकेशन रीफ्रेश कर ने के लिए यहाँ क्लिक करे"
+    },
+    {
+      "name": "backup_existing",
+      "value": "बेकअप मौजूद हे, ये उसे मिटा देगा"
+    },
+    {
+      "name": "tag",
+      "value": "टैग"
+    },
+    {
+      "name": "tags",
+      "value": "टैग"
+    },
+    {
+      "name": "add_tag",
+      "value": "टैग जोड़ें"
+    },
+    {
+      "name": "select_tags",
+      "value": "टैग चुनें"
+    },
+    {
+      "name": "categories",
+      "value": "श्रेणियाँ"
+    },
+    {
+      "name": "edit_tag",
+      "value": "वर्ग संशोधित करें"
+    },
+    {
+      "name": "add_category",
+      "value": "श्रेणी जोड़ें"
+    },
+    {
+      "name": "category_title",
+      "value": "शीर्षक"
+    },
+    {
+      "name": "category_description",
+      "value": "विवरण"
+    },
+    {
+      "name": "category_color",
+      "value": "रंग"
+    },
+    {
+      "name": "category_saved",
+      "value": "श्रेणी सहेजी गई"
+    },
+    {
+      "name": "category_deleted",
+      "value": "श्रेणी हटाई"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "श्रेणी शीर्षक गुम"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "इस श्रेणी को हटाना"
+    },
+    {
+      "name": "category",
+      "value": "श्रेणी"
+    },
+    {
+      "name": "categorize_as",
+      "value": "के रूप में वर्गीकृत"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "वर्ग संशोधित करें"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "श्रेणी हटाने की पुष्टि?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "इस श्रेणी का इस्तेमाल कुछ नोटो से गया है nConfirm नोट्स संयुक्त राष्ट्र-वर्गीकरण और श्रेणी विलोपन?"
+    },
+    {
+      "name": "discard",
+      "value": "त्यागें"
+    },
+    {
+      "name": "remove_category",
+      "value": "श्रेणी हटाएँ"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "अभी तक कोई टैग नहीं है अपने नोट्स में हैशटैग लिखकर उन्हें बनाएं"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "कोई श्रेणियों अभी तक बनाया गया है"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "श्रेणी के नोटों से हटाया"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "नोटों के रूप में वर्गीकृत"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "सुरक्षा पासवर्ड डालिये"
+    },
+    {
+      "name": "lock",
+      "value": "ताला"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "इसे लॉक करने के लिए नोट सहेजें"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "इसे अनलॉक करने के लिए नोट सहेजें"
+    },
+    {
+      "name": "unlock",
+      "value": "अनलॉक"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "सुरक्षा पासवर्ड संपादित करें"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "जानकारी"
+    },
+    {
+      "name": "deleted",
+      "value": "डिलीट हो गयी"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "यहाँ कुछ भी नहीं!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "चेकलिस्ट सक्षम करें"
+    },
+    {
+      "name": "checklist_off",
+      "value": "चेकलिस्ट अक्षम करें"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "नए आइटम"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "चेकलिस्ट निकालें?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "टिक कि कई आइटम रखे"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "चैक्मार्क रखे (चेक किये गए को याद रखने के लिए)"
+    },
+    {
+      "name": "sketch",
+      "value": "चित्र"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "ओमनी नोट्स में कुछ गलत हुआ हे\n क्या आप डेवलपर को रिपोर्ट भेजना चाहते हे ?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "एक वैकल्पिक टिप्पणी यहाँ डाले:"
+    },
+    {
+      "name": "crash_toast",
+      "value": "ओमनी नोट्स में कुछ गलत हो गया है! रिपोर्ट डेवलपर को भेजी गई है"
+    },
+    {
+      "name": "new_update_available",
+      "value": "ओमनी नोट्स का नया वर्शन मिल रहा हे, क्या आप अपडेट करना चाहेगे?"
+    },
+    {
+      "name": "update",
+      "value": "अपडेट करे और मूल्यांकन करे"
+    },
+    {
+      "name": "not_now",
+      "value": "अभी नहीं"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "चित्र"
+    },
+    {
+      "name": "redo",
+      "value": "फिर से करें"
+    },
+    {
+      "name": "colors",
+      "value": "रंग"
+    },
+    {
+      "name": "stroke",
+      "value": "स्ट्रोक"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "चित्र मिटाये ?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "कोई अनुस्मारक सेट नहीं"
+    },
+    {
+      "name": "saturation",
+      "value": "संतृप्ति"
+    },
+    {
+      "name": "opacity",
+      "value": "अपारदर्शिता"
+    },
+    {
+      "name": "dismiss",
+      "value": "ख़ारिज करें"
+    },
+    {
+      "name": "snooze",
+      "value": "झपकी"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "कुछ अटैचमेंट आयात करने में त्रुटि"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "अटैचमेंट को सहेजने में त्रुटि"
+    },
+    {
+      "name": "proceed",
+      "value": "आगे बढे"
+    },
+    {
+      "name": "contracted_view",
+      "value": "अनुबंधित दृश्य"
+    },
+    {
+      "name": "expanded_view",
+      "value": "विस्तृत दृश्य"
+    },
+    {
+      "name": "grid_view",
+      "value": "ग्रिड दृश्य"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "शॉर्टकट जोड़ें"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "शॉर्टकट घर स्क्रीन में जुड़ गया हे"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "ये शॉर्टकट हटाये गए नोट को पॉइंट कर रहा हे"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "बटन के साथ सरल विजेट"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "बटन के साथ स्क्रॉल करने योग्य सूची विजेट"
+    },
+    {
+      "name": "notes",
+      "value": "नोट्स"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "अटैचमेंट की थंबनेल दिखाएँ"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "टाइमस्टैंप दिखाएं"
+    },
+    {
+      "name": "choose_action",
+      "value": "कार्रवाई करने के लिए चुन"
+    },
+    {
+      "name": "edit",
+      "value": "संपादित करें"
+    },
+    {
+      "name": "reminders",
+      "value": "रिमाइंडर"
+    },
+    {
+      "name": "not_expired",
+      "value": "समाप्त नहीं"
+    },
+    {
+      "name": "expired",
+      "value": "समय सीमा समाप्त"
+    },
+    {
+      "name": "today",
+      "value": "आज"
+    },
+    {
+      "name": "tomorrow",
+      "value": "कल"
+    },
+    {
+      "name": "open",
+      "value": "खुला"
+    },
+    {
+      "name": "copy",
+      "value": "कॉपी"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "कोई एप्लीकेशन ये काम नहीं कर सकती"
+    },
+    {
+      "name": "eraser",
+      "value": "इरेज़र"
+    },
+    {
+      "name": "image",
+      "value": "छवि"
+    },
+    {
+      "name": "error",
+      "value": "त्रुटि"
+    },
+    {
+      "name": "archived",
+      "value": "संग्रहीत"
+    },
+    {
+      "name": "files",
+      "value": "फ़ाइलें"
+    },
+    {
+      "name": "merge",
+      "value": "विलय"
+    },
+    {
+      "name": "delete_merged",
+      "value": "मर्ज करने के बाद मूल नोट्स डिलीट करे?"
+    },
+    {
+      "name": "not_set",
+      "value": "सेट नहीं"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Empty Trash"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "सभी ट्रैश किए गए नोट को हटाने की पुष्टि करें?"
+    },
+    {
+      "name": "help",
+      "value": "मदद"
+    },
+    {
+      "name": "online_manual",
+      "value": "ऑनलाइन मैनुअल"
+    },
+    {
+      "name": "tags_added",
+      "value": "सम्मिलत टैग"
+    },
+    {
+      "name": "working",
+      "value": "काम कर रहे..."
+    },
+    {
+      "name": "imported",
+      "value": "आयातित"
+    },
+    {
+      "name": "synchronize",
+      "value": "सिंक्रोनाइज"
+    },
+    {
+      "name": "extracted",
+      "value": "एक्सट्रेक्टेड"
+    },
+    {
+      "name": "select_all",
+      "value": "सबका चयन करें"
+    },
+    {
+      "name": "search_location",
+      "value": "खोज स्थान"
+    },
+    {
+      "name": "use_current_location",
+      "value": "वर्तमान स्थान का उपयोग करें"
+    },
+    {
+      "name": "filter",
+      "value": "फिल्टर"
+    },
+    {
+      "name": "remove_filter",
+      "value": "फ़िल्टर निकालें"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "पुराने रिमाइंडर को छुपाएं"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "पुराने रिमाइंडर को देखए"
+    },
+    {
+      "name": "filter_archived",
+      "value": "संग्रहीत नोट्स छुपाएं"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "संग्रहीत नोट्स दिखाएं"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "सार्वजनिक फ़ोल्डरों पर बैकअप की अनुमति देने के लिए बाह्य संग्रह पर लिखने की अनुमति की आवश्यकता है"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "सार्वजनिक फ़ोल्डरों पर बैकअप की अनुमति देने के लिए बाह्य संग्रह पर लिखने की अनुमति की आवश्यकता है"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "ऑडियो नोट्स रिकॉर्ड करने के लिए माइक्रोफ़ोन का उपयोग करने की अनुमति आवश्यक है"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "स्थान पर पहुंचने की अनुमति आपके नोट्स में स्थिति जानकारी जोड़ने के लिए आवश्यक है"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "अनुमति नहीं दी गयी"
+    },
+    {
+      "name": "checklist",
+      "value": "चेकलिस्ट"
+    },
+    {
+      "name": "text_note",
+      "value": "टेक्स्ट नोट"
+    },
+    {
+      "name": "photo",
+      "value": "तस्वीरें"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "अपूर्ण जाँच सूची"
+    },
+    {
+      "name": "info",
+      "value": "जानकारी"
+    },
+    {
+      "name": "completed",
+      "value": "पूरा हो गया"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "रिमाइंडर और कुछ आंकड़े ओमनी नोटस कि और से दिखाए"
+    },
+    {
+      "name": "settings",
+      "value": "सेटिंग्स"
+    },
+    {
+      "name": "settings_about",
+      "value": "जानकारी"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "अन्य"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "सभी डाटा मिटाये"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "सभी अनुप्रयोग डेटा (बैकअप संरक्षित किया जाएगा) को हटाने की पुष्टि करें?"
+    },
+    {
+      "name": "action_settings",
+      "value": "सेटिंग्स"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "सिंक और बैकअप"
+    },
+    {
+      "name": "settings_export",
+      "value": "बैकअप"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "सिंक और बैकअप"
+    },
+    {
+      "name": "settings_import",
+      "value": "बैकअप पुनर्स्थापित करें या हटाएं"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Springpad से नोट्स आयात करें"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "अपने Springpad निर्यात संग्रह का चयन करें और सुनिश्चित करने के लिए इंटरनेट से जुड़ा होना"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "गूगल ड्राइव से सिंक करे"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "गूगल ड्राइव भंडारण सेवा पर डेटा सिंक्रनाइज़ करने के लिए आवेदन रजिस्टर"
+    },
+    {
+      "name": "export_success",
+      "value": "फ़ाइल सफलतापूर्वक फ़ोल्डर में निर्यात"
+    },
+    {
+      "name": "export_fail",
+      "value": "फ़ाइल निर्यात विफल रहा"
+    },
+    {
+      "name": "import_success",
+      "value": "फ़ाइल सफलतापूर्वक आयात"
+    },
+    {
+      "name": "import_fail",
+      "value": "फ़ाइल आयात विफल रहा"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "आयात किया जा रहा फ़ाइल मौजूद नहीं है"
+    },
+    {
+      "name": "import_warning",
+      "value": "डेटा आयात करना वर्तमान नोट्स को मिटा सकता है। आगे बढ़ें?"
+    },
+    {
+      "name": "export_warning",
+      "value": "निर्यात की गई फ़ाइल पिछले फ़ाइल को मिटा देगा। आगे बढ़ें?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "इशारों"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "स्वीप् सक्षम करें"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "इंटरफ़ेस"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "एनिमेशन"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "बैकअप"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "सूचनाएँ"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "कंपन"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "सूचनाएं सक्षम करें"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "एप्लिकेशन को रीबूट करने के लिए वे जीवित रहने के लिए नोटिफिकेशन तक पहुंचने दें"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "नेविगेशन"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "परिवर्तन लॉग इन"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "कड़ियाँ मान्यता"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "वीडियो अटैचमेंट"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "डेटा"
+    },
+    {
+      "name": "settings_backup",
+      "value": "बैकअप"
+    },
+    {
+      "name": "settings_password",
+      "value": "पासवर्ड"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "पासवर्ड पर पहुँच का अनुरोध"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "पासवर्ड यह सुनिश्चित करता है कि नोट्स अंय व्यक्तियों द्वारा देखे या संशोधित नहीं किए जाएंगे ।  n  nWhen एक नया पासवर्ड सेट कर रहा है, पिछले एक अनुरोध किया जाएगा ।"
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "पासवर्ड मिल नहीं रहा या मेच नहीं हो रहा"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "एक नया पासवर्ड डाले"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "नए पासवर्ड की पुष्टि करें"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "पासवर्ड सफलतापूर्वक परिवर्तित कर दिया"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "पासवर्ड निकाला गया: सभी नोट अनलॉक किए गए हैं"
+    },
+    {
+      "name": "wrong_password",
+      "value": "गलत पासवर्ड"
+    },
+    {
+      "name": "empty_password",
+      "value": "पासवर्ड खाली है"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "पासवर्ड हटाएं  n और सभी लॉक किए गए नोट अनलॉक करें"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "श्रेणी मार्करों"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "एप्लीकेशन डेटा आयात या निर्यात"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "MB में अधिकतम आकार स्वीकार्य"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "एप्लीकेशन की सुरक्षा पासवर्ड संपादित करें"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "नोट्स की सूची में एनिमेशन को सक्षम या अक्षम करे"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "दिखाएँ/छिपाएँ मार्करों श्रेणियों के लिए रंग का"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "स्वचालित लिंक्स और संपादक के ई-मेल की हाइलाइटिंग को सक्षम या अक्षम करें"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "बैकअप को निकालने की पुष्टि करें"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "बैकअप पुनर्स्थापित करने की पुष्टि करें"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "पूरा डेटा हटा दिया गया"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "जाँच सूची"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "क्या करें जब किसी आइटम को चेक कियस गया है?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "पसंद"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "बीटा"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "के बारे में"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "बीटा प्रोग्राम को सब्सक्राइब करे और एड दम नए फीचर्स से आधुनिक रहें"
+    },
+    {
+      "name": "donate",
+      "value": "दान करें"
+    },
+    {
+      "name": "donate_summary",
+      "value": "इस डेवलपमेंट को सपोर्ट करे कुछ गैर लाभ डोनेशन से"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "भाषा"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "रिंगटोन"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "पूर्ण रंग"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "नोट्स को दोनों सूचि में और विस्तार में पूरा रंगीन कर दिया गया हे"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "केवल सूची"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "केवल नोट सूचि में पूरा रंग करे जबकि विस्तार में खली छोटे मरकर को रंग किया जायेगा"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "झपकी में देरी"
+    },
+    {
+      "name": "minutes",
+      "value": "मिनट"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "सरल कैलेंडर और समय"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "सरल Android कैलेंडर और समय का उपयोग करें ना कि गूगल का"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "हफ्ते का पहला दिन"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "एप्लीकेशन टूर"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "एक बार फिर से एप्लीकेशन के निर्देश का टूर देखाए"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "सेटिंग्स (पासवर्ड) के साथ शामिल करें"
+    },
+    {
+      "name": "settings_included",
+      "value": "सेटिंग्स शामिल"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "एक प्रश्न और यदि पासवर्ड भूल गए तो रीसेट करने के लिए एक गुप्त उत्तर डाले"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "प्रश्न"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "उत्तर"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "उत्तर की पुष्टि"
+    },
+    {
+      "name": "password_forgot",
+      "value": "पासवर्ड भूल गए"
+    },
+    {
+      "name": "password_remove",
+      "value": "पासवर्ड निकाले"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "जवाब नहीं हे या मेच नहीं हो रहा"
+    },
+    {
+      "name": "password_not_set",
+      "value": "पासवर्ड सेट नहीं"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "गलत जवाब"
+    },
+    {
+      "name": "colors_app",
+      "value": "एप्लीकेशन का रंग"
+    },
+    {
+      "name": "colors_widget",
+      "value": "विजेट के रंग"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "त्वरित खोज"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "बाहर निकलने पर नेविगेशन मेनू"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "नोट सूचि जब खुली हो तब \"वापस जाना\" बटन दबाने पर नेविगेशन मेनू खुलेगा न कि बहार जायेगा"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "पाठ का आकार"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "व्यवहार"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "स्वाइप नोट्स"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "क्रियाओं को करने के लिए नोट्स पर स्वाइप करें"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "ट्रैश में डालने के लिए स्वाइप करे"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "नोटों के साथ उंगली swiping उन्हें संग्रह होगा"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "नोटों के साथ उंगली swiping उन्हें कचरा होगा"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "समूह नहीं वर्गीकृत"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "नेविगेशन मेनू में नया आइटम ऐड करे गैर वर्गीकृत नोट्स के लिए"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "नोट गिनने"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "नोट् स श्रेणी के बगल की संख्या दिखाता है"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "स्वचालित स्थान"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "अपने आप लोकेशन ऐड करे नए नोट्स पे"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "डायनेमिक मेनू"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "ना इस्तेमाल करी गयी चीज़े को अपनेआप छुपाये गए है"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "फ़्लोटिंग क्रिया बटन"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "छोटा टच एक्शन पर्फोम करता है"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "लघु स्पर्श टॉगल विकल्प"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "नीचे अनुलग्नक"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "नोट सामग्री के नीचे अनुलग्नक दिखाता है"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "नोट सामग्री के नीचे अनुलग्नक दिखाता है"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "सँवारना तारीखे"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "तारीखे आसान प्रारूप मे दिखाए गए है"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "तारीखे आसान प्रारूप मे दिखाए गए है"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "प्राइवसी"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "त्रुटि रिपोर्टिंग"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "जब एप क्रैश होगा डेवलपर को आप की मदद करने के लिए बोला जायेगा"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "कोई क्रैश रिपोर्ट नहीं भेजी जाएगी । अगर कुछ गलत हो जाता है तो शिकायत मत करो!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "अनाम डेटा साझा करें"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "गैर-संवेदनशील डेटा जैसे डिवाइस मॉडल, भाषा, बार-बार ऐप की विशेषताओं को भेजकर डेवलपर को सहायता करें यह डेटा केवल ओपन-सोर्स ऐप को बेहतर बनाने के लिए उपयोग किया जाता है"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "सांख्यिकी"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "कुल नोट्स"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "एक्टिव नोट्स"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "संग्रहीत नोट्स"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "ट्रैश नोट"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "अनुस्मारक"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "भविष्य अनुस्मारक"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "जाँच सूची"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "अवरोधित नोट्स"
+    },
+    {
+      "name": "stats_categories",
+      "value": "श्रेणियाँ"
+    },
+    {
+      "name": "stats_tags",
+      "value": "टैग"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "अटैचमेंट"
+    },
+    {
+      "name": "stats_images",
+      "value": "छवि"
+    },
+    {
+      "name": "stats_videos",
+      "value": "वीडियो"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "ऑडियो रिकॉर्डिंग"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "चित्र"
+    },
+    {
+      "name": "stats_files",
+      "value": "फ़ाइलें"
+    },
+    {
+      "name": "stats_locations",
+      "value": "स्थान"
+    },
+    {
+      "name": "stats_words",
+      "value": "शब्द"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "अधिकतम शब्द"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "औसत अंक"
+    },
+    {
+      "name": "stats_characters",
+      "value": "छरों"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "अधिकतम वर्ण"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "औसत वर्ण"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "आपने ओमनी नोट पहला बार खोला हे, क्या आप एप्लीकेशन का टूर लेना चाहते हे ?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "ओमनी नोट्स में आपका स्वागत है!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "टूर जारी रखने के लिए \"आगे बढ़ें\" दबाएँ"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "क्रियाएँ"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "नए नोट्स बनाये, उन्हें सॉर्ट करे, जरुरत अनुसार इस्तेमाल करे"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "नेविगेट करें"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "नेविगेशन मेनू आपको फ़िल्टर और श्रेणियों के साथ नोट्स के माध्यम से स्थानांतरित करने की अनुमति देता है"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "टैग"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "एक नज़र में नोट व्यवस्थित करने के लिए रंगीन श्रेणियां जोड़ें"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "सुधार"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "अलग अलग प्रकारों कीअ टैचमेंट अपने नोट् से जोड़ें!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "अधिक करो"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "बाटिये , और टैग करे, और संग्रह करे , और रक्षा करे, और..."
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "बस दबाये"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "कड़ियाँ"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "यूआरएल, ई-मेल पते और टेलीफोन नंबर मान्यता"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "उंगली गुमाईए"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "नयी नोट बनाये \nअभी खुली नोट को छोड़े बिना"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "सेव"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "सरलता से \"उप\" बटन दबाये के पीछे जाइए आपले मोबाइल के बटन से"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "आनंद लें"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "ओमनी नोट्स का इस्तेमाल करने का शुक्रिया उत्पादकता और अवकाश नोट लेने के लिए opensource वैकल्पिक!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "ड्रावर खुला"
+    },
+    {
+      "name": "drawer_close",
+      "value": "ड्रावर बंद करें"
+    },
+    {
+      "name": "reminder",
+      "value": "रिमाइंडर"
+    },
+    {
+      "name": "stroke_size",
+      "value": "स्ट्रोक का आकार"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "नोट थंबनेल"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "नोट रिमाइंडर प्रतीक"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "नेविगेशन ड्रावर खोले"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "नेविगेशन ड्रावर बंद करें"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "अनुस्मारक"
+    }
+  ]
+}

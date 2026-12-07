@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notities"
+        },
+        {
+          "value": "Archief"
+        },
+        {
+          "value": "Herinneringen"
+        },
+        {
+          "value": "Prullenbak"
+        },
+        {
+          "value": "Ongecategoriseerd"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Titel"
+        },
+        {
+          "value": "Aanmaakdatum"
+        },
+        {
+          "value": "Datum laatste wijziging"
+        },
+        {
+          "value": "Herinneringsdatum"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Behoud positie"
+        },
+        {
+          "value": "Verplaats naar het einde van alle items"
+        },
+        {
+          "value": "Verplaats naar onder de niet afgevinkte items"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Uitgeschakeld"
+        },
+        {
+          "value": "Enkel een lijntje"
+        },
+        {
+          "value": "Alleen de notities lijst"
+        },
+        {
+          "value": "Compleet"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Uitgeschakeld"
+        },
+        {
+          "value": "Enkel een lijntje"
+        },
+        {
+          "value": "Notities lijst"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Delen"
+        },
+        {
+          "value": "Verwijderen"
+        },
+        {
+          "value": "Alles verwijderen"
+        },
+        {
+          "value": "Bewerken"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+# 编码约定
+
+本约定适用于 `harmony/` 下的全部代码。其中能机械检查的条目已交给脚本，提交前运行 `node tools/check-layers.mjs` 与 `node tools/test.mjs`；其余条目列在 `code-linter.json5` 的 `reviewChecklist` 里，供代码评审对照。
+
+## 分层与依赖
+
+编译期依赖只能指向更纯的层：`entry → platform → data → domain`，由 `tools/check-layers.mjs` 检查。
+
+| 模块 | 允许依赖 | 说明 |
+|---|---|---|
+| `entry` | `platform`、`data`、`domain`、系统 Kit | 页面、Ability 与应用级编排。界面通过这里调用各层 |
+| `platform` | `data`、`domain`、系统 Kit | 每项系统能力一个文件，对外只暴露一行调用的函数，能力有无的判断写在内部 |
+| `data` | `domain`、系统 Kit | 仓库类、首选项、附件文件。只做存取，不含业务规则 |
+| `domain` | 无 | 纯 ArkTS 的模型与规则，不得导入 ArkUI 与任何 `@kit.*`、`@ohos.*`、`@system.*` |
+
+设计文档里的调用方向（界面 → 领域规则 → 数据 → 平台）体现在运行时：由 `entry` 的编排代码依次调用各层。`domain` 因为不含任何输入输出，所以在编译期不依赖其他层。
+
+判断一段逻辑该放哪一层，看它需不需要系统 API：需要的进 `platform` 或 `data`，不需要的进 `domain`。这样它就能在主机上单测。
+
+## 目录与命名
+
+- 模块内按主题分目录：`src/main/ets/<主题>/X.ets`；测试放在 `src/test/<主题>/X.test.ets`，与被测文件同名。
+- 类、组件与 ArkTS 文件用大驼峰（`NoteRepository`、`NoteListPage`）；函数与变量用小驼峰；常量用大写加下划线。
+- 资源名沿用安卓版的名字（小写加下划线，如 `note_updated`），便于与上游文案逐条对照。
+- 每个模块都必须有 `src/test/List.test.ets`，并在其中登记该模块的全部本地测试文件，否则仓库级测试会失败。
+- `hvigorw` 与 `ohpm` 一律在 `harmony/` 目录内运行。在仓库根目录运行会在那里生成 `.hvigor/` 目录，污染安卓工程的根。
+
+## 界面与状态
+
+- 状态管理只用 V2：组件统一为 `@ComponentV2`，装饰器只用 `@Local`、`@Param`、`@Event`、`@Provider`、`@Consumer`、`@ObservedV2`、`@Trace`、`@Monitor`、`@Computed`。禁止 V1 装饰器（`@State`、`@Link`、`@Prop`、`@ObjectLink`、`@Observed`）。
+- V2 装饰器修饰的成员必须显式声明类型。
+- 页面只负责展示与转发事件；可单测的判断（能否保存、是否显示某入口、返回键该做什么）写成 `domain` 里的纯函数或页面外的普通函数。
+- 沉浸光感只在公共组件（标题栏、菜单、弹窗、轻提示、设置控件）的封装处启用，各页面不各自实现，也不在列表内容区、编辑区与媒体上方启用。
+
+## 文案与资源
+
+- 用户可见的文字一律用字符串资源 `$r('app.string.xxx')`，代码里不硬编码文案。
+- 从安卓迁移的文案由 `tools/migrate-strings.mjs` 生成并入库，不要手工修改生成的内容；上游文案有更新时重新运行脚本。
+- 鸿蒙新增的文案手工添加到 `AppScope/resources/`，脚本重跑时会保留它们。新增时至少提供 `base`（英文）与 `zh_CN` 两份。
+- 安卓的文案没有格式占位符，需要带数字的提示语时新增带占位符的资源（如 `%d`），不要用字符串拼接。
+
+## 测试
+
+| 被测对象 | 放在哪里 | 怎么运行 |
+|---|---|---|
+| 不依赖系统 API 的纯逻辑 | 模块的 `src/test/` | `node tools/test.mjs`，在主机上执行 |
+| 依赖系统 Kit 的代码、界面流程 | `entry/src/ohosTest/` | `hvigorw onDeviceTest`，需要已签名的真机或模拟器 |
+| `tools/` 下的脚本 | `tools/test/` | `node --test "tools/test/*.test.mjs"` |
+
+- 把安卓的测试类当作行为规格：每个鸿蒙用例注明对应的安卓测试类与用例名。
+- 本地单测只能覆盖不依赖系统 API 的代码，所以需要在主机上验证的算法要写成纯 ArkTS。
+- 安卓兼容算法（不补零的 MD5、DES）只允许出现在导入导出的边界模块，不得用于鸿蒙端自身的数据保护；后者使用系统 CryptoArchitectureKit 的 AES-256-GCM。
+- 新增模块时同步补 `src/test/List.test.ets`；`tools/test.mjs` 以该文件识别带本地单测的模块。
+
+## 持续集成
+
+仓库有三条工作流，按改动的路径分流：
+
+| 工作流 | 触发的改动 | 内容 |
+|---|---|---|
+| `CI`（main.yml） | 除 `harmony/`、`openspec/` 之外的任何改动 | 安卓构建与模拟器测试 |
+| `CodeQL`（codeql-analysis.yml） | 同上，且只在 `develop` 分支或定时 | 安卓代码的静态扫描 |
+| `HarmonyOS CI`（harmony.yml） | `harmony/`、`openspec/` 或该工作流自身 | 工具检查，以及鸿蒙构建与本地单测 |
+
+路径过滤的预期由 `tools/test/ci-paths.test.mjs` 针对实际的工作流文件做离线核对；真实的触发结果以推送后的运行为准。
+
+鸿蒙构建的作业跑在 Windows 上，因为 `hvigorw test` 不支持 Linux。它需要鸿蒙的 Command Line Tools，而下载中心没有稳定的公开地址，所以要在仓库设置里配置：
+
+| 位置 | 名称 | 内容 |
+|---|---|---|
+| Variables | `HARMONYOS_COMMANDLINE_TOOLS_URL` | Command Line Tools（Windows 版）压缩包的下载地址，需让 GitHub 的 runner 能访问 |
+| Secrets（可选） | `HARMONYOS_COMMANDLINE_TOOLS_SHA256` | 该压缩包的 SHA-256，用于校验完整性 |
+
+未配置该变量时，构建作业会明确失败并提示配置；只依赖 Node.js 的工具检查不受影响。
+
+## 提交
+
+- 遵循 Conventional Commits，标题用中文描述，详情写进正文的无序列表，不使用破折号。
+- 一个实施批次对应一次提交，批次与 `tasks.md` 的任务组一一对应；提交前把该批已完成任务的复选框勾上。
+- 开发在 `harmony` 分支进行，`develop` 保持为上游镜像。

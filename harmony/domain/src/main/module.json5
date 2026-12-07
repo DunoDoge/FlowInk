@@ -1,0 +1,11 @@
+{
+  "module": {
+    "name": "domain",
+    "type": "har",
+    "deviceTypes": [
+      "phone",
+      "tablet",
+      "2in1"
+    ]
+  }
+}

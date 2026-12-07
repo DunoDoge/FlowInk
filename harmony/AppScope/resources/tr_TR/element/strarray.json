@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notlar"
+        },
+        {
+          "value": "Arşiv"
+        },
+        {
+          "value": "Hatırlatmalar"
+        },
+        {
+          "value": "Çöp kutusu"
+        },
+        {
+          "value": "Kategorisiz"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Başlık"
+        },
+        {
+          "value": "Oluşturma tarihi"
+        },
+        {
+          "value": "Son değiştirme tarihi"
+        },
+        {
+          "value": "Hatırlatma tarihi"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Yerinde kalsın"
+        },
+        {
+          "value": "En alta taşı"
+        },
+        {
+          "value": "Onaylanmışların üstüne, onaylanmamışların altına taşı"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Etkisizleştir"
+        },
+        {
+          "value": "Sadece şerit"
+        },
+        {
+          "value": "Sadece listeler"
+        },
+        {
+          "value": "Tamamı"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Devre dışı"
+        },
+        {
+          "value": "Sadece şerit"
+        },
+        {
+          "value": "Not listesi"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Paylaş"
+        },
+        {
+          "value": "Sil"
+        },
+        {
+          "value": "Hepsini Sil"
+        },
+        {
+          "value": "Düzenle"
+        }
+      ]
+    }
+  ]
+}

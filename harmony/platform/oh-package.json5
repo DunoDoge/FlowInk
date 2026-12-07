@@ -1,0 +1,12 @@
+{
+  "name": "platform",
+  "version": "1.0.0",
+  "description": "平台适配层：每项系统能力单独封装，对外一行调用",
+  "main": "Index.ets",
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "domain": "file:../domain",
+    "data": "file:../data"
+  }
+}

@@ -1,0 +1,1612 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Merkinnät"
+    },
+    {
+      "name": "add_note",
+      "value": "Lisää merkintä"
+    },
+    {
+      "name": "title",
+      "value": "Otsikko"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Hae"
+    },
+    {
+      "name": "search_hint",
+      "value": "Hae merkinnöistä"
+    },
+    {
+      "name": "content",
+      "value": "Sisältö"
+    },
+    {
+      "name": "save",
+      "value": "Tallenna"
+    },
+    {
+      "name": "share",
+      "value": "Jaa"
+    },
+    {
+      "name": "undo",
+      "value": "Kumoa"
+    },
+    {
+      "name": "trash",
+      "value": "Poista"
+    },
+    {
+      "name": "trash_action",
+      "value": "Poista"
+    },
+    {
+      "name": "trashed",
+      "value": "poistetut"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Merkintä/merkinnät poistettu"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Merkintä/merkinnät palautettu roskakorista"
+    },
+    {
+      "name": "untrash",
+      "value": "Palauta roskakorista"
+    },
+    {
+      "name": "delete",
+      "value": "Poista"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Merkintä/merkinnät pysyvästi poistettu"
+    },
+    {
+      "name": "archive",
+      "value": "Arkisto"
+    },
+    {
+      "name": "unarchive",
+      "value": "Palauta arkistosta"
+    },
+    {
+      "name": "creation",
+      "value": "Luotu:"
+    },
+    {
+      "name": "last_update",
+      "value": "Päivitetty:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Vahvistetaanko merkinnän poisto?"
+    },
+    {
+      "name": "confirm",
+      "value": "Vahvista"
+    },
+    {
+      "name": "ok",
+      "value": "OK"
+    },
+    {
+      "name": "no",
+      "value": "Ei"
+    },
+    {
+      "name": "failed",
+      "value": "epäonnistui"
+    },
+    {
+      "name": "cancel",
+      "value": "Peruuta"
+    },
+    {
+      "name": "note_updated",
+      "value": "Merkintä päivitetty"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Tyhjää merkintää ei voitu tallentaa"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Tyhjää merkintää ei voitu jakaa"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "Liitetiedostoa ei löytynyt"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "Merkintää ei ole enää olemassa"
+    },
+    {
+      "name": "note_archived",
+      "value": "Merkintä arkistoitu"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Merkintä palautettu arkistosta"
+    },
+    {
+      "name": "note",
+      "value": "Merkintä"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Jaa sovelluksessa"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【by FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Järjestä"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Järjestä"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Kumoa napauttamalla"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Muistutus asetettu"
+    },
+    {
+      "name": "starting_from",
+      "value": "alkaen"
+    },
+    {
+      "name": "at_time",
+      "value": "klo"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Hylkää muutokset"
+    },
+    {
+      "name": "attachment",
+      "value": "Liite"
+    },
+    {
+      "name": "camera",
+      "value": "Kamera"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Poistetaanko valittu liite?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Poistetaanko kaikki liitteet?"
+    },
+    {
+      "name": "gallery",
+      "value": "Galleria"
+    },
+    {
+      "name": "location",
+      "value": "Sijainti"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "Jatka määrittämällä sijaintitila korkeaan tarkkuuteen"
+    },
+    {
+      "name": "timestamp",
+      "value": "Aikaleima"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Poistetaanko sijainti?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Poistetaanko muistutus?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Lisää muistutus"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Sijaintia ei löytynyt"
+    },
+    {
+      "name": "record",
+      "value": "Nauhoita"
+    },
+    {
+      "name": "stop",
+      "value": "Pysäytä"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Ei sovellusta tiedoston käsittelyyn"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Muisti ei saatavilla"
+    },
+    {
+      "name": "video",
+      "value": "Video"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Ominaisuus ei ole käytettävissä tässä laitteessa"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Virhe poistettaessa merkintää"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Ei varmuuskopioita saatavilla"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Kirjoita varmuuskopion nimi"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Klikkaa -> palauta\nPitkä klikkaus-> poista"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "VAROITUS: Tämä korvaa kaikki nykyiset tiedot!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Tietojen varmuuskopiointi valmis"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Tietojen varmuuskopiointi epäonnistui: tarkista logcatista yksityiskohdat"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Tietojen palautus on valmis"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Päivitä sovellus napsauttamalla"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Varmuuskopio on jo olemassa. Se korvataan"
+    },
+    {
+      "name": "tag",
+      "value": "Tunniste"
+    },
+    {
+      "name": "tags",
+      "value": "Tunnisteet"
+    },
+    {
+      "name": "add_tag",
+      "value": "Lisää tunnisteita"
+    },
+    {
+      "name": "select_tags",
+      "value": "Valitse tunniste(et)"
+    },
+    {
+      "name": "categories",
+      "value": "Luokat"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Muokkaa luokkaa"
+    },
+    {
+      "name": "add_category",
+      "value": "Lisää luokka"
+    },
+    {
+      "name": "category_title",
+      "value": "Otsikko"
+    },
+    {
+      "name": "category_description",
+      "value": "Kuvaus"
+    },
+    {
+      "name": "category_color",
+      "value": "Väri"
+    },
+    {
+      "name": "category_saved",
+      "value": "Luokka tallennettu"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Luokka poistettu"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Luokan otsikko puuttuu"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Poista tämä luokka"
+    },
+    {
+      "name": "category",
+      "value": "Luokka"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Luokittele"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Muokkaa luokkaa"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Vahvista luokan poisto?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Jotkin merkinnät käyttävät tätä luokkaa.\nVahvistetaanko luokituksen poisto ja luokan poisto?"
+    },
+    {
+      "name": "discard",
+      "value": "Hylkää"
+    },
+    {
+      "name": "remove_category",
+      "value": "Poista luokka"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Ei tunnisteita saatavilla vielä\nLuo niitä kirjoittamalla aihetunnisteita merkintöihisi"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Luokkia ei ole vielä luotu"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Luokka poistettu merkinnöistä"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Merkinnät luokiteltu nimellä"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Aseta salasana"
+    },
+    {
+      "name": "lock",
+      "value": "Lukitse"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Tallenna merkintä lukitaksesi sen"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Tallenna merkintä avataksesi lukitus"
+    },
+    {
+      "name": "unlock",
+      "value": "Avaa lukitus"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Muokkaa turvasalasanaa"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Tietoa"
+    },
+    {
+      "name": "deleted",
+      "value": "poistettu"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Täällä ei ole mitään!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Aktivoi muistilista"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Poista muistilista käytöstä"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "Siirrä valitut kohteet alimmaiseksi"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Uusi kohde"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Poistetaanko muistilista?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Pidä valitut kohteet"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Pidä valintamerkit"
+    },
+    {
+      "name": "sketch",
+      "value": "Piirros"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Jotain meni pieleen FlowInkissa\nLähetä automaattinen raportti kehittäjälle?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Lisää kommentti tänne (valinnainen):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Jotain meni pieleen FlowInkissa\nRaportti on lähetetty kehittäjälle!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "FlowInkista on saatavilla uusi versio, haluatko päivittää?"
+    },
+    {
+      "name": "update",
+      "value": "Päivitä ja arvostele!"
+    },
+    {
+      "name": "not_now",
+      "value": "Ei nyt"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Piirros"
+    },
+    {
+      "name": "redo",
+      "value": "Tee uudelleen"
+    },
+    {
+      "name": "colors",
+      "value": "Värit"
+    },
+    {
+      "name": "stroke",
+      "value": "Piirto"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Poistetaanko piirros?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Muistutusta ei määritetty"
+    },
+    {
+      "name": "saturation",
+      "value": "Värikylläisyys"
+    },
+    {
+      "name": "opacity",
+      "value": "Läpinäkyvyys"
+    },
+    {
+      "name": "dismiss",
+      "value": "Hylkää"
+    },
+    {
+      "name": "snooze",
+      "value": "Muistuta minua myöhemmin"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Virhe tuotaessa liitteitä"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Virhe tallennettaessa liitteitä"
+    },
+    {
+      "name": "proceed",
+      "value": "Jatka"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Supistettu näkymä"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Laajennettu näkymä"
+    },
+    {
+      "name": "grid_view",
+      "value": "Ruudukkonäkymä"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Lisää pikakuvake"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Pikakuvake lisätty kotinäytölle"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "Pikakuvake ei ole enää kelvollinen"
+    },
+    {
+      "name": "pin_note",
+      "value": "Kiinnitä merkintä"
+    },
+    {
+      "name": "pined_note",
+      "value": "Kiinnitetty merkintä ilmoitukseksi"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Pikakuvake viittaa poistettuun merkintään"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Yksinkertainen pienoisohjelma napeilla"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Vieritettävä lista -pienoisohjelma napeilla"
+    },
+    {
+      "name": "notes",
+      "value": "merkinnät"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Näytä liitteen esikatselukuvat"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Näytä aikaleimat"
+    },
+    {
+      "name": "choose_action",
+      "value": "Valitse toiminto"
+    },
+    {
+      "name": "edit",
+      "value": "Muokkaa"
+    },
+    {
+      "name": "reminders",
+      "value": "muistutukset"
+    },
+    {
+      "name": "not_expired",
+      "value": "ei vanhentunut"
+    },
+    {
+      "name": "expired",
+      "value": "vanhentunut"
+    },
+    {
+      "name": "today",
+      "value": "tänään"
+    },
+    {
+      "name": "tomorrow",
+      "value": "huomenna"
+    },
+    {
+      "name": "open",
+      "value": "Avaa"
+    },
+    {
+      "name": "copy",
+      "value": "Kopioi"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Sovellusta ei löytynyt tälle toiminnolle"
+    },
+    {
+      "name": "eraser",
+      "value": "Pyyhin"
+    },
+    {
+      "name": "image",
+      "value": "Kuva"
+    },
+    {
+      "name": "error",
+      "value": "Virhe"
+    },
+    {
+      "name": "archived",
+      "value": "arkistoitu"
+    },
+    {
+      "name": "files",
+      "value": "Tiedostot"
+    },
+    {
+      "name": "merge",
+      "value": "Yhdistä"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Poistetaanko alkuperäiset merkinnät yhdistämisen jälkeen?"
+    },
+    {
+      "name": "not_set",
+      "value": "ei määritetty"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Tyhjennä roskakori"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Poistetaanko kaikki roskakorissa olevat merkinnät?"
+    },
+    {
+      "name": "help",
+      "value": "Ohjeet"
+    },
+    {
+      "name": "online_manual",
+      "value": "Online-ohjeet"
+    },
+    {
+      "name": "tags_added",
+      "value": "Tunnisteet lisätty"
+    },
+    {
+      "name": "working",
+      "value": "Työstetään..."
+    },
+    {
+      "name": "imported",
+      "value": "tuotu"
+    },
+    {
+      "name": "synchronize",
+      "value": "Synkronoi"
+    },
+    {
+      "name": "extracted",
+      "value": "Purettu"
+    },
+    {
+      "name": "select_all",
+      "value": "Valitse kaikki"
+    },
+    {
+      "name": "search_location",
+      "value": "Hae sijainti"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Käytä nykyistä sijaintia"
+    },
+    {
+      "name": "filter",
+      "value": "Suodata"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Poista suodatin"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Piilota vanhat muistutukset"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Näytä vanhat muistutukset"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Piilota arkistoidut merkinnät"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Näytä arkistoidut merkinnät"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Ulkoisen muistin kirjoituslupa tarvitaan, jotta voidaan varmuuskopioida yleisiin kansioihin"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Ulkoisen muistin lukulupa tarvitaan, jotta voidaan liittää tiedostoja sieltä"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Mikrofonin käyttölupa tarvitaan, jotta voidaan äänittää äänimerkintöjä"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Sijaintitietojen käyttöoikeus tarvitaan, jotta voidaan lisätä sijaintitietoja merkintöihisi"
+    },
+    {
+      "name": "permission_camera",
+      "value": "Lupa kameran käyttöön tarvitaan valokuvien tai videoiden ottamiseen"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Oikeuksia ei myönnetty"
+    },
+    {
+      "name": "checklist",
+      "value": "Muistilista"
+    },
+    {
+      "name": "text_note",
+      "value": "Tekstimerkintä"
+    },
+    {
+      "name": "photo",
+      "value": "Valokuva"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Keskeneräiset muistilistat"
+    },
+    {
+      "name": "info",
+      "value": "Tietoa"
+    },
+    {
+      "name": "completed",
+      "value": "Valmis"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Vahvistatko muutosten kumoamisen?"
+    },
+    {
+      "name": "done",
+      "value": "Valmis"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "Mitään ei ole valittu"
+    },
+    {
+      "name": "insecure_content_found",
+      "value": "Osa vastaanotetusta sisällöstä oli vaarallista, se on jätetty huomiotta"
+    },
+    {
+      "name": "denied_notifications_permission",
+      "value": "Ilmoituslupamuistutuksia ei näytetä"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Näyttää joitain tilastotietoja ja vanhentuneita muistutuksia FlowInkista"
+    },
+    {
+      "name": "settings",
+      "value": "Asetukset"
+    },
+    {
+      "name": "settings_about",
+      "value": "Tietoa"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Muut"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Poista kaikki tiedot"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Poista kaikki sovelluksen tiedot? (varmuuskopiot säilytetään)"
+    },
+    {
+      "name": "action_settings",
+      "value": "Asetukset"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Synkronointi ja varmuuskopiointi"
+    },
+    {
+      "name": "settings_export",
+      "value": "Varmuuskopiointi"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Synkronointi ja varmuuskopiointi"
+    },
+    {
+      "name": "settings_import",
+      "value": "Palauta tai poista varmuuskopiot"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "VAROITUS: Salasanaa ei ole asetettu, suojattuja merkintöjä ei palauteta varmuuskopiosta turvallisuussyistä"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "Vaihda varmuuskopiokansio"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Palauta vanha varmuuskopio"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Mahdollistaa entisten varmuuskopioiden palauttamisen, jotka on tehty versiota 6 vanhemmilla FlowInk -versioilla"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Tuo merkintöjä Springpadista"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Valitse Springpadista viety arkisto ja varmista, että olet yhteydessä internetiin"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Synkronoi Google Driveen"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Rekisteröi sovellus synkronoidaksesi tietoja Google Drive -tallennuspalveluun"
+    },
+    {
+      "name": "export_success",
+      "value": "Tiedoston vienti onnistui kansioon"
+    },
+    {
+      "name": "export_fail",
+      "value": "Tiedoston vienti epäonnistui"
+    },
+    {
+      "name": "import_success",
+      "value": "Tiedoston tuominen onnistui"
+    },
+    {
+      "name": "import_fail",
+      "value": "Tiedoston tuonti epäonnistui"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Tuotavaa tiedostoa ei ole olemassa"
+    },
+    {
+      "name": "import_warning",
+      "value": "Tietojen tuominen voisi korvata nykyiset merkinnät. Jatketaanko?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Viety tiedosto korvaa vanhan. Jatketaanko?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Eleet"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Ota pyyhkäisy käyttöön"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Käyttöliittymä"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Animaatiot"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Varmuuskopiointi"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Ilmoitukset"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Värinä"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Ota ilmoitusten pysyvyys käyttöön"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Salli sovelluksen päästä ilmoituksiin, jotta ne selviytyvät uudelleenkäynnistämisestä"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Navigointi"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Muutosloki"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Linkkien tunnistus"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Videoliitteet"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Tiedot"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Varmuuskopiointi"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Ota käyttöön automaattinen varmuuskopiointi"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Muistiinpanot tallennetaan \"_autobackup\" -kansioon"
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "Aktivoimalla tämä ominaisuus suoritetaan täydellinen tietojen varmuuskopiointi"
+    },
+    {
+      "name": "settings_password",
+      "value": "Salasana"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Pyydä salasanaa päästäksesi sisään"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "Salasana varmistaa, että muut henkilöt eivät näe merkintöjä tai muokkaa niitä.\n\nKun asetat uuden salasanan, edellinen salasana pyydetään syöttämään."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Väärä tai puuttuva salasana"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Aseta uusi salasana"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Vahvista uusi salasana"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Salasanan vaihto onnistui"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Salasana poistettu: kaikki merkinnät on avattu"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Väärä salasana"
+    },
+    {
+      "name": "empty_password",
+      "value": "Salasanakenttä on tyhjä"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Poistetaanko salasana\nja avataanko kaikki lukitut merkinnät?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Luokkamerkit"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Tuo tai vie sovellustietoja"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Suurin sallittu koko megatavuina"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Muokkaa turvasalasanaa"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Salli/estä animaatiot merkintälistassa"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Näytä/piilota luokkien värilliset merkinnät"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Lisää automaattisesti linkit syötettyihin verkko- ja sähköpostiosoitteihin"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Haluatko varmasti poistaa varmuuskopion?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Haluatko varmasti palauttaa varmuuskopiosta?"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "VAROITUS: Muista asettaa salasana asetuksiin tai suojatut muistiinpanot ohitetaan turvallisuussyistä!"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Tietojen poistaminen valmis"
+    },
+    {
+      "name": "data_deletion_error",
+      "value": "Tietojen poisto kohtasi joitakin virheitä"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Muistilistat"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Mitä tehdä, kun kohde on valittu?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Ominaisuudet"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Beta"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "Tietoja"
+    },
+    {
+      "name": "settings_beta",
+      "value": "Osallistu"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Tilaa beta-ohjelma, jotta voit pysyä ajan tasalla uusimmista ominaisuuksista"
+    },
+    {
+      "name": "donate",
+      "value": "Lahjoita"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Tue tämän sovelluksen kehittämistä voittoa tavoittelemattomalla lahjoituksella"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Kieli"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Soittoääni"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Täysväri"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Täysvärilliset merkinnät luettelonäkymässä ja tiedot-näkymässä"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Vain lista"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Ottaa käyttöön täysvärin luettelonäkymässä. Tiedot-näkymässä vain tunnisteen merkki värittyy"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Toinen muistutusviive"
+    },
+    {
+      "name": "minutes",
+      "value": "minuuttia"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Yksinkertainen kalenteri ja aika"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Käytä (yksinkertaisempaa) Android-käyttöliittymää päiväyksen ja ajan valitsemiseen Google-käyttöliittymän sijaan"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Viikon ensimmäinen päivä"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Sovelluskierros"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Näytä sovelluskierros uudelleen"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Sisällytä asetukset ja salasana"
+    },
+    {
+      "name": "settings_included",
+      "value": "asetukset sisällytetty"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Lisää kysymys ja salainen vastaus, jos unohdat salasanan"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Kysymys"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Vastaus"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Vahvista vastaus"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Salasana unohtunut"
+    },
+    {
+      "name": "password_remove",
+      "value": "Poista salasana"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Vastaus on virheellinen tai puuttuu"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Salasanaa ei asetettu"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Väärä vastaus"
+    },
+    {
+      "name": "colors_app",
+      "value": "Sovelluksen värimalli"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Pienoisohjelman värimalli"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Pikahaku"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Navigointivalikko poistuttaessa"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Painaminen ”takaisin” merkintäluettelossa avaa navigointivalikon poistumisen sijaan"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Tekstin koko"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Toiminnot"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Pyyhkäise merkintöjä"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Pyyhkäise merkintöjä toimenpiteiden suorittamiseksi"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Pyyhkäise poistaaksesi"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Merkintöjen pyyhkäiseminen sormella arkistoi ne"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Merkintöjen pyyhkäiseminen sormella poistaa ne"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Ryhmää ei ole luokiteltu"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Lisää navigointivalikkoon uuden kohteen ei-luokitelluille merkinnöille"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Merkintöjen määrä"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Näyttää ryhmän vieressä olevien merkintöjen määrän"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Automaattinen sijainti"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Lisää automaattisesti sijainnin uusiin merkintöihin"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Dynaaminen valikko"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Käyttämättömät valikkokohteet piilotetaan automaattisesti"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Kelluva toimintopainike"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Lyhyt kosketus tekee toiminnon"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Lyhyt kosketus vaihtaa asetukset"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Liitteet pohjalla"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Näyttää liitetiedostoja merkinnän sisällön alla"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Näyttää liitetiedostoja merkinnän sisällön yllä"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Kaunistetut päiväykset"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Päivämäärät näkyvät yksinkertaisemmassa muodossa"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Päivämäärät näkyvät yksityiskohtaisemmassa muodossa"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Yksityisyys"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Virheiden raportointi"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Kun sovellus kaatuu, ilmoitetaan asiasta kehittäjälle"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Kaatumisraportteja ei lähetetä. Älä valita, jos jokin menee pieleen!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Jaa nimettömiä tietoja"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Auta kehittäjää lähettämällä muita kuin arkaluonteisia tietoja, kuten laitteen malli, kieli ja usein käytettyjä sovelluksen ominaisuuksia. Näitä tietoja käytetään vain parantamaan avoimen lähdekoodin sovellusta."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Tallenna lokit tiedostoon"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Sovellusten lokit tallennetaan tiedostoon, jonka voit jakaa kehittäjän kanssa mahdollisten ongelmien selvittämiseksi (tarvitaan uudelleenkäynnistys)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Tilastot"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Merkintöjä yhteensä"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Aktiiviset merkinnät"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Arkistoidut merkinnät"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Poistetut merkinnät"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Muistutukset"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Tulevat muistutukset"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Muistilistat"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Lukitut merkinnät"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Luokat"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Tunnisteet"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Liitteet"
+    },
+    {
+      "name": "stats_images",
+      "value": "Kuvat"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Videot"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Äänitallenteet"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Piirrokset"
+    },
+    {
+      "name": "stats_files",
+      "value": "Tiedostot"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Sijainnit"
+    },
+    {
+      "name": "stats_words",
+      "value": "Sanoja"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Sanoja enintään"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Sanoja keskimäärin"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Merkkejä"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Merkkejä enintään"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Merkkejä keskimäärin"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Käynnistit FlowInkin ensimmäistä kertaa, haluatko saada esittelyn sovelluksesta?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Tervetuloa FlowInkiin!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "Paina ”Jatka” jatkaaksesi esittelyä"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Toiminnot"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Luo uusia merkintöjä, lajittele ne, lisää suosikkeja"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Navigoi"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Navigointivalikossa voit suodattaa merkintöjä suodattimilla ja luokilla"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Tunnisteet"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Lisää värillisiä luokkia järjestääksesi merkintöjä yhdellä silmäyksellä"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Paranna"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Lisää liitetiedostoja monenlaisiin muistiinpanoihin!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Tee enemmän"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Jaa, tunnista, arkistoi, suojaa ja paljon muuta…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Paina vain"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Pitkillä painalluksilla on erilaiset vaikutukset esineeseen (liite, sijainti, muistutus) kuin lyhyillä painalluksilla!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Linkit"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "Verkko- ja sähköpostiosoitteiden sekä puhelinnumerojen tunnistaminen"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Pyyhkäise"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Luo uusia merkintöjä \n hylkäämättä muok- \n kaamaasi merkintää"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Tallenna"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "Voit palata takaisin painamalla \"ylös\" -navigointikuvaketta tai laitteen painiketta"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Nauti"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Kiitos, että käytit FlowInkia, \ntuottavaa, vapaa-ajan merkintöihin suunniteltua avoimen lähdekoodin vaihtoehtoa!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Liity yhteisöihin osallistuaksesi!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "valikko auki"
+    },
+    {
+      "name": "drawer_close",
+      "value": "valikko suljettu"
+    },
+    {
+      "name": "reminder",
+      "value": "muistutus"
+    },
+    {
+      "name": "stroke_size",
+      "value": "viivan leveys"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "merkinnän esikatselukuva"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "merkinnän muistutussymboli"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Avaa navigointivalikko"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Sulje navigointivalikko"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Varmuuskopiot"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Ilmoitukset varmuuskopion tilasta ja tuloksista"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Muistutukset"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Muistiinpanojen muistutusten ilmoitukset"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "Kiinnitetty"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "Ilmoitukset kiinnitetyistä merkinnöistä"
+    },
+    {
+      "name": "location_not_enabled",
+      "value": "Laitteen sijainti poistettu käytöstä"
+    }
+  ]
+}

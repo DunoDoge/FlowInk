@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Anteckningar"
+        },
+        {
+          "value": "Arkiv"
+        },
+        {
+          "value": "Påminnelser"
+        },
+        {
+          "value": "Papperskorg"
+        },
+        {
+          "value": "Okategoriserat"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Titel"
+        },
+        {
+          "value": "Skapandedatum"
+        },
+        {
+          "value": "Senase ändringsdatum"
+        },
+        {
+          "value": "Påminnelse datum"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Håll på plats"
+        },
+        {
+          "value": "Flytta till slutet av listan"
+        },
+        {
+          "value": "Flytta till slutet av omarkerade objekt"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Avstängd"
+        },
+        {
+          "value": "Endast remsa"
+        },
+        {
+          "value": "Endast anteckningslista"
+        },
+        {
+          "value": "Färdig"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Avstängd"
+        },
+        {
+          "value": "Endast remsa"
+        },
+        {
+          "value": "Anteckningslista"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Dela"
+        },
+        {
+          "value": "Radera"
+        },
+        {
+          "value": "Radera alla"
+        },
+        {
+          "value": "Ändra"
+        }
+      ]
+    }
+  ]
+}

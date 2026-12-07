@@ -1,0 +1,1612 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "یادداشت‌ها"
+    },
+    {
+      "name": "add_note",
+      "value": "افزودن یادداشت"
+    },
+    {
+      "name": "title",
+      "value": "عنوان"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "جستجو"
+    },
+    {
+      "name": "search_hint",
+      "value": "جستجو در یادداشت‌ها"
+    },
+    {
+      "name": "content",
+      "value": "محتوا"
+    },
+    {
+      "name": "save",
+      "value": "ذخیره"
+    },
+    {
+      "name": "share",
+      "value": "هم‌رسانی"
+    },
+    {
+      "name": "undo",
+      "value": "بازگرد"
+    },
+    {
+      "name": "trash",
+      "value": "زباله‌دان"
+    },
+    {
+      "name": "trash_action",
+      "value": "زباله‌دان"
+    },
+    {
+      "name": "trashed",
+      "value": "به زباله‌دان منتقل شد"
+    },
+    {
+      "name": "note_trashed",
+      "value": "یادداشت(ها) به زباله‌دان منتقل شد(ند)"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "یادداشت‌(ها) از زباله‌دان بازیابی شد(ند)"
+    },
+    {
+      "name": "untrash",
+      "value": "بازیابی از زباله‌دان"
+    },
+    {
+      "name": "delete",
+      "value": "حذف"
+    },
+    {
+      "name": "note_deleted",
+      "value": "یادداشت(ها) برای همیشه پاک شد(ند)"
+    },
+    {
+      "name": "archive",
+      "value": "بایگانی"
+    },
+    {
+      "name": "unarchive",
+      "value": "بازیابی از بایگانی"
+    },
+    {
+      "name": "creation",
+      "value": "ایجاد شد:"
+    },
+    {
+      "name": "last_update",
+      "value": "به‌روز شده:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "پاک کردن یادداشت را تایید می‌کنید؟"
+    },
+    {
+      "name": "confirm",
+      "value": "تایید"
+    },
+    {
+      "name": "ok",
+      "value": "باشه"
+    },
+    {
+      "name": "no",
+      "value": "نه"
+    },
+    {
+      "name": "failed",
+      "value": "ناموفق بودند"
+    },
+    {
+      "name": "cancel",
+      "value": "لغو"
+    },
+    {
+      "name": "note_updated",
+      "value": "یادداشت به‌روز شد"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "نمی‌توان یک یادداشت خالی را ذخیره کرد"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "نمی‌توان یک یادداشت خالی را هم‌رسانی کرد"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "پیوست یافت نشد"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "این یادداشت دیگر وجود ندارد"
+    },
+    {
+      "name": "note_archived",
+      "value": "یادداشت بایگانی شد"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "یادداشت از بایگانی بازیابی شد"
+    },
+    {
+      "name": "note",
+      "value": "یادداشت"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "هم‌رسانی با"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【توسط FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "مرتب‌سازی"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "مرتب‌سازی بر اساس"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "برای بازگردانی لمس کنید"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "تنظیم یادآوری برای"
+    },
+    {
+      "name": "starting_from",
+      "value": "شروع از"
+    },
+    {
+      "name": "at_time",
+      "value": "در"
+    },
+    {
+      "name": "discard_changes",
+      "value": "انصراف از تغییرات"
+    },
+    {
+      "name": "attachment",
+      "value": "پیوست"
+    },
+    {
+      "name": "camera",
+      "value": "دوربین"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "پیوست انتخاب شده حذف شود؟"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "همه پیوست‌ها حذف شوند؟"
+    },
+    {
+      "name": "gallery",
+      "value": "نگارخانه"
+    },
+    {
+      "name": "location",
+      "value": "مکان"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "برای ادامه لطفا حالت موقعیت مکانی را روی دقت بالا تنظیم کنید"
+    },
+    {
+      "name": "timestamp",
+      "value": "برچسب زمان"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "مکان حذف شود؟"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "یادآوری حذف شود؟"
+    },
+    {
+      "name": "add_reminder",
+      "value": "افزودن یادآوری"
+    },
+    {
+      "name": "location_not_found",
+      "value": "مکان پیدا نشد"
+    },
+    {
+      "name": "record",
+      "value": "ضبط صدا"
+    },
+    {
+      "name": "stop",
+      "value": "توقف"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "برنامه‌ای برای کار با این پرونده موجود نیست"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "فضای ذخیره‌سازی موجود نیست"
+    },
+    {
+      "name": "video",
+      "value": "ویدیو"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "ببخشید؛ این ویژگی روی این دستگاه در دسترس نیست"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "خطایی هنگام حذف یادداشت رخ داد"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "هیچ نسخه پشتیبانی در دسترس نیست"
+    },
+    {
+      "name": "data_export_message",
+      "value": "نام نسخه پشتیبان را وارد کنید"
+    },
+    {
+      "name": "data_import_message",
+      "value": "لمس -> بازیابی\nلمس طولانی -> حذف"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "هشدار: این کار باعث جایگزینی همه داده کنونی می‌شود!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "پشتیبان‌گیری کامل شد"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "تهیه نسخه پشتیبان از داده‌ها با شکست مواجه شد: لطفا لاگ را برای جزئیات بررسی کنید"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "بازیابی داده کامل شد"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "برای تازه‌سازی برنامه، لمس کنید"
+    },
+    {
+      "name": "backup_existing",
+      "value": "درحال حاضر نسخه پشتیبان موجود است. روی آن بازنویسی می‌شود"
+    },
+    {
+      "name": "tag",
+      "value": "برچسب"
+    },
+    {
+      "name": "tags",
+      "value": "برچسب‌ها"
+    },
+    {
+      "name": "add_tag",
+      "value": "افزودن برچسب‌ها"
+    },
+    {
+      "name": "select_tags",
+      "value": "برچسب(ها) را انتخاب کنید"
+    },
+    {
+      "name": "categories",
+      "value": "دسته‌‎بندی‎ها"
+    },
+    {
+      "name": "edit_tag",
+      "value": "ویرایش دسته‌بندی"
+    },
+    {
+      "name": "add_category",
+      "value": "افزودن دسته‌بندی"
+    },
+    {
+      "name": "category_title",
+      "value": "عنوان"
+    },
+    {
+      "name": "category_description",
+      "value": "توضیحات"
+    },
+    {
+      "name": "category_color",
+      "value": "رنگ"
+    },
+    {
+      "name": "category_saved",
+      "value": "دسته‌بندی ذخیره شد"
+    },
+    {
+      "name": "category_deleted",
+      "value": "دسته‌بندی حذف شد"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "عنوان دسته‌بندی موجود نیست"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "حذف دسته‌بندی"
+    },
+    {
+      "name": "category",
+      "value": "دسته‌بندی"
+    },
+    {
+      "name": "categorize_as",
+      "value": "دسته‌بندی شده به عنوان"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "ویرایش دسته‌بندی"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "پاکسازی دسته‌بندی را تایید می‌کنید؟"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "این دسته‌بندی در برخی یادداشت‌ها استفاده شده است.\n حذف دسته‌بندی و تبدیل متن به بدون‌دسته‌بندی را تایید می‌کنید؟"
+    },
+    {
+      "name": "discard",
+      "value": "دست کشیدن"
+    },
+    {
+      "name": "remove_category",
+      "value": "حذف دسته‌بندی"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "هنوز برچسبی وجود ندارد\n برچسب را با نوشتن «#» در یادداشت‌های خود ایجاد کنید"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "هیچ دسته‌بندی‌ای هنوز ایجاد نشده است"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "دسته‌بندی از یادداشت‌ها حذف شد"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "یادداشت‌ها دسته‌بندی شدند بعنوان"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "گذرواژه را وارد کنید"
+    },
+    {
+      "name": "lock",
+      "value": "قفل"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "برای قفل کردن، یادداشت را ذخیره کنید"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "برای باز کردن قفل یادداشت را ذخیره کنید"
+    },
+    {
+      "name": "unlock",
+      "value": "بازکردن قفل"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "ویرایش گذرواژه امنیتی"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "اطلاعات"
+    },
+    {
+      "name": "deleted",
+      "value": "حذف شده"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "اینجا چیزی نیست!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "فعال کردن چک‌لیست"
+    },
+    {
+      "name": "checklist_off",
+      "value": "غیر فعال کردن چک‌لیست"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "انتقال موارد انتخابی به پایین"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "مورد جدید"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "چک‌لیست حذف شود؟"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "نگه داشتن موارد انتخاب شده"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "نگه داشتن علامت‌دارها"
+    },
+    {
+      "name": "sketch",
+      "value": "حالت طراحی"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "در FlowInk مشکلی پیش آمد\n گزارش به صورت خودکار برای توسعه‌دهندگان فرستاده شود؟"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "در این‌جا توضیح دهید (اختیاری):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "مشکلی در FlowInk رخ داد\nگزارشی برای توسعه‌دهندگان فرستاده شد!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "نسخه جدید FlowInk موجود است، می‌خواهید به‌روزرسانی کنید؟"
+    },
+    {
+      "name": "update",
+      "value": "بروزرسانی و امتیازدهی!"
+    },
+    {
+      "name": "not_now",
+      "value": "الآن نه"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "حالت طراحی"
+    },
+    {
+      "name": "redo",
+      "value": "انجام دوباره"
+    },
+    {
+      "name": "colors",
+      "value": "رنگ‌ها"
+    },
+    {
+      "name": "stroke",
+      "value": "ضخامت"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "پاک کردن طرح؟"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "یادآوری تنظیم نشده"
+    },
+    {
+      "name": "saturation",
+      "value": "اشباع رنگ"
+    },
+    {
+      "name": "opacity",
+      "value": "شفافیت"
+    },
+    {
+      "name": "dismiss",
+      "value": "صرف نظر"
+    },
+    {
+      "name": "snooze",
+      "value": "بعدا یادآوری کن"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "خطا در وارد کردن پیوست‌ها"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "خطا در ذخیره پیوست‌ها"
+    },
+    {
+      "name": "proceed",
+      "value": "ادامه"
+    },
+    {
+      "name": "contracted_view",
+      "value": "نمای کوچک"
+    },
+    {
+      "name": "expanded_view",
+      "value": "نمای گسترده"
+    },
+    {
+      "name": "grid_view",
+      "value": "نمای شبکه‌ای"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "افزودن میان‌بر"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "میان‌بر به صفحه اصلی اضافه شد"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "میان‌بر دیگر معتبر نیست"
+    },
+    {
+      "name": "pin_note",
+      "value": "سنجاق کردن یادداشت"
+    },
+    {
+      "name": "pined_note",
+      "value": "یادداشت به عنوان اعلان سنجاق شد"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "میان‌بر به یادداشت حذف شده اشاره می‌کند"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "ابزارک ساده با دکمه"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "پیمایش ابزارک سیاهه با دکمه"
+    },
+    {
+      "name": "notes",
+      "value": "یادداشت‌ها"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "تصاویر بندانگشتی پیوست‌ها را نشان بده"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "نمایش زمان"
+    },
+    {
+      "name": "choose_action",
+      "value": "انتخاب عملکرد"
+    },
+    {
+      "name": "edit",
+      "value": "ویرایش"
+    },
+    {
+      "name": "reminders",
+      "value": "یادآوری‌ها"
+    },
+    {
+      "name": "not_expired",
+      "value": "منقضی نشده"
+    },
+    {
+      "name": "expired",
+      "value": "منقضی شده"
+    },
+    {
+      "name": "today",
+      "value": "امروز"
+    },
+    {
+      "name": "tomorrow",
+      "value": "فردا"
+    },
+    {
+      "name": "open",
+      "value": "بازکردن"
+    },
+    {
+      "name": "copy",
+      "value": "رونوشت‌"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "هیچ برنامه کاربردی برای این عملکرد یافت نشد"
+    },
+    {
+      "name": "eraser",
+      "value": "پاک‌کن"
+    },
+    {
+      "name": "image",
+      "value": "تصویر"
+    },
+    {
+      "name": "error",
+      "value": "خطا"
+    },
+    {
+      "name": "archived",
+      "value": "بایگانی شدند"
+    },
+    {
+      "name": "files",
+      "value": "پرونده‌ها"
+    },
+    {
+      "name": "merge",
+      "value": "ادغام"
+    },
+    {
+      "name": "delete_merged",
+      "value": "یادداشت‌های اصلی پس از ادغام حذف شوند؟"
+    },
+    {
+      "name": "not_set",
+      "value": "تنظیم نشده"
+    },
+    {
+      "name": "empty_trash",
+      "value": "خالی کردن زباله‌دان"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "حذف تمام یادداشت‌های زباله‌دان را تایید می‌کنید؟"
+    },
+    {
+      "name": "help",
+      "value": "راهنما"
+    },
+    {
+      "name": "online_manual",
+      "value": "راهنمای کاربر آنلاین"
+    },
+    {
+      "name": "tags_added",
+      "value": "برچسب‌ها اضافه شدند"
+    },
+    {
+      "name": "working",
+      "value": "درحال کار..."
+    },
+    {
+      "name": "imported",
+      "value": "وارد شدند"
+    },
+    {
+      "name": "synchronize",
+      "value": "همگام‌سازی"
+    },
+    {
+      "name": "extracted",
+      "value": "استخراج‌ها صورت گرفتند"
+    },
+    {
+      "name": "select_all",
+      "value": "انتخاب همه"
+    },
+    {
+      "name": "search_location",
+      "value": "جستجوی مکان"
+    },
+    {
+      "name": "use_current_location",
+      "value": "استفاده از مکان فعلی"
+    },
+    {
+      "name": "filter",
+      "value": "صاف‌ كردن‌"
+    },
+    {
+      "name": "remove_filter",
+      "value": "حذف صافی"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "پنهان کردن یادآورهای قدیمی"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "نمایش یادآورهای قدیمی"
+    },
+    {
+      "name": "filter_archived",
+      "value": "پنهان کردن یادداشت‌های بایگانی شده"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "نشان دادن یادداشت‌های بایگانی شده"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "برای پشتیبان‌گیری در پوشه‌های عمومی، مجوز برای نوشتن بر روی ذخیره‌سازی خارجی لازم است"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "برای امکان پیوست کردن پرونده‌ها، مجوز برای خواندن از ذخیره‌سازی خارجی لازم است"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "برای ضبط یادداشت‌های صوتی، اجازه استفاده از میکروفون نیاز است"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "برای امکان افزودن اطلاعات موقعیت به یادداشت، مجوز دسترسی به موقعیت مکانی لازم است"
+    },
+    {
+      "name": "permission_camera",
+      "value": "برای گرفتن عکس و فیلم، مجوز دسترسی به دوربین نیاز است."
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "مجوز اعطا نشده است"
+    },
+    {
+      "name": "checklist",
+      "value": "چک‌لیست"
+    },
+    {
+      "name": "text_note",
+      "value": "یادداشت متنی"
+    },
+    {
+      "name": "photo",
+      "value": "عکس"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "چک‌لیست‌های کامل نشده"
+    },
+    {
+      "name": "info",
+      "value": "اطلاعات"
+    },
+    {
+      "name": "completed",
+      "value": "کامل شدند"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "بازگرداندن تغییرات را تایید می‌کنید؟"
+    },
+    {
+      "name": "done",
+      "value": "انجام شد"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "چیزی انتخاب نشده"
+    },
+    {
+      "name": "insecure_content_found",
+      "value": "برخی از محتواهای دریافت‌شده خطرناک بودند که در نظر گرفته نشدند"
+    },
+    {
+      "name": "denied_notifications_permission",
+      "value": "یادآوری‌های مجوز رد اعلان نشان داده نخواهد شد"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "برخی آمارها و یادآورهای درحال انقضا از FlowInk را نمایش می‌دهد"
+    },
+    {
+      "name": "settings",
+      "value": "تنظیمات"
+    },
+    {
+      "name": "settings_about",
+      "value": "اطلاعات"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "دیگر"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "پاک کردن تمام داده‌ها"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "پاک کردن تمام داده‌های کاره؟ (نسخه‌های پشتیبان حفظ خواهند شد)"
+    },
+    {
+      "name": "action_settings",
+      "value": "تنظیمات"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "همگام‌سازی و نسخه‌های پشتیبان"
+    },
+    {
+      "name": "settings_export",
+      "value": "نسخه پشتیبان"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "همگام‌سازی و نسخه‌های پشتیبان"
+    },
+    {
+      "name": "settings_import",
+      "value": "بازیابی یا حذف نسخه‌های پشتیبان"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "هشدار: گذرواژه‌ای تنظیم نشده است و به منظور مسائل امنیتی، یادداشت‌های حفاظت‌شده از نسخه پشتیبان بازگردانی نخواهند شد"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "تغییر پوشه پشتیبان‌گیری"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "بازیابی نسخه پشتیبان قدیمی"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "اجازه می‌دهد نسخه‌های پشتیبان قدیمی که توسط نسخه‌های قدیمی‌تر از ۶ FlowInk گرفته شده‌اند، بازیابی شوند"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "وارد کردن یادداشت‌ها از Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "بایگانی خروجی Springpad را انتخاب کنید و مطمئن شوید به اینترنت وصل هستید"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "همگام‌سازی با گوگل درایو"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "ثبت برنامه برای همگام‌سازی داده‌ها در خدمت ذخیره‌سازی گوگل درایو"
+    },
+    {
+      "name": "export_success",
+      "value": "پرونده با موفقیت به پوشه صادر شد"
+    },
+    {
+      "name": "export_fail",
+      "value": "صدور پرونده ناموفق بود"
+    },
+    {
+      "name": "import_success",
+      "value": "پرونده با موفقیت وارد شد"
+    },
+    {
+      "name": "import_fail",
+      "value": "وارد کردن پرونده ناموفق بود"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "پرونده‌ای که می‌خواهید وارد کنید وجود ندارد"
+    },
+    {
+      "name": "import_warning",
+      "value": "وارد کردن داده ممکن است باعث بازنویسی یادداشت‌های کنونی شود. ادامه می‌دهید؟"
+    },
+    {
+      "name": "export_warning",
+      "value": "پرونده صادر شده، برروی پرونده موجود بازنویسی می‌شود. ادامه می‌دهید؟"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "حرکات"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "فعال‌سازی swype"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "رابط کاربری"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "جلوه‌های حرکتی"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "پشتیبان‌گیری"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "اعلان‌ها"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "لرزش"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "فعال کردن ماندگاری اعلان‌ها"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "برای تداوم نمایش اعلان‌ها بعد از راه‌اندازی مجدد دستگاه، اجازه دسترسی به اعلان‌ها را به برنامه بدهید"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "ناوبری"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "گزارش تغییرات"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "تشخیص پیوندها"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "پیوست‌های ویدئویی"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "داده‌"
+    },
+    {
+      "name": "settings_backup",
+      "value": "پشتیبان‌گیری"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "فعال‌سازی تهیه خودکار نسخه پشتیبان"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "نسخه پشتیبان یادداشت‌ها در پوشه «‎_‎autobackup» ذخیره خواهد شد"
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "با فعال کردن این ویژگی، نسخه پشتیبان کاملی از داده‌ها گرفته خواهد شد"
+    },
+    {
+      "name": "settings_password",
+      "value": "گذرواژه"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "درخواست گذرواژه برای دسترسی"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "گذرواژه تضمین می‌کند که یادداشت‌ها توسط شخص دیگری دیده یا ویرایش نمی‌شوند.\n\nزمان تنظیم گذرواژه جدید، گذرواژه قبلی درخواست می‌شود."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "گذرواژه وارد نشده و یا اشتباه است"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "درج یک گذرواژهٔ جدید"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "تایید گذرواژه جدید"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "گذرواژه با موفقیت تغییر یافت"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "گذرواژه حذف شد: قفل همه یادداشت‌ها باز شده است"
+    },
+    {
+      "name": "wrong_password",
+      "value": "گذرواژهٔ اشتباه"
+    },
+    {
+      "name": "empty_password",
+      "value": "گذرواژه خالی است"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "گذرواژه، حذف\nو قفل همه یادداشت‌های قفل شده باز شود؟"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "نشانگرهای دسته‌بندی"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "وارد و صادر کردن داده‌های برنامه"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "بیشینه اندازه مجاز بر حسب مگابایت"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "ویرایش گذرواژه امنیتی"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "فعال/غیر فعال کردن جلوه‌های حرکتی در سیاهه یادداشت‌ها"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "آشکار/پنهان‌سازی نشانگر رنگی برای دسته‌بندی‌ها"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "قابل کلیک کردن خودکار نشانی‌ها و رایانامه‌های نوشته شده"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "واقعا نسخه پشتیبان حذف شود؟"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "واقعا نسخه پشتیبان بازیابی شود؟"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "هشدار: از تنظیم گذرواژه در بخش تنظیمات اطمینان حاصل کنید در غیر این صورت، یادداشت‌های محافظت شده به دلایل امنیتی نادیده‌گرفته خواهند شد!"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "پاک کردن اطلاعات کامل شد"
+    },
+    {
+      "name": "data_deletion_error",
+      "value": "پاک کردن داده‌ها دچار خطاهایی شد"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "چک‌لیست‌ها"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "چه اتفاقی با علامت زدن یک مورد رخ دهد؟"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "ترجیحات"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "بتا"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "درباره"
+    },
+    {
+      "name": "settings_beta",
+      "value": "موافقم"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "مشترک شدن در برنامه بتا برای بروز بودن با آخرین امکانات"
+    },
+    {
+      "name": "donate",
+      "value": "کمک مالی"
+    },
+    {
+      "name": "donate_summary",
+      "value": "حمایت از توسعه این برنامه با کمک مالی غیر انتفاعی"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "زبان"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "صدای زنگ"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "رنگ کامل"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "یادداشت‌های کاملا رنگی در نمای سیاهه و نمای جزئیات"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "فقط سیاهه"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "فعال‌سازی تمام رنگ در نمای سیاهه. در نمای جزئیات فقط نشانگر برچسب، رنگی خواهد بود"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "تأخیر دوم یادآوری"
+    },
+    {
+      "name": "minutes",
+      "value": "دقیقه"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "تقویم و زمان ساده"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "استفاده از رابط کاربری (ساده‌تر) اندروید برای انتخاب ساعت و تاریخ، بجای رابط کاربری گوگل"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "اولین روز هفته"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "گشت و گذار در برنامه"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "گشت و گذار در برنامه را دوباره به من نشان بده"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "شامل تنظیمات و گذرواژه"
+    },
+    {
+      "name": "settings_included",
+      "value": "تنظیمات شامل می‌شوتد"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "برای زمانی که گذرواژه را فراموش کردید یک سوال و پاسخ امنیتی را وارد کنید"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "سوال"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "پاسخ"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "تایید پاسخ"
+    },
+    {
+      "name": "password_forgot",
+      "value": "فراموشی گذرواژه"
+    },
+    {
+      "name": "password_remove",
+      "value": "حذف گذرواژه"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "پاسخ وارد نشده و یا اشتباه است"
+    },
+    {
+      "name": "password_not_set",
+      "value": "گذرواژه تنظیم نشده"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "پاسخ اشتباه"
+    },
+    {
+      "name": "colors_app",
+      "value": "ترکیب رنگی برنامه"
+    },
+    {
+      "name": "colors_widget",
+      "value": "ترکیب رنگی ابزارک"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "جستجوی آنی"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "منوی ناوبری هنگام خروج"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "هنگامی که در سیاهه یادداشت هستید، فشردن \"بازگشت\" به جای خروج، منوی ناوبری را باز می‌کند"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "اندازه متن"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "رفتارها"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "کشیدن یادداشت‌ها"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "کشیدن یادداشت‌ها برای انجام یک عمل"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "کشیدن برای انتقال به زباله‌دان"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "کشیدن یادداشت‌ها با انگشت، آن‌ها را بایگانی می‌کند"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "کشیدن یادداشت‌ها با انگشت، آن‌ها را به زباله‌دان می‌فرستد"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "گروه دسته‌بندی نشده است"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "یک ردیف جدید در منوی ناوبری برای یادداشت‌های دسته‌بندی نشده اضافه می‌کند"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "شمارنده یادداشت"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "تعداد یادداشت‌های مربوط به دسته‌بندی را نشان می‌دهد"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "مکان خودکار"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "به صورت خودکار مکان را به یادداشت‌های جدید اضافه می‌کند"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "منوی پویا"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "موارد استفاده نشده در منو به طور خودکار پنهان می‌شوند"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "دکمهٔ کُنِش شناور"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "لمس کوتاه، کنش را انجام می‌دهد"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "لمس کوتاه، گزینه‌ها را تغییر می‌دهد"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "پیوست‌ها در پایین"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "پیوست‌ها زیر محتوای یادداشت نمایش یابند"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "پیوست‌ها، بالای محتوای یادداشت نمایش یابند"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "تاریخ‌های زیبا شده"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "تاریخ‌ها در قالب ساده‌تری نمایش داده شوند"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "تاریخ‌ها در قالبی با جزئیات بیشتر نمایش داده شوند"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "حریم خصوصی"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "گزارش خطا"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "وقتی برنامه فروبپاشد، به توسعه‌دهنده اطلاع داده می‌شود تا بتواند به شما کمک کند"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "هیچ گزارشی از خطاهای برنامه فرستاده نمی‌شود. اگر مشکلی پیش می‌آید، گلایه نکنید!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "هم‌رسانی داده به صورت ناشناس"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "با فرستادن اطلاعات غیر حساس مانند مدل دستگاه، زبان و امکانتی در برنامه که اغلب استفاده می‌شود، به توسعه‌دهنده کمک کنید. این داده‌ها فقط برای بهبود این برنامهٔ آزاد و متن‌باز استفاده می‌شوند."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "ذخیره لاگ‌ها در یک پرونده"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "لاگ‌های برنامه در پرونده‌ای ذخیره می‌شود که می‌توانید آن را به منظور بررسی مشکلات احتمالی با توسعه‌دهنده هم‌رسانی کنید (نیازمند راه‌اندازی مجدد)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "آمار"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "کل یادداشت‌ها"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "یادداشت‌های فعال"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "یادداشت‌های بایگانی شده"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "یادداشت‌های زباله‌دان"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "یادآوری‌ها"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "یادآورهای آینده"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "چک‌لیست‌ها"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "یادداشت‌های قفل شده"
+    },
+    {
+      "name": "stats_categories",
+      "value": "دسته‌‎بندی‎ها"
+    },
+    {
+      "name": "stats_tags",
+      "value": "برچسب‌ها"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "پیوست‌‌‌‌‌‌ها"
+    },
+    {
+      "name": "stats_images",
+      "value": "تصاویر"
+    },
+    {
+      "name": "stats_videos",
+      "value": "ویدیوها"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "صداهای ضبط شده"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "طراحی‌ها"
+    },
+    {
+      "name": "stats_files",
+      "value": "پرونده‌ها"
+    },
+    {
+      "name": "stats_locations",
+      "value": "مکان‌ها"
+    },
+    {
+      "name": "stats_words",
+      "value": "واژگان"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "بیشینه واژگان"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "میانگین واژگان"
+    },
+    {
+      "name": "stats_characters",
+      "value": "نویسه‌ها"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "بیشینه نویسه‌ها"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "میانگین نویسه‌ها"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "شما برای اولین بار Omni Note را راه اندازی کرده‌اید. آیا می‌خواهید گشتی در برنامه بزنید؟"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "به Omni Omni خوش آمدید!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "برای ادامه گشت و گذار، روی «ادامه» کلیک کنید"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "کُنش‌ها"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "یادداشت جدید ایجاد کنید، مرتب‌شان کنید، به تنظیمات دسترسی داشته باشید"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "ناوبری"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "منوی ناوبری، امکان جابجایی بین یادداشت را با کمک صافی‌ها و دسته‌بندی‌ها فراهم می‌آورد"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "برچسب‌ها"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "با افزودن دسته‌بندی‌های رنگی، امکان سازماندهی یادداشت را در یک نگاه خواهید داشت"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "بهبود"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "انواع مختلف پیوست‌ها را به یادداشت‌های خود اضافه کنید!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "بیشتر"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "هم‌رسانی، برچسب، بایگانی، حفاظت، و بیشتر…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "فقط بفشارید"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "در قیاس با لمس کوتاه، لمس طولانی تاثیر متفاوتی روی هر جزء (پیوست، مکان، یادآور) دارد!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "پیوند‌ها"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "تشخیص نشانی سایت، شماره تلفن و رایانامه"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "کشیدن"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "ایجاد یادداشت جدید بدون \n ترک یادداشتی که در حال ویرایش آن هستید"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "ذخیره"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "برای بازگشت، دکمه ناوبری «بالا» و یا دکمه مربوطه در دستگاه خود را بفشارید"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "لذت ببرید"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "با تشکر برای استفاده از / n FlowInkجایگزینی آزاد و متن‌باز برای بهره‌وری لذت بردن از یادداشت‌برداری!"
+    },
+    {
+      "name": "tour_community",
+      "value": "برای مشارکت، عضو جامعه شوید!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "کشو باز است"
+    },
+    {
+      "name": "drawer_close",
+      "value": "کشو بسته شد"
+    },
+    {
+      "name": "reminder",
+      "value": "یادآور"
+    },
+    {
+      "name": "stroke_size",
+      "value": "اندازه ضخامت"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "تصویر بندانگشتی یادداشت"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "نماد یادآور یادداشت"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "بازکردن کشو ناوبری"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "بستن کشوی ناوبری"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "نسخه‌های پشتیبان"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "اعلان‌ها برای نتایج و وضعیت نسخه‌های پشتیبان"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "یادآورها"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "اعلان‌ها برای یادآوری‌های یادداشت‌ها"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "سنجاق‌شده"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "اعلانات برای یادداشت‌های سنجاق‌شده"
+    },
+    {
+      "name": "location_not_enabled",
+      "value": "موقعیت دستگاه خاموش شد"
+    }
+  ]
+}

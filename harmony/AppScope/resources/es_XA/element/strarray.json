@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notes"
+        },
+        {
+          "value": "Ficheru"
+        },
+        {
+          "value": "Avisos"
+        },
+        {
+          "value": "Papelera"
+        },
+        {
+          "value": "Ensin categoría"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Títulu"
+        },
+        {
+          "value": "Data de creación"
+        },
+        {
+          "value": "Cabera modificación fecha"
+        },
+        {
+          "value": "Data del avisu"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Caltener posición"
+        },
+        {
+          "value": "Dir al final de la llista"
+        },
+        {
+          "value": "Dir a la primera ensin marcar"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Deshabilitáu"
+        },
+        {
+          "value": "Namái la tira"
+        },
+        {
+          "value": "Namái llistáu de notes"
+        },
+        {
+          "value": "Completu"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Deshabilitáu"
+        },
+        {
+          "value": "Namái la tira"
+        },
+        {
+          "value": "Llista de notes"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Compartir"
+        },
+        {
+          "value": "Desaniciar"
+        },
+        {
+          "value": "Desanicialo too"
+        },
+        {
+          "value": "Editar"
+        }
+      ]
+    }
+  ]
+}

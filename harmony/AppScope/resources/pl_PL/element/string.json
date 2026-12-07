@@ -1,0 +1,1592 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Notes"
+    },
+    {
+      "name": "add_note",
+      "value": "Dodaj Notatkę"
+    },
+    {
+      "name": "title",
+      "value": "Tytuł"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Szukaj"
+    },
+    {
+      "name": "search_hint",
+      "value": "Wyszukaj w notesie"
+    },
+    {
+      "name": "content",
+      "value": "Zawartość"
+    },
+    {
+      "name": "save",
+      "value": "Zapisz"
+    },
+    {
+      "name": "share",
+      "value": "Udostepnij"
+    },
+    {
+      "name": "undo",
+      "value": "Cofnij"
+    },
+    {
+      "name": "trash",
+      "value": "Kosz"
+    },
+    {
+      "name": "trash_action",
+      "value": "Kosz"
+    },
+    {
+      "name": "trashed",
+      "value": "do kosza"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Notatki w koszu"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Notatki przywrócone z kosza"
+    },
+    {
+      "name": "untrash",
+      "value": "Przywróć z kosza"
+    },
+    {
+      "name": "delete",
+      "value": "Usuń"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Notatki trwale usunięte"
+    },
+    {
+      "name": "archive",
+      "value": "Archiwum"
+    },
+    {
+      "name": "unarchive",
+      "value": "Przywracanie z archiwum"
+    },
+    {
+      "name": "creation",
+      "value": "Utworzone:"
+    },
+    {
+      "name": "last_update",
+      "value": "Zaktualizowano:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Potwierdź usunięcie notatki?"
+    },
+    {
+      "name": "confirm",
+      "value": "Potwierdź"
+    },
+    {
+      "name": "ok",
+      "value": "Ok"
+    },
+    {
+      "name": "no",
+      "value": "Nie"
+    },
+    {
+      "name": "failed",
+      "value": "nie powiodło się"
+    },
+    {
+      "name": "cancel",
+      "value": "Anuluj"
+    },
+    {
+      "name": "note_updated",
+      "value": "Notatka zaktualizowana"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Nie można zapisać pustej notatki"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Nie można udostępnić pustej notatki"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "Nie znaleziono załącznika"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "Notatka już nie istnieje"
+    },
+    {
+      "name": "note_archived",
+      "value": "Notatka w archiwum"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Notatka przywrócona z archiwum"
+    },
+    {
+      "name": "note",
+      "value": "Notatka"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Udostępnij"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【przez FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Sortuj"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Sortuj według"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Dotknij, aby cofnąć"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Przypomnienie"
+    },
+    {
+      "name": "starting_from",
+      "value": "począwszy od"
+    },
+    {
+      "name": "at_time",
+      "value": "w"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Porzuć zmiany"
+    },
+    {
+      "name": "attachment",
+      "value": "Załącznik"
+    },
+    {
+      "name": "camera",
+      "value": "Aparat"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Usunąć wybrane załączniki?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Usunąć wszystkie załączniki?"
+    },
+    {
+      "name": "gallery",
+      "value": "Galeria"
+    },
+    {
+      "name": "location",
+      "value": "Lokalizacja"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "Ustaw tryb lokalizacji na wysoką dokładność, aby kontynuować"
+    },
+    {
+      "name": "timestamp",
+      "value": "Znacznik czasu"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Usunąć lokalizację?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Usunąć przypomnienie?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Dodaj przypomnienie"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Nie znaleziono lokalizacji"
+    },
+    {
+      "name": "record",
+      "value": "Nagraj"
+    },
+    {
+      "name": "stop",
+      "value": "Zatrzymaj"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Brak aplikacji do obsługi plików"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Pamięć nie dostępna"
+    },
+    {
+      "name": "video",
+      "value": "Wideo"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Funkcja niedostępna na tym urządzeniu, przepraszam"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Błąd podczas usuwania notatki"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Brak dostępnych kopii zapasowych."
+    },
+    {
+      "name": "data_export_message",
+      "value": "Wstaw nazwę kopii zapasowej"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Kliknij -> przywróć\nDłużej kliknij -> usuń"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "Ostrzeżenie: To zastąpi wszystkie bieżące dane!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Kopia zapasowa danych zakończona"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Kopia zapasowa danych nie powiodła się: sprawdź logcat po szczegóły"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Przywracanie danych zakończone"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Kliknij żeby odświeżyć aplikację"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Kopia zapasowa już istnieje. Będzie zastąpiona"
+    },
+    {
+      "name": "tag",
+      "value": "Znacznik"
+    },
+    {
+      "name": "tags",
+      "value": "Znaczniki"
+    },
+    {
+      "name": "add_tag",
+      "value": "Dodaj znaczniki"
+    },
+    {
+      "name": "select_tags",
+      "value": "Wybierz znacznik(i)"
+    },
+    {
+      "name": "categories",
+      "value": "Kategorie"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Edytuj kategorię"
+    },
+    {
+      "name": "add_category",
+      "value": "Dodaj kategorię"
+    },
+    {
+      "name": "category_title",
+      "value": "Tytuł"
+    },
+    {
+      "name": "category_description",
+      "value": "Opis"
+    },
+    {
+      "name": "category_color",
+      "value": "Kolor"
+    },
+    {
+      "name": "category_saved",
+      "value": "Zapisane kategorie"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Usunięte kategorie"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Brak tytułu kategorii"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Usuń tę kategorię"
+    },
+    {
+      "name": "category",
+      "value": "Kategoria"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Sklasyfikować jako"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Edytuj kategorię"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Potwierdź usunięcie kategorii?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Ta kategoria jest używana przez niektóre notatki.\nPotwierdź aktualizację kategoryzacji i usunięcie kategorii?"
+    },
+    {
+      "name": "discard",
+      "value": "Odrzuć"
+    },
+    {
+      "name": "remove_category",
+      "value": "Usuń kategorię"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Brak dostępnych tagów\nUtwórz je wpisując hasztagi do notatek"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Nie ma jeszcze utworzonych kategorii"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Kategoria usunięta z notatki"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Notatki klasyfikowane jako"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Podaj hasło"
+    },
+    {
+      "name": "lock",
+      "value": "Zablokuj"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Zapisz notatkę aby ją zablokować"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Zapisz notatkę aby ją odblokować"
+    },
+    {
+      "name": "unlock",
+      "value": "Odblokuj"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Edytuj hasło zabezpieczające"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Info"
+    },
+    {
+      "name": "deleted",
+      "value": "usunięte"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Nic tutaj nie ma!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Włącz listę zadań"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Wyłącz listę zadań"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "Przenieś zaznaczone elementy na dół"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Nowa pozycja"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Usunąć listę zadań?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Zachowaj zaznaczone elementy"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Zachowaj oznaczenia"
+    },
+    {
+      "name": "sketch",
+      "value": "Szkic"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Coś się zepsuło w FlowInk\nWysłać automatyczny raport do autora?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Wstaw komentarz tutaj (opcjonalne):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Coś się zepsuło w FlowInk\nRaport został wysłany do autora!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "Nowa wersja FlowInk jest dostępna, czy chcesz zaktualizować?"
+    },
+    {
+      "name": "update",
+      "value": "Aktualizuj i oceń!"
+    },
+    {
+      "name": "not_now",
+      "value": "Nie teraz"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Szkic"
+    },
+    {
+      "name": "redo",
+      "value": "Ponów"
+    },
+    {
+      "name": "colors",
+      "value": "Kolory"
+    },
+    {
+      "name": "stroke",
+      "value": "Usuń"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Wymazać szkic?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Nie ustawione przypomnienie"
+    },
+    {
+      "name": "saturation",
+      "value": "Nasycenie"
+    },
+    {
+      "name": "opacity",
+      "value": "Przezroczystość"
+    },
+    {
+      "name": "dismiss",
+      "value": "Odrzuć"
+    },
+    {
+      "name": "snooze",
+      "value": "Przypomnij mi później"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Błąd importowania załączników"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Wystąpił błąd podczas zapisywania załączników"
+    },
+    {
+      "name": "proceed",
+      "value": "Kontynuuj"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Widok pomniejszony"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Widok rozszerzony"
+    },
+    {
+      "name": "grid_view",
+      "value": "Widok siatki"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Utwórz skrót"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Skrót dodany do ekranu głównego"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "Skrót już nieważny"
+    },
+    {
+      "name": "pin_note",
+      "value": "Przypnij notatkę"
+    },
+    {
+      "name": "pined_note",
+      "value": "Przypięta notatka jako powiadomienie"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Skrót odnosi się do usuniętej notatki"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Prosty widżet z przyciskami"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Przewijanie listy w widżecie z przyciskami"
+    },
+    {
+      "name": "notes",
+      "value": "notatki"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Pokaż załączniki miniaturek"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Pokaż znaczniki czasu"
+    },
+    {
+      "name": "choose_action",
+      "value": "Wybierz czynność"
+    },
+    {
+      "name": "edit",
+      "value": "Edytuj"
+    },
+    {
+      "name": "reminders",
+      "value": "przypomnienia"
+    },
+    {
+      "name": "not_expired",
+      "value": "nie minął"
+    },
+    {
+      "name": "expired",
+      "value": "minął"
+    },
+    {
+      "name": "today",
+      "value": "dzisiaj"
+    },
+    {
+      "name": "tomorrow",
+      "value": "jutro"
+    },
+    {
+      "name": "open",
+      "value": "Otwórz"
+    },
+    {
+      "name": "copy",
+      "value": "Kopiuj"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Nie można odnaleźć aplikacji dla tego działania"
+    },
+    {
+      "name": "eraser",
+      "value": "Gumka"
+    },
+    {
+      "name": "image",
+      "value": "Obraz"
+    },
+    {
+      "name": "error",
+      "value": "Błąd"
+    },
+    {
+      "name": "archived",
+      "value": "w archiwum"
+    },
+    {
+      "name": "files",
+      "value": "Pliki"
+    },
+    {
+      "name": "merge",
+      "value": "Scal"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Usunąć oryginalne notatki po scaleniu?"
+    },
+    {
+      "name": "not_set",
+      "value": "nie ustawiony"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Opróżnij kosz"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Potwierdź usunięcie wszystkich notatek do kosza?"
+    },
+    {
+      "name": "help",
+      "value": "Pomoc"
+    },
+    {
+      "name": "online_manual",
+      "value": "Podręcznik użytkownika"
+    },
+    {
+      "name": "tags_added",
+      "value": "Znaczniki dodane"
+    },
+    {
+      "name": "working",
+      "value": "Pracuję..."
+    },
+    {
+      "name": "imported",
+      "value": "importowany"
+    },
+    {
+      "name": "synchronize",
+      "value": "Synchronizuj"
+    },
+    {
+      "name": "extracted",
+      "value": "Wyodrębnione"
+    },
+    {
+      "name": "select_all",
+      "value": "Wybierz wszystkie"
+    },
+    {
+      "name": "search_location",
+      "value": "Znajdź lokalizację"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Użyj bieżącej lokalizacji"
+    },
+    {
+      "name": "filter",
+      "value": "Filtr"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Usuń filtr"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Ukryj stare przypomnienia"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Pokaż stare przypomnienia"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Ukryj zarchiwizowane notatki"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Pokaż zarchiwizowane notatki"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Uprawnienia do zapisu na zewnętrznej pamięci masowej są niezbędne, aby umożliwić tworzenie kopii zapasowych w folderach publicznych"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Pozwolenie na odczyt pamięci zewnętrznej jest potrzebne, aby umożliwić dołączanie plików z tej strony"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Nagrywanie notatek audio wymaga uprawnienia do używania mikrofonu"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Uprawnienie dostępu do lokalizacji jest potrzebne, aby dodać informację o pozycji do notatek"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Nie przyznano uprawnień"
+    },
+    {
+      "name": "checklist",
+      "value": "Lista zadań"
+    },
+    {
+      "name": "text_note",
+      "value": "Notatka tekstowa"
+    },
+    {
+      "name": "photo",
+      "value": "Zdjęcie"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Niewypełnione listy kontrolne"
+    },
+    {
+      "name": "info",
+      "value": "Info"
+    },
+    {
+      "name": "completed",
+      "value": "Zakończone"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Potwierdzić cofnięcie zmian?"
+    },
+    {
+      "name": "done",
+      "value": "Gotowe"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "Nic nie wybrano"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Wyświetla niektóre statystyki i wygasłe przypomnienia z FlowInk"
+    },
+    {
+      "name": "settings",
+      "value": "Ustawienia"
+    },
+    {
+      "name": "settings_about",
+      "value": "Informacja"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Inne"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Usuń wszystkie dane"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Kasowanie wszystkich danych aplikacji? (kopie zapasowe zostaną zachowane)"
+    },
+    {
+      "name": "action_settings",
+      "value": "Ustawienia"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Synchronizacja i kopie zapasowe"
+    },
+    {
+      "name": "settings_export",
+      "value": "Kopia"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Synchronizacja i kopie zapasowe"
+    },
+    {
+      "name": "settings_import",
+      "value": "Przywracanie lub usuwanie kopii zapasowych"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "OSTRZEŻENIE: Nie ustawiono hasła, chronione notatki nie zostaną przywrócone z kopii zapasowej ze względów bezpieczeństwa"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "Zmień folder kopii zapasowej"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Przywróć kopię zapasową"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Pozwala przywrócić stare kopie zapasowe wykonane w FlowInk w wersji wcześniejszej niż 6"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Importowanie notatek z Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Wybierz swoje archiwum Springpad i pamiętaj żeby pozostać podłączonym do Internetu"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Synchronizacja z Google Drive"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Zarejestruj aplikację do synchronizacji danych na dysku Google"
+    },
+    {
+      "name": "export_success",
+      "value": "Plik został pomyślnie wyeksportowany do folderu"
+    },
+    {
+      "name": "export_fail",
+      "value": "Eksport plików nie powiódł się"
+    },
+    {
+      "name": "import_success",
+      "value": "Plik zaimportowany poprawnie"
+    },
+    {
+      "name": "import_fail",
+      "value": "Importowanie pliku nie powiodło się"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Plik do zaimportowania nie istnieje"
+    },
+    {
+      "name": "import_warning",
+      "value": "Importowanie danych może zastąpić istniejące notatki. Kontynuować?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Eksportowanie pliku spowoduje zastąpienie istniejącego. Kontynuować?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Gesty"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Włącz przeciąganie"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Interfejs"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Animacje"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Kopia"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Powiadomienia"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Wibracje"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Włącz przypomnienia o powiadomieniach"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Zezwalaj aplikacji na dostęp do powiadomień, pozwalając przetrwać do ponownego uruchomienia"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Nawigacja"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Lista zmian"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Rozpoznawanie linków"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Wideo załączniki"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Dane"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Kopia"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Włącz automatyczną kopię zapasową"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Notatki będą przechowywane w folderze zapasowym \"_autobackup\""
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "Aktywując tę funkcję, zostanie wykonana pełna kopia zapasowa danych"
+    },
+    {
+      "name": "settings_password",
+      "value": "Hasło"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Uzyskaj hasło dostępu"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "Hasło zapewnia, że notatek nie będą mogły zobaczyć i modyfikować inne osoby.\n\nPrzy ustawianiu nowego hasła, poprzednie będzie wymagane."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Nieprawidłowe lub nieistniejące hasło"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Wstaw nowe hasło"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Potwierdź nowe hasło"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Hasło zostało pomyślnie zmienione"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Hasło usunięte: wszystkie notatki zostały odblokowane"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Nieprawidłowe hasło"
+    },
+    {
+      "name": "empty_password",
+      "value": "Hasło jest puste"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Usunąć hasło\ni odblokować wszystkie notatki?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Znacznik kategorii"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Importowanie lub eksportowanie danych aplikacji"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Maksymalny dozwolony rozmiar w MB"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Edytuj hasło zabezpieczające"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Włączyć/wyłączyć animacje na liście notatek"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Pokaż/Ukryj kolorowe znaczniki dla kategorii"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Utworzyć wpisywane adresy URL i e-mail automatycznie aktywne"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Naprawdę usunąć kopię zapasową?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Naprawdę przywrócić z kopii zapasowej?"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "OSTRZEŻENIE: Upewnij się, że hasło zostało ustawione w ustawieniach lub chronione notatki zostaną pominięte ze względów bezpieczeństwa!"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Kasowanie danych zakończone"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Lista zadań"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Co zrobić, gdy dany element jest zaznaczony?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Ustawienia"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Beta"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "O aplikacji"
+    },
+    {
+      "name": "settings_beta",
+      "value": "Wyłączony"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Zapisz się do wspólnoty i bądź na bieżąco z najnowszymi funkcjami"
+    },
+    {
+      "name": "donate",
+      "value": "Dotacja"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Wsparcie rozwoju tej aplikacji z darowizny non-profit"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Język"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Dzwonek"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Pełny kolor"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "W pełni kolorowe notatki w widoku listy i szczegółów"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Tylko lista"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Włącza pełen kolor w widoku listy. W widoku szczegółów będą kolorowe tylko znaczniki"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Opóźnienie drugiego przypomnienia"
+    },
+    {
+      "name": "minutes",
+      "value": "minuty"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Prosty kalendarz i czas"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Użyj interfejsu Androida (prostsze) do wyboru daty/czasu, zamiast interfejsu Google"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Pierwszy dzień tygodnia"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Przewodnik po aplikacji"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Pokaż mi przewodnik po aplikacji ponownie"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Uwzględnione ustawienia i hasła"
+    },
+    {
+      "name": "settings_included",
+      "value": "ustawienia uwzględnione"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Wstaw pytanie i poufną odpowiedź w przypadku zapomnienia hasła"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Pytanie"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Odpowiedź"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Potwierdź odpowiedź"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Nie pamiętasz hasła"
+    },
+    {
+      "name": "password_remove",
+      "value": "Usuń hasło"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Odpowiedź nieprawidłowa lub niekompletna"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Hasło nie ustawione"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Błędna odpowiedź"
+    },
+    {
+      "name": "colors_app",
+      "value": "Schemat kolorów aplikacji"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Schemat kolorów widżetów"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Szybkie wyszukiwanie"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Menu nawigacyjne przy wyjściu"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Naciśnięcie klawisza \"wstecz\" w liście notatek otwiera menu nawigacji zamiast zamykania"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Rozmiar czcionki"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Zachowanie"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Przeciąganie notatek"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Przeciągnij po notatce żeby wykonać czynność"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Przeciągnij do kosza"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Przeciągając palcem archiwizuję notatki"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Przesuwając notatki palcem przenoszę je do kosza"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Grupa bez kategorii"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Dodaje nowy element w menu nawigacji dla notatek nie sklasyfikowanych"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Liczba notatek"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Pokazuje liczbę powiązanych notatek obok kategorii"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Automatyczna lokalizacja"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Automatycznie dodaje lokalizację do nowej notatki"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Dynamiczne menu"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Niewykorzystane pozycje są automatycznie ukryte"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Pływający przycisk akcji"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Krótkie dotknięcie wykonuje działania"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Krótkie dotknięcie włącza opcje"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Załączniki na dole"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Pokazuj załączniki poniżej treści"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Pokazuj załączniki powyżej treści"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Upiększanie daty"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Daty są wyświetlane w prostszym formacie"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Daty są wyświetlane w bardziej szczegółowym formacie"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Prywatność"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Raportowanie błędów"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Gdy wystąpi błąd w aplikacji autor zostanie powiadomiony, żeby pomóc"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Raporty awarii nie będą wysyłane. Nie narzekam, jeśli coś pójdzie nie tak!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Udostępniaj anonimowe dane"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Pomóż autorowi poprzez wysyłanie danych niewrażliwych, takich jak model urządzenia, język, często używane funkcje aplikacji. Dane te są używane tylko po to, aby poprawić aplikację open source."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Zapisz logi do pliku"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Dzienniki aplikacji zostaną zapisane w pliku, który będziesz mógł udostępnić deweloperowi w celu zbadania możliwych problemów (wymagane ponowne uruchomienie)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Statystyki"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Łącznie notatki"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Aktywne notatki"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Zarchiwizowane notatki"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Notatki w koszu"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Powiadomienia"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Przyszłe przypomnienia"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Lista zadań"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Zablokowane notatki"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Kategorie"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Znaczniki"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Załączniki"
+    },
+    {
+      "name": "stats_images",
+      "value": "Obrazy"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Filmy"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Nagrania audio"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Szkice"
+    },
+    {
+      "name": "stats_files",
+      "value": "Pliki"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Lokalizacje"
+    },
+    {
+      "name": "stats_words",
+      "value": "Słowa"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Maksymalna ilość słów"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Średnie słowa"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Char"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Maksymalna liczba znaków"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Średnia liczba znaków"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Uruchomiono FlowInk po raz pierwszy, masz ochotę na przewodnik po aplikacji?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Witamy w FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "naciśnij \"Kontynuuj\", aby kontynuować zwiedzanie"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Działania"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Tworzenie nowych notatek, sortowanie ich, dostęp do preferencji"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Nawiguj"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Menu nawigacji pozwala na przenoszenie notatek z filtrami i kategoriami"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Znaczniki"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Dodaj kolorowe kategorie, aby zorganizować notatki na pierwszy rzut oka"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Ulepszenia"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Dodaj załącznik do kilku rodzajów notatek!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Więcej"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Udostępniaj, znaczniki, archiwum, ochrona i inne…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Po prostu naciśnij"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Długie naciśnięcia mają różny wpływ na obiekt (załącznik, lokalizacja, przypomnienie) niż krótkie naciśnięcia!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Linki"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "Adres URL, adresy e-mail i rozpoznawanie numerów telefonów"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Przeciągnij"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Tworzenie nowych notatek bez \n pozostawiając jedną, którą edytujesz"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Zapisz"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "Aby wrócić, naciśnij ikonę nawigacji \"góra\", lub przycisk urządzenia"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Korzystaj z przyjemnością"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Dziękujemy za korzystanie z FlowInk \nThe opensource alternative for productivity and leisure note-taking!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Zapisz się do społeczności, aby wziąć udział!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "otwarta szuflada"
+    },
+    {
+      "name": "drawer_close",
+      "value": "zamknięta szuflada"
+    },
+    {
+      "name": "reminder",
+      "value": "przypomnienie"
+    },
+    {
+      "name": "stroke_size",
+      "value": "rozmiar obrysu"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "miniatura notatki"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "symbol przypomnienia notatki"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Otwórz panel nawigacyjny"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Zamknij panel nawigacyjny"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Kopie zapasowe"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Powiadomienia o statusie i wynikach kopii zapasowej"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Powiadomienia"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Powiadomienia dla przypomnień notatek"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "Przypięte"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "Powiadomienia dla przypiętych notatek"
+    }
+  ]
+}

@@ -1,0 +1,1496 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "記事"
+    },
+    {
+      "name": "add_note",
+      "value": "新增筆記"
+    },
+    {
+      "name": "title",
+      "value": "標題"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "搜尋"
+    },
+    {
+      "name": "search_hint",
+      "value": "在筆記中搜尋"
+    },
+    {
+      "name": "content",
+      "value": "内容"
+    },
+    {
+      "name": "save",
+      "value": "儲存"
+    },
+    {
+      "name": "share",
+      "value": "分享"
+    },
+    {
+      "name": "undo",
+      "value": "復原"
+    },
+    {
+      "name": "trash",
+      "value": "資源回收桶"
+    },
+    {
+      "name": "trash_action",
+      "value": "資源回收桶"
+    },
+    {
+      "name": "trashed",
+      "value": "已回收"
+    },
+    {
+      "name": "note_trashed",
+      "value": "筆記已移入回收桶"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "筆記從回收桶還原"
+    },
+    {
+      "name": "untrash",
+      "value": "從回收桶還原"
+    },
+    {
+      "name": "delete",
+      "value": "刪除"
+    },
+    {
+      "name": "note_deleted",
+      "value": "筆記已永久删除"
+    },
+    {
+      "name": "archive",
+      "value": "封存"
+    },
+    {
+      "name": "unarchive",
+      "value": "從封存中還原"
+    },
+    {
+      "name": "creation",
+      "value": "建立於："
+    },
+    {
+      "name": "last_update",
+      "value": "更新於:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "確認刪除筆記？"
+    },
+    {
+      "name": "confirm",
+      "value": "確認"
+    },
+    {
+      "name": "ok",
+      "value": "確定"
+    },
+    {
+      "name": "no",
+      "value": "否"
+    },
+    {
+      "name": "failed",
+      "value": "失敗"
+    },
+    {
+      "name": "cancel",
+      "value": "取消"
+    },
+    {
+      "name": "note_updated",
+      "value": "筆記已更新"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "無法儲存空白筆記"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "無法分享空白筆記"
+    },
+    {
+      "name": "note_archived",
+      "value": "筆記已封存"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "已從封存中還原筆記"
+    },
+    {
+      "name": "note",
+      "value": "筆記"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "分享"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【by FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "排序"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "依排序"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "點擊以復原"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "提醒已設定於"
+    },
+    {
+      "name": "starting_from",
+      "value": "始於"
+    },
+    {
+      "name": "at_time",
+      "value": ","
+    },
+    {
+      "name": "discard_changes",
+      "value": "放棄變更"
+    },
+    {
+      "name": "attachment",
+      "value": "附件"
+    },
+    {
+      "name": "camera",
+      "value": "相機"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "刪除已選的附件?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "刪除所有附件？"
+    },
+    {
+      "name": "gallery",
+      "value": "圖庫"
+    },
+    {
+      "name": "location",
+      "value": "位置"
+    },
+    {
+      "name": "timestamp",
+      "value": "時間標記"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "刪除位置？"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "刪除提醒？"
+    },
+    {
+      "name": "add_reminder",
+      "value": "新增提醒"
+    },
+    {
+      "name": "location_not_found",
+      "value": "找不到位置"
+    },
+    {
+      "name": "record",
+      "value": "錄音"
+    },
+    {
+      "name": "stop",
+      "value": "停止"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "沒有應用程式來處理此檔案"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "儲存空間無法使用"
+    },
+    {
+      "name": "video",
+      "value": "影片"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "抱歉，裝置無法使用此功能"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "刪除筆記時發生錯誤"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "沒有可用的備份"
+    },
+    {
+      "name": "data_export_message",
+      "value": "輸入備份名稱"
+    },
+    {
+      "name": "data_import_message",
+      "value": "點選 -> 還原\n長按 -> 刪除"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "警告：此操作將移除目前所有的資料！"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "備份已完成"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "檔案備份失敗：請檢查 logcat 來獲得詳細資料"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "資料還原完成"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "點選以重新整理"
+    },
+    {
+      "name": "backup_existing",
+      "value": "備份已存在，該備份將被覆蓋。"
+    },
+    {
+      "name": "tag",
+      "value": "標籤"
+    },
+    {
+      "name": "tags",
+      "value": "標籤"
+    },
+    {
+      "name": "add_tag",
+      "value": "新增標籤"
+    },
+    {
+      "name": "select_tags",
+      "value": "選擇標籤"
+    },
+    {
+      "name": "categories",
+      "value": "分類"
+    },
+    {
+      "name": "edit_tag",
+      "value": "編輯分類"
+    },
+    {
+      "name": "add_category",
+      "value": "新增分類"
+    },
+    {
+      "name": "category_title",
+      "value": "標題"
+    },
+    {
+      "name": "category_description",
+      "value": "詳情"
+    },
+    {
+      "name": "category_color",
+      "value": "顏色"
+    },
+    {
+      "name": "category_saved",
+      "value": "分類已保存"
+    },
+    {
+      "name": "category_deleted",
+      "value": "分類已刪除"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "缺少分類標題"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "刪除此分類"
+    },
+    {
+      "name": "category",
+      "value": "分類"
+    },
+    {
+      "name": "categorize_as",
+      "value": "分類為"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "編輯分類"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "確認刪除分類？"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "此類別含有筆記。\n確定將筆記列為未分類並刪除此類別？"
+    },
+    {
+      "name": "discard",
+      "value": "取消"
+    },
+    {
+      "name": "remove_category",
+      "value": "移除分類"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "沒有可用的標籤。\n請在筆記中添加 #文字 來建立。"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "尚未建立分類"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "分類已從筆記中移除"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "筆記已分類為"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "輸入密碼"
+    },
+    {
+      "name": "lock",
+      "value": "鎖定"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "保存筆記並鎖定"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "保存筆記並解鎖"
+    },
+    {
+      "name": "unlock",
+      "value": "解鎖"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "編輯安全密碼"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "資訊"
+    },
+    {
+      "name": "deleted",
+      "value": "已刪除"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "這裡甚麼都沒有！"
+    },
+    {
+      "name": "checklist_on",
+      "value": "啟用核對清單"
+    },
+    {
+      "name": "checklist_off",
+      "value": "禁用核對清單"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "新項目"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "刪除核對清單？"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "保留已勾選項目"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "保留勾選標記"
+    },
+    {
+      "name": "sketch",
+      "value": "手繪"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "FlowInk\n 出現錯誤，是否向開發者傳送報告？"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "在此插入註釋（非強制）："
+    },
+    {
+      "name": "crash_toast",
+      "value": "FlowInk出現了一些錯誤\n, 將向開發者傳送錯誤報告！"
+    },
+    {
+      "name": "new_update_available",
+      "value": "偵測到新版本 FlowInk，是否更新?"
+    },
+    {
+      "name": "update",
+      "value": "更新並評分！"
+    },
+    {
+      "name": "not_now",
+      "value": "稍後"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "手繪"
+    },
+    {
+      "name": "redo",
+      "value": "取消復原"
+    },
+    {
+      "name": "colors",
+      "value": "顏色"
+    },
+    {
+      "name": "stroke",
+      "value": "筆觸大小"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "擦掉手繪？"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "沒有設定提醒"
+    },
+    {
+      "name": "saturation",
+      "value": "飽和度"
+    },
+    {
+      "name": "opacity",
+      "value": "不透明度"
+    },
+    {
+      "name": "dismiss",
+      "value": "取消"
+    },
+    {
+      "name": "snooze",
+      "value": "稍後提醒我"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "匯入附件時發生錯誤"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "儲存附件出現錯誤"
+    },
+    {
+      "name": "proceed",
+      "value": "繼續"
+    },
+    {
+      "name": "contracted_view",
+      "value": "縮小檢視"
+    },
+    {
+      "name": "expanded_view",
+      "value": "延伸檢視"
+    },
+    {
+      "name": "grid_view",
+      "value": "格狀檢視"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "新增捷徑"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "新增捷徑至桌布"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "捷徑筆記已被刪除"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "有按鍵的小 widget"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "在底部捲動清單 widget"
+    },
+    {
+      "name": "notes",
+      "value": "筆記"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "顯示附件縮圖"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "顯示時間"
+    },
+    {
+      "name": "choose_action",
+      "value": "選擇要執行的操作"
+    },
+    {
+      "name": "edit",
+      "value": "編輯"
+    },
+    {
+      "name": "reminders",
+      "value": "提醒"
+    },
+    {
+      "name": "not_expired",
+      "value": "尚未過期"
+    },
+    {
+      "name": "expired",
+      "value": "已過期"
+    },
+    {
+      "name": "today",
+      "value": "今天"
+    },
+    {
+      "name": "tomorrow",
+      "value": "明天"
+    },
+    {
+      "name": "open",
+      "value": "開啟"
+    },
+    {
+      "name": "copy",
+      "value": "複製"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "沒有應用程式可以執行此操作"
+    },
+    {
+      "name": "eraser",
+      "value": "清除"
+    },
+    {
+      "name": "image",
+      "value": "圖片"
+    },
+    {
+      "name": "error",
+      "value": "錯誤"
+    },
+    {
+      "name": "archived",
+      "value": "封存"
+    },
+    {
+      "name": "files",
+      "value": "檔案"
+    },
+    {
+      "name": "merge",
+      "value": "合併"
+    },
+    {
+      "name": "delete_merged",
+      "value": "合併後刪除原有筆記？"
+    },
+    {
+      "name": "not_set",
+      "value": "尚未設定"
+    },
+    {
+      "name": "empty_trash",
+      "value": "清空回收桶"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "確認刪除回收桶所有筆記？"
+    },
+    {
+      "name": "help",
+      "value": "說明"
+    },
+    {
+      "name": "online_manual",
+      "value": "線上手冊"
+    },
+    {
+      "name": "tags_added",
+      "value": "標籤已添加"
+    },
+    {
+      "name": "working",
+      "value": "處理中..."
+    },
+    {
+      "name": "imported",
+      "value": "已匯入"
+    },
+    {
+      "name": "synchronize",
+      "value": "同步"
+    },
+    {
+      "name": "extracted",
+      "value": "已解壓"
+    },
+    {
+      "name": "select_all",
+      "value": "全部選擇"
+    },
+    {
+      "name": "search_location",
+      "value": "搜尋位置"
+    },
+    {
+      "name": "use_current_location",
+      "value": "使用目前位置"
+    },
+    {
+      "name": "filter",
+      "value": "過濾"
+    },
+    {
+      "name": "remove_filter",
+      "value": "刪除過濾"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "隱藏舊的提醒"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "顯示舊的提醒"
+    },
+    {
+      "name": "filter_archived",
+      "value": "隱藏已封存的筆記"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "顯示已封存的筆記"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "需要讀取外部儲存空間的權限以在資料夾中備份"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "需要讀取外部儲存空間的權限以附加檔案"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "需要麥克風使用權限以錄製音訊筆記"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "需要存取位置的權限以在筆記中添加位置"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "未取得權限"
+    },
+    {
+      "name": "checklist",
+      "value": "核對清單"
+    },
+    {
+      "name": "text_note",
+      "value": "文字筆記"
+    },
+    {
+      "name": "photo",
+      "value": "圖片"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "未完成的核對清單"
+    },
+    {
+      "name": "info",
+      "value": "資訊"
+    },
+    {
+      "name": "completed",
+      "value": "已完成"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "確定要取消修正嗎？"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "顯示FlowInk 統計資料及最近提醒"
+    },
+    {
+      "name": "settings",
+      "value": "設定"
+    },
+    {
+      "name": "settings_about",
+      "value": "資訊"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "其他"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "清除所有資料"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "是否刪除所有應用程式的資料？(備份將被保留)"
+    },
+    {
+      "name": "action_settings",
+      "value": "設定"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "同步和備份"
+    },
+    {
+      "name": "settings_export",
+      "value": "備份"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "同步和備份"
+    },
+    {
+      "name": "settings_import",
+      "value": "還原或刪除備份"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "從舊版的備份復原"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "從 Springpad 匯入筆記"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "選擇您的 Springpad 匯出存檔並確保已連線至網路"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "連結到 Google 雲端硬碟"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "註冊應用程式以同步 Google Drive 儲存服務上的資料"
+    },
+    {
+      "name": "export_success",
+      "value": "成功匯出檔案到資料夾"
+    },
+    {
+      "name": "export_fail",
+      "value": "檔案匯出失敗"
+    },
+    {
+      "name": "import_success",
+      "value": "匯入檔案成功"
+    },
+    {
+      "name": "import_fail",
+      "value": "匯入檔案失敗"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "要匯入的檔案不存在"
+    },
+    {
+      "name": "import_warning",
+      "value": "匯入資料可能會覆蓋目前的筆記。是否繼續？"
+    },
+    {
+      "name": "export_warning",
+      "value": "匯出的檔案將覆蓋前一個。要繼續嗎？"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "手勢"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "啟用滑動手勢"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "界面配置"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "動畫"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "備份"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "通知"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "震動"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "啟用常駐通知"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "讓通知在重開機之後依然保存"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "導覽"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "更新日誌"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "連結辨識"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "影片附件"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "資料"
+    },
+    {
+      "name": "settings_backup",
+      "value": "备份"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "開啟自動備份"
+    },
+    {
+      "name": "settings_password",
+      "value": "密碼"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "訪問時需輸入密碼"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "安全密碼用於確保受保護的筆記在未經授權的情況下不被檢視或修改。\n\n每次修改安全密碼時，您會被要求輸入前一條安全密碼。\n\n設定為空即可刪除安全密碼"
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "密碼錯誤或不相符"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "输入新密码"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "確認新密碼"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "密碼修改成功"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "已刪除密碼：所有的筆記已解鎖"
+    },
+    {
+      "name": "wrong_password",
+      "value": "密碼錯誤"
+    },
+    {
+      "name": "empty_password",
+      "value": "密碼為空"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "同意移除安全密碼\n並取消隱藏所有已隱藏筆記？"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "分類標記"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "匯入或匯出應用程式資料"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "文件大小上限(MB)"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "編輯應用程式的安全密碼"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "允許/停止筆記清單動畫"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "顯示/隱藏分類的顏色標記"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "在編輯中啟用或停止連結與 e-mail 自動焦點顯示"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "刪除備份？"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "從備份中還原？"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "資料刪除完成"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "核對清單"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "在點選後如何操作？"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "偏好設定"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "測試版"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "關於"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "參與Beta測試以便獲得最新功能"
+    },
+    {
+      "name": "donate",
+      "value": "捐款"
+    },
+    {
+      "name": "donate_summary",
+      "value": "通過非營利性捐贈來支持此程式的開發"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "語系"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "鈴聲"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "完整色彩"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "筆記清單與內容均顯示完整色彩"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "只有清單"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "允許檢視列表時顯示完整色彩。在詳細顯示時，只有標籤才標上顏色"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "第二次響鈴的間隔"
+    },
+    {
+      "name": "minutes",
+      "value": "分鐘"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "簡單的日曆與時間"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "使用簡潔的 Android 日期時間揀選介面，而非 Google 的介面。"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "一週的第一天"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "使用者導覽"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "再次顯示使用者導覽"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "包含設定和密碼"
+    },
+    {
+      "name": "settings_included",
+      "value": "已包含設定"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "輸入安全問題和答案以便於遺忘密碼時重置"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "安全問題"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "答案"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "確認答案"
+    },
+    {
+      "name": "password_forgot",
+      "value": "忘記密碼？"
+    },
+    {
+      "name": "password_remove",
+      "value": "刪除密碼"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "答案錯誤或不相符"
+    },
+    {
+      "name": "password_not_set",
+      "value": "未設定密碼"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "錯誤的答案"
+    },
+    {
+      "name": "colors_app",
+      "value": "軟體內的顏色設定"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Widget 顏色設定"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "及時搜尋"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "點擊退出時顯示導覽"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "在筆記清單下點選退出為開啟導覽而非退出程式"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "字體大小"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "行為"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "滑動筆記"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "在筆記上滑動以執行操作"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "滑動並刪除"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "滑動以將封存筆記"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "滑動以刪除筆記"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "尚未分類"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "在導覽中增加未分類筆記"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "筆記數量"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "在分類旁顯示相關的筆記数量"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "自動定位"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "自動將位置新增至新筆記"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "動態選單"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "自動隱藏未使用的選單"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "浮動操作按鈕"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "點選進行操作"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "點選切換選項"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "在底部顯示附件"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "在筆記內文下方顯示附件"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "在筆記內文上方顯示附件"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "簡化日期"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "日期以簡單格式顯示"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "日期以詳細格式顯示"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "隱私"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "錯誤報告"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "當應用程式崩潰時，將通知開發者來幫助你"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "錯誤報告將不會被發送，問題可能不會被解決！"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "分享匿名資料"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "傳送非敏感資料以協助開發者，例如裝置型號、語言、常用應用程式功能等。這些資料僅用來改善開源應用程式。"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "統計"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "所有的筆記"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "未封存筆記"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "已封存筆記"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "已回收筆記"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "提醒"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "未來提醒"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "核對清單"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "筆記已鎖定"
+    },
+    {
+      "name": "stats_categories",
+      "value": "分類"
+    },
+    {
+      "name": "stats_tags",
+      "value": "標籤"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "附件"
+    },
+    {
+      "name": "stats_images",
+      "value": "圖片"
+    },
+    {
+      "name": "stats_videos",
+      "value": "影片"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "錄製音訊"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "手繪圖"
+    },
+    {
+      "name": "stats_files",
+      "value": "檔案"
+    },
+    {
+      "name": "stats_locations",
+      "value": "位置"
+    },
+    {
+      "name": "stats_words",
+      "value": "字數"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "最大字數"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "平均字數"
+    },
+    {
+      "name": "stats_characters",
+      "value": "字元"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "最大字元數"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "平均字元數"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "這是您初次使用Omni Note，請問是否希望觀看使用者導覽？"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "歡迎使用 FlowInk ！"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "點選\"繼續\"觀看引導"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "操作"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "建立新筆記並排序，存取偏好設定"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "導覽"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "導覽選單可以讓你透過篩選和分類移動筆記"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "標籤"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "添加上色的分類使筆記管理一目了然"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "改進"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "為您的筆記新增不同類別的附件！"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "更多功能"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "分享、標籤、存檔、保護、並......"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "只需點擊"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "連結"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "URL、E-mail 和電話號碼辨識"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "滑動"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "建立新筆記 \n 而無須離開目前編輯畫面"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "儲存"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "點選「向上」導覽圖示或您裝置的退出鍵即可儲存"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "祝您使用愉快"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "感謝您使用 FlowInk\n\n一款幫助您提高工作效率\n記錄生活中精彩時刻的\n開源筆記！"
+    },
+    {
+      "name": "drawer_open",
+      "value": "開啟側邊欄"
+    },
+    {
+      "name": "drawer_close",
+      "value": "關閉側邊欄"
+    },
+    {
+      "name": "reminder",
+      "value": "提醒"
+    },
+    {
+      "name": "stroke_size",
+      "value": "筆觸大小"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "筆記縮圖"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "筆記提醒標誌"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "開啟導覽側邊欄"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "關閉導覽側邊欄"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "備份"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "提醒"
+    }
+  ]
+}

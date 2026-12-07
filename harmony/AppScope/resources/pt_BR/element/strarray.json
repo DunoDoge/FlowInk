@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notas"
+        },
+        {
+          "value": "Arquivo"
+        },
+        {
+          "value": "Lembretes"
+        },
+        {
+          "value": "Lixeira"
+        },
+        {
+          "value": "Sem categoria"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Título"
+        },
+        {
+          "value": "Data de criação"
+        },
+        {
+          "value": "Última atualização"
+        },
+        {
+          "value": "Data de lembrete"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Manter posição"
+        },
+        {
+          "value": "Mover para o final de todos os itens"
+        },
+        {
+          "value": "Mover para baixo dos marcados, mas acima dos não marcados"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Desativado"
+        },
+        {
+          "value": "Apenas marcadores"
+        },
+        {
+          "value": "Apenas lista de notas"
+        },
+        {
+          "value": "Completo"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Desativado"
+        },
+        {
+          "value": "Apenas marcadores"
+        },
+        {
+          "value": "Lista de notas"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Compartilhar"
+        },
+        {
+          "value": "Excluir"
+        },
+        {
+          "value": "Excluir tudo"
+        },
+        {
+          "value": "Editar"
+        }
+      ]
+    }
+  ]
+}

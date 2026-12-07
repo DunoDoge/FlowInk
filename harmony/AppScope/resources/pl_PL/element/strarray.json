@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notes"
+        },
+        {
+          "value": "Archiwum"
+        },
+        {
+          "value": "Powiadomienia"
+        },
+        {
+          "value": "Kosz"
+        },
+        {
+          "value": "Bez kategorii"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Tytuł"
+        },
+        {
+          "value": "Data utworzenia"
+        },
+        {
+          "value": "Data ostatniej modyfikacji"
+        },
+        {
+          "value": "Data powiadomienia"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Zachowaj pozycję"
+        },
+        {
+          "value": "Przenieś na koniec listy"
+        },
+        {
+          "value": "Przenieś na koniec zaznaczone elementy"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Wyłączone"
+        },
+        {
+          "value": "Tylko pasek"
+        },
+        {
+          "value": "Tylko lista notatek"
+        },
+        {
+          "value": "Zakończone"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Wyłączone"
+        },
+        {
+          "value": "Tylko pasek"
+        },
+        {
+          "value": "Lista notatek"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Udostepnij"
+        },
+        {
+          "value": "Usuń"
+        },
+        {
+          "value": "Usuń wszystko"
+        },
+        {
+          "value": "Edytuj"
+        }
+      ]
+    }
+  ]
+}

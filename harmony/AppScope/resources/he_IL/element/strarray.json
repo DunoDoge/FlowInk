@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "הערות"
+        },
+        {
+          "value": "ארכיון"
+        },
+        {
+          "value": "תזכורות"
+        },
+        {
+          "value": "אשפה"
+        },
+        {
+          "value": "לא בקטגוריה"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "כותרת"
+        },
+        {
+          "value": "תאריך יצירה"
+        },
+        {
+          "value": "תאריך שינוי אחרון"
+        },
+        {
+          "value": "תאריך תזכורת"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "שמירת המיקום"
+        },
+        {
+          "value": "הזזה לסוף כל הפריטים"
+        },
+        {
+          "value": "הזזה לאחר הסרת הסימון אבל מעל כל אלו שלא מסומנים"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "מנוטרל"
+        },
+        {
+          "value": "רצועה בלבד"
+        },
+        {
+          "value": "רשימת הערות בלבד"
+        },
+        {
+          "value": "מלא"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "מנוטרל"
+        },
+        {
+          "value": "רצועה בלבד"
+        },
+        {
+          "value": "רשימת הערות"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "שיתוף"
+        },
+        {
+          "value": "מחיקה"
+        },
+        {
+          "value": "Delete All"
+        },
+        {
+          "value": "עריכה"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "نقط"
+        },
+        {
+          "value": "الأرشيف"
+        },
+        {
+          "value": "التنبيهات"
+        },
+        {
+          "value": "نفايات"
+        },
+        {
+          "value": "غير مصنف"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "العنوان"
+        },
+        {
+          "value": "تاريخ الإنشاء"
+        },
+        {
+          "value": "تاريخ التعديل الأخير"
+        },
+        {
+          "value": "تاريخ التذكير"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "ربط بالموقع"
+        },
+        {
+          "value": "الانتقال إلى آخر كل العناصر"
+        },
+        {
+          "value": "تحريك بعد حذف إختياره لكن على رأس قائمة اللامختارة"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "معطل"
+        },
+        {
+          "value": "شريط فقط"
+        },
+        {
+          "value": "فقط قائمة الملاحظات"
+        },
+        {
+          "value": "كامل"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "معطل"
+        },
+        {
+          "value": "شريط فقط"
+        },
+        {
+          "value": "قائمة الملاحظات"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "إشراك"
+        },
+        {
+          "value": "حذف"
+        },
+        {
+          "value": "حذف الكل"
+        },
+        {
+          "value": "صحح"
+        }
+      ]
+    }
+  ]
+}

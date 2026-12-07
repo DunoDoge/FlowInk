@@ -1,0 +1,9 @@
+{
+  "name": "domain",
+  "version": "1.0.0",
+  "description": "领域层：纯 ArkTS 的模型与规则，不依赖界面与系统 Kit",
+  "main": "Index.ets",
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {}
+}

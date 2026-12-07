@@ -1,0 +1,1612 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "笔记"
+    },
+    {
+      "name": "add_note",
+      "value": "新建笔记"
+    },
+    {
+      "name": "title",
+      "value": "标题"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "搜索"
+    },
+    {
+      "name": "search_hint",
+      "value": "在笔记中搜索"
+    },
+    {
+      "name": "content",
+      "value": "内容"
+    },
+    {
+      "name": "save",
+      "value": "保存"
+    },
+    {
+      "name": "share",
+      "value": "共享"
+    },
+    {
+      "name": "undo",
+      "value": "撤销"
+    },
+    {
+      "name": "trash",
+      "value": "删除记事"
+    },
+    {
+      "name": "trash_action",
+      "value": "删除记事"
+    },
+    {
+      "name": "trashed",
+      "value": "已回收"
+    },
+    {
+      "name": "note_trashed",
+      "value": "已将笔记移入回收站"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "已将笔记从回收站还原"
+    },
+    {
+      "name": "untrash",
+      "value": "从回收站恢复"
+    },
+    {
+      "name": "delete",
+      "value": "删除"
+    },
+    {
+      "name": "note_deleted",
+      "value": "已将笔记永久删除"
+    },
+    {
+      "name": "archive",
+      "value": "归档"
+    },
+    {
+      "name": "unarchive",
+      "value": "从归档中恢复"
+    },
+    {
+      "name": "creation",
+      "value": "创建于:"
+    },
+    {
+      "name": "last_update",
+      "value": "更新于"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "确定要删除此笔记吗？"
+    },
+    {
+      "name": "confirm",
+      "value": "确定"
+    },
+    {
+      "name": "ok",
+      "value": "确定"
+    },
+    {
+      "name": "no",
+      "value": "否"
+    },
+    {
+      "name": "failed",
+      "value": "失败"
+    },
+    {
+      "name": "cancel",
+      "value": "取消"
+    },
+    {
+      "name": "note_updated",
+      "value": "已更新此笔记"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "无法保存空白笔记"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "无法分享空白笔记"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "找不到附件"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "备注不再存在"
+    },
+    {
+      "name": "note_archived",
+      "value": "笔记已归档"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "笔记已从归档中还原"
+    },
+    {
+      "name": "note",
+      "value": "笔记"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "共享"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【来自 FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "排序"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "排序"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "点击撤消"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "闹钟已设置于"
+    },
+    {
+      "name": "starting_from",
+      "value": "始于"
+    },
+    {
+      "name": "at_time",
+      "value": ","
+    },
+    {
+      "name": "discard_changes",
+      "value": "放弃更改"
+    },
+    {
+      "name": "attachment",
+      "value": "附件"
+    },
+    {
+      "name": "camera",
+      "value": "相机"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "删除选定的附件？"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "删除所有附件?"
+    },
+    {
+      "name": "gallery",
+      "value": "图库"
+    },
+    {
+      "name": "location",
+      "value": "位置"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "请设置位置模式为高精度以继续"
+    },
+    {
+      "name": "timestamp",
+      "value": "时间戳"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "删除位置？"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "删除提醒？"
+    },
+    {
+      "name": "add_reminder",
+      "value": "添加提醒"
+    },
+    {
+      "name": "location_not_found",
+      "value": "无法获取位置"
+    },
+    {
+      "name": "record",
+      "value": "录音"
+    },
+    {
+      "name": "stop",
+      "value": "停止"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "没有应用程序来处理文件"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "存储不可用"
+    },
+    {
+      "name": "video",
+      "value": "视频"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "功能在此设备上不可用"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "删除笔记时发生错误"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "无可用备份"
+    },
+    {
+      "name": "data_export_message",
+      "value": "输入备份名称"
+    },
+    {
+      "name": "data_import_message",
+      "value": "点击 -> 还原\n长按 -> 删除"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "警告：此操作将覆盖所有当前数据！"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "数据备份完成"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "数据备份失败：检查 logcat 以获取详细信息"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "数据导入完成"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "点击刷新应用"
+    },
+    {
+      "name": "backup_existing",
+      "value": "备份已存在，该备份将被覆盖"
+    },
+    {
+      "name": "tag",
+      "value": "标签"
+    },
+    {
+      "name": "tags",
+      "value": "标签"
+    },
+    {
+      "name": "add_tag",
+      "value": "添加标签"
+    },
+    {
+      "name": "select_tags",
+      "value": "选择标签"
+    },
+    {
+      "name": "categories",
+      "value": "类别"
+    },
+    {
+      "name": "edit_tag",
+      "value": "编辑分类"
+    },
+    {
+      "name": "add_category",
+      "value": "新增分类"
+    },
+    {
+      "name": "category_title",
+      "value": "标题"
+    },
+    {
+      "name": "category_description",
+      "value": "描述"
+    },
+    {
+      "name": "category_color",
+      "value": "颜色"
+    },
+    {
+      "name": "category_saved",
+      "value": "分类已保存"
+    },
+    {
+      "name": "category_deleted",
+      "value": "分类已删除"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "缺少类别标题"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "删除此类别"
+    },
+    {
+      "name": "category",
+      "value": "分类"
+    },
+    {
+      "name": "categorize_as",
+      "value": "分类为"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "编辑分类"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "确定要删除此分类吗？"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "该分类已被用于某些笔记。\n确定要将这些笔记从该分类中移除，并删除该分类？"
+    },
+    {
+      "name": "discard",
+      "value": "取消"
+    },
+    {
+      "name": "remove_category",
+      "value": "移除类别"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "没有可用的标签\n请先为您的笔记添加一些以“#”开头的标签。"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "尚未创建类别"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "已为笔记移除分类"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "记事已分类为"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "输入安全密码"
+    },
+    {
+      "name": "lock",
+      "value": "锁定"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "保存记事并锁定"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "保存记事并解锁"
+    },
+    {
+      "name": "unlock",
+      "value": "解锁"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "编辑安全密码"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "信息"
+    },
+    {
+      "name": "deleted",
+      "value": "已删除"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "暂无内容！"
+    },
+    {
+      "name": "checklist_on",
+      "value": "启用待办事项列表"
+    },
+    {
+      "name": "checklist_off",
+      "value": "禁用待办事项列表"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "将选中的项目移至底部"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "新项目"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "删除待办事项列表？"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "保留已勾选事项"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "保留复选标记（便于记忆已勾选项）"
+    },
+    {
+      "name": "sketch",
+      "value": "手绘"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "FlowInk\n 出错。是否向开发者发送报告?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "在此插入可选注释"
+    },
+    {
+      "name": "crash_toast",
+      "value": "FlowInk出现了一些错误\n,将向开发者发送错误报告!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "检测到新版本 FlowInk，是否更新?"
+    },
+    {
+      "name": "update",
+      "value": "更新并评分！"
+    },
+    {
+      "name": "not_now",
+      "value": "稍后"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "手绘"
+    },
+    {
+      "name": "redo",
+      "value": "恢复"
+    },
+    {
+      "name": "colors",
+      "value": "颜色"
+    },
+    {
+      "name": "stroke",
+      "value": "笔触大小"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "擦除手绘？"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "没有设置提醒"
+    },
+    {
+      "name": "saturation",
+      "value": "饱和度"
+    },
+    {
+      "name": "opacity",
+      "value": "不透明度"
+    },
+    {
+      "name": "dismiss",
+      "value": "取消"
+    },
+    {
+      "name": "snooze",
+      "value": "响铃延迟"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "导入部分附件时出错"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "保存附件时出错"
+    },
+    {
+      "name": "proceed",
+      "value": "继续"
+    },
+    {
+      "name": "contracted_view",
+      "value": "缩略视图"
+    },
+    {
+      "name": "expanded_view",
+      "value": "扩展视图"
+    },
+    {
+      "name": "grid_view",
+      "value": "网格视图"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "添加快捷方式"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "快捷方式已添加到桌面"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "快捷方式不再有效"
+    },
+    {
+      "name": "pin_note",
+      "value": "置顶笔记"
+    },
+    {
+      "name": "pined_note",
+      "value": "已置顶的便笺为通知"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "快捷方式指向的记事已删除"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "带按钮的简单小部件"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "带按钮的可滚动列表小部件"
+    },
+    {
+      "name": "notes",
+      "value": "笔记"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "显示附件缩略图"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "显示时间戳"
+    },
+    {
+      "name": "choose_action",
+      "value": "选择要执行的操作"
+    },
+    {
+      "name": "edit",
+      "value": "编辑"
+    },
+    {
+      "name": "reminders",
+      "value": "提醒"
+    },
+    {
+      "name": "not_expired",
+      "value": "未过期"
+    },
+    {
+      "name": "expired",
+      "value": "已过期"
+    },
+    {
+      "name": "today",
+      "value": "今天"
+    },
+    {
+      "name": "tomorrow",
+      "value": "明天"
+    },
+    {
+      "name": "open",
+      "value": "打开"
+    },
+    {
+      "name": "copy",
+      "value": "保存"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "没有应用程序可以执行此操作"
+    },
+    {
+      "name": "eraser",
+      "value": "橡皮擦"
+    },
+    {
+      "name": "image",
+      "value": "图像"
+    },
+    {
+      "name": "error",
+      "value": "错误"
+    },
+    {
+      "name": "archived",
+      "value": "已归档"
+    },
+    {
+      "name": "files",
+      "value": "文件"
+    },
+    {
+      "name": "merge",
+      "value": "合并"
+    },
+    {
+      "name": "delete_merged",
+      "value": "在合并笔记后删除原有笔记"
+    },
+    {
+      "name": "not_set",
+      "value": "未设置"
+    },
+    {
+      "name": "empty_trash",
+      "value": "清空回收站"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "确定要删除回收站中的所有笔记吗？"
+    },
+    {
+      "name": "help",
+      "value": "帮助"
+    },
+    {
+      "name": "online_manual",
+      "value": "在线用户手册"
+    },
+    {
+      "name": "tags_added",
+      "value": "标签已添加"
+    },
+    {
+      "name": "working",
+      "value": "工作中..."
+    },
+    {
+      "name": "imported",
+      "value": "已导入"
+    },
+    {
+      "name": "synchronize",
+      "value": "同步"
+    },
+    {
+      "name": "extracted",
+      "value": "已解压"
+    },
+    {
+      "name": "select_all",
+      "value": "全选"
+    },
+    {
+      "name": "search_location",
+      "value": "搜索位置"
+    },
+    {
+      "name": "use_current_location",
+      "value": "使用当前位置"
+    },
+    {
+      "name": "filter",
+      "value": "过滤"
+    },
+    {
+      "name": "remove_filter",
+      "value": "移除过滤器"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "隐藏旧提醒事项"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "显示旧提醒事项"
+    },
+    {
+      "name": "filter_archived",
+      "value": "隐藏已归档笔记"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "显示已归档笔记"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "外部储存权限用于在公共文件夹进行备份"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "需要获取读取外部存储权限，以便为笔记添加附件"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "麦克风权限用于录制音频笔记"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "位置权限用于为您的笔记添加位置信息"
+    },
+    {
+      "name": "permission_camera",
+      "value": "拍照或录像功能需要允许相机使用权限"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "权限未被授予"
+    },
+    {
+      "name": "checklist",
+      "value": "待办事项列表"
+    },
+    {
+      "name": "text_note",
+      "value": "文本注释"
+    },
+    {
+      "name": "photo",
+      "value": "照片"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "未完成的待办事项列表"
+    },
+    {
+      "name": "info",
+      "value": "信息"
+    },
+    {
+      "name": "completed",
+      "value": "已完成"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "确定要撤销更改吗？"
+    },
+    {
+      "name": "done",
+      "value": "完成"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "未选择"
+    },
+    {
+      "name": "insecure_content_found",
+      "value": "收到的内容有部分存在危险，已忽略。"
+    },
+    {
+      "name": "denied_notifications_permission",
+      "value": "拒绝通知权限的提醒将不会显示"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "显示FlowInk统计数据及最近提醒"
+    },
+    {
+      "name": "settings",
+      "value": "设置"
+    },
+    {
+      "name": "settings_about",
+      "value": "信息"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "其他"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "清空所有数据"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "确定要清空本应用程序中的所有数据吗（备份将会被保留）？"
+    },
+    {
+      "name": "action_settings",
+      "value": "设置"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "同步和备份"
+    },
+    {
+      "name": "settings_export",
+      "value": "备份"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "同步和备份"
+    },
+    {
+      "name": "settings_import",
+      "value": "还原或删除备份"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "警告：没有设置密码，由于安全原因将不会从备份中恢复受保护的笔记"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "更改备份文件夹"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "恢复旧版备份"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "允许恢复 Omni Note 6 之前的旧版备份"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "从 Springpad 中导入笔记"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "选择您的 Springpad 导出存档并确保已连接至网络"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "与 Google Drive 同步"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "注册本应用，以将数据同步至 Google Drive 存储服务"
+    },
+    {
+      "name": "export_success",
+      "value": "文件成功导出到文件夹"
+    },
+    {
+      "name": "export_fail",
+      "value": "文件导出失败"
+    },
+    {
+      "name": "import_success",
+      "value": "文件成功导入"
+    },
+    {
+      "name": "import_fail",
+      "value": "文件导入失败"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "要导入的文件不存在"
+    },
+    {
+      "name": "import_warning",
+      "value": "导入数据可能会覆盖现有笔记。是否继续？"
+    },
+    {
+      "name": "export_warning",
+      "value": "导出文件将会覆盖现有文件。是否继续？"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "手势"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "启用滑动手势（swype）"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "界面"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "动画"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "备份"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "通知"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "振动"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "启用常驻通知"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "允许应用访问通知以避免在设备重启后退出"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "导航"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "更新日志"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "链接识别"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "视频附件"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "数据"
+    },
+    {
+      "name": "settings_backup",
+      "value": "备份"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "启用自动备份"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "笔记将会被存储至“_autobackup”备份文件夹"
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "激活此功能将执行完整的数据备份"
+    },
+    {
+      "name": "settings_password",
+      "value": "密码"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "访问时需输入密码"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "密码确保您的笔记无法被他人查看或修改。\n\n设置新密码时，必须输入现有密码。"
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "密码缺失或不匹配"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "输入新密码"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "确认新密码"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "密码修改成功"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "密码已移除：已解锁所有笔记"
+    },
+    {
+      "name": "wrong_password",
+      "value": "密码错误"
+    },
+    {
+      "name": "empty_password",
+      "value": "密码为空"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "是否移除密码并解锁所有已锁定的笔记？"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "分类标记"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "导入或导出应用数据"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "文件大小上限（MB）"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "编辑应用程序的安全密码"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "启用或禁用笔记列表动画"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "显示/隐藏类别的颜色标记"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "将输入的链接与邮件地址自动转换为可点击的链接"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "真的要删除备份吗？"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "真的要还原备份吗？"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "警告：一定要在设置中设置密码，否则受保护的笔记会因安全原因而跳过！"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "数据删除完成"
+    },
+    {
+      "name": "data_deletion_error",
+      "value": "数据删除时遇到错误"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "待办事项列表"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "选中一条事项时进行何种操作？"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "首选项"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "测试版"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "关于"
+    },
+    {
+      "name": "settings_beta",
+      "value": "选择加入"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "参与Beta测试以便及早获取最新功能"
+    },
+    {
+      "name": "donate",
+      "value": "捐赠"
+    },
+    {
+      "name": "donate_summary",
+      "value": "请考虑为我们提供非盈利性捐赠以支持本应用后续开发"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "选择语言"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "铃声"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "全彩卡片与笔记背景"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "在列表视图中显示全彩卡片，在笔记视图中使用全彩背景"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "仅列表"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "在列表视图中显示全彩卡片，在笔记视图中使用彩色标签"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "响铃延迟"
+    },
+    {
+      "name": "minutes",
+      "value": "分钟"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "简洁日历与时间"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "使用（简单一些的）Android 默认日期/时间选择器，而非 Google 默认"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "星期起始日"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "应用导览"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "再次显示应用导览"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "包括设置 （带密码）"
+    },
+    {
+      "name": "settings_included",
+      "value": "设置已包括"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "输入安全问题和对应答案用于在遗忘密码时进行重置"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "安全问题"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "答案"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "确认答案"
+    },
+    {
+      "name": "password_forgot",
+      "value": "忘记密码"
+    },
+    {
+      "name": "password_remove",
+      "value": "移除密码"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "答案缺失或不匹配"
+    },
+    {
+      "name": "password_not_set",
+      "value": "未设置密码"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "答案错误"
+    },
+    {
+      "name": "colors_app",
+      "value": "应用内颜色设置"
+    },
+    {
+      "name": "colors_widget",
+      "value": "小部件颜色设置"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "即时搜索"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "点击后退键时显示导航菜单"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "在记事列表视图下点击后退键打开导航菜单而非退出应用"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "字体大小"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "行为"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "滑动笔记"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "在笔记上滑动以执行操作"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "滑动删除"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "滑动以将记事归档"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "滑动以删除记事"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "未分类组"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "在导航菜单中添加未分类记事项"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "笔记数量"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "在类别名称旁显示关联的记事数量"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "自动定位"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "自动将位置信息添加至新记事"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "动态菜单"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "自动隐藏未使用的菜单项"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "悬浮按钮"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "短按操作"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "短按开关选项"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "将附件移至底部"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "在内容下方显示附件"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "在内容上方显示附件"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "美化日期格式"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "使用更简洁的格式显示日期"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "使用更详细的格式显示日期"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "隐私"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "错误报告"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "当应用崩溃时，将告知开发者以便解决问题"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "不会发送崩溃报告。如果发生错误，请主动反馈！"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "共享匿名数据"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "向开发者发送设备型号、语言设置、常用功能等非敏感信息。这些数据仅用于改进此开源应用。"
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "保存日志到文件"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "应用程序的日志将被保存到您可以与开发者共享以调查可能出现的问题的文件(需要重启)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "统计"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "全部笔记"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "当前笔记"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "已归档笔记"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "已删除笔记"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "提醒"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "未来提醒"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "待办事项列表"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "已锁定笔记"
+    },
+    {
+      "name": "stats_categories",
+      "value": "类别"
+    },
+    {
+      "name": "stats_tags",
+      "value": "标签"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "附件"
+    },
+    {
+      "name": "stats_images",
+      "value": "图片"
+    },
+    {
+      "name": "stats_videos",
+      "value": "视频"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "录音"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "手绘"
+    },
+    {
+      "name": "stats_files",
+      "value": "文件"
+    },
+    {
+      "name": "stats_locations",
+      "value": "位置"
+    },
+    {
+      "name": "stats_words",
+      "value": "字数"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "最多字数"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "平均字数"
+    },
+    {
+      "name": "stats_characters",
+      "value": "字符数"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "最多字符数"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "平均字符数"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "这是您第一次打开 FlowInk，您想看看应用导览吗？"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "欢迎使用 FlowInk！"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "点击\"继续\"以开始导览"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "操作"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "创建新笔记，排序笔记，访问首选项"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "导航"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "使用导航菜单筛选并分类查看笔记"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "标签"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "添加多彩分类，更加直观地管理您的笔记"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "改进"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "为您的记事添加不同类型的附件！"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "更多功能"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "分享、标签、归档、保护，以及更多…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "只需点击"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "长按对象（附件、位置、提醒）即可访问更多功能！"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "链接"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "支持识别 URL、邮箱地址和电话号码"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "滑动手势"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "在当前记事编辑视图下 \n 创建新记事"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "保存"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "点击“向上”导航图标或您设备的后退键即可保存"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "祝您使用愉快"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "感谢您使用 FlowInk\n\n一款帮助您提高工作效率\n记录生活中精彩时刻的\n开源笔记应用！"
+    },
+    {
+      "name": "tour_community",
+      "value": "订阅社区，参与进来！"
+    },
+    {
+      "name": "drawer_open",
+      "value": "抽屉打开"
+    },
+    {
+      "name": "drawer_close",
+      "value": "抽屉关闭"
+    },
+    {
+      "name": "reminder",
+      "value": "提醒"
+    },
+    {
+      "name": "stroke_size",
+      "value": "笔触大小"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "记事缩略图"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "记事提醒标识"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "打开导航抽屉"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "关闭导航抽屉"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "备份"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "备份状态和结果通知"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "提醒"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "笔记提醒通知"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "固定的"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "置顶笔记通知"
+    },
+    {
+      "name": "location_not_enabled",
+      "value": "设备位置已关闭"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "සටහන්"
+        },
+        {
+          "value": "සංරක්ෂණය"
+        },
+        {
+          "value": "Reminders"
+        },
+        {
+          "value": "Trash"
+        },
+        {
+          "value": "Uncategorized"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "සිරැසිය"
+        },
+        {
+          "value": "Creation date"
+        },
+        {
+          "value": "Last modification date"
+        },
+        {
+          "value": "Reminder date"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "බෙදාගන්න"
+        },
+        {
+          "value": "Delete"
+        },
+        {
+          "value": "Delete All"
+        },
+        {
+          "value": "සංස්කරණය"
+        }
+      ]
+    }
+  ]
+}

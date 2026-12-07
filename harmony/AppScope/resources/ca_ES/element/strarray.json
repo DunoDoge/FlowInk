@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Notes"
+        },
+        {
+          "value": "Arxiu"
+        },
+        {
+          "value": "Recordatoris"
+        },
+        {
+          "value": "Paperera"
+        },
+        {
+          "value": "Sense categoria"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Títol"
+        },
+        {
+          "value": "Data de creació"
+        },
+        {
+          "value": "Data de l'última modificació"
+        },
+        {
+          "value": "Data de notificació"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Conserva la posició"
+        },
+        {
+          "value": "Mou al final de la llista"
+        },
+        {
+          "value": "Mou al final dels elements sense marcar"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Desactivat"
+        },
+        {
+          "value": "Només la tira"
+        },
+        {
+          "value": "Només la llista de notes"
+        },
+        {
+          "value": "Complet"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Desactivat"
+        },
+        {
+          "value": "Només la tira"
+        },
+        {
+          "value": "Llista de notes"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Comparteix"
+        },
+        {
+          "value": "Suprimeix"
+        },
+        {
+          "value": "Suprimeix-ho tot"
+        },
+        {
+          "value": "Edita"
+        }
+      ]
+    }
+  ]
+}

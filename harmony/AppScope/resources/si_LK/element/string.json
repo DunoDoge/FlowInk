@@ -1,0 +1,272 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "සටහන්"
+    },
+    {
+      "name": "add_note",
+      "value": "සටහන එකතු කරන්න"
+    },
+    {
+      "name": "title",
+      "value": "සිරැසිය"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "ඔම්නි නෝට්ස්"
+    },
+    {
+      "name": "search",
+      "value": "සොයන්න"
+    },
+    {
+      "name": "content",
+      "value": "අන්තර්ගතය"
+    },
+    {
+      "name": "save",
+      "value": "සුරකින්න"
+    },
+    {
+      "name": "share",
+      "value": "බෙදාගන්න"
+    },
+    {
+      "name": "undo",
+      "value": "පෙරසේ"
+    },
+    {
+      "name": "archive",
+      "value": "සංරක්ෂණය"
+    },
+    {
+      "name": "ok",
+      "value": "හරි"
+    },
+    {
+      "name": "no",
+      "value": "නැහැ"
+    },
+    {
+      "name": "cancel",
+      "value": "අවලංගු කරන්න"
+    },
+    {
+      "name": "note",
+      "value": "සටහන"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "සමඟ බෙදාගන්න"
+    },
+    {
+      "name": "location",
+      "value": "ස්ථානය"
+    },
+    {
+      "name": "pushbullet",
+      "value": "පුෂ්බුලට්"
+    },
+    {
+      "name": "categories",
+      "value": "ප්‍රවර්ග"
+    },
+    {
+      "name": "edit_tag",
+      "value": "ප්‍රවර්ගය සංස්කරණය"
+    },
+    {
+      "name": "add_category",
+      "value": "ප්‍රවර්ගය එකතු කරන්න"
+    },
+    {
+      "name": "category_title",
+      "value": "සිරැසිය"
+    },
+    {
+      "name": "category",
+      "value": "ප්‍රවර්ගය"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "ප්‍රවර්ගය සංස්කරණය"
+    },
+    {
+      "name": "remove_category",
+      "value": "ප්‍රවර්ගය ඉවත් කරන්න"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "මුරපදය ඇතුළු කරන්න"
+    },
+    {
+      "name": "lock",
+      "value": "අගුළුලන්න"
+    },
+    {
+      "name": "unlock",
+      "value": "අගුළුහරින්න"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "තොරතුරු"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "කෙටිමඟක් එකතු කරන්න"
+    },
+    {
+      "name": "notes",
+      "value": "සටහන්"
+    },
+    {
+      "name": "edit",
+      "value": "සංස්කරණය"
+    },
+    {
+      "name": "today",
+      "value": "අද"
+    },
+    {
+      "name": "tomorrow",
+      "value": "හෙට"
+    },
+    {
+      "name": "open",
+      "value": "විවෘත කරන්න"
+    },
+    {
+      "name": "copy",
+      "value": "පිටපත්"
+    },
+    {
+      "name": "eraser",
+      "value": "මකනය"
+    },
+    {
+      "name": "error",
+      "value": "දෝෂය"
+    },
+    {
+      "name": "files",
+      "value": "ගොනු"
+    },
+    {
+      "name": "help",
+      "value": "උදව්"
+    },
+    {
+      "name": "search_location",
+      "value": "ස්ථානය සොයන්න"
+    },
+    {
+      "name": "filter",
+      "value": "පෙරහන"
+    },
+    {
+      "name": "remove_filter",
+      "value": "පෙරහන ඉවත්කරන්න"
+    },
+    {
+      "name": "info",
+      "value": "තොරතුරු"
+    },
+    {
+      "name": "settings",
+      "value": "සැකසුම්"
+    },
+    {
+      "name": "settings_about",
+      "value": "තොරතුරු"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "සියලුම දත්ත මකන්න"
+    },
+    {
+      "name": "action_settings",
+      "value": "සැකසුම්"
+    },
+    {
+      "name": "settings_export",
+      "value": "උපස්ථය"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "මුහුණත"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "උපස්ථය"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "දැනුම්දීම්"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "යාත්‍රණය"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "දෘශ්‍යක ඇමුණුම්"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "දත්ත"
+    },
+    {
+      "name": "settings_backup",
+      "value": "උපස්ථය"
+    },
+    {
+      "name": "settings_password",
+      "value": "මුරපදය"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "බීටා"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "පිළිබඳව"
+    },
+    {
+      "name": "donate",
+      "value": "පරිත්‍යාග"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "භාෂාව"
+    },
+    {
+      "name": "minutes",
+      "value": "විනාඩි"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "ප්‍රශ්නය"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "උත්තරය"
+    },
+    {
+      "name": "password_remove",
+      "value": "මුරපදය ඉවත් කරන්න"
+    },
+    {
+      "name": "stats_categories",
+      "value": "ප්‍රවර්ග"
+    },
+    {
+      "name": "stats_files",
+      "value": "ගොනු"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "සුරකින්න"
+    }
+  ]
+}

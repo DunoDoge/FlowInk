@@ -1,0 +1,884 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "ບັນທຶກ"
+    },
+    {
+      "name": "add_note",
+      "value": "ເພີ່ມບັນທຶກ"
+    },
+    {
+      "name": "title",
+      "value": "ຫົວຂໍ້"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "ຄົ້ນຫາ"
+    },
+    {
+      "name": "search_hint",
+      "value": "ຄົ້ນຫາໃນບັນທຶກ"
+    },
+    {
+      "name": "content",
+      "value": "ເນື້ອ​ໃນ"
+    },
+    {
+      "name": "save",
+      "value": "ບັນທຶກ"
+    },
+    {
+      "name": "share",
+      "value": "ແບ່ງປັນ"
+    },
+    {
+      "name": "undo",
+      "value": "ຍົກເລີກ"
+    },
+    {
+      "name": "trash",
+      "value": "ຖັງຂີ້ເຫຍື່ອ"
+    },
+    {
+      "name": "trash_action",
+      "value": "ຖັງຂີ້ເຫຍື່ອ"
+    },
+    {
+      "name": "trashed",
+      "value": "ຖິ້ມລົງຖັງຂີ້ເຫຍື່ອແລ້ວ"
+    },
+    {
+      "name": "note_trashed",
+      "value": "ບັນທຶກຖືກຖິ້ມ"
+    },
+    {
+      "name": "delete",
+      "value": "ລຶບ"
+    },
+    {
+      "name": "archive",
+      "value": "ເກັບຮັກສາ"
+    },
+    {
+      "name": "unarchive",
+      "value": "ຮຽກຄືນຈາກການເກັບຮັກສາ"
+    },
+    {
+      "name": "creation",
+      "value": "ສ້າງເມື່ອ:"
+    },
+    {
+      "name": "last_update",
+      "value": "ປັບປຸງເມື່ອ:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "ຢືນ​ຢັນ​ການ​ລຶບ​ບັນ​ທຶກ?"
+    },
+    {
+      "name": "confirm",
+      "value": "ຢືນ​ຢັນ"
+    },
+    {
+      "name": "cancel",
+      "value": "ຍົກ​ເລີກ​"
+    },
+    {
+      "name": "note_updated",
+      "value": "ບັນທຶກຖືກປັບປຸງແລ້ວ"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "ບັນທຶກເປົ່າ​ບໍ່​ຖືກຈັດເກັບ"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "ບັນທຶກເປົ່າບໍ່ສາມາດແບ່ງປັນໄດ້"
+    },
+    {
+      "name": "note_archived",
+      "value": "ບັນທຶກຖືກເກັບຮັກສາແລ້ວ"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "ບັນທຶກຖືກຮຽກຄືນຈາກການເກັບຮັກສາແລ້ວ"
+    },
+    {
+      "name": "note",
+      "value": "ບັນທຶກ"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "ແບ່ງປັນກັບ"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【ໂດຍ FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "ຈັດລຽງ"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "ຈັດລຽງໂດຍ"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "ແຕະເພື່ອແກ້ໄຂ"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "ເປີດໃຊ້ການແຈ້ງເຕືອນ"
+    },
+    {
+      "name": "at_time",
+      "value": "ເວລາ"
+    },
+    {
+      "name": "discard_changes",
+      "value": "ຍົກເລີກການປ່ຽນແປງ"
+    },
+    {
+      "name": "attachment",
+      "value": "ໄຟລ໌ແນບ"
+    },
+    {
+      "name": "camera",
+      "value": "ກ້ອງ​ຖ່າຍ​ຮູບ"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "ລຶບ​ໄຟລ໌ແນບທີ່ເລືອກ​?"
+    },
+    {
+      "name": "gallery",
+      "value": "ຄັງຮູບ"
+    },
+    {
+      "name": "location",
+      "value": "ສະ​ຖານ​ທີ່"
+    },
+    {
+      "name": "remove_location",
+      "value": "ລຶບສະຖານທີ່?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "ລຶບໂຕເຕືອນຄວາມຈຳ​?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "ເພີ່ມໂຕເຕືອນຄວາມຈຳ"
+    },
+    {
+      "name": "location_not_found",
+      "value": "ບໍ່ພົບສະຖານທີ່"
+    },
+    {
+      "name": "record",
+      "value": "ບັນທຶກ"
+    },
+    {
+      "name": "stop",
+      "value": "ຢຸດ"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "ບໍ່ມີແອັບພຼິເຄຊັນສຳລັບຈັດ​ການ​ໄຟລ​໌"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "ຄັງຈັດເກັບໃຊ້ບໍ່ໄດ້"
+    },
+    {
+      "name": "video",
+      "value": "ວິ​ດີ​ໂ"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "ຄຸນສົມບັດໃຊ້ກັບອຸປະກອນນີ້ບໍ່ໄດ້"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "ເກີດຂໍ້ຜິດພາດໃນຂະນະລຶບບັນທຶກ"
+    },
+    {
+      "name": "data_export_message",
+      "value": "ໃສ່ຊື່ຂໍ້ມູນສຳຮອງ"
+    },
+    {
+      "name": "data_import_message",
+      "value": "ກົດ -​> ຮຽກຄືນ\nກົດຄ້າງ -​> ລຶບ"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "ຄໍາ​ເຕືອນ​: ການດຳເນີນການນີ້​ຈະ​ທົດ​ແທນ​ຂໍ້​ມູນ​ປະ​ຈຸ​ບັນ​ທັງ​ຫມົດ​!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "ສຳຮອງ​ຂໍ້​ມູນ​ສ​ໍ​າ​ເລັດແລ້ວ"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "ການ​ນໍາ​ເຂົ້າ​ຂໍ້​ມູນ​ສໍາ​ເລັດແລ້ວ"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "ກົດເພື່ອ refresh ແອັບພຼິເຄຊັນ"
+    },
+    {
+      "name": "backup_existing",
+      "value": "ມີຂໍ້ມູນທີ່ສຳຮອງໄວ້ແລ້ວ, ມັນຈະຖືກແທນທີ່"
+    },
+    {
+      "name": "tag",
+      "value": "ຕິດປ້າຍ"
+    },
+    {
+      "name": "tags",
+      "value": "ປ້າຍ"
+    },
+    {
+      "name": "category_title",
+      "value": "ຫົວຂໍ້"
+    },
+    {
+      "name": "category_description",
+      "value": "ລາຍລະອຽດ"
+    },
+    {
+      "name": "category_color",
+      "value": "ສີ"
+    },
+    {
+      "name": "discard",
+      "value": "ຍົກເລີກ"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "ໃສ່ລະຫັດຄວາມປອດໄພ"
+    },
+    {
+      "name": "lock",
+      "value": "ລັອກ"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "ຈັດເກັບບັນທຶກເພື່ອລັອກໄວ້"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "ຈັດເກັບບັນທຶກເພື່ອປົດລັອກ"
+    },
+    {
+      "name": "unlock",
+      "value": "ປົດລັອກ"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "ແກ້ໄຂລະຫັດຄວາມປອດໄພ"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "ຂໍ້​ມູນ"
+    },
+    {
+      "name": "deleted",
+      "value": "ລຶບແລ້ວ"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "ບໍ່​ມີ​ຫຍັງ​ຢູ່​ນີ້!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "ເປີດການໃຊ້ງານລາຍການແບບເລືອກ"
+    },
+    {
+      "name": "checklist_off",
+      "value": "ປິດ​ການ​ໃຊ້​ງານ​ລາຍການແບບເລືອກ"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "ລາຍ​ການ​ໃໝ່"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "ລຶບລາຍການແບບເລືອກ?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "ຮັກສາລາຍການທີ່ຖືກເລືອກໄວ້"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "ຮັກສາເຄື່ອງໝາຍເລືອກໄວ້ (ເພື່ອຈົດຈຳອັນທີ່​ຖືກເລືອກ)"
+    },
+    {
+      "name": "sketch",
+      "value": "ຂຽນດ້ວຍລາຍມື"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "ມີຂໍ້ຜິດພາດເກີດຂຶ້ນກັບ FlowInk\n ທ່ານຕ້ອງການສົ່ງການລາຍງານໄປຫາຜູ່ພັດທະນາບໍ່?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "ພິມຄວາມເຫັນຂອງທ່ານໃສ່ບ່ອນນີ້:"
+    },
+    {
+      "name": "new_update_available",
+      "value": "ມີ FlowInk ເວີຊັນໃໝ່, ທ່ານຕ້ອງການອັບເດດບໍ່?"
+    },
+    {
+      "name": "update",
+      "value": "ອັບເດດ ແລະ ໃຫ້ຄະແນນ!"
+    },
+    {
+      "name": "not_now",
+      "value": "ບໍ່ແມ່ນຕອນນີ້"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "ຂຽນດ້ວຍລາຍມື"
+    },
+    {
+      "name": "redo",
+      "value": "ກັບຄືນ"
+    },
+    {
+      "name": "colors",
+      "value": "ສີ"
+    },
+    {
+      "name": "stroke",
+      "value": "ການລາກເສັ້ນ"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "ລຶບການຂຽນດ້ວຍລາຍມື?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "ບໍ່ໄດ້ຕັ້ງເຕືອນຄວາມຈຳ"
+    },
+    {
+      "name": "saturation",
+      "value": "ຄວາມອີ່ມຕົວ"
+    },
+    {
+      "name": "opacity",
+      "value": "ຄວາມທຶບແສງ"
+    },
+    {
+      "name": "dismiss",
+      "value": "ຍົກເລີກ"
+    },
+    {
+      "name": "snooze",
+      "value": "ປິດໄວ້ກ່ອນ"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "ເກີດຂໍ້ຜິດພາດໃນການນຳເຂົ້າໄຟລ໌ແນບຈຳນວນໜຶ່ງ"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "ເກີດຂໍ້ຜິດພາດໃນການຈັດເກັບໄຟລ໌ແນບ"
+    },
+    {
+      "name": "proceed",
+      "value": "ດຳເນີນການ"
+    },
+    {
+      "name": "contracted_view",
+      "value": "ມູມມອງທີ່ນ້ອຍລົງ"
+    },
+    {
+      "name": "expanded_view",
+      "value": "ມູມມອງແບບຂະຫຍາຍ"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "ເພີ່ມທາງລັດ"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "ທາງລັດຖືກເພີ່ມໄປຍັງໜ້າຈໍຫຼັກ"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "ທາງລັດເຊື່ອມຕໍ່ໄປຍັງບັນທຶກທີ່ຖືກລຶບ"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "ວິດເຈັດທຳມະດາແບບມີປຸ່ມກົດ"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "ວິດເຈັດເລື່ອນໄດ້ແບບມີປຸ່ມກົດ"
+    },
+    {
+      "name": "notes",
+      "value": "ບັນທຶກ"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "ສະແດງຮູບຕົວຢ່າງຂອງໄຟລ໌ແນບ"
+    },
+    {
+      "name": "choose_action",
+      "value": "ເລືອກການກະທຳເພື່ອປະຕິບັດ"
+    },
+    {
+      "name": "edit",
+      "value": "ແກ້ໄຂ"
+    },
+    {
+      "name": "reminders",
+      "value": "ໂຕເຕືອນຄວາມຈຳ"
+    },
+    {
+      "name": "not_expired",
+      "value": "ບໍ່ໝົດອາຍຸ"
+    },
+    {
+      "name": "expired",
+      "value": "ໝົດອາຍຸ"
+    },
+    {
+      "name": "today",
+      "value": "ມື້ນີ້"
+    },
+    {
+      "name": "open",
+      "value": "ເປີດ"
+    },
+    {
+      "name": "copy",
+      "value": "ຄັດລອກ"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "ບໍ່ມີແອັບພຼິເຄຊັນທີ່ສາມາດປະຕິບັດການເຄື່ອນໄຫວນີ້ໄດ້"
+    },
+    {
+      "name": "eraser",
+      "value": "ໂຕລຶບ"
+    },
+    {
+      "name": "image",
+      "value": "ຮູບ"
+    },
+    {
+      "name": "info",
+      "value": "ຂໍ້​ມູນ"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "ສະແດງສະຖິຕິຈຳນວນໜຶ່ງ ແລະ ເຂົ້າເຖິງໂຕເຕືອນຄວາມຈຳຈາກ FlowInk"
+    },
+    {
+      "name": "settings",
+      "value": "ການ​ຕັ້ງຄ່າ"
+    },
+    {
+      "name": "settings_about",
+      "value": "ຂໍ້​ມູນ"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "ອື່ນໆ"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "ລຶບຂໍ້ມູນທັງໝົດ?"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "ຢືນຢັນການລຶບຂໍ້ມູນທັງໝົດຂອງແອັບຯ (ຂໍ້ມູນສຳຮອງ​ຈະ​ຖືກຮັກ​ສາ​ໄວ້​)​?"
+    },
+    {
+      "name": "action_settings",
+      "value": "ການ​ຕັ້ງຄ່າ"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "ການຊິ້ງ ແລະ ສຳຮອງຂໍ້ມູນ"
+    },
+    {
+      "name": "settings_export",
+      "value": "ການສຳຮອງຂໍ້ມູນ"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "ການຊິ້ງ ແລະ ສຳຮອງຂໍ້ມູນ"
+    },
+    {
+      "name": "export_success",
+      "value": "ໄຟລ໌ຖືກສົ່ງອອກຫາໂຟນເດີສຳເລັດແລ້ວ"
+    },
+    {
+      "name": "export_fail",
+      "value": "ການສົ່ງອອກໄຟລ໌ບໍ່ສຳເລັດ"
+    },
+    {
+      "name": "import_success",
+      "value": "ໄຟລ໌ຖືກນຳເຂົ້າສຳເລັດແລ້ວ"
+    },
+    {
+      "name": "import_fail",
+      "value": "ການ​ນໍາ​ເຂົ້າ​ໄຟລ​໌​ບໍ່ສໍາ​ເລັດ"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "ບໍ່ມີໄຟລ໌ທີ່ຈະນຳເຂົ້າ"
+    },
+    {
+      "name": "import_warning",
+      "value": "ການ​ນໍາ​ເຂົ້າ​ຂໍ້​ມູນ​ຈະແທນທີ່ບັນທຶກປັດຈຸບັນ. ດຳເນີນການຕໍ່?"
+    },
+    {
+      "name": "export_warning",
+      "value": "ໄຟລ​໌​ທີ່ສົ່ງອອກຈະແທນທີ່ອັນກ່ອນໜ້ານີ້. ດຳເນີນການຕໍ່?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "ການຄາດເດົາ"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "ເປີດໃຊ້ການກວາດນິ້ວມື"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "ການ​ສະແດງຜົນ"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "ພາບເຄື່ອນໄຫວ"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "ການສຳຮອງຂໍ້ມູນ"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "ການແຈ້ງເຕືອນ"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "ການສັ່ນ"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "ລາຍການປ່ຽນແປງ"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "ການ​ຮັບຮູ້ລິ້ງ"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "ໄຟລ໌ແນບວິດີໂອ"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "ຂໍ້​ມູນ"
+    },
+    {
+      "name": "settings_backup",
+      "value": "ການສຳຮອງຂໍ້ມູນ"
+    },
+    {
+      "name": "settings_password",
+      "value": "ລະ​ຫັດ​ຜ່ານ"
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "ບໍ່ມີລະຫັດຜ່ານ ຫຼື ລະຫັດຜ່ານບໍ່ກົງກັນ"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "ໃສ່​ລະ​ຫັດ​ຜ່ານໃໝ່"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "ຢືນ​ຢັນ​ລະ​ຫັດ​ຜ່ານໃຫມ່"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "ລະ​ຫັດ​ຜ່ານ​ຖືກ​ປ່ຽນ​ແປງ​ສຳເລັດແລ້ວ"
+    },
+    {
+      "name": "wrong_password",
+      "value": "ລະ​ຫັດ​ຜ່ານ​ບໍ່ຖືກຕ້ອງ"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "ນຳເຂົ້າ ຫຼື ສົ່ງອອກຂໍ້ມູນແອັບຯ"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "ຂະໜາດສູງສຸດທີ່ອະນຸຍາດ ເປັນ MB"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "ແກ້ໄຂລະຫັດຄວາມປອດໄພຂອງແອັບຯ"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "ເປີດໃຊ້ ຫຼື ປິດໃຊ້ພາບເຄື່ອນໄຫວໃນລາຍການບັນທຶກ"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "ເປີດ ຫຼື ປິດການນຳໃຊ້ການເຮັດໃຫ້ລິ້ງ ຫຼື ອີເມລໂດດເດັ່ນແບບອັດຕະໂນມັດ"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "ຢືນຢັນການລຶບຂໍ້ມູນສຳຮອງ"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "ຢືນຢັນການຮຽກຄືນຂໍ້ມູນສຳຮອງ"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "ການລຶບຂໍ້ມູນສຳເລັດແລ້ວ"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "ລາຍການເລືອກ"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "ຈະເຮັດຫຍັງເມື່ອລາຍການຖືກເລືອກ?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "ການອ້າງອີງ"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "ເວີຊັນທົດລອງ"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "ກ່ຽວກັບ"
+    },
+    {
+      "name": "donate",
+      "value": "ບໍລິຈາກ"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "ເລືອກພາ​ສາ"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "ສຽງເຕືອນ"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "ສີ​ເຕັມ"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "ບັນທຶກຈະໃຊ້ສີແບບເຕັມ​ທັງ​ໃນ​ລາຍການ ແລະ ໃນລາຍລະອຽດ"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "ລາຍການເທົ່ານັ້ນ"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "ບັງ​ຄັບໃຊ້​ສີ​ເຕັມ​ພຽງ​ແຕ່​ໃນ​ລາຍການບັນທຶກ​ ໃນ​ຂະ​ນະ​ທີ່​ໃນ​ລາຍ​ລະ​ອຽດ​ໃຫ້ໃຊ້ສີສະເພາະກັບເຄື່ອງໝາຍນ້ອຍໆເທົ່ານັ້ນ"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "ເລື່ອນອອກໄປ"
+    },
+    {
+      "name": "minutes",
+      "value": "ນາທີ"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "ປະຕິທິນ ແລະ ເວລາແບບທຳມະດາ"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "ໃຊ້ໂຕເລືອກປະຕິທິນ ແລະ ເວລາແບບທຳມະດາກວ່າແທນໂຕເລືອກຂອງ Google"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "ການແນະນຳແອັບຯ"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "ສະແດງການແນະນຳການໃຊ້ງານແອັບຯອີກຄັ້ງໜຶ່ງ"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "ຮວມທັງການຕັ້ງຄ່າ (ພ້ອມທັງລະຫັດຜ່ານ)"
+    },
+    {
+      "name": "settings_included",
+      "value": "ການຕັ້ງຄ່າຖືກຮວມເຂົ້າແລ້ວ"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "ໃສ່ຄຳຖາມ ແລະ ຄຳຕອບລັບເພື່ອຕັ້ງລະຫັດຜ່ານໃໝ່ໃນກໍລະນີລືມ"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "ຄຳຖາມ"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "ຄຳຕອບ"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "ຢືນຢັນຄຳຕອບ"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "ບໍ່ມີຄຳຕອບ ຫຼື ຄຳຕອບບໍ່ກົງກັນ"
+    },
+    {
+      "name": "password_not_set",
+      "value": "ບໍ່ທັນຕັ້ງລະຫັດຜ່ານ"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "ຄຳຕອບຜິດ"
+    },
+    {
+      "name": "colors_app",
+      "value": "ສີຂອງແອັບພຼິເຄຊັນ"
+    },
+    {
+      "name": "colors_widget",
+      "value": "ສີຂອງວິດເຈັດ"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "ຄົ້ນຫາທັນທີ"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "ໂຕເຕືອນຄວາມຈຳ"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "ລາຍການເລືອກ"
+    },
+    {
+      "name": "stats_tags",
+      "value": "ປ້າຍ"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "ໄຟລ໌ແນບ"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "ທ່ານເປີດໃຊ້ງານ FlowInk ເປັນຄັ້ງທຳອິດ, ທ່ານຕ້ອງການເບິ່ງການແນະນຳແອັບພຼິເຄຊັນບໍ່?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "ຍິນດີຕ້ອນຮັບສູ່ FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "ກົດ \"ດຳເນີນການ\" ເພື່ອເບິ່ງການແນະນຳແອັບຯ"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "ການດຳເນີນການ"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "ສ້າວບັນທຶກໃໝ່, ຈັດລຽງ, ເຂົ້າສູ່ການຕັ້ງຄ່າ"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "ການຄວບຄຸມ"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "ປ້າຍ"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "ປັບປຸງ"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "ເພີ່ມຮຟລ໌ແນບຫຼາກຫຼາຍຮູບແບບໃສ່ບັນທຶກຂອງທ່ານ!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "ເຮັດໄດ້ອີກຫຼາຍຢ່າງ"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "ແບ່ງປັນ, ໃສ່ປ້າຍ, ຈັດເກັບ, ປ້ອງກັນ ແລະ ອື່ນໆ…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "ກົດເລີຍ"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "ລິ້ງ"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "ຈັດເກັບ"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "ພຽງແຕ່ກົດໄອຄອນຄວບຄຸມ \"ຂຶ້ນ\" ຫຼື ກັບຄືນດ້ວຍປຸ່ມກົດຂອງອຸປະກອນທ່ານ"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "ຂໍໃຫ້ມີຄວາມສຸກ"
+    },
+    {
+      "name": "drawer_open",
+      "value": "drawer open"
+    },
+    {
+      "name": "drawer_close",
+      "value": "drawer close"
+    },
+    {
+      "name": "reminder",
+      "value": "ການແຈ້ງເຕືອນ"
+    },
+    {
+      "name": "stroke_size",
+      "value": "ຂະໜາດການລາກເສັ້ນ"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "ຮູບຕົວຢ່າງຂອງບັນທຶກ"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "ເຄື່ອງໝາຍໂຕເຕືອນຄວາມຈຳຂອງບັນທຶກ"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "ໂຕເຕືອນຄວາມຈຳ"
+    }
+  ]
+}

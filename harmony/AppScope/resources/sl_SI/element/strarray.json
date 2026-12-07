@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Beležke"
+        },
+        {
+          "value": "Arhiv"
+        },
+        {
+          "value": "Opomniki"
+        },
+        {
+          "value": "Smeti"
+        },
+        {
+          "value": "Nekategorizirane"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Naslov"
+        },
+        {
+          "value": "Datum nastanka"
+        },
+        {
+          "value": "Datum zadnje spremembe"
+        },
+        {
+          "value": "Datum opomnika"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Zadrži pozicijo"
+        },
+        {
+          "value": "Premakni na konec vseh postavk"
+        },
+        {
+          "value": "Premakni za neoznačeno, a na vrh"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Izklopljeno"
+        },
+        {
+          "value": "Samo okleščeno"
+        },
+        {
+          "value": "Samo seznam beležk"
+        },
+        {
+          "value": "Dokončano"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Izklopljeno"
+        },
+        {
+          "value": "Samo okleščeno"
+        },
+        {
+          "value": "Seznam beležk"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Deli"
+        },
+        {
+          "value": "Izbriši"
+        },
+        {
+          "value": "Izbriši vse"
+        },
+        {
+          "value": "Uredi"
+        }
+      ]
+    }
+  ]
+}

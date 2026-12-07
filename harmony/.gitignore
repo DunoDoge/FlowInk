@@ -1,0 +1,26 @@
+# 构建产物与本地缓存
+/node_modules
+/oh_modules
+**/oh_modules
+**/build
+**/BuildProfile.ets
+**/.test
+/.hvigor
+/.preview
+/.appanalyzer
+/.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+
+# 本地配置：SDK 路径、签名材料。可入库的版本见 build-profile.template.json5
+/local.properties
+/build-profile.json5
+
+# IDE
+/.idea
+*.iml
+
+# 运行日志
+*.log
+/HiLog*

@@ -1,0 +1,1592 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Anteckningar"
+    },
+    {
+      "name": "add_note",
+      "value": "Lägg till Anteckning"
+    },
+    {
+      "name": "title",
+      "value": "Titel"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Sök"
+    },
+    {
+      "name": "search_hint",
+      "value": "Sök i anteckningar"
+    },
+    {
+      "name": "content",
+      "value": "Innehåll"
+    },
+    {
+      "name": "save",
+      "value": "Spara"
+    },
+    {
+      "name": "share",
+      "value": "Dela"
+    },
+    {
+      "name": "undo",
+      "value": "Ångra"
+    },
+    {
+      "name": "trash",
+      "value": "Papperskorg"
+    },
+    {
+      "name": "trash_action",
+      "value": "Papperskorg"
+    },
+    {
+      "name": "trashed",
+      "value": "slängda"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Slängd(a) anteckningar"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Anteckning(ar) återställda från papperskorgen"
+    },
+    {
+      "name": "untrash",
+      "value": "Återställ från papperskorg"
+    },
+    {
+      "name": "delete",
+      "value": "Radera"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Anteckning(ar) som är permanent borttagna"
+    },
+    {
+      "name": "archive",
+      "value": "Arkiv"
+    },
+    {
+      "name": "unarchive",
+      "value": "Återställ från arkiv"
+    },
+    {
+      "name": "creation",
+      "value": "Skapat:"
+    },
+    {
+      "name": "last_update",
+      "value": "Uppdaterad:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Bekräfta borttagning av anteckning?"
+    },
+    {
+      "name": "confirm",
+      "value": "Bekräfta"
+    },
+    {
+      "name": "ok",
+      "value": "Okej"
+    },
+    {
+      "name": "no",
+      "value": "Nej"
+    },
+    {
+      "name": "failed",
+      "value": "misslyckades"
+    },
+    {
+      "name": "cancel",
+      "value": "Avbryt"
+    },
+    {
+      "name": "note_updated",
+      "value": "Anteckning uppdaterad"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Tom anteckning sparades inte"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Tomma anteckningar delas inte"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "Bilaga hittades inte"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "Anteckningen finns inte längre"
+    },
+    {
+      "name": "note_archived",
+      "value": "Anteckning arkiverad"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Anteckning återställd från arkiv"
+    },
+    {
+      "name": "note",
+      "value": "Anteckning"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Dela med"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n 【av FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Sortera"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Sortera efter"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Tryck för att ångra"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Larm inställt på"
+    },
+    {
+      "name": "starting_from",
+      "value": "börjar från"
+    },
+    {
+      "name": "at_time",
+      "value": "vid"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Ångra ändringar"
+    },
+    {
+      "name": "attachment",
+      "value": "Bilaga"
+    },
+    {
+      "name": "camera",
+      "value": "Kamera"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Ta bort markerad bilaga?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Radera alla bilagor?"
+    },
+    {
+      "name": "gallery",
+      "value": "Galleri"
+    },
+    {
+      "name": "location",
+      "value": "Plats"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "Ställ in läge med hög noggrannhet för att fortsätta"
+    },
+    {
+      "name": "timestamp",
+      "value": "Tidsstämpel"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Ta bort plats?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Ta bort påminnelse?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Lägg till påminnelse"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Hittade inte platsen"
+    },
+    {
+      "name": "record",
+      "value": "Spela in"
+    },
+    {
+      "name": "stop",
+      "value": "Stoppa"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Ingen app stöder denna fil"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Lagring inte tillgänglig"
+    },
+    {
+      "name": "video",
+      "value": "Video"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Funktionen ej tillgänglig på denna enhet"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Fel uppstod radera anteckning"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Inga säkerhetskopieringar tillgängliga"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Infoga backup namn"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Klicka -> återställa \nLång Klick -> Ta bort"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "VARNING: Det här kommer att ersätta alla aktuella uppgifter!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Backup klar"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Säkerhetskopiering av data misslyckades: kontrollera logcat för detaljer"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Importering klar"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Klicka för att uppdatera program"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Backup finns, kommer skrivas över"
+    },
+    {
+      "name": "tag",
+      "value": "Etikett"
+    },
+    {
+      "name": "tags",
+      "value": "Taggar"
+    },
+    {
+      "name": "add_tag",
+      "value": "Lägg till taggar"
+    },
+    {
+      "name": "select_tags",
+      "value": "Välj etikett(er)"
+    },
+    {
+      "name": "categories",
+      "value": "Kategorier"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Ändra kategori"
+    },
+    {
+      "name": "add_category",
+      "value": "Lägg till kategori"
+    },
+    {
+      "name": "category_title",
+      "value": "Titel"
+    },
+    {
+      "name": "category_description",
+      "value": "Beskrivning"
+    },
+    {
+      "name": "category_color",
+      "value": "Färg"
+    },
+    {
+      "name": "category_saved",
+      "value": "Kategori sparad"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Kategori borttagen"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Kategorinamn saknas"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Ta bort denna kategori"
+    },
+    {
+      "name": "category",
+      "value": "Kategori"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Katagorisera som"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Ändra kategori"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Bekräfta borttagning av kategori?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Denna kategorin används av några anteckningar.\nBekräfta att du vill ta bort deras kategoriseringar?"
+    },
+    {
+      "name": "discard",
+      "value": "Kasta bort"
+    },
+    {
+      "name": "remove_category",
+      "value": "Ta bort kategori"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Inga taggar tillgängliga än\nSkapa dem genom att använda hashtags i dina anteckningar"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Inga kategorier har skapats ännu"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Kategori borttagen från anteckningar"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Anteckningar katagoriserade som"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Infoga säkerhetslösenord"
+    },
+    {
+      "name": "lock",
+      "value": "Lås"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Spara anteckningen för att låsa den"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Spara anteckningen för att låsa upp den"
+    },
+    {
+      "name": "unlock",
+      "value": "Lås upp"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Ändra säkerhetslösenord"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Information"
+    },
+    {
+      "name": "deleted",
+      "value": "raderat"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Ingenting här!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Aktivera checklista"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Inaktivera checklista"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "Flytta markerade objekt till botten"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Nytt objekt"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Ta bort checklista?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Behåll markerade objekt"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Behåll bockar (för att komma ihåg bockade)"
+    },
+    {
+      "name": "sketch",
+      "value": "Skiss"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Någonting har gått fel i FlowInk\n Vill du skicka en rapport till utvecklaren?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Skriv en alternativ kommentar här:"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Något gick fel i Onmi Notes\nEn rapport har skickats till utvecklaren!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "En ny version av FlowInk finns tillgänglig, vill du uppdatera?"
+    },
+    {
+      "name": "update",
+      "value": "Uppdatera och betygsätt!"
+    },
+    {
+      "name": "not_now",
+      "value": "Inte nu"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Skiss"
+    },
+    {
+      "name": "redo",
+      "value": "Gör om"
+    },
+    {
+      "name": "colors",
+      "value": "Färger"
+    },
+    {
+      "name": "stroke",
+      "value": "Slaganfall"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Ta bort skiss?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Ingen påminnelse inställd"
+    },
+    {
+      "name": "saturation",
+      "value": "Mättnad"
+    },
+    {
+      "name": "opacity",
+      "value": "Opacitet"
+    },
+    {
+      "name": "dismiss",
+      "value": "Göm"
+    },
+    {
+      "name": "snooze",
+      "value": "Snooze"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Fel vid importering av några bifogningar"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Fel vid sparning av bifogningar"
+    },
+    {
+      "name": "proceed",
+      "value": "Fortsätt"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Sammandragen vy"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Utökad vy"
+    },
+    {
+      "name": "grid_view",
+      "value": "Rutnätsvy"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Lägg till genväg"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Genväg tillagd till hemskärm"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "Genvägen är inte giltig längre"
+    },
+    {
+      "name": "pin_note",
+      "value": "Fäst anteckning"
+    },
+    {
+      "name": "pined_note",
+      "value": "Klistrad anteckning som avisering"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Genvägen hänvisar till en raderad anteckning"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Enkel widget med knappar"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Scrollbar listwidget med knappar"
+    },
+    {
+      "name": "notes",
+      "value": "anteckningar"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Visa bifogningars miniatyrer"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Visa tidsstämplar"
+    },
+    {
+      "name": "choose_action",
+      "value": "Välj vad du vill göra"
+    },
+    {
+      "name": "edit",
+      "value": "Ändra"
+    },
+    {
+      "name": "reminders",
+      "value": "Påminnelser"
+    },
+    {
+      "name": "not_expired",
+      "value": "Ej utgången"
+    },
+    {
+      "name": "expired",
+      "value": "utgången"
+    },
+    {
+      "name": "today",
+      "value": "Idag"
+    },
+    {
+      "name": "tomorrow",
+      "value": "imorgon"
+    },
+    {
+      "name": "open",
+      "value": "Öppna"
+    },
+    {
+      "name": "copy",
+      "value": "Kopiera"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Ingen applikation kan slutföra denna åtgärd"
+    },
+    {
+      "name": "eraser",
+      "value": "Suddigummi"
+    },
+    {
+      "name": "image",
+      "value": "Bild"
+    },
+    {
+      "name": "error",
+      "value": "Fel"
+    },
+    {
+      "name": "archived",
+      "value": "arkiverade"
+    },
+    {
+      "name": "files",
+      "value": "Filer"
+    },
+    {
+      "name": "merge",
+      "value": "Slå ihop"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Ta bort ursprungliga anteckningar efter sammanslagning?"
+    },
+    {
+      "name": "not_set",
+      "value": "inte inställd"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Töm papperskorgen"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Bekräfta att ta bort alla anteckningar från papperskorgen?"
+    },
+    {
+      "name": "help",
+      "value": "Hjälp"
+    },
+    {
+      "name": "online_manual",
+      "value": "Online manual"
+    },
+    {
+      "name": "tags_added",
+      "value": "Taggar tillagda"
+    },
+    {
+      "name": "working",
+      "value": "Arbetar..."
+    },
+    {
+      "name": "imported",
+      "value": "imperterade"
+    },
+    {
+      "name": "synchronize",
+      "value": "Synkronisera"
+    },
+    {
+      "name": "extracted",
+      "value": "Extraherade"
+    },
+    {
+      "name": "select_all",
+      "value": "Markera alla"
+    },
+    {
+      "name": "search_location",
+      "value": "Sök plats"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Använd nuvarande plats"
+    },
+    {
+      "name": "filter",
+      "value": "Filtrera"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Ta bort filter"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Göm gamla påminnelser"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Visa gamla påminnelser"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Göm arkiverade anteckningar"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Visa arkiverade anteckningar"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Skrivbehörighet på extern lagring krävs för att tillåta säkerhetskopieringar på offentliga mappar"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Behörighet att läsa på extern lagring behövs för att tillåta bifogade filer därifrån"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Tillåtelse att använda mikrofon behövs för att spela in ljudanteckningar"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Behörighet att komma åt plats behövs för att lägga till platsinformation i dina anteckningar"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Tillåtelse inte beviljad"
+    },
+    {
+      "name": "checklist",
+      "value": "Checklista"
+    },
+    {
+      "name": "text_note",
+      "value": "Textanteckning"
+    },
+    {
+      "name": "photo",
+      "value": "Bild"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Oavslutade checklistor"
+    },
+    {
+      "name": "info",
+      "value": "Information"
+    },
+    {
+      "name": "completed",
+      "value": "Slutförd"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Bekräfta ångra ändringar?"
+    },
+    {
+      "name": "done",
+      "value": "Klar"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "Ingenting valt"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Visar statistik och närliggande påminnelser från Omni Tools"
+    },
+    {
+      "name": "settings",
+      "value": "Inställningar"
+    },
+    {
+      "name": "settings_about",
+      "value": "Informatr"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Annat"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Radera alla uppgifter"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Bekräfta att ta bort alla app-data (säkerhetskopior kommer att sparas)?"
+    },
+    {
+      "name": "action_settings",
+      "value": "Inställningar"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Synkronisering och säkerhetskopiering"
+    },
+    {
+      "name": "settings_export",
+      "value": "Säkerhetskopiera"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Synkronisering och säkerhetskopiering"
+    },
+    {
+      "name": "settings_import",
+      "value": "Återställ eller radera säkerhetskopior"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "VARNING: Inget lösenord är satt, skyddade anteckningar kommer inte att återställas från säkerhetskopiering av säkerhetsskäl"
+    },
+    {
+      "name": "settings_change_backup_folder",
+      "value": "Ändra säkerhetskopieringsmapp"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Återställ äldre säkerhetskopior"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Tillåter att återställa gamla säkerhetskopior gjorda med versioner av FlowInk före version 6"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Importera anteckningar från Springpad"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Välj ditt exporterade arkiv från Springpad och se till att vara ansluten till internet"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Synka med Google Drive"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Registrera appen för att synkronisera data till Google Drive"
+    },
+    {
+      "name": "export_success",
+      "value": "Fil exporterades framgångsrikt till mappen"
+    },
+    {
+      "name": "export_fail",
+      "value": "Fil exportering misslyckades"
+    },
+    {
+      "name": "import_success",
+      "value": "Importering lyckades"
+    },
+    {
+      "name": "import_fail",
+      "value": "Importering misslyckades"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Fil som ska importeras existerar inte"
+    },
+    {
+      "name": "import_warning",
+      "value": "Importering av data kan skriva över aktuella anteckningar. Gå vidare?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Exporterade filen skriver över den tidigare. Gå vidare?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Gester"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Aktivera Swype"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Användargränssnitt"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Animationer"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Säkerhetskopiera"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Notiser"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Vibration"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Aktivera aviseringspersistens"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Tillåt applikationen att komma åt notiser för att säkerställa att de överlever omstarter"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Navigering"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Ändringslogg"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Länk igenkänning"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Videobilagor"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Data"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Säkerhetskopiera"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Aktivera automatisk säkerhetskopiering"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Anteckningar kommer att lagras i säkerhetskopieringsmappen \"_autobackup\""
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "Genom att aktivera denna funktion kommer en fullständig säkerhetskopiering av data att utföras"
+    },
+    {
+      "name": "settings_password",
+      "value": "Lösenord"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Begär lösenord för att få tillgång"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "Lösenord ser till att dina anteckningar inte visas eller ändras av obehöriga.\n\nNär du ställer in ett nytt lösenord kommer det förra begäras."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Lösenord saknas eller matchar inte"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Skrv in ett nytt lösenord"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Bekräfta det nya lösenordet"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Lösenord ändrades framgångsrikt"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Lösenord borttaget: alla anteckningar har låsts upp"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Fel lösenord"
+    },
+    {
+      "name": "empty_password",
+      "value": "Lösenordet är tomt"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Ta bort lösenord\n och lås upp alla anteckningar?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Kategori markeringar"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Importera eller exportera app uppgifter"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Max tillåten storlek i MB"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Redigera appens säkerhetslösenord"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Sätta på eller av animationer i listan på anteckningar"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Visa/dölj färgade markörer för kategorier"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Aktivera eller inaktivera automatisk markering av länkar och e-post i editorn"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Bekräfta att ta bort säkerhetskopia"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Acceptera återställning till backup"
+    },
+    {
+      "name": "confirm_restoring_backup_warning",
+      "value": "VARNING: Se till att du har satt ett lösenord i inställningar eller att skyddade anteckningar kommer att hoppas över av säkerhetsskäl!"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Borttagning av data klar"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Checklistor"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Vad händer när ett objekt är markerat?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Inställningar"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Beta"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "Om"
+    },
+    {
+      "name": "settings_beta",
+      "value": "Opt-In"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Anmäl dig till beta-programmet för att få tillgång till de senaste funktionerna"
+    },
+    {
+      "name": "donate",
+      "value": "Donera"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Stöd utvecklingen av appen med en \"non-profit\" donation"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Språk"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Ringsignal"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Fullfärg"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Anteckningar helt färgade både i listan än i detalj"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Endast list"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Tvinga fullfärg endast i anteckningslistan medan in på detaljer bara den lilla markören är färgad"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Snooze fördröjning"
+    },
+    {
+      "name": "minutes",
+      "value": "Minuter"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Simpel kalender och tid"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Använd enklare Android kalender och tid istället för Googles"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Första dagen i veckan"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "App tour"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Visa applikationstouren igen"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Inkludera inställningar (med lösenord)"
+    },
+    {
+      "name": "settings_included",
+      "value": "Inställningar inkluderade"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Skriv en fråga och ett hemligt svar så du kan återställa lösenordet om du glömmer det"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Fråga"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Svar"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Godkänn svar"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Glömt lösenord"
+    },
+    {
+      "name": "password_remove",
+      "value": "Ta bort lösenord"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Svar saknas eller matchar inte"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Lösenord inte inställt"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Fel svar"
+    },
+    {
+      "name": "colors_app",
+      "value": "Applikationens färger"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Widgetens färger"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Snabbsökning"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Öppna navigationsmeny vid avstängning"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Tryck \"tillbaka\" när du är i anteckningslistan för att öppna navigationsmeny istället för att gå till hemskärmen"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Textstorlek"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Beteenden"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Svep anteckningar"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Svep anteckningar för att utföra åtgärder"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Svep för att ta bort"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "När du sveper med fingret över anteckningar arkiveras dem"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Svep med fingret över en anteckning för att ta bort dem"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Grupp ej kategoriserad"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Lägger till ett nytt föremål i navigationsmenyn för icke kategoriserade anteckningar"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Antal anteckningar"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Visa antalet anteckningar associerade med kategorin bredvid kategorin"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Automatiskt platsangivning"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Lägger automatiskt till plats i nya anteckningar"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Dynamisk meny"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Menyer som inte används döljs automatiskt"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Flytande åtgärdsbar"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Kort touch utför åtgärd"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Korttrycks-alternativ"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Bilagor på botten"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Visa bilagor nedanför anteckningsinnehåll"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Visa bilagor ovan anteckningsinnehåll"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Försköna datum"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Datum visas i ett mer enkelt format"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Datum visas i ett mer detaljerat format"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Sekretess"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Felrapportering"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Om appen kraschar så kommer en buggrapport skickas automatiskt"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Inga kraschrapporter kommer skickas. Klaga inte om något går fel igen!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Dela anonym data"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Hjälp utvecklaren genom att skicka okänslig data som enhetsmodell, språk och ofta använda funktioner i appen. Den här datan används endast för att förbättra den här appen som är open-source."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Spara loggar till fil"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Loggarna för apparna kommer att sparas i en fil som du kommer att kunna dela med utvecklaren för att undersöka eventuella problem (omstart krävs)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Statistik"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Totala anteckningar"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Aktiva anteckningar"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Arkiverade anteckningar"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Kastade anteckningar"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Påminnelser"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Framtida påminnelser"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Checklistor"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Låsta anteckningar"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Kategorier"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Taggar"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Bilagor"
+    },
+    {
+      "name": "stats_images",
+      "value": "Bilder"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Videor"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Ljudinspelningar"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Skisser"
+    },
+    {
+      "name": "stats_files",
+      "value": "Filer"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Platser"
+    },
+    {
+      "name": "stats_words",
+      "value": "Ord"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Max ord"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Genomsnittliga ord"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Tecken"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Max tecken"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Genomsnittliga tecken"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Detta är första gången du kör Omni Tools, vill du få en genomgång av applikationen?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Välkommen till FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "Tryck \"Fortsätt\" för att fortsätta touren"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Val"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Skapa nya anteckningar, sortera dem, kom åt preferenserna"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Navigera"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Navigeringsmenyn låter dig gå igenom anteckningar med filter och kategorier"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Ettiktetter"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Lägg till färgade kategorier för att organisera anteckningar i korthet"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Förbättra"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Lägg till en mängd olika typer av bifogningar till dina anteckningar!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Gör mer"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Dela och lägg till etikett, arkivera, och skydda, och…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Bara tryck"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Långa pressar har olika effekter på ett objekt (fäste, plats, påminnelse) än korta pressar!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Länkar"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "URL, e-postadresser och telefonnummer igenkänning"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Dra"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Skapa nya anteckningar \n utan att stänga den du skriver"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Spara"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "Tryck helt enkelt på navigationsikonen som pekar \"Upp\" eller gå tillbaka med din Androids tillbakaknapp"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Njut!"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Tack för att du använder FlowInk \nOpen-source alternativet för produktivitets- och fritidsanteckningar!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Prenumerera på gemenskaperna för att delta!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "drawer öppen"
+    },
+    {
+      "name": "drawer_close",
+      "value": "drawer stängd"
+    },
+    {
+      "name": "reminder",
+      "value": "påminnelse"
+    },
+    {
+      "name": "stroke_size",
+      "value": "stroke storlek"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "Anteckningsminiatyr"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "Anteckningspåminnelsesymbol"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Öppna navigeringsbyrån"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Stäng navigationsbyrån"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Säkerhetskopior"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Aviseringar för säkerhetskopieringsstatus och resultat"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Påminnelser"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Aviseringar för anteckningar påminnelser"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "Klistrad"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "Aviseringar för fästa anteckningar"
+    }
+  ]
+}

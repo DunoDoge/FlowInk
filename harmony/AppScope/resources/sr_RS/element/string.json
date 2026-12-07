@@ -1,0 +1,1580 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Белешке"
+    },
+    {
+      "name": "add_note",
+      "value": "Додај белешку"
+    },
+    {
+      "name": "title",
+      "value": "Наслов"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "Омни белешке"
+    },
+    {
+      "name": "search",
+      "value": "Претрага"
+    },
+    {
+      "name": "search_hint",
+      "value": "тражи у белешкама"
+    },
+    {
+      "name": "content",
+      "value": "Садржај"
+    },
+    {
+      "name": "save",
+      "value": "Сачувај"
+    },
+    {
+      "name": "share",
+      "value": "Дели"
+    },
+    {
+      "name": "undo",
+      "value": "Опозови"
+    },
+    {
+      "name": "trash",
+      "value": "Смеће"
+    },
+    {
+      "name": "trash_action",
+      "value": "Смеће"
+    },
+    {
+      "name": "trashed",
+      "value": "у смећу"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Белешке бачене"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Белешке враћене из смећа"
+    },
+    {
+      "name": "untrash",
+      "value": "Врати из смећа"
+    },
+    {
+      "name": "delete",
+      "value": "Обриши"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Белешке заувек обрисане"
+    },
+    {
+      "name": "archive",
+      "value": "Архива"
+    },
+    {
+      "name": "unarchive",
+      "value": "Врати из архиве"
+    },
+    {
+      "name": "creation",
+      "value": "Направљено:"
+    },
+    {
+      "name": "last_update",
+      "value": "Измењено:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Потврђујете брисање белешке?"
+    },
+    {
+      "name": "confirm",
+      "value": "Потврди"
+    },
+    {
+      "name": "ok",
+      "value": "У реду"
+    },
+    {
+      "name": "no",
+      "value": "Не"
+    },
+    {
+      "name": "failed",
+      "value": "неуспело"
+    },
+    {
+      "name": "cancel",
+      "value": "Откажи"
+    },
+    {
+      "name": "note_updated",
+      "value": "Белешка измењена"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Не могу да сачувам празну белешку"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Не могу да делим празну белешку"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "Белешка више не постоји"
+    },
+    {
+      "name": "note_archived",
+      "value": "Белешка архивирана"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Белешка враћена из архиве"
+    },
+    {
+      "name": "note",
+      "value": "Белешка"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Делите помоћу"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【из Омни белешки】"
+    },
+    {
+      "name": "sort",
+      "value": "Ређање"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Ређај по"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Тапните за опозив"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Подсетник постављен за"
+    },
+    {
+      "name": "starting_from",
+      "value": "почев од"
+    },
+    {
+      "name": "at_time",
+      "value": "у"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Одбаци измене"
+    },
+    {
+      "name": "attachment",
+      "value": "Прилог"
+    },
+    {
+      "name": "camera",
+      "value": "Камера"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Обрисати изабране прилоге?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Обрисати све прилоге?"
+    },
+    {
+      "name": "gallery",
+      "value": "Галерија"
+    },
+    {
+      "name": "location",
+      "value": "Локација"
+    },
+    {
+      "name": "location_set_high_accuracy",
+      "value": "За наставак, поставите режим локације на високу прецизност"
+    },
+    {
+      "name": "timestamp",
+      "value": "Временски жиг"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Уклонити локацију?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Уклонити подсетник?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Додај подсетник"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Локација није пронађена"
+    },
+    {
+      "name": "record",
+      "value": "Сними"
+    },
+    {
+      "name": "stop",
+      "value": "Заустави"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Нема апликације за овај фајл"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Складиште није доступно"
+    },
+    {
+      "name": "video",
+      "value": "Видео"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "Нажалост, функција није доступна на овом уређају"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Грешка приликом брисања белешке"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Нема резервних копија"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Унесите назив фајла"
+    },
+    {
+      "name": "data_import_message",
+      "value": "додир -> враћа\nдуг додир -> брише"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "УПОЗОРЕЊЕ: ово ће заменити све тренутне податке!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Прављење резервне копије завршено"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "Неуспело прављење резерве: за детаље погледајте logcat"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Враћање података завршено"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Додирните да освежите апликацију"
+    },
+    {
+      "name": "backup_existing",
+      "value": "Фајл већ постоји и биће пребрисан"
+    },
+    {
+      "name": "tag",
+      "value": "Ознака"
+    },
+    {
+      "name": "tags",
+      "value": "Ознаке"
+    },
+    {
+      "name": "add_tag",
+      "value": "Додај ознаке"
+    },
+    {
+      "name": "select_tags",
+      "value": "Изабери ознаке"
+    },
+    {
+      "name": "categories",
+      "value": "Категорије"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Уреди категорију"
+    },
+    {
+      "name": "add_category",
+      "value": "Додај категорију"
+    },
+    {
+      "name": "category_title",
+      "value": "по наслову"
+    },
+    {
+      "name": "category_description",
+      "value": "Опис"
+    },
+    {
+      "name": "category_color",
+      "value": "Боја"
+    },
+    {
+      "name": "category_saved",
+      "value": "Категорија сачувана"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Категорија обрисана"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Недостаје назив категорије"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Обриши ову категорију"
+    },
+    {
+      "name": "category",
+      "value": "Категорија"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Категориши као"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Уреди категорију"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Потврђујете брисање категорије?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Категорију користе неке белешке.\nТе белешке ће бити некатегорисане.\nПотврђујете брисање категорије?"
+    },
+    {
+      "name": "discard",
+      "value": "Одбаци"
+    },
+    {
+      "name": "remove_category",
+      "value": "Уклони категорију"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Још немате ознаке\nНаправите их уписујући хештагове унутар својих белешки"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Још нема направљених категорија"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Категорија уклоњена из белешки"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Белешка категорисана као"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Унесите лозинку"
+    },
+    {
+      "name": "lock",
+      "value": "Закључај"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Сачувајте белешку да бисте је закључали"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Сачувајте белешку да бисте је откључали"
+    },
+    {
+      "name": "unlock",
+      "value": "Откључај"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Уреди лозинку"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Инфо"
+    },
+    {
+      "name": "deleted",
+      "value": "обрисано"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Овде нема ничега!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Укључи списак"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Искључи списак"
+    },
+    {
+      "name": "checklist_moveToBottom",
+      "value": "Помери откачене ставке на дно"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "нова ставка"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Уклонити списак?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Остави откачене ставке"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Остави штиклирану ознаку"
+    },
+    {
+      "name": "sketch",
+      "value": "Скица"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Нешто је пошло наопако у Омни белешкама\nДа пошаљем извештај програмеру?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Коментар унесите овде (није обавезно):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Нешто је пошло наопако у Омни белешкама\nИзвештај је послат програмеру!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "Нова верзија Омни белешки је доступна. Желите ли да надоградите?"
+    },
+    {
+      "name": "update",
+      "value": "Надогради и оцени!"
+    },
+    {
+      "name": "not_now",
+      "value": "Не сада"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Скица"
+    },
+    {
+      "name": "redo",
+      "value": "Понови"
+    },
+    {
+      "name": "colors",
+      "value": "Боје"
+    },
+    {
+      "name": "stroke",
+      "value": "Потез"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Обрисати скицу?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "нема подсетника"
+    },
+    {
+      "name": "saturation",
+      "value": "Засићење"
+    },
+    {
+      "name": "opacity",
+      "value": "Непрозирност"
+    },
+    {
+      "name": "dismiss",
+      "value": "Одбаци"
+    },
+    {
+      "name": "snooze",
+      "value": "Подсети ме касније"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Грешка при увозу прилога"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Грешка при снимању прилога"
+    },
+    {
+      "name": "proceed",
+      "value": "Настави"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Ужи приказ"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Проширен приказ"
+    },
+    {
+      "name": "grid_view",
+      "value": "Приказ мреже"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Додај пречицу"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Пречица додата на почетни екран"
+    },
+    {
+      "name": "shortcut_disabled",
+      "value": "Пречица није више исправна"
+    },
+    {
+      "name": "pin_note",
+      "value": "Закачи белешку"
+    },
+    {
+      "name": "pined_note",
+      "value": "Белешка закачена у обавештења"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Пречица указује на избрисану белешку"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Једноставан виџет с дугмадима"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Клизајућа листа са дугмадима"
+    },
+    {
+      "name": "notes",
+      "value": "белешке"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Прикажи сличице прилога"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Прикажи времена"
+    },
+    {
+      "name": "choose_action",
+      "value": "Изаберите радњу"
+    },
+    {
+      "name": "edit",
+      "value": "Уреди"
+    },
+    {
+      "name": "reminders",
+      "value": "подсетници"
+    },
+    {
+      "name": "not_expired",
+      "value": "није истекло"
+    },
+    {
+      "name": "expired",
+      "value": "истекло"
+    },
+    {
+      "name": "today",
+      "value": "данас"
+    },
+    {
+      "name": "tomorrow",
+      "value": "сутра"
+    },
+    {
+      "name": "open",
+      "value": "Отвори"
+    },
+    {
+      "name": "copy",
+      "value": "Копирај"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Нема апликације која би обавила ову радњу"
+    },
+    {
+      "name": "eraser",
+      "value": "Брисач"
+    },
+    {
+      "name": "image",
+      "value": "Слика"
+    },
+    {
+      "name": "error",
+      "value": "Грешка"
+    },
+    {
+      "name": "archived",
+      "value": "архивирано"
+    },
+    {
+      "name": "files",
+      "value": "Фајлови"
+    },
+    {
+      "name": "merge",
+      "value": "Обједини"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Обрисати оригиналне белешке након обједињавања?"
+    },
+    {
+      "name": "not_set",
+      "value": "није постављено"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Испразни смеће"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Потврђујете брисање свих белешки из смећа?"
+    },
+    {
+      "name": "help",
+      "value": "Помоћ"
+    },
+    {
+      "name": "online_manual",
+      "value": "Приручник на мрежи"
+    },
+    {
+      "name": "tags_added",
+      "value": "Ознаке додате"
+    },
+    {
+      "name": "working",
+      "value": "Радим..."
+    },
+    {
+      "name": "imported",
+      "value": "увезено"
+    },
+    {
+      "name": "synchronize",
+      "value": "Синхронизуј"
+    },
+    {
+      "name": "extracted",
+      "value": "Распаковано"
+    },
+    {
+      "name": "select_all",
+      "value": "Означи све"
+    },
+    {
+      "name": "search_location",
+      "value": "Тражим локацију"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Користи тренутну локацију"
+    },
+    {
+      "name": "filter",
+      "value": "Филтрирај"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Уклони филтер"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Сакриј старе подсетнике"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Прикажи старе подсетнике"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Сакриј архивиране белешке"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Прикажи архивиране белешке"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Дозвола за упис на спољно складиште је потребна за прављење резервне копије"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "Дозвола за читање спољног складишта је неопходна како би се прилози могли узимати одатле"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Дозвола за микрофон је потребна за снимање звучних белешки"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "Дозвола за приступ локацији је потребна за додавање позиције у ваше белешке"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Дозволе нису добијене"
+    },
+    {
+      "name": "checklist",
+      "value": "Списак"
+    },
+    {
+      "name": "text_note",
+      "value": "Текст"
+    },
+    {
+      "name": "photo",
+      "value": "Фото"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Незавршени спискови"
+    },
+    {
+      "name": "info",
+      "value": "Инфо"
+    },
+    {
+      "name": "completed",
+      "value": "Завршени"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Потврђујете враћање измена?"
+    },
+    {
+      "name": "done",
+      "value": "Завршено"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "Ништа није изабрано"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Приказује статистику и истекле подсетнике из Омни белешки"
+    },
+    {
+      "name": "settings",
+      "value": "Поставке"
+    },
+    {
+      "name": "settings_about",
+      "value": "Инфо"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Остало"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Брисање свих података"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Обрисати све податке? (резервне копије биће сачуване)"
+    },
+    {
+      "name": "action_settings",
+      "value": "Поставке"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Синхронизација и резервне копије"
+    },
+    {
+      "name": "settings_export",
+      "value": "Резервна копија"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Синхронизација и резервне копије"
+    },
+    {
+      "name": "settings_import",
+      "value": "Врати или обриши резерве"
+    },
+    {
+      "name": "settings_import_summary",
+      "value": "УПОЗОРЕЊЕ: лозинка није подешена. Заштићене белешке неће бити враћене из резерве из безбедносних разлога"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Враћање старијих резерви"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Омогућава враћање резервних копија направљених пре верзије 6"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Увези белешке из Спрингпеда"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Изаберите архиву извезену из Спрингпеда и будите повезани на интернет"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Синхронизуј са Гугл диском"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Региструјте апликацију за синхронизацију са услугом Гугл диска"
+    },
+    {
+      "name": "export_success",
+      "value": "Фајл успешно извезен у фасциклу"
+    },
+    {
+      "name": "export_fail",
+      "value": "Извоз фајла неуспешан"
+    },
+    {
+      "name": "import_success",
+      "value": "Фајл успешно увезен"
+    },
+    {
+      "name": "import_fail",
+      "value": "Увоз фајла неуспешан"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Фајл за увоз не постоји"
+    },
+    {
+      "name": "import_warning",
+      "value": "Увоз података може пребрисати тренутне белешке. Да наставим?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Извезени фајл ће пребрисати постојећи. Да наставим?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Гестови"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Укључи клизање"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Сучеље"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Анимације"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Резервна копија"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Обавештења"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Вибрација"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Укључи постојаност обавештења"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Дозволите програму приступ обавештењима како би преживела рестарт система"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Навигација"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Списак измена"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Препознавање веза"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Видео прилози"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Подаци"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Резервна копија"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Омогући аутоматско прављење резервне копије"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "Белешке ће бити смештене у „_autobackup“ фасциклу"
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "Активирањем ове могућности направиће се свеобухватна резервна копија"
+    },
+    {
+      "name": "settings_password",
+      "value": "Лозинка"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "Тражи лозинку при приступу"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "Лозинка омогућава да белешке не могу да виде и мењају друге особе\n\nКада постављате нову лозинку, стара ће бити затражена."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Погрешна или недостајућа лозинка"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Унесите нову лозинку"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Потврдите нову лозинку"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Лозинка успешно измењена"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "Лозинка уклоњена: све белешке су откључане"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Погрешна лозинка"
+    },
+    {
+      "name": "empty_password",
+      "value": "Лозинка је празна"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Уклонити лозинку и\nоткључати закључане белешке?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Маркери категорија"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Увоз или извоз података"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "дозвољена величина у мегабајтима"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Уреди лозинку"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Укључи/Искључи аниације у листи белешки"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Прикажи/Сакриј обојене маркере за категорије"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Учини да унете УРЛ и адресе е-поште могу да се кликну"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Заиста бришете резерву?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Заиста враћате из резерве?"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Брисање података завршено"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Спискови"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Шта урадити кад је ставка откачена?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Подешавања"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Бета"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "О програму"
+    },
+    {
+      "name": "settings_beta",
+      "value": "Опциони улаз"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Пријавите се на бета програм да будете у току са најновијим могућностима"
+    },
+    {
+      "name": "donate",
+      "value": "Донирајтe"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Подржите развој ове апликације са непрофитном донацијом"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Језик"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Звук звона"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Све обојено"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Потпуно обојене белешке у списку и у детаљном приказу"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Само листа"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Укључује потпуну обојеност у листи. У детаљном приказу, само маркер ознаке биће обојен"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Размак до другог подсећања"
+    },
+    {
+      "name": "minutes",
+      "value": "минута"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Једноставан календар и време"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Користи једноставнији, Андроидов избор датума/времена уместо Гугловог"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Први дан у недељи"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Водич кроз апликацију"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Поновни приказ уводних екрана"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "укључи поставке и лозинку"
+    },
+    {
+      "name": "settings_included",
+      "value": "поставке укључене"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Унесите питање и тајни одговор за случај да заборавите лозинку"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Питање"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Одговор"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Потврдите одговор"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Заборављена лозинка"
+    },
+    {
+      "name": "password_remove",
+      "value": "Уклони лозинку"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "Одговор погрешан или празан"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Лозинка није постављена"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Погрешан одговор"
+    },
+    {
+      "name": "colors_app",
+      "value": "Начин бојења у апликацији"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Начин бојења у виџету"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Тренутна претрага"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Навигациони мени при изласку"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "Притискање „назад“ када сте у листи отвара навигациони мени уместо да изађе из програма"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Величина текста"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Понашање"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Отклизај белешке"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Клизај преко белешки за одређене радње"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Клизај за смеће"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "Клизање прстом преко белешки их архивира"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "Клизање прстом преко белешки их баца у смеће"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Групиши некатегорисане"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Додаје ставку у менију за некатегорисане белешке"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Број белешки"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Приказује број белешки поред категорије"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Аутоматска локација"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Аутоматски додаје локацију новим белешкама"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Динамички мени"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Некоришћене ставке менија се аутоматски скривају"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Плутајуће дугме радње"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Кратки додир активира радњу"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Кратки додир приказује опције"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Прилог на дну"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Прикажи прилоге испод садржаја белешке"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Прикажи прилоге изнад садржаја белешке"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Улепшани датуми"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Датуми су приказани у једноставном облику"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Датуми су приказани у детаљнијем облику"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Приватност"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Пријављање грешака"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Када се апликација сруши, програмер ће бити обавештен"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Извештаји се неће слати. Немојте се жалити ако нешто не ради!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Дели анонимне податке"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Помаже програмеру слањем безличних података попут модела телефона, језика, често коришћених могућности апликације. Ово се користи како би се апликација побољшала."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Сачувај дневнике у фајл"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Дневници апликације биће сачувани у фајл који можете послати програмеру како бисте истражили могуће проблеме (рестарт је неопходан)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Статистика"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Укупно белешки"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Активних белешки"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Архивираних белешки"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Белешки у смећу"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Подсетници"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Будући подсетници"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Спискови"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Закључаних белешки"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Категорије"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Ознаке"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Прилози"
+    },
+    {
+      "name": "stats_images",
+      "value": "Слика"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Видеа"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Звучних записа"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Скица"
+    },
+    {
+      "name": "stats_files",
+      "value": "Фајлови"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Локација"
+    },
+    {
+      "name": "stats_words",
+      "value": "Речи"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Највише речи"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Просек речи"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Знакова"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Највише знакова"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Просечно знакова"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Покренули сте Омни белешке по први пут. Желите ли да погледате водич?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Добродошли у Омни белешке!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "притисните „Настави“ на наставите"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Радње"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Направи нове белешке, сортирај, приступи подешавањима"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Крећите се"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "Навигациони мени омогућава кретање кроз белешке помоћу филтера и категорија"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Ознаке"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Обојене категорије помажу у организовању белешки"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Побољшајте"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Додајте разноврсне прилоге вашим белешкама!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Урадите више"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Делите, означите. архивирајте, заштитите…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Само притисните"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "Дуг додир има различито деловање на објекте (прилоге, локацију, подсетник) од кратког додира!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Везе"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "Препознавање УРЛ, е-поште и телефонских бројева"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Превлачење"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Направите нове белешке\nбез напуштања текуће"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Сачувај"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "За назад, притисните икону „горе“ или дугме вашег уређаја"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Уживајте"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Хвала што користите Омни белешке\n Програм отвореног кода за продуктивност и опуштено вођење белешки!"
+    },
+    {
+      "name": "tour_community",
+      "value": "Придружите се заједници и учествујте!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "панел отворен"
+    },
+    {
+      "name": "drawer_close",
+      "value": "панел затворен"
+    },
+    {
+      "name": "reminder",
+      "value": "подсетник"
+    },
+    {
+      "name": "stroke_size",
+      "value": "ширина потеза"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "сличица белешке"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "симбол за подсетник"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Отвори навигациони панел"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Затвори навигациони панел"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Резервне копије"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Обавештења о стању резерви и резултатима"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Подсетници"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Обавештења за подсетнике белешки"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "Закачено"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "Обавештења за закачене белешке"
+    }
+  ]
+}

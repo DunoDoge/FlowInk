@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "笔记"
+        },
+        {
+          "value": "归档"
+        },
+        {
+          "value": "提醒"
+        },
+        {
+          "value": "回收站"
+        },
+        {
+          "value": "未分类"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "标题"
+        },
+        {
+          "value": "创建日期"
+        },
+        {
+          "value": "最后修改日期"
+        },
+        {
+          "value": "提醒日期"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "保持原位"
+        },
+        {
+          "value": "移至所有事项末尾"
+        },
+        {
+          "value": "移至未勾选事项末尾"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "禁用"
+        },
+        {
+          "value": "仅条状标识"
+        },
+        {
+          "value": "仅笔记列表"
+        },
+        {
+          "value": "全彩"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "禁用"
+        },
+        {
+          "value": "仅条状标识"
+        },
+        {
+          "value": "仅笔记列表"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "分享"
+        },
+        {
+          "value": "删除"
+        },
+        {
+          "value": "全部删除"
+        },
+        {
+          "value": "编辑"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Bilješke"
+        },
+        {
+          "value": "Arhiva"
+        },
+        {
+          "value": "Podsjetnici"
+        },
+        {
+          "value": "Obriši"
+        },
+        {
+          "value": "Nekategorizirano"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Naslov"
+        },
+        {
+          "value": "Datum nastanka"
+        },
+        {
+          "value": "Datum zadnje izmjene"
+        },
+        {
+          "value": "Datum podsjetnika"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Zadrži poziciju"
+        },
+        {
+          "value": "Premjesti na kraj popisa"
+        },
+        {
+          "value": "Premjesti na kraj stavki bez oznake"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Onemogućeno"
+        },
+        {
+          "value": "Samo crta"
+        },
+        {
+          "value": "Samo popis bilješki"
+        },
+        {
+          "value": "Završeno"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Onemogućeno"
+        },
+        {
+          "value": "Samo crta"
+        },
+        {
+          "value": "Samo bilješke"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Podijeli"
+        },
+        {
+          "value": "Obriši"
+        },
+        {
+          "value": "Obriši sve"
+        },
+        {
+          "value": "Uredi"
+        }
+      ]
+    }
+  ]
+}

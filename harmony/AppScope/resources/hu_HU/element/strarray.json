@@ -1,0 +1,103 @@
+{
+  "strarray": [
+    {
+      "name": "navigation_list",
+      "value": [
+        {
+          "value": "Jegyzetek"
+        },
+        {
+          "value": "Archívum"
+        },
+        {
+          "value": "Emlékeztetők"
+        },
+        {
+          "value": "Lomtár"
+        },
+        {
+          "value": "Kategorizálatlan"
+        }
+      ]
+    },
+    {
+      "name": "sortable_columns_human_readable",
+      "value": [
+        {
+          "value": "Cím"
+        },
+        {
+          "value": "Készítés dátuma"
+        },
+        {
+          "value": "Utolsó módosítás dátuma"
+        },
+        {
+          "value": "Emlékeztető dátuma"
+        }
+      ]
+    },
+    {
+      "name": "checked_items_behavior",
+      "value": [
+        {
+          "value": "Pozíció megtartása"
+        },
+        {
+          "value": "Mozgatás a lista végére"
+        },
+        {
+          "value": "Mozgatás a bejelöletlen elemek végére"
+        }
+      ]
+    },
+    {
+      "name": "colors_app",
+      "value": [
+        {
+          "value": "Letiltva"
+        },
+        {
+          "value": "Csak szalag"
+        },
+        {
+          "value": "Csak a jegyzetek listája"
+        },
+        {
+          "value": "Teljes"
+        }
+      ]
+    },
+    {
+      "name": "colors_widget",
+      "value": [
+        {
+          "value": "Letiltva"
+        },
+        {
+          "value": "Csak szalag"
+        },
+        {
+          "value": "Jegyzetek listája"
+        }
+      ]
+    },
+    {
+      "name": "attachments_actions",
+      "value": [
+        {
+          "value": "Megosztás"
+        },
+        {
+          "value": "Törlés"
+        },
+        {
+          "value": "Mind törlése"
+        },
+        {
+          "value": "Szerkesztés"
+        }
+      ]
+    }
+  ]
+}

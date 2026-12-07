@@ -1,0 +1,1568 @@
+{
+  "string": [
+    {
+      "name": "title_item_list",
+      "value": "Jegyzetek"
+    },
+    {
+      "name": "add_note",
+      "value": "Jegyzet hozzáadása"
+    },
+    {
+      "name": "title",
+      "value": "Cím"
+    },
+    {
+      "name": "title_activity_list",
+      "value": "FlowInk"
+    },
+    {
+      "name": "search",
+      "value": "Keresés"
+    },
+    {
+      "name": "search_hint",
+      "value": "Keresés a jegyzetekben"
+    },
+    {
+      "name": "content",
+      "value": "Tartalom"
+    },
+    {
+      "name": "save",
+      "value": "Mentés"
+    },
+    {
+      "name": "share",
+      "value": "Megosztás"
+    },
+    {
+      "name": "undo",
+      "value": "Visszavonás"
+    },
+    {
+      "name": "trash",
+      "value": "Lomtár"
+    },
+    {
+      "name": "trash_action",
+      "value": "Lomtár"
+    },
+    {
+      "name": "trashed",
+      "value": "törölt"
+    },
+    {
+      "name": "note_trashed",
+      "value": "Jegyzet(ek) Lomtárba"
+    },
+    {
+      "name": "note_untrashed",
+      "value": "Jegyzet(ek) visszaállítása a Lomtárból"
+    },
+    {
+      "name": "untrash",
+      "value": "Visszaállítás a Lomtárból"
+    },
+    {
+      "name": "delete",
+      "value": "Törlés"
+    },
+    {
+      "name": "note_deleted",
+      "value": "Jegyzet(ek) véglegesen törölve"
+    },
+    {
+      "name": "archive",
+      "value": "Archívum"
+    },
+    {
+      "name": "unarchive",
+      "value": "Visszaállítás az archívumból"
+    },
+    {
+      "name": "creation",
+      "value": "Készült:"
+    },
+    {
+      "name": "last_update",
+      "value": "Módosítva:"
+    },
+    {
+      "name": "delete_note_confirmation",
+      "value": "Megerősíti a jegyzet törlését?"
+    },
+    {
+      "name": "confirm",
+      "value": "Megerősítés"
+    },
+    {
+      "name": "ok",
+      "value": "OK"
+    },
+    {
+      "name": "no",
+      "value": "Nem"
+    },
+    {
+      "name": "failed",
+      "value": "sikertelen"
+    },
+    {
+      "name": "cancel",
+      "value": "Mégsem"
+    },
+    {
+      "name": "note_updated",
+      "value": "Jegyzet frissítve"
+    },
+    {
+      "name": "empty_note_not_saved",
+      "value": "Nem lehet menteni egy üres jegyzetet"
+    },
+    {
+      "name": "empty_note_not_shared",
+      "value": "Nem lehet megosztani egy üres jegyzetet"
+    },
+    {
+      "name": "attachment_not_found",
+      "value": "Nem található melléklet:"
+    },
+    {
+      "name": "note_doesnt_exist",
+      "value": "A jegyzet már nem létezik"
+    },
+    {
+      "name": "note_archived",
+      "value": "Jegyzet archiválva"
+    },
+    {
+      "name": "note_unarchived",
+      "value": "Jegyzet visszaállítva az archívumból"
+    },
+    {
+      "name": "note",
+      "value": "Jegyzet"
+    },
+    {
+      "name": "share_message_chooser",
+      "value": "Megosztás ezzel"
+    },
+    {
+      "name": "shared_content_sign",
+      "value": "\n【FlowInk】"
+    },
+    {
+      "name": "sort",
+      "value": "Rendezés"
+    },
+    {
+      "name": "select_sorting_column",
+      "value": "Rendezés a következő szerint"
+    },
+    {
+      "name": "tap_to_undo",
+      "value": "Érintse meg a visszavonáshoz"
+    },
+    {
+      "name": "alarm_set_on",
+      "value": "Emlékeztető beállítása"
+    },
+    {
+      "name": "starting_from",
+      "value": "kezdve"
+    },
+    {
+      "name": "at_time",
+      "value": "ekkor"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Módosítások elvetése"
+    },
+    {
+      "name": "attachment",
+      "value": "Melléklet"
+    },
+    {
+      "name": "camera",
+      "value": "Kamera"
+    },
+    {
+      "name": "delete_selected_image",
+      "value": "Törli a kijelölt mellékletet?"
+    },
+    {
+      "name": "delete_all_attachments",
+      "value": "Törli az összes mellékletet?"
+    },
+    {
+      "name": "gallery",
+      "value": "Galéria"
+    },
+    {
+      "name": "location",
+      "value": "Helyszín"
+    },
+    {
+      "name": "timestamp",
+      "value": "Időbélyeg"
+    },
+    {
+      "name": "pushbullet",
+      "value": "Pushbullet"
+    },
+    {
+      "name": "remove_location",
+      "value": "Eltávolítja a helyszínt?"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Eltávolítja az emlékeztetőt?"
+    },
+    {
+      "name": "add_reminder",
+      "value": "Emlékeztető hozzáadása"
+    },
+    {
+      "name": "location_not_found",
+      "value": "Helyszín nem található"
+    },
+    {
+      "name": "record",
+      "value": "Felvétel"
+    },
+    {
+      "name": "stop",
+      "value": "Leállítás"
+    },
+    {
+      "name": "no_app_to_handle_intent",
+      "value": "Nincsenek alkalmazások fájl kezelésére"
+    },
+    {
+      "name": "storage_not_available",
+      "value": "Nincs elérhető tároló"
+    },
+    {
+      "name": "video",
+      "value": "Videó"
+    },
+    {
+      "name": "feature_not_available_on_this_device",
+      "value": "A szolgáltatás sajnos nem érhető el ezen az eszközön"
+    },
+    {
+      "name": "error_occurred_deleting_note",
+      "value": "Hiba a jegyzet törlése közben"
+    },
+    {
+      "name": "no_backups_available",
+      "value": "Nincs elérhető biztonsági mentés"
+    },
+    {
+      "name": "data_export_message",
+      "value": "Írja be a biztonsági mentés nevét"
+    },
+    {
+      "name": "data_import_message",
+      "value": "Kattintás -> visszaállítás\nHosszú kattintás -> törlés"
+    },
+    {
+      "name": "data_import_message_warning",
+      "value": "FIGYELEM: Ez minden aktuális adatot helyettesít!"
+    },
+    {
+      "name": "data_export_completed",
+      "value": "Adatok biztonsági mentése befejeződött"
+    },
+    {
+      "name": "data_export_failed",
+      "value": "A biztonsági mentés nem sikerült: ellenőrizze a naplófájlt a részletekért"
+    },
+    {
+      "name": "data_import_completed",
+      "value": "Adatok helyreállítása befejeződött"
+    },
+    {
+      "name": "click_to_refresh_application",
+      "value": "Kattintson az alkalmazás frissítéséhez"
+    },
+    {
+      "name": "backup_existing",
+      "value": "A biztonsági mentés már létezik. Felül lesz írva."
+    },
+    {
+      "name": "tag",
+      "value": "Címke"
+    },
+    {
+      "name": "tags",
+      "value": "Címkék"
+    },
+    {
+      "name": "add_tag",
+      "value": "Címkék hozzáadása"
+    },
+    {
+      "name": "select_tags",
+      "value": "Címkék kijelölése"
+    },
+    {
+      "name": "categories",
+      "value": "Kategóriák"
+    },
+    {
+      "name": "edit_tag",
+      "value": "Kategória szerkesztése"
+    },
+    {
+      "name": "add_category",
+      "value": "Kategória hozzáadása"
+    },
+    {
+      "name": "category_title",
+      "value": "Cím"
+    },
+    {
+      "name": "category_description",
+      "value": "Leírás"
+    },
+    {
+      "name": "category_color",
+      "value": "Szín"
+    },
+    {
+      "name": "category_saved",
+      "value": "Kategória mentve"
+    },
+    {
+      "name": "category_deleted",
+      "value": "Kategória törölve"
+    },
+    {
+      "name": "category_missing_title",
+      "value": "Kategória cím hiányzik"
+    },
+    {
+      "name": "delete_this_category",
+      "value": "Törli ezt a kategóriát"
+    },
+    {
+      "name": "category",
+      "value": "Kategória"
+    },
+    {
+      "name": "categorize_as",
+      "value": "Kategorizál mint"
+    },
+    {
+      "name": "title_activity_category",
+      "value": "Kategória szerkesztése"
+    },
+    {
+      "name": "delete_unused_category_confirmation",
+      "value": "Megerősíti a kategória törlését?"
+    },
+    {
+      "name": "delete_category_confirmation",
+      "value": "Ebbe a kategóriába néhány jegyzet tartozik.\nBiztos megszünteti a használatát és törli?"
+    },
+    {
+      "name": "discard",
+      "value": "Elvetés"
+    },
+    {
+      "name": "remove_category",
+      "value": "Kategória eltávolítása"
+    },
+    {
+      "name": "no_tags_created",
+      "value": "Nincsenek elérhető címkék\nA jegyzetekbe írt hashtagekkel lehet létrehozni őket"
+    },
+    {
+      "name": "no_categories_created",
+      "value": "Nincsenek kategóriák létrehozva"
+    },
+    {
+      "name": "notes_category_removed",
+      "value": "Kategória eltávolítva a jegyzetekről"
+    },
+    {
+      "name": "notes_categorized_as",
+      "value": "Kategorizálva mint"
+    },
+    {
+      "name": "insert_security_password",
+      "value": "Írja be a jelszót"
+    },
+    {
+      "name": "lock",
+      "value": "Zárolás"
+    },
+    {
+      "name": "save_note_to_lock_it",
+      "value": "Mentse el a zároláshoz"
+    },
+    {
+      "name": "save_note_to_unlock_it",
+      "value": "Mentse el a feloldáshoz"
+    },
+    {
+      "name": "unlock",
+      "value": "Feloldás"
+    },
+    {
+      "name": "title_activity_password",
+      "value": "Biztonsági jelszó szerkesztése"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "Információ"
+    },
+    {
+      "name": "deleted",
+      "value": "törölve"
+    },
+    {
+      "name": "no_items_in_list",
+      "value": "Itt nincs semmi!"
+    },
+    {
+      "name": "checklist_on",
+      "value": "Ellenőrzőlista engedélyezése"
+    },
+    {
+      "name": "checklist_off",
+      "value": "Ellenőrzőlista letiltása"
+    },
+    {
+      "name": "checklist_item_hint",
+      "value": "Új elem"
+    },
+    {
+      "name": "remove_checklist",
+      "value": "Eltávolítja az ellenőrzőlistát?"
+    },
+    {
+      "name": "checklist_keep_checked",
+      "value": "Tartsa meg a bejelölt elemeket"
+    },
+    {
+      "name": "checklist_keep_symbols",
+      "value": "Tartsa meg a bejelölő pipákat"
+    },
+    {
+      "name": "sketch",
+      "value": "Vázlat"
+    },
+    {
+      "name": "crash_dialog_text",
+      "value": "Valami elromlott az FlowInk-ben\nKüld automatikus jelentést a fejlesztőnek?"
+    },
+    {
+      "name": "crash_dialog_comment_prompt",
+      "value": "Írjon ide megjegyzést (nem kötelező):"
+    },
+    {
+      "name": "crash_toast",
+      "value": "Valami elromlott az FlowInk-ben\nA jelentés nem érkezett meg a fejlesztőhöz!"
+    },
+    {
+      "name": "new_update_available",
+      "value": "Az FlowInk új verziója elérhető, szeretné frissíteni?"
+    },
+    {
+      "name": "update",
+      "value": "Frissítés és értékelés!"
+    },
+    {
+      "name": "not_now",
+      "value": "Most nem"
+    },
+    {
+      "name": "title_activity_sketch",
+      "value": "Vázlat"
+    },
+    {
+      "name": "redo",
+      "value": "Mégis"
+    },
+    {
+      "name": "colors",
+      "value": "Színek"
+    },
+    {
+      "name": "stroke",
+      "value": "Körvonal"
+    },
+    {
+      "name": "erase_sketch",
+      "value": "Törli a vázlatot?"
+    },
+    {
+      "name": "no_reminder_set",
+      "value": "Nincs beállítva emlékeztető"
+    },
+    {
+      "name": "saturation",
+      "value": "Telítettség"
+    },
+    {
+      "name": "opacity",
+      "value": "Áttetszőség"
+    },
+    {
+      "name": "dismiss",
+      "value": "Elvetés"
+    },
+    {
+      "name": "snooze",
+      "value": "Emlékeztessen később"
+    },
+    {
+      "name": "error_importing_some_attachments",
+      "value": "Hiba a mellékletek importálásakor"
+    },
+    {
+      "name": "error_saving_attachments",
+      "value": "Hiba a mellékletek mentésekor"
+    },
+    {
+      "name": "proceed",
+      "value": "Folytatás"
+    },
+    {
+      "name": "contracted_view",
+      "value": "Csökkentett nézet"
+    },
+    {
+      "name": "expanded_view",
+      "value": "Bővített nézet"
+    },
+    {
+      "name": "grid_view",
+      "value": "Rácsnézet"
+    },
+    {
+      "name": "add_shortcut",
+      "value": "Parancsikon létrehozása"
+    },
+    {
+      "name": "shortcut_added",
+      "value": "Parancsikon létrehozva a kezdőképernyőn"
+    },
+    {
+      "name": "pin_note",
+      "value": "Jegyzet rögzítése"
+    },
+    {
+      "name": "pined_note",
+      "value": "Rögzített jegyzet mint értesítés"
+    },
+    {
+      "name": "shortcut_note_deleted",
+      "value": "Hivatkozás törölt jegyzethez"
+    },
+    {
+      "name": "widget_simple_description",
+      "value": "Egyszerű widget gombokkal"
+    },
+    {
+      "name": "widget_list_description",
+      "value": "Gördülő lista widget gombokkal"
+    },
+    {
+      "name": "notes",
+      "value": "jegyzetek"
+    },
+    {
+      "name": "show_thumbnails",
+      "value": "Mutassa a mellékletet nézőképként"
+    },
+    {
+      "name": "show_timestamps",
+      "value": "Időbélyegek mutatása"
+    },
+    {
+      "name": "choose_action",
+      "value": "Válasszon műveletet"
+    },
+    {
+      "name": "edit",
+      "value": "Szerkesztés"
+    },
+    {
+      "name": "reminders",
+      "value": "emlékeztetők"
+    },
+    {
+      "name": "not_expired",
+      "value": "nem lejárt"
+    },
+    {
+      "name": "expired",
+      "value": "lejárt"
+    },
+    {
+      "name": "today",
+      "value": "ma"
+    },
+    {
+      "name": "tomorrow",
+      "value": "holnap"
+    },
+    {
+      "name": "open",
+      "value": "Megnyitás"
+    },
+    {
+      "name": "copy",
+      "value": "Másolás"
+    },
+    {
+      "name": "no_application_can_perform_this_action",
+      "value": "Nem található alkalmazás ehhez a művelethez"
+    },
+    {
+      "name": "eraser",
+      "value": "Radír"
+    },
+    {
+      "name": "image",
+      "value": "Kép"
+    },
+    {
+      "name": "error",
+      "value": "Hiba"
+    },
+    {
+      "name": "archived",
+      "value": "archiválva"
+    },
+    {
+      "name": "files",
+      "value": "Fájlok"
+    },
+    {
+      "name": "merge",
+      "value": "Összevonás"
+    },
+    {
+      "name": "delete_merged",
+      "value": "Eredeti jegyzetek törlése egyesítés után?"
+    },
+    {
+      "name": "not_set",
+      "value": "nincs beállítva"
+    },
+    {
+      "name": "empty_trash",
+      "value": "Lomtár ürítése"
+    },
+    {
+      "name": "empty_trash_confirmation",
+      "value": "Megerősíti a Lomtárban lévő összes jegyzet törlését?"
+    },
+    {
+      "name": "help",
+      "value": "Súgó"
+    },
+    {
+      "name": "online_manual",
+      "value": "Online kézikönyv"
+    },
+    {
+      "name": "tags_added",
+      "value": "Címkék hozzáadva"
+    },
+    {
+      "name": "working",
+      "value": "Folyamatban..."
+    },
+    {
+      "name": "imported",
+      "value": "Importált"
+    },
+    {
+      "name": "synchronize",
+      "value": "Szinkronizálás"
+    },
+    {
+      "name": "extracted",
+      "value": "Kicsomagolt"
+    },
+    {
+      "name": "select_all",
+      "value": "Összes kijelölése"
+    },
+    {
+      "name": "search_location",
+      "value": "Helyszín keresése"
+    },
+    {
+      "name": "use_current_location",
+      "value": "Aktuális helyszín használata"
+    },
+    {
+      "name": "filter",
+      "value": "Szűrő"
+    },
+    {
+      "name": "remove_filter",
+      "value": "Szűrő eltávolítása"
+    },
+    {
+      "name": "filter_old_reminders",
+      "value": "Régi emlékeztetők elrejtése"
+    },
+    {
+      "name": "remove_filter_old_reminders",
+      "value": "Régi emlékeztetők megjelenítése"
+    },
+    {
+      "name": "filter_archived",
+      "value": "Archivált jegyzetek elrejtése"
+    },
+    {
+      "name": "remove_filter_archived",
+      "value": "Archivált jegyzetek megjelenítése"
+    },
+    {
+      "name": "permission_external_storage",
+      "value": "Biztonsági mentéshez engedélyezni kell a külső tárolókba való írást"
+    },
+    {
+      "name": "permission_external_storage_detail_attachment",
+      "value": "A külső tároló olvasásának engedélyezése ahhoz szükséges, hogy lehessen onnan fájlokat csatolni a jegyzetekhez"
+    },
+    {
+      "name": "permission_audio_recording",
+      "value": "Hangfelvételekhez engedélyezni kell a mikrofon használatát"
+    },
+    {
+      "name": "permission_coarse_location",
+      "value": "A földrajzi helyzethez történő hozzáférés engedélyezése a helyszín információk hozzáadásához"
+    },
+    {
+      "name": "permission_not_granted",
+      "value": "Hozzáférés megtagadva"
+    },
+    {
+      "name": "checklist",
+      "value": "Ellenőrzőlista"
+    },
+    {
+      "name": "text_note",
+      "value": "Szöveges jegyzet"
+    },
+    {
+      "name": "photo",
+      "value": "Fénykép"
+    },
+    {
+      "name": "uncompleted_checklists",
+      "value": "Befejezetlen ellenőrzőlisták"
+    },
+    {
+      "name": "info",
+      "value": "Információ"
+    },
+    {
+      "name": "completed",
+      "value": "Kész"
+    },
+    {
+      "name": "undo_changes_note_confirmation",
+      "value": "Megerősíti a változtatások visszaállítását?"
+    },
+    {
+      "name": "done",
+      "value": "Kész"
+    },
+    {
+      "name": "nothing_selected",
+      "value": "Semmi sincs kiválasztva"
+    },
+    {
+      "name": "dashclock_description",
+      "value": "Statisztikák és lejáró emlékeztetők megjelenítése az FlowInk-ból"
+    },
+    {
+      "name": "settings",
+      "value": "Beállítások"
+    },
+    {
+      "name": "settings_about",
+      "value": "Információ"
+    },
+    {
+      "name": "settings_category_other",
+      "value": "Egyéb"
+    },
+    {
+      "name": "settings_reset_all_data",
+      "value": "Minden adat törlése"
+    },
+    {
+      "name": "reset_all_data_confirmation",
+      "value": "Törli az alkalmazás összes adatát? (a biztonsági mentések megmaradnak)"
+    },
+    {
+      "name": "action_settings",
+      "value": "Beállítások"
+    },
+    {
+      "name": "settings_screen_sync_import_export",
+      "value": "Szinkronizálás és biztonsági mentés"
+    },
+    {
+      "name": "settings_export",
+      "value": "Biztonsági mentés"
+    },
+    {
+      "name": "settings_sync_import_export",
+      "value": "Szinkronizálás és biztonsági mentés"
+    },
+    {
+      "name": "settings_import",
+      "value": "Biztonsági mentés visszaállítása vagy törlése"
+    },
+    {
+      "name": "settings_import_legacy",
+      "value": "Régebbi biztonsági mentés visszaállítása"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "Lehetővé teszi a 6-os korábbi verziószámú FlowInk által készített biztonsági mentések visszaállítását"
+    },
+    {
+      "name": "settings_import_from_springpad",
+      "value": "Jegyzetek importálása Springpadből"
+    },
+    {
+      "name": "settings_import_from_springpad_summary",
+      "value": "Válassza ki az exportált Springpad archívumot, és ellenőrizze van-e internet kapcsolata"
+    },
+    {
+      "name": "settings_sync_drive",
+      "value": "Google Drive fiók szinkronizálás"
+    },
+    {
+      "name": "settings_sync_drive_summary",
+      "value": "Az alkalmazás regisztrálása a Google Drive tároló szolgáltatásba szinkronizáláshoz"
+    },
+    {
+      "name": "export_success",
+      "value": "A fájl mappába exportálása sikerült"
+    },
+    {
+      "name": "export_fail",
+      "value": "A fájl exportálása nem sikerült"
+    },
+    {
+      "name": "import_success",
+      "value": "A fájl importálása sikerült"
+    },
+    {
+      "name": "import_fail",
+      "value": "A fájl importálása nem sikerült"
+    },
+    {
+      "name": "file_not_exists",
+      "value": "Importálandó fájl nem létezik"
+    },
+    {
+      "name": "import_warning",
+      "value": "Az adatok importálása felülírja az aktuális jegyzeteket. Folytatja?"
+    },
+    {
+      "name": "export_warning",
+      "value": "Az exportált fájl felülírja a meglévőt. Folytatja?"
+    },
+    {
+      "name": "settings_category_gestures",
+      "value": "Mozdulatok"
+    },
+    {
+      "name": "settings_enable_swype",
+      "value": "Swype engedélyezése"
+    },
+    {
+      "name": "settings_screen_interface",
+      "value": "Felhasználói felület"
+    },
+    {
+      "name": "settings_enable_animations",
+      "value": "Animációk"
+    },
+    {
+      "name": "settings_screen_backup",
+      "value": "Biztonsági mentés"
+    },
+    {
+      "name": "settings_screen_notifications",
+      "value": "Értesítések"
+    },
+    {
+      "name": "settings_enable_vibration",
+      "value": "Rezgés"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence",
+      "value": "Értesítések állandóságának bekapcsolása"
+    },
+    {
+      "name": "settings_notification_enable_boot_persistence_summary",
+      "value": "Az alkalmazás értesítésekhez történő hozzáférésének engedélyezése, hogy az újraindítás után is megmaradjanak"
+    },
+    {
+      "name": "settings_screen_navigation",
+      "value": "Navigáció"
+    },
+    {
+      "name": "settings_changelog",
+      "value": "Változások"
+    },
+    {
+      "name": "settings_enable_editor_links",
+      "value": "Hivatkozások felismerése"
+    },
+    {
+      "name": "settings_max_video_size",
+      "value": "Videó melléklet"
+    },
+    {
+      "name": "settings_screen_data",
+      "value": "Adat"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Biztonsági mentés"
+    },
+    {
+      "name": "settings_enable_automatic_backup",
+      "value": "Automatikus biztonsági mentés engedélyezése"
+    },
+    {
+      "name": "settings_enable_automatic_backup_summary",
+      "value": "A jegyzetek az \"_autobackup\" mappában lesznek tárolva"
+    },
+    {
+      "name": "settings_enable_automatic_backup_dialog",
+      "value": "Ennek a funkciónak az aktiválása teljes biztonsági mentést készít az adatokról"
+    },
+    {
+      "name": "settings_password",
+      "value": "Jelszó"
+    },
+    {
+      "name": "settings_password_access",
+      "value": "A hozzáféréshez jelszó szükséges"
+    },
+    {
+      "name": "settings_password_instructions",
+      "value": "A jelszó biztosítja, hogy más személy ne tudja elolvasni vagy módosítani a jegyzetet.\n\nAmikor új jelszót állít be, az előzőt meg kell adnia."
+    },
+    {
+      "name": "settings_password_not_matching",
+      "value": "Hibás vagy hiányzó jelszó"
+    },
+    {
+      "name": "insert_new_password",
+      "value": "Adjon meg egy új jelszót"
+    },
+    {
+      "name": "confirm_new_password",
+      "value": "Az új jelszó megerősítése"
+    },
+    {
+      "name": "password_successfully_changed",
+      "value": "Jelszó módosítása sikerült"
+    },
+    {
+      "name": "password_successfully_removed",
+      "value": "A jelszó eltávolítva: minden jegyzet elérhető jelszó nélkül"
+    },
+    {
+      "name": "wrong_password",
+      "value": "Hibás jelszó"
+    },
+    {
+      "name": "empty_password",
+      "value": "A jelszó üres"
+    },
+    {
+      "name": "agree_unlocking_all_notes",
+      "value": "Eltávolítja a jelszót\nés feloldja az összes zárolt jegyzetet?"
+    },
+    {
+      "name": "settings_enable_tag_marker",
+      "value": "Kategória jelzők"
+    },
+    {
+      "name": "settings_backup_summary",
+      "value": "Alkalmazás adatok exportálása vagy importálása"
+    },
+    {
+      "name": "settings_max_video_size_summary",
+      "value": "Megengedett maximális méret megabájtban"
+    },
+    {
+      "name": "settings_password_summary",
+      "value": "Biztonsági jelszó szerkesztése"
+    },
+    {
+      "name": "settings_enable_animations_summary",
+      "value": "Animációk engedélyezése/tiltása a jegyzet listában"
+    },
+    {
+      "name": "settings_enable_tag_marker_summary",
+      "value": "Kategóriák színjelöléseinek mutatása/elrejtése"
+    },
+    {
+      "name": "settings_enable_editor_links_summary",
+      "value": "Beírt URL-ek és e-mail címek automatikus kattinthatóvá tétele"
+    },
+    {
+      "name": "confirm_removing_backup",
+      "value": "Biztos törli a biztonsági mentést?"
+    },
+    {
+      "name": "confirm_restoring_backup",
+      "value": "Biztos visszaállítja a biztonsági mentésből?"
+    },
+    {
+      "name": "data_deletion_completed",
+      "value": "Adatok törlése befejeződött"
+    },
+    {
+      "name": "settings_checked_items_behavior",
+      "value": "Ellenőrzőlisták"
+    },
+    {
+      "name": "settings_checked_items_behavior_summary",
+      "value": "Mi a teendő, ha az elem be van jelölve?"
+    },
+    {
+      "name": "settings_category_preferences",
+      "value": "Beállítások"
+    },
+    {
+      "name": "settings_category_beta",
+      "value": "Béta"
+    },
+    {
+      "name": "settings_category_about",
+      "value": "Névjegy"
+    },
+    {
+      "name": "settings_beta",
+      "value": "Részvétel"
+    },
+    {
+      "name": "settings_beta_summary",
+      "value": "Iratkozzon fel a bétára, hogy naprakész legyen a legújabb funkciókkal"
+    },
+    {
+      "name": "donate",
+      "value": "Támogatás"
+    },
+    {
+      "name": "donate_summary",
+      "value": "Támogassa ennek az alkalmazásnak a fejlesztését egy non-profit adománnyal"
+    },
+    {
+      "name": "settings_choose_language",
+      "value": "Nyelv"
+    },
+    {
+      "name": "settings_notification_ringtone",
+      "value": "Csengőhang"
+    },
+    {
+      "name": "settings_enable_tag_marker_full",
+      "value": "Teljes szín"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_summary",
+      "value": "Teljesen színes jegyzetek lista nézetben és részletes nézetben"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only",
+      "value": "Csak lista"
+    },
+    {
+      "name": "settings_enable_tag_marker_full_list_only_summary",
+      "value": "Engedélyezi teljes színhasználatot lista nézetben. Részletes nézetben csak a címke lesz színes"
+    },
+    {
+      "name": "settings_notification_snooze_delay",
+      "value": "Második emlékeztető késleltetése"
+    },
+    {
+      "name": "minutes",
+      "value": "perc"
+    },
+    {
+      "name": "settings_simple_calendar",
+      "value": "Egyszerű naptár és idő"
+    },
+    {
+      "name": "settings_simple_calendar_summary",
+      "value": "Az (egyszerűbb) Android megjelenítés használata a dátum/idő kiválasztásához, a Google megjelenítés helyett"
+    },
+    {
+      "name": "settings_first_day_of_week",
+      "value": "Hét első napja"
+    },
+    {
+      "name": "settings_tour_show_again",
+      "value": "Alkalmazás kalauz"
+    },
+    {
+      "name": "settings_tour_show_again_summary",
+      "value": "Az alkalmazás kalauz megtekintése újra"
+    },
+    {
+      "name": "backup_include_settings",
+      "value": "Beállításokkal és jelszóval együtt"
+    },
+    {
+      "name": "settings_included",
+      "value": "beállítások tartalmazza"
+    },
+    {
+      "name": "settings_password_question_instructions",
+      "value": "Írjon be egy kérdést és hozzá egy titkos választ, arra az esetre, ha elfelejtené a jelszót!"
+    },
+    {
+      "name": "settings_password_question",
+      "value": "Kérdés"
+    },
+    {
+      "name": "settings_password_answer",
+      "value": "Válasz"
+    },
+    {
+      "name": "settings_password_answer_check",
+      "value": "Válasz megerősítése"
+    },
+    {
+      "name": "password_forgot",
+      "value": "Elfelejtett jelszó"
+    },
+    {
+      "name": "password_remove",
+      "value": "Jelszó eltávolítása"
+    },
+    {
+      "name": "settings_answer_not_matching",
+      "value": "A válasz hibás vagy hiányzik"
+    },
+    {
+      "name": "password_not_set",
+      "value": "Jelszó nincs beállítva"
+    },
+    {
+      "name": "wrong_answer",
+      "value": "Hibás válasz"
+    },
+    {
+      "name": "colors_app",
+      "value": "Alkalmazás színséma"
+    },
+    {
+      "name": "colors_widget",
+      "value": "Widget színséma"
+    },
+    {
+      "name": "settings_instant_search",
+      "value": "Azonnali keresés"
+    },
+    {
+      "name": "settings_navdrawer_on_exit",
+      "value": "Navigációs menü kilépés helyett"
+    },
+    {
+      "name": "settings_navdrawer_on_exit_summary",
+      "value": "A „Vissza” gomb megnyomása a jegyzet listában a navigációs menüt nyitja meg kilépés helyett"
+    },
+    {
+      "name": "settings_text_size",
+      "value": "Szövegméret"
+    },
+    {
+      "name": "settings_screen_behaviors",
+      "value": "Viselkedés"
+    },
+    {
+      "name": "settings_enable_swipe",
+      "value": "Jegyzetek húzása"
+    },
+    {
+      "name": "settings_enable_swipe_summary",
+      "value": "Jegyzetek archívumba vagy lomtárba húzásának engedélyezése"
+    },
+    {
+      "name": "settings_swipe_to_trash",
+      "value": "Húzás az archívumba vagy a lomtárba"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_1",
+      "value": "A jegyzetek ujjal történő húzása archiválja őket"
+    },
+    {
+      "name": "settings_swipe_to_trash_summary_2",
+      "value": "A jegyzetek ujjal történő húzása a lomtárba teszi őket"
+    },
+    {
+      "name": "settings_show_uncategorized",
+      "value": "Kategorizálatlan csoport"
+    },
+    {
+      "name": "settings_show_uncategorized_summary",
+      "value": "Új elemet ad a navigációs menühöz a kategorizálatlan jegyzetek számára"
+    },
+    {
+      "name": "settings_show_category_count",
+      "value": "Jegyzetek száma"
+    },
+    {
+      "name": "settings_show_category_count_summary",
+      "value": "Társított jegyzetek számának megjelenítése a kategória mellett"
+    },
+    {
+      "name": "settings_auto_location",
+      "value": "Automatikus helyszín"
+    },
+    {
+      "name": "settings_auto_location_summary",
+      "value": "Automatikusan hozzáadja a helyszínt az új jegyzethez"
+    },
+    {
+      "name": "settings_dynamic_menu",
+      "value": "Dinamikus menü"
+    },
+    {
+      "name": "settings_dynamic_menu_summary",
+      "value": "Automatikusan elrejti a nem használt menüelemeket"
+    },
+    {
+      "name": "settings_fab_expansion_behavior",
+      "value": "Lebegő művelet gomb"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_on",
+      "value": "Rövid érintés műveletet hajt végre"
+    },
+    {
+      "name": "settings_fab_expansion_behavior_summary_off",
+      "value": "Rövid érintés lehetőségeket vált"
+    },
+    {
+      "name": "settings_attachments_on_bottom",
+      "value": "Mellékletek alul"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_on",
+      "value": "Mellékletek megjelenítése a jegyzet tartalma alatt"
+    },
+    {
+      "name": "settings_attachments_on_bottom_summary_off",
+      "value": "Mellékletek megjelenítése a jegyzet tartalma felett"
+    },
+    {
+      "name": "settings_prettified_dates",
+      "value": "Rendezett dátumok"
+    },
+    {
+      "name": "settings_prettified_dates_summary_on",
+      "value": "Dátumok megjelenítése egyszerűbb formátumban"
+    },
+    {
+      "name": "settings_prettified_dates_summary_off",
+      "value": "Dátumok megjelenítése részletesebb formátumban"
+    },
+    {
+      "name": "settings_screen_privacy",
+      "value": "Adatvédelem"
+    },
+    {
+      "name": "settings_error_reporting",
+      "value": "Hibajelentés"
+    },
+    {
+      "name": "settings_error_reporting_summary_on",
+      "value": "Amikor az alkalmazás összeomlik, a fejlesztő értesítést kap, hogy segíthessen önnek"
+    },
+    {
+      "name": "settings_error_reporting_summary_off",
+      "value": "Összeomlási jelentések nem kerülnek küldésre. Ne panaszkodjon, ha valami balul sül el!"
+    },
+    {
+      "name": "settings_send_analytics",
+      "value": "Névtelen adatok megosztása"
+    },
+    {
+      "name": "settings_send_analytics_summary",
+      "value": "Segítse a fejlesztőt olyan nem személyes adatok elküldésével, mint az eszköz típusa, a nyelv, a gyakran használt funkciók. Ezeket az adatokat csak ennek a nyílt forráskódú alkalmazásnak a javításához használjuk fel."
+    },
+    {
+      "name": "settings_enable_file_logging",
+      "value": "Naplófájlok mentése fáljba"
+    },
+    {
+      "name": "settings_enable_file_logging_summary",
+      "value": "Az alkalmazások naplófájljai mentésre kerülnek egy fáljba, melyet megoszthat a fejlesztővel, hogy kivizsgálhassa a problémát (újraindítás szükséges)"
+    },
+    {
+      "name": "settings_statistics",
+      "value": "Statisztika"
+    },
+    {
+      "name": "stats_total_notes",
+      "value": "Összes jegyzet"
+    },
+    {
+      "name": "stats_active_notes",
+      "value": "Aktív jegyzetek"
+    },
+    {
+      "name": "stats_archived_notes",
+      "value": "Archivált jegyzetek"
+    },
+    {
+      "name": "stats_trashed_notes",
+      "value": "Törölt jegyzetek"
+    },
+    {
+      "name": "stats_reminders",
+      "value": "Emlékeztetők"
+    },
+    {
+      "name": "stats_future_reminders",
+      "value": "Jövőbeli emlékeztetők"
+    },
+    {
+      "name": "stats_checklists",
+      "value": "Ellenőrzőlisták"
+    },
+    {
+      "name": "stats_locked_notes",
+      "value": "Zárolt jegyzetek"
+    },
+    {
+      "name": "stats_categories",
+      "value": "Kategóriák"
+    },
+    {
+      "name": "stats_tags",
+      "value": "Címkék"
+    },
+    {
+      "name": "stats_attachments",
+      "value": "Mellékletek"
+    },
+    {
+      "name": "stats_images",
+      "value": "Képek"
+    },
+    {
+      "name": "stats_videos",
+      "value": "Videók"
+    },
+    {
+      "name": "stats_audio_recordings",
+      "value": "Audió felvételek"
+    },
+    {
+      "name": "stats_sketches",
+      "value": "Vázlatok"
+    },
+    {
+      "name": "stats_files",
+      "value": "Fájlok"
+    },
+    {
+      "name": "stats_locations",
+      "value": "Helyszínek"
+    },
+    {
+      "name": "stats_words",
+      "value": "Szavak"
+    },
+    {
+      "name": "stats_max_words",
+      "value": "Szavak maximális száma"
+    },
+    {
+      "name": "stats_avg_words",
+      "value": "Szavak átlagos száma"
+    },
+    {
+      "name": "stats_characters",
+      "value": "Karakter"
+    },
+    {
+      "name": "stats_max_characters",
+      "value": "Karakterek maximális száma"
+    },
+    {
+      "name": "stats_avg_characters",
+      "value": "Karakterek átlagos száma"
+    },
+    {
+      "name": "tour_request_start",
+      "value": "Most indította el az FlowInk alkalmazást először, szeretné megtekinteni az alkalmazás kalauzt?"
+    },
+    {
+      "name": "tour_listactivity_intro_title",
+      "value": "Üdvözli az FlowInk!"
+    },
+    {
+      "name": "tour_listactivity_intro_detail",
+      "value": "nyomja meg a „Folytatás”-t az alkalmazás kalauzban való haladáshoz"
+    },
+    {
+      "name": "tour_listactivity_actions_title",
+      "value": "Műveletek"
+    },
+    {
+      "name": "tour_listactivity_actions_detail",
+      "value": "Hozzon létre új jegyzeteket, rendezze őket, férjen hozzá a beállításokhoz"
+    },
+    {
+      "name": "tour_listactivity_home_title",
+      "value": "Navigáció"
+    },
+    {
+      "name": "tour_listactivity_home_detail",
+      "value": "A navigációs menü lehetővé teszi a jegyzetek átnézését szűrők és kategóriák segítségével"
+    },
+    {
+      "name": "tour_listactivity_tag_title",
+      "value": "Címkék"
+    },
+    {
+      "name": "tour_listactivity_tag_detail",
+      "value": "Használjon színekkel jelölt kategóriákat a jegyzetek villámgyors szervezéséhez"
+    },
+    {
+      "name": "tour_detailactivity_attachment_title",
+      "value": "Javítás"
+    },
+    {
+      "name": "tour_detailactivity_attachment_detail",
+      "value": "Adjon különböző mellékleteket a jegyzeteihez!"
+    },
+    {
+      "name": "tour_detailactivity_action_title",
+      "value": "Többet"
+    },
+    {
+      "name": "tour_detailactivity_action_detail",
+      "value": "Ossza meg, címkézze fel, archiválja, védje meg a jegyzeteit…"
+    },
+    {
+      "name": "tour_detailactivity_reminder_title",
+      "value": "Csak nyomja meg"
+    },
+    {
+      "name": "tour_detailactivity_reminder_detail",
+      "value": "A hosszú érintés más műveletet eredményez az objektumokon (csatolmány, hely, emlékeztető), mint a rövid érintés!"
+    },
+    {
+      "name": "tour_detailactivity_links_title",
+      "value": "Linkek"
+    },
+    {
+      "name": "tour_detailactivity_links_detail",
+      "value": "URL címek, e-mail címek és telefonszámok felismerése"
+    },
+    {
+      "name": "tour_detailactivity_swipe_title",
+      "value": "Húzás"
+    },
+    {
+      "name": "tour_detailactivity_swipe_detail",
+      "value": "Hozzon létre új jegyzeteket\n az éppen szerkesztett elhagyása nélkül"
+    },
+    {
+      "name": "tour_detailactivity_save_title",
+      "value": "Mentés"
+    },
+    {
+      "name": "tour_detailactivity_save_detail",
+      "value": "A visszatéréshez érintse meg a „fel” ikont, vagy nyomja meg a készüléke gombját"
+    },
+    {
+      "name": "tour_listactivity_final_title",
+      "value": "Jó szórakozást"
+    },
+    {
+      "name": "tour_listactivity_final_detail",
+      "value": "Köszönjük, hogy az FlowInk alkalmazást használja.\n A nyílt forráskódú alternatíva irodai vagy személyes jegyzetek készítéséhez."
+    },
+    {
+      "name": "tour_community",
+      "value": "Csatlakozzon a közösségekhez a fejlesztésben való részvételhez!"
+    },
+    {
+      "name": "drawer_open",
+      "value": "fiók nyitva"
+    },
+    {
+      "name": "drawer_close",
+      "value": "fiók zárva"
+    },
+    {
+      "name": "reminder",
+      "value": "emlékeztető"
+    },
+    {
+      "name": "stroke_size",
+      "value": "vonásméret"
+    },
+    {
+      "name": "note_thumbnail",
+      "value": "jegyzet nézőképe"
+    },
+    {
+      "name": "note_reminder_symbol",
+      "value": "jegyzet emlékeztető szimbólum"
+    },
+    {
+      "name": "navigation_drawer_open",
+      "value": "Navigációs fiók megnyitása"
+    },
+    {
+      "name": "navigation_drawer_close",
+      "value": "Navigációs fiók bezárása"
+    },
+    {
+      "name": "channel_backups_name",
+      "value": "Biztonsági mentések"
+    },
+    {
+      "name": "channel_backups_description",
+      "value": "Értesítések a biztonsági mentések állapotáról és eredményeiről"
+    },
+    {
+      "name": "channel_reminders_name",
+      "value": "Emlékeztetők"
+    },
+    {
+      "name": "channel_reminders_description",
+      "value": "Értesítések a jegyzetek emlékeztetőihez"
+    },
+    {
+      "name": "channel_pinned_name",
+      "value": "Rögzített"
+    },
+    {
+      "name": "channel_pinned_description",
+      "value": "Értesítés rögzített jegyzetekhez"
+    }
+  ]
+}
