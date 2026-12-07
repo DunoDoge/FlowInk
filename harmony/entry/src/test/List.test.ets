@@ -2,6 +2,7 @@ import navigationTest from './model/Navigation.test';
 import onboardingTest from './model/Onboarding.test';
 import listModelTest from './model/ListModel.test';
 import undoSearchTest from './model/UndoSearch.test';
+import lockRulesTest from './model/LockRules.test';
 
 /**
  * entry 模块的本地单测入口。
@@ -15,4 +16,5 @@ export default function testsuite() {
   onboardingTest();
   listModelTest();
   undoSearchTest();
+  lockRulesTest();
 }

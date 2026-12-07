@@ -1807,6 +1807,38 @@
     {
       "name": "stop_recording",
       "value": "Stop recording"
+    },
+    {
+      "name": "password",
+      "value": "Password"
+    },
+    {
+      "name": "confirm_password",
+      "value": "Confirm password"
+    },
+    {
+      "name": "old_password",
+      "value": "Old password"
+    },
+    {
+      "name": "password_question",
+      "value": "Security question"
+    },
+    {
+      "name": "password_answer",
+      "value": "Security answer"
+    },
+    {
+      "name": "password_mismatch",
+      "value": "The two passwords do not match"
+    },
+    {
+      "name": "password_answer_missing",
+      "value": "Please fill in the security answer"
+    },
+    {
+      "name": "password_removed",
+      "value": "Password removed"
     }
   ]
 }

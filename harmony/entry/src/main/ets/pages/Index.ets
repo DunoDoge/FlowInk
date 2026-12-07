@@ -12,6 +12,7 @@ import {
   NoteSection,
   getBooleanSetting,
   getSetting,
+  hasPassword,
   initializeDatabase,
   initializePreferences,
   listNotes,
@@ -26,6 +27,7 @@ import {
 import { SETTING_LAST_UPDATE_CHECK, SETTING_TOUR_COMPLETE } from 'data';
 import { Attachment, Note, mergeNotes } from 'domain';
 import { isDebugVersion, shouldShowChangelog, shouldShowTour } from '../model/Onboarding';
+import { shouldRequirePasswordOnStart } from '../model/LockRules';
 import {
   NoteListItem,
   ListItemOptions,
@@ -80,6 +82,12 @@ struct Index {
     setFileLogging(this.settings.fileLogging);
     await initializeDatabase(context);
     logInfo('Index', '主界面已就绪');
+    // 设置了密码且未允许免验证时，启动先要求输入密码（任务 8.2）
+    const passwordSet = await hasPassword(context);
+    const accessWithoutPassword = await getBooleanSetting('settings_password_access');
+    if (shouldRequirePasswordOnStart(passwordSet, accessWithoutPassword)) {
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/PasswordPage', params: { unlock: true } });
+    }
     await this.routeOnboarding();
     await this.reload();
   }

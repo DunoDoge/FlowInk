@@ -1759,6 +1759,38 @@
     {
       "name": "stop_recording",
       "value": "停止录音"
+    },
+    {
+      "name": "password",
+      "value": "密码"
+    },
+    {
+      "name": "confirm_password",
+      "value": "确认密码"
+    },
+    {
+      "name": "old_password",
+      "value": "原密码"
+    },
+    {
+      "name": "password_question",
+      "value": "密保问题"
+    },
+    {
+      "name": "password_answer",
+      "value": "密保答案"
+    },
+    {
+      "name": "password_mismatch",
+      "value": "两次输入的密码不一致"
+    },
+    {
+      "name": "password_answer_missing",
+      "value": "请填写密保答案"
+    },
+    {
+      "name": "password_removed",
+      "value": "密码已移除"
     }
   ]
 }

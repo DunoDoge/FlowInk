@@ -9,6 +9,7 @@
     "pages/StatsPage",
     "pages/CategoryPage",
     "pages/SketchPage",
-    "pages/ViewerPage"
+    "pages/ViewerPage",
+    "pages/PasswordPage"
   ]
 }

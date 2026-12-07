@@ -135,6 +135,10 @@ struct SettingsPage {
       }
       return;
     }
+    if (item.key === 'settings_password') {
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/PasswordPage' });
+      return;
+    }
     if (item.key === 'settings_language') {
       // 语言在“界面”分组里，点一下在中文与英文之间切换；完整的 39 种语言选择在后续任务里补齐
       const next = this.settings.language === 'zh-Hans' ? 'en' : 'zh-Hans';
