@@ -51,6 +51,7 @@ export {
   allNotes,
   attachmentsOf,
   categories,
+  clearAllData,
   closeDatabase,
   countNotes,
   deleteCategory,

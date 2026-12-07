@@ -407,3 +407,20 @@ export async function saveWidgetConfig(config: WidgetConfig): Promise<void> {
 export async function deleteWidgetConfig(widgetId: string): Promise<void> {
   await requireStore().executeSql('DELETE FROM widget_config WHERE widget_id = ?', [widgetId]);
 }
+
+/** 清空全部数据（任务 12.5）：删除笔记、附件、分类与卡片配置的记录。 */
+export async function clearAllData(): Promise<void> {
+  const rdb = requireStore();
+  rdb.beginTransaction();
+  try {
+    await rdb.executeSql('DELETE FROM attachments');
+    await rdb.executeSql('DELETE FROM notes');
+    await rdb.executeSql('DELETE FROM categories');
+    await rdb.executeSql('DELETE FROM widget_config');
+    rdb.commit();
+  } catch (error) {
+    rdb.rollBack();
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(`清空数据失败：${reason}`);
+  }
+}

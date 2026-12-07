@@ -11,6 +11,7 @@
     "pages/SketchPage",
     "pages/ViewerPage",
     "pages/PasswordPage",
-    "pages/ReminderRelay"
+    "pages/ReminderRelay",
+    "pages/BackupPage"
   ]
 }

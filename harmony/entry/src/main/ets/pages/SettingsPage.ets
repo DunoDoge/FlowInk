@@ -1,6 +1,9 @@
 import { common } from '@kit.AbilityKit';
+import { fileIo } from '@kit.CoreFileKit';
+import { promptAction } from '@kit.ArkUI';
 import { AppSettings, changeLanguage, changeSwitch, initializeSettings, loadSettings } from '../common/AppSettings';
 import { AppTitleBar } from '../components/CommonComponents';
+import { clearAllData, initializeDatabase } from 'data';
 import {
   SETTINGS_GROUPS,
   SettingsGroup,
@@ -117,6 +120,38 @@ struct SettingsPage {
     }
   }
 
+  /** 重置全部数据（任务 12.5）：确认后清空数据库并删除附件文件。 */
+  private confirmReset(): void {
+    this.getUIContext().showAlertDialog({
+      title: $r('app.string.settings_reset_all_data'),
+      message: $r('app.string.reset_all_data_confirmation'),
+      primaryButton: {
+        value: $r('app.string.cancel'),
+        action: () => {
+        },
+      },
+      secondaryButton: {
+        value: $r('app.string.ok'),
+        action: () => {
+          this.resetAllData();
+        },
+      },
+    });
+  }
+
+  private async resetAllData(): Promise<void> {
+    const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    await initializeDatabase(context);
+    await clearAllData();
+    const dir = `${context.filesDir}/attachments`;
+    if (fileIo.accessSync(dir)) {
+      for (const name of fileIo.listFileSync(dir)) {
+        fileIo.unlinkSync(`${dir}/${name}`);
+      }
+    }
+    promptAction.showToast({ message: $r('app.string.data_deletion_completed') });
+  }
+
   private onItemClick(item: SettingsItem): void {
     if (item.kind === SettingsItemKind.Action) {
       if (item.titleResource === 'settings_tour_show_again') {
@@ -133,6 +168,18 @@ struct SettingsPage {
       if (item.titleResource === 'settings_statistics') {
         this.getUIContext().getRouter().pushUrl({ url: 'pages/StatsPage' });
       }
+      return;
+    }
+    if (item.titleResource === 'reset_all_data') {
+      this.confirmReset();
+      return;
+    }
+    if (item.titleResource === 'settings_import_legacy') {
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/BackupPage' });
+      return;
+    }
+    if (item.key === 'backup_folder') {
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/BackupPage' });
       return;
     }
     if (item.key === 'settings_password') {

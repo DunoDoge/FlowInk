@@ -73,6 +73,7 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
   group('settings_screen_data', [
     item(SETTING_BACKUP_FOLDER_URI, 'settings_change_backup_folder', SettingsItemKind.Text),
     item(SETTING_PASSWORD, 'settings_password', SettingsItemKind.Action, '', true),
+    item('', 'reset_all_data', SettingsItemKind.Action),
     item(SETTING_PASSWORD_ACCESS, 'settings_password_access', SettingsItemKind.Switch, '', true),
   ]),
   group('settings_screen_interface', [
@@ -107,6 +108,7 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
   ]),
   group('settings_category_about', [
     item('', 'settings_tour_show_again', SettingsItemKind.Action),
+    item('', 'settings_import_legacy', SettingsItemKind.Action),
     item('', 'settings_statistics', SettingsItemKind.Action),
     item('', 'settings_changelog', SettingsItemKind.Action),
     item('', 'settings_about', SettingsItemKind.Action),
