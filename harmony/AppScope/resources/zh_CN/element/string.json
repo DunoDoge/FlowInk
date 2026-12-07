@@ -1707,6 +1707,14 @@
     {
       "name": "note_info_files",
       "value": "文件"
+    },
+    {
+      "name": "keep_original_notes",
+      "value": "保留原笔记"
+    },
+    {
+      "name": "delete_original_notes",
+      "value": "删除原笔记"
     }
   ]
 }

@@ -15,14 +15,16 @@ import {
   initializeDatabase,
   initializePreferences,
   listNotes,
+  noteById,
   notesByTag,
   notesWithUncompletedChecklist,
   saveNote,
   searchNotes,
   setSetting,
+  deleteNote,
 } from 'data';
 import { SETTING_LAST_UPDATE_CHECK, SETTING_TOUR_COMPLETE } from 'data';
-import { Note } from 'domain';
+import { Attachment, Note, mergeNotes } from 'domain';
 import { isDebugVersion, shouldShowChangelog, shouldShowTour } from '../model/Onboarding';
 import {
   NoteListItem,
@@ -55,6 +57,7 @@ struct Index {
   @Local searching: boolean = false;
   @Local searchText: string = '';
   @Local undoMessage: string = '';
+  @Local mergeVisible: boolean = false;
   private undo: UndoState = new UndoState();
   private context: common.UIAbilityContext | null = null;
 
@@ -161,6 +164,12 @@ struct Index {
     }
     .width('100%')
     .height('100%')
+    .bindSheet(this.mergeVisible, this.mergeSheet(), {
+      height: SheetSize.FIT_CONTENT,
+      onDisappear: () => {
+        this.mergeVisible = false;
+      },
+    })
   }
 
   @Builder
@@ -339,6 +348,13 @@ struct Index {
         .onClick(() => {
           this.trashSelected(true);
         })
+      if (this.selectedIds.length > 1) {
+        Button($r('app.string.merge'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .onClick(() => {
+            this.mergeVisible = true;
+          })
+      }
     }
     .width('100%')
     .height(56)
@@ -462,6 +478,66 @@ struct Index {
     this.undoMessage = 'notes_category_removed';
     this.undo.remember(new UndoEntry(UndoKind.Uncategorize, snapshots, this.undoMessage));
     await this.reload();
+  }
+
+  @Builder
+  mergeSheet() {
+    Column() {
+      Text($r('app.string.merge'))
+        .fontSize(20)
+        .fontWeight(FontWeight.Medium)
+        .width('100%')
+        .margin({ bottom: 12 })
+      Button($r('app.string.keep_original_notes'))
+        .width('100%')
+        .margin({ bottom: 8 })
+        .onClick(() => {
+          this.mergeSelected(true);
+        })
+      Button($r('app.string.delete_original_notes'))
+        .width('100%')
+        .onClick(() => {
+          this.mergeSelected(false);
+        })
+    }
+    .width('100%')
+    .padding(24)
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  /**
+   * 合并选中的笔记（任务 6.10）：保留原笔记时给附件建副本（共用文件），
+   * 不保留时合并后删除原笔记。合并结果保存后打开编辑页。
+   */
+  private async mergeSelected(keepOriginals: boolean): Promise<void> {
+    this.mergeVisible = false;
+    if (this.context === null || this.selectedIds.length < 2) {
+      return;
+    }
+    const selected = this.selectedNotes();
+    let duplicated = 0;
+    const merged = mergeNotes(selected, keepOriginals, (attachment: Attachment) => {
+      duplicated++;
+      const copy = attachment.copy();
+      copy.id = Date.now() + duplicated;
+      copy.noteId = null;
+      return copy;
+    });
+    let id = Date.now();
+    while (await noteById(id) !== null) {
+      id++;
+    }
+    merged.creation = id;
+    merged.lastModification = id;
+    await saveNote(this.context, merged, true);
+    if (!keepOriginals) {
+      for (const note of selected) {
+        await deleteNote(this.context, note.creation ?? 0);
+      }
+    }
+    this.selectedIds = [];
+    await this.reload();
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: { noteId: id } });
   }
 
   @Builder

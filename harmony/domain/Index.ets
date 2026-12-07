@@ -43,6 +43,14 @@ export {
   uncheckItem,
 } from './src/main/ets/note/ChecklistOrder';
 export {
+  LinkKind,
+  LinkSpan,
+  findLinks,
+  isHashtag,
+  linkTarget,
+  trimTrailingPunctuation,
+} from './src/main/ets/note/LinkRules';
+export {
   DiscardPlan,
   SaveBaselines,
   SaveDecision,

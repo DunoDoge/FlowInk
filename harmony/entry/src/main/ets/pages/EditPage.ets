@@ -1,4 +1,5 @@
 import { common } from '@kit.AbilityKit';
+import { pasteboard } from '@kit.BasicServicesKit';
 import { promptAction } from '@kit.ArkUI';
 import { AppTitleBar } from '../components/CommonComponents';
 import { ChecklistEditor } from '../components/ChecklistEditor';
@@ -37,6 +38,10 @@ import {
   retrieveAllTags,
   removeTags,
   Category,
+  LinkKind,
+  LinkSpan,
+  findLinks,
+  linkTarget,
 } from 'domain';
 import { deleteAttachmentFiles } from 'data';
 
@@ -70,7 +75,9 @@ struct EditPage {
   @Local tagSelected: number[] = [];
   @Local categoriesVisible: boolean = false;
   @Local categoryOptions: Category[] = [];
-  private editorSnapshotForTags: Note = new Note();
+  @Local links: LinkSpan[] = [];
+  @Local linkVisible: boolean = false;
+  @Local selectedLink: LinkSpan = new LinkSpan();
   private editor: Note = new Note();
   private baselines: SaveBaselines = new SaveBaselines(new Note());
   /** 打开编辑页时笔记的标识；新笔记为 null。 */
@@ -137,6 +144,7 @@ struct EditPage {
     this.editor.content = this.content;
     this.editor.checklist = this.checklist;
     this.info = getNoteInfo(this.editor, new DefaultWordCounter());
+    this.links = findLinks(this.content);
   }
 
   build() {
@@ -186,11 +194,22 @@ struct EditPage {
         .width('100%')
         .padding({ left: 16, right: 16 })
 
+        if (this.links.length > 0) {
+          this.linkBar()
+        }
+
         this.editorToolbar()
       }
     }
     .width('100%')
     .height('100%')
+    .gesture(PanGesture({ direction: PanDirection.Horizontal })
+      .onActionEnd((event: GestureEvent) => {
+        // 从左侧往右划：保存当前笔记并新建一条（任务 6.7）
+        if (event.offsetX > 150) {
+          this.saveAndNew();
+        }
+      }))
     .bindSheet(this.infoVisible, this.infoSheet(), {
       height: SheetSize.MEDIUM,
       onDisappear: () => {
@@ -215,6 +234,82 @@ struct EditPage {
         this.tagsVisible = false;
       },
     })
+    .bindSheet(this.linkVisible, this.linkSheet(), {
+      height: SheetSize.FIT_CONTENT,
+      onDisappear: () => {
+        this.linkVisible = false;
+      },
+    })
+  }
+
+  /** 正文里识别出的链接（任务 6.6）：点一下弹出“打开”与“复制”。 */
+  @Builder
+  linkBar() {
+    Scroll() {
+      Row() {
+        ForEach(this.links, (span: LinkSpan, index: number) => {
+          Button(span.text)
+            .buttonStyle(ButtonStyleMode.TEXTUAL)
+            .fontSize(12)
+            .onClick(() => {
+              this.selectedLink = span;
+              this.linkVisible = true;
+            })
+        }, (span: LinkSpan, index: number) => `${index}`)
+      }
+    }
+    .scrollable(ScrollDirection.Horizontal)
+    .width('100%')
+    .height(44)
+    .padding({ left: 8, right: 8 })
+  }
+
+  @Builder
+  linkSheet() {
+    Column() {
+      Text(this.selectedLink.text)
+        .fontSize(16)
+        .width('100%')
+        .margin({ bottom: 16 })
+      Row() {
+        Blank()
+        if (this.selectedLink.kind !== LinkKind.Hashtag) {
+          Button($r('app.string.open'))
+            .buttonStyle(ButtonStyleMode.TEXTUAL)
+            .onClick(() => {
+              this.openLink();
+            })
+        }
+        Button($r('app.string.copy'))
+          .onClick(() => {
+            this.copyLink();
+          })
+      }
+      .width('100%')
+    }
+    .width('100%')
+    .padding(24)
+  }
+
+  private async openLink(): Promise<void> {
+    if (this.context === null) {
+      return;
+    }
+    try {
+      await this.context.startAbility({
+        action: 'ohos.want.action.viewData',
+        uri: linkTarget(this.selectedLink),
+      });
+      this.linkVisible = false;
+    } catch (error) {
+      promptAction.showToast({ message: $r('app.string.no_application_can_perform_this_action') });
+    }
+  }
+
+  private async copyLink(): Promise<void> {
+    const data = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, this.selectedLink.text);
+    await pasteboard.getSystemPasteboard().setData(data);
+    this.linkVisible = false;
   }
 
   @Builder
@@ -535,6 +630,12 @@ struct EditPage {
   }
 
   /** 在正文末尾插入当前日期时间（任务 6.7）。 */
+  /** 保存当前笔记后换成一条新的空白笔记（任务 6.7 的边缘横滑）。 */
+  private async saveAndNew(): Promise<void> {
+    await this.save(false);
+    this.getUIContext().getRouter().replaceUrl({ url: 'pages/EditPage' });
+  }
+
   private insertTimestamp(): void {
     const stamp = formatDate(Date.now(), 'yyyy-MM-dd HH:mm:ss');
     this.content = this.content.length === 0 ? stamp : `${this.content}\n${stamp}`;

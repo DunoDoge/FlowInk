@@ -1755,6 +1755,14 @@
     {
       "name": "note_info_files",
       "value": "Files"
+    },
+    {
+      "name": "keep_original_notes",
+      "value": "Keep original notes"
+    },
+    {
+      "name": "delete_original_notes",
+      "value": "Delete original notes"
     }
   ]
 }
