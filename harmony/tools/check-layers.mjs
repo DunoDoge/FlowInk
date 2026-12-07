@@ -58,6 +58,10 @@ function main() {
       for (const match of text.matchAll(IMPORT_PATTERN)) {
         const specifier = match[1];
         const target = resolveModule(specifier, file);
+        // 模块内部的相对导入是同一层内的引用，不需要检查
+        if (target === layer) {
+          continue;
+        }
         if (target && !allowedLayers.includes(target)) {
           violations.push(`${relative(root, file)} 导入了下层不能依赖的模块 ${target}（${specifier}）`);
         }

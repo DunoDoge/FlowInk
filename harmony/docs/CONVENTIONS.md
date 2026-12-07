@@ -51,6 +51,11 @@
 - 本地单测只能覆盖不依赖系统 API 的代码，所以需要在主机上验证的算法要写成纯 ArkTS。
 - 安卓兼容算法（不补零的 MD5、DES）只允许出现在导入导出的边界模块，不得用于鸿蒙端自身的数据保护；后者使用系统 CryptoArchitectureKit 的 AES-256-GCM。
 - 新增模块时同步补 `src/test/List.test.ets`；`tools/test.mjs` 以该文件识别带本地单测的模块。
+- 与上游库逐条对等的行为，用上游库产生的对照数据来验证，不手写期望值。对照程序放在 `tools/<主题>-oracle/`，生成的文件放在 `src/test/<主题>/XOracle.ets`，文件头注明生成方式与“请勿手改”。重新生成需要对应的库与 JDK，日常构建与持续集成不需要它们：
+  - `tools/relative-time-oracle/Oracle.java`：prettytime 的 34 种语言输出 → `time/RelativeTimeOracle.ets`
+  - `tools/recurrence-oracle/RRuleOracle.java`：ical4j 的重复规则计算结果 → `time/RecurrenceOracle.ets`
+  - `tools/crypto-oracle/CryptoOracle.java`：JDK 的 DES/MD5 与安卓风格的 Base64 → `backup/AndroidCryptoOracle.ets`
+- 从上游资源生成的数据表（如 `time/RelativeTimeMessages.ets`）由 `tools/generate-relative-time.mjs` 生成，用法写在脚本头部，生成的成果入库。
 
 ## 持续集成
 

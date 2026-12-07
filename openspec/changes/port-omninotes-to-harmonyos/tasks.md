@@ -40,16 +40,16 @@
 
 ## 2. 领域层：纯逻辑
 
-- [ ] 2.1 实现笔记、附件、分类模型与清单文本编解码，验证单测覆盖 `[ ] ` 与 `[x] ` 的读写、空行丢弃和标记剥离
-- [ ] 2.2 实现标签解析、添加与移除，验证安卓 `TagsHelperTest` 的等价用例全部通过
-- [ ] 2.3 实现 RRULE 解析与下一次时间计算（FREQ、UNTIL、INTERVAL、WKST、BYDAY），验证安卓 `RecurrenceHelperTest` 的等价用例全部通过
-- [ ] 2.4 实现保存规则：是否变化、修改时间是否更新、空笔记判定、保存时保留外部变更，验证安卓 `DetailFragmentBaselineTest`、`DetailFragmentLockedSaveTest`、`DetailFragmentDiscardTest` 的等价用例通过
-- [ ] 2.5 实现笔记合并，验证安卓 `NoteMergerTest`、`NotesHelperTest` 的等价用例通过
-- [ ] 2.6 实现字数与字符数统计（中文和日文按非空白字符，其他按字母串），验证安卓两个词数统计测试类的等价用例通过
-- [ ] 2.7 实现全局统计与单条笔记信息的计算，验证 `note-editing` 中统计与信息页的场景用例通过
-- [ ] 2.8 实现相对时间与日期格式化，验证安卓 `DateUtilsTest` 的等价用例通过
-- [ ] 2.9 实现安卓兼容算法：不补零的 MD5、DES 加解密、二次加密检测，验证固定样本的加解密单测通过（含安卓 `SecurityTest` 的等价用例）
-- [ ] 2.10 实现备份 JSON 的读写与字段容错（`alarm` 为字符串、颜色两种格式、附件类别字段），验证 `note-backup-migration` 中字段兼容的场景用例通过
+- [x] 2.1 实现笔记、附件、分类模型与清单文本编解码，验证单测覆盖 `[ ] ` 与 `[x] ` 的读写、空行丢弃和标记剥离
+- [x] 2.2 实现标签解析、添加与移除，验证安卓 `TagsHelperTest` 的等价用例全部通过
+- [x] 2.3 实现 RRULE 解析与下一次时间计算（FREQ、UNTIL、INTERVAL、WKST、BYDAY），验证安卓 `RecurrenceHelperTest` 的等价用例全部通过
+- [x] 2.4 实现保存规则：是否变化、修改时间是否更新、空笔记判定、保存时保留外部变更，验证安卓 `DetailFragmentBaselineTest`、`DetailFragmentLockedSaveTest`、`DetailFragmentDiscardTest` 的等价用例通过
+- [x] 2.5 实现笔记合并，验证安卓 `NoteMergerTest`、`NotesHelperTest` 的等价用例通过
+- [x] 2.6 实现字数与字符数统计（中文和日文按非空白字符，其他按字母串），验证安卓两个词数统计测试类的等价用例通过
+- [x] 2.7 实现全局统计与单条笔记信息的计算，验证 `note-editing` 中统计与信息页的场景用例通过
+- [x] 2.8 实现相对时间与日期格式化，验证安卓 `DateUtilsTest` 的等价用例通过
+- [x] 2.9 实现安卓兼容算法：不补零的 MD5、DES 加解密、二次加密检测，验证固定样本的加解密单测通过（含安卓 `SecurityTest` 的等价用例）
+- [x] 2.10 实现备份 JSON 的读写与字段容错（`alarm` 为字符串、颜色两种格式、附件类别字段），验证 `note-backup-migration` 中字段兼容的场景用例通过
 
 ## 3. 数据层
 
