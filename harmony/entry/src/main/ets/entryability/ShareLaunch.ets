@@ -6,6 +6,14 @@ import {
 } from 'data';
 import { Note } from 'domain';
 import { parseAppLink, ShortcutAction, AppLinkKind, noteFromSharedText, shortcutOf } from '../model/ShareRules';
+import { attachmentForSharedFile } from '../model/ShareRules';
+
+/** 分享进来的文件先记一条附件（大小在复制时再补）。 */
+function sharedAttachment(fileName: string) {
+  const attachment = attachmentForSharedFile(fileName, 0);
+  attachment.id = Date.now();
+  return attachment;
+}
 
 /** 启动来源留下的意图，由主界面在显示时取走并导航。 */
 export const PENDING_OPEN_NOTE: string = 'flowink.pendingNote';
@@ -57,7 +65,17 @@ export async function handleLaunch(context: common.UIAbilityContext, want: Want)
   const text = parameters === undefined || parameters === null || parameters['text'] === undefined
     ? ''
     : String(parameters['text']);
-  if (text === '' && subject === '') {
+  // 多文件分享时系统把 URI 列表放在 uris 参数里，单个文件在 want.uri
+  const sharedFiles: string[] = [];
+  if (parameters !== undefined && parameters !== null && parameters['uris'] !== undefined) {
+    const list = parameters['uris'] as string[];
+    for (const uri of list) {
+      sharedFiles.push(uri);
+    }
+  } else if (want.uri !== undefined && want.uri !== '') {
+    sharedFiles.push(want.uri);
+  }
+  if (text === '' && subject === '' && sharedFiles.length === 0) {
     return;
   }
   await initializePreferences(context);
@@ -66,6 +84,13 @@ export async function handleLaunch(context: common.UIAbilityContext, want: Want)
   let id = Date.now();
   note.creation = id;
   note.lastModification = id;
+  // 分享进来的文件先按文件名记成附件，复制进沙箱在编辑页补齐
+  for (const uri of sharedFiles) {
+    const name = uri.split('?')[0].substring(uri.split('?')[0].lastIndexOf('/') + 1);
+    if (name !== '' && name !== uri) {
+      note.addAttachment(sharedAttachment(name));
+    }
+  }
   await saveNote(context, note, true);
   AppStorage.setOrCreate<number>(PENDING_OPEN_NOTE, id);
 }

@@ -149,7 +149,10 @@ struct EditPage {
   }
 
   onPageShow(): void {
-    // 从解锁页回来时把正文解密出来
+    // 从解锁页回来时把正文解密出来，并记下本次已验证
+    if (isUnlocked()) {
+      this.passwordChecked = true;
+    }
     if (this.lockedContentHidden && isUnlocked()) {
       this.revealLockedContent();
     }
@@ -187,6 +190,7 @@ struct EditPage {
     await initializeDatabase(context);
     const params = this.getUIContext().getRouter().getParams() as EditParams;
     const noteId = params === undefined || params === null ? undefined : params.noteId;
+    const captureRequested = params !== undefined && params !== null && params.capture === 'photo';
     const categoryId = params === undefined || params === null ? undefined : params.categoryId;
     let original = new Note();
     if (noteId !== undefined) {
@@ -229,6 +233,10 @@ struct EditPage {
     this.behavior = behaviorOf('0');
     this.refreshInfo();
     this.ready = true;
+    if (captureRequested) {
+      // 从“拍照笔记”快捷方式进来：直接调起相机（任务 10.4）
+      await this.capture(CaptureMode.Photo);
+    }
   }
 
   private refreshInfo(): void {
@@ -1306,15 +1314,29 @@ struct EditPage {
     if (this.context === null) {
       return;
     }
+    // 锁定笔记分享前先验证密码（任务 10.1）
+    if (this.editor.locked && !this.passwordChecked) {
+      if (isUnlocked()) {
+        this.passwordChecked = true;
+      } else {
+        this.getUIContext().getRouter().pushUrl({ url: 'pages/PasswordPage', params: { unlock: true } });
+        return;
+      }
+    }
     const payload = sharePayload(this.editor, this.passwordChecked);
     if (!payload.shareable) {
       promptAction.showToast({ message: $r('app.string.empty_note_not_shared') });
       return;
     }
     if (payload.attachments.length > 0) {
-      const attachment = this.editor.attachments[0];
-      const shared = await shareFile(this.context, attachmentPath(this.context, attachment.uriPath), attachment.mimeType);
-      if (!shared) {
+      // 多个附件逐个交给系统分享（系统的多文件分享需要分享组件，先按单文件处理）
+      let sharedAll = true;
+      for (const attachment of this.editor.attachments) {
+        const shared = await shareFile(this.context, attachmentPath(this.context, attachment.uriPath),
+          attachment.mimeType);
+        sharedAll = sharedAll && shared;
+      }
+      if (!sharedAll) {
         promptAction.showToast({ message: $r('app.string.no_application_can_perform_this_action') });
       }
       return;
@@ -1450,4 +1472,5 @@ struct EditPage {
 class EditParams {
   noteId?: number = undefined;
   categoryId?: number = undefined;
+  capture?: string = undefined;
 }
