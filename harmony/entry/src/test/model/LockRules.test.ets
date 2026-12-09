@@ -29,10 +29,11 @@ export default function lockRulesTest() {
       ok(validateNewPassword('secret', 'secret', ' ') === PasswordCheck.AnswerMissing, '没有密保答案');
     });
 
-    it('asksForThePasswordOnStartUnlessDisabled', 0, () => {
-      ok(shouldRequirePasswordOnStart(true, false), '设置了密码且未允许免验证');
-      ok(!shouldRequirePasswordOnStart(true, true), '允许免验证时不询问');
-      ok(!shouldRequirePasswordOnStart(false, false), '没有密码时不询问');
+    it('asksForThePasswordOnStartOnlyWhenRequested', 0, () => {
+      // 安卓 MainActivity.checkPassword：开关打开时启动要求验证
+      ok(shouldRequirePasswordOnStart(true, true), '设置了密码且打开了访问验证');
+      ok(!shouldRequirePasswordOnStart(true, false), '开关关闭时不询问');
+      ok(!shouldRequirePasswordOnStart(false, true), '没有密码时不询问');
     });
 
     it('asksForThePasswordWhenOpeningALockedNote', 0, () => {

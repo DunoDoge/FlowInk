@@ -79,8 +79,43 @@ export class IdeogramsWordCounter implements WordCounter {
 }
 
 const IDEOGRAPH_LOCALES: string[] = ['ja_JP', 'zh_CN', 'zh_TW'];
+const REGION_PATTERN: RegExp = /^[A-Za-z]{2}$/;
+const SCRIPT_CODE = 'Hans';
+const SCRIPT_CODE_TRADITIONAL = 'Hant';
 
-/** 按界面语言选用统计方式。 */
+/** 带书写系统的标签（zh-Hans-CN、zh-Hant-TW）折回语言_地区，再按安卓版的名单判断。 */
+function normalizeLocale(locale: string): string {
+  const parts = locale.split('_').join('-').split('-');
+  const language = parts[0].toLowerCase();
+  let region = '';
+  let script = '';
+  for (let i = 1; i < parts.length; i++) {
+    const part = parts[i];
+    if (part === SCRIPT_CODE || part === SCRIPT_CODE_TRADITIONAL) {
+      script = part;
+      continue;
+    }
+    if (REGION_PATTERN.test(part)) {
+      region = part.toUpperCase();
+      break;
+    }
+  }
+  if (region !== '') {
+    return `${language}_${region}`;
+  }
+  if (script === SCRIPT_CODE) {
+    return `${language}_CN`;
+  }
+  if (script === SCRIPT_CODE_TRADITIONAL) {
+    return `${language}_TW`;
+  }
+  return language;
+}
+
+/** 按界面语言选用统计方式。语言标签可能带书写系统与地区（如 zh-Hans-CN），先折回语言_地区。 */
 export function wordCounterForLocale(locale: string | null): WordCounter {
-  return locale !== null && IDEOGRAPH_LOCALES.includes(locale) ? new IdeogramsWordCounter() : new DefaultWordCounter();
+  if (locale === null) {
+    return new DefaultWordCounter();
+  }
+  return IDEOGRAPH_LOCALES.includes(normalizeLocale(locale)) ? new IdeogramsWordCounter() : new DefaultWordCounter();
 }

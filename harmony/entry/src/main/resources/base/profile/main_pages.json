@@ -12,6 +12,7 @@
     "pages/ViewerPage",
     "pages/PasswordPage",
     "pages/ReminderRelay",
-    "pages/BackupPage"
+    "pages/BackupPage",
+    "pages/WidgetConfigPage"
   ]
 }

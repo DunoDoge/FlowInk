@@ -1,0 +1,208 @@
+{
+  "float": [
+    {
+      "name": "navigation_drawer_width",
+      "value": "264"
+    },
+    {
+      "name": "navigation_drawer_line_height",
+      "value": "48"
+    },
+    {
+      "name": "navigation_drawer_icon_size",
+      "value": "28"
+    },
+    {
+      "name": "navigation_drawer_header_height",
+      "value": "90"
+    },
+    {
+      "name": "navigation_drawer_image_height",
+      "value": "130"
+    },
+    {
+      "name": "activity_horizontal_margin",
+      "value": "16"
+    },
+    {
+      "name": "activity_vertical_margin",
+      "value": "16"
+    },
+    {
+      "name": "horizontal_margin",
+      "value": "16"
+    },
+    {
+      "name": "vertical_margin",
+      "value": "16"
+    },
+    {
+      "name": "padding_half",
+      "value": "8"
+    },
+    {
+      "name": "actionbar_icon_padding",
+      "value": "8"
+    },
+    {
+      "name": "toolbar_elevation",
+      "value": "4"
+    },
+    {
+      "name": "toolbar_height",
+      "value": "56"
+    },
+    {
+      "name": "icon_text_margin",
+      "value": "12"
+    },
+    {
+      "name": "tag_circle_padding",
+      "value": "25"
+    },
+    {
+      "name": "widget_height",
+      "value": "56"
+    },
+    {
+      "name": "undobar_margin_bottom",
+      "value": "20"
+    },
+    {
+      "name": "undobar_height",
+      "value": "56"
+    },
+    {
+      "name": "note_item_min_height",
+      "value": "102"
+    },
+    {
+      "name": "note_item_min_height_inner",
+      "value": "100"
+    },
+    {
+      "name": "note_item_min_height_reduced",
+      "value": "71"
+    },
+    {
+      "name": "attachment_dialog_text_size",
+      "value": "16"
+    },
+    {
+      "name": "attachment_dialog_drawable_padding",
+      "value": "12"
+    },
+    {
+      "name": "attachment_dialog_items_padding",
+      "value": "12"
+    },
+    {
+      "name": "fab_right_margin",
+      "value": "8"
+    },
+    {
+      "name": "fab_size_normal",
+      "value": "56"
+    },
+    {
+      "name": "fab_size_mini",
+      "value": "40"
+    },
+    {
+      "name": "fab_radius_normal",
+      "value": "28"
+    },
+    {
+      "name": "fab_radius_mini",
+      "value": "20"
+    },
+    {
+      "name": "intro_top_padding",
+      "value": "32"
+    },
+    {
+      "name": "intro_bottom_padding",
+      "value": "24"
+    },
+    {
+      "name": "intro_side_padding",
+      "value": "64"
+    },
+    {
+      "name": "text_big",
+      "value": "16"
+    },
+    {
+      "name": "text_normal",
+      "value": "13"
+    },
+    {
+      "name": "text_small",
+      "value": "11"
+    },
+    {
+      "name": "text_medium",
+      "value": "16"
+    },
+    {
+      "name": "text_big_widget",
+      "value": "14"
+    },
+    {
+      "name": "text_normal_widget",
+      "value": "12"
+    },
+    {
+      "name": "text_small_widget",
+      "value": "10"
+    },
+    {
+      "name": "toolbar_title_size",
+      "value": "20"
+    },
+    {
+      "name": "menu_icon_size",
+      "value": "24"
+    },
+    {
+      "name": "note_icon_size",
+      "value": "15"
+    },
+    {
+      "name": "category_marker_width",
+      "value": "7"
+    },
+    {
+      "name": "list_padding",
+      "value": "8"
+    },
+    {
+      "name": "list_divider",
+      "value": "8"
+    },
+    {
+      "name": "empty_list_text_size",
+      "value": "20"
+    },
+    {
+      "name": "drawer_title_size",
+      "value": "30"
+    },
+    {
+      "name": "note_layout_padding_v",
+      "value": "7"
+    },
+    {
+      "name": "note_layout_padding_start",
+      "value": "6"
+    },
+    {
+      "name": "detail_title_size",
+      "value": "16"
+    },
+    {
+      "name": "detail_content_size",
+      "value": "16"
+    }
+  ]
+}

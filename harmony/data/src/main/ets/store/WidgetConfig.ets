@@ -13,6 +13,10 @@ export class WidgetConfig {
   searchPattern: string = '';
   /** 排序方式，与列表页的取值一致。 */
   sortColumn: number = 0;
+  /** 是否显示附件缩略图（安卓版 widget 配置的 show_thumbnails）。 */
+  showThumbnails: boolean = true;
+  /** 是否显示时间戳（安卓版 widget 配置的 show_timestamps）。 */
+  showTimestamps: boolean = true;
   /** 卡片是否启用。 */
   enabled: boolean = true;
 
@@ -22,6 +26,8 @@ export class WidgetConfig {
     config.categoryId = this.categoryId;
     config.searchPattern = this.searchPattern;
     config.sortColumn = this.sortColumn;
+    config.showThumbnails = this.showThumbnails;
+    config.showTimestamps = this.showTimestamps;
     config.enabled = this.enabled;
     return config;
   }
@@ -37,6 +43,8 @@ export class WidgetConfig {
       fields.push(`"searchPattern":${jsonString(this.searchPattern)}`);
     }
     fields.push(`"sortColumn":${this.sortColumn}`);
+    fields.push(`"showThumbnails":${this.showThumbnails}`);
+    fields.push(`"showTimestamps":${this.showTimestamps}`);
     fields.push(`"enabled":${this.enabled}`);
     return `{${fields.join(',')}}`;
   }
@@ -63,6 +71,14 @@ export class WidgetConfig {
     const sortColumn = root.get('sortColumn');
     if (sortColumn !== null && sortColumn.kind === JsonKind.Number) {
       config.sortColumn = sortColumn.numberValue;
+    }
+    const showThumbnails = root.get('showThumbnails');
+    if (showThumbnails !== null && showThumbnails.kind === JsonKind.Boolean) {
+      config.showThumbnails = showThumbnails.booleanValue;
+    }
+    const showTimestamps = root.get('showTimestamps');
+    if (showTimestamps !== null && showTimestamps.kind === JsonKind.Boolean) {
+      config.showTimestamps = showTimestamps.booleanValue;
     }
     const enabled = root.get('enabled');
     if (enabled !== null && enabled.kind === JsonKind.Boolean) {

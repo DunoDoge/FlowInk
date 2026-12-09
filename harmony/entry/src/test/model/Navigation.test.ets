@@ -75,6 +75,26 @@ export default function navigationTest() {
       eq(visibleEntries(entries)[0].section, NoteSection.Notes, '可见的是笔记分区');
     });
 
+    it('keepsNotesVisibleWhenEmpty', 0, () => {
+      // 安卓版 checkSkippableItem 没有笔记分区这一项
+      const options = new MenuOptions();
+      options.dynamic = true;
+      options.showUncategorized = false;
+      const visible = visibleEntries(buildMenu([], [], options));
+      eq(visible.length, 1, '只有笔记分区可见');
+      eq(visible[0].section, NoteSection.Notes, '可见的是笔记分区');
+    });
+
+    it('ordersSectionsLikeAndroid', 0, () => {
+      // 安卓版 navigation_list：Notes、Archive、Reminders、Trash、Uncategorized
+      const options = new MenuOptions();
+      options.dynamic = false;
+      options.showUncategorized = true;
+      const ids = buildMenu([], [], options).map((entry: MenuEntry) => entry.section);
+      eq(ids.join(','), [NoteSection.Notes, NoteSection.Archive, NoteSection.Reminders, NoteSection.Trash,
+        NoteSection.Uncategorized].join(','), '分区顺序');
+    });
+
     it('hidesUncategorizedUnlessEnabled', 0, () => {
       const sections: SectionCount[] = [];
       const uncategorized = new SectionCount();
@@ -84,9 +104,9 @@ export default function navigationTest() {
       const options = new MenuOptions();
       options.dynamic = true;
       options.showUncategorized = false;
-      ok(visibleEntries(buildMenu(sections, [], options)).length === 0, '关掉开关后即使有笔记也不显示');
+      eq(visibleEntries(buildMenu(sections, [], options)).length, 1, '关掉开关后即使有笔记也不显示');
       options.showUncategorized = true;
-      ok(visibleEntries(buildMenu(sections, [], options)).length === 1, '打开开关后显示');
+      eq(visibleEntries(buildMenu(sections, [], options)).length, 2, '打开开关后显示');
     });
 
     it('listsCategoriesWithCountsAfterSections', 0, () => {
@@ -106,10 +126,10 @@ export default function navigationTest() {
       options.showUncategorized = true;
       const entries = buildMenu([], categories, options);
       const visible = visibleEntries(entries);
-      eq(visible.length, 1, '空分类不显示');
-      eq(visible[0].categoryId, 7, '显示有笔记的分类');
-      eq(visible[0].count, 2, '带上笔记数量');
-      eq(visible[0].color, -16777216, '带上分类颜色');
+      eq(visible.length, 2, '笔记分区加上有笔记的分类');
+      eq(visible[1].categoryId, 7, '显示有笔记的分类');
+      eq(visible[1].count, 2, '带上笔记数量');
+      eq(visible[1].color, -16777216, '带上分类颜色');
       const ids = entries.map((entry: MenuEntry) => entry.id);
       ok(ids.indexOf('section:0') < ids.indexOf('category:7'), '分类排在分区之后');
     });

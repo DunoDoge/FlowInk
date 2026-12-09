@@ -153,6 +153,14 @@
       "value": "Cancel"
     },
     {
+      "name": "custom",
+      "value": "Custom"
+    },
+    {
+      "name": "flowink_copyright",
+      "value": "Copyleft Feio 2015-2022 · FlowInk 2026"
+    },
+    {
       "name": "note_updated",
       "value": "Note updated"
     },
@@ -335,6 +343,14 @@
     {
       "name": "backup_existing",
       "value": "Backup already exists. It'll be overwritten"
+    },
+    {
+      "name": "backup_folder_sandbox",
+      "value": "App storage/backup"
+    },
+    {
+      "name": "backup_folder_hint",
+      "value": "Backups are kept in app storage"
     },
     {
       "name": "tag",
@@ -555,6 +571,10 @@
     {
       "name": "saturation",
       "value": "Saturation"
+    },
+    {
+      "name": "brightness",
+      "value": "Brightness"
     },
     {
       "name": "opacity",
@@ -1861,8 +1881,76 @@
       "value": "The reminder time must be in the future"
     },
     {
-      "name": "settings_immersive_effects",
-      "value": "Immersive light effects"
+      "name": "about_community",
+      "value": "Community"
+    },
+    {
+      "name": "about_community_text",
+      "value": "Join the Telegram community for Beta releases."
+    },
+    {
+      "name": "about_translations",
+      "value": "Translations"
+    },
+    {
+      "name": "about_translations_list",
+      "value": "Arabic, Asturian, Catalan, Chinese Simplified, Chinese Traditional, Croatian, Czech, Dutch, English, French, Galician, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Khmer, Korean, Lao, Portuguese, Brazilian Portuguese, Russian, Slovak, Slovenian, Spanish, Swedish, Turkish and Ukrainian."
+    },
+    {
+      "name": "about_translation_project",
+      "value": "The translation project is open to everyone: join the translators on Crowdin."
+    },
+    {
+      "name": "about_libraries",
+      "value": "Open-source libraries and scripts"
+    },
+    {
+      "name": "about_changelog_link",
+      "value": "View the complete changelog"
+    },
+    {
+      "name": "password_forgot_requires_password",
+      "value": "To remove the password, enter the current password first. The security answer cannot recover locked notes."
+    },
+    {
+      "name": "password_unlock_failed",
+      "value": "Some locked notes could not be decrypted. The password was not removed."
+    },
+    {
+      "name": "locked_notes_need_unlock",
+      "value": "Some locked notes were skipped. Unlock them first and try again."
+    },
+    {
+      "name": "backup_export_report",
+      "value": "Exported %d notes and %d attachments"
+    },
+    {
+      "name": "backup_export_skipped",
+      "value": ", skipped %d locked notes"
+    },
+    {
+      "name": "backup_export_failed",
+      "value": ", %d failed"
+    },
+    {
+      "name": "backup_import_report",
+      "value": "Imported %d notes and %d attachments"
+    },
+    {
+      "name": "backup_import_missing",
+      "value": ", %d missing attachments"
+    },
+    {
+      "name": "backup_import_failed_files",
+      "value": ", %d failed files"
+    },
+    {
+      "name": "backup_import_locked",
+      "value": ", %d locked notes not decrypted"
+    },
+    {
+      "name": "backup_delete_failed",
+      "value": "Could not delete the backup"
     }
   ]
 }

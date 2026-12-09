@@ -1,5 +1,4 @@
 import { common } from '@kit.AbilityKit';
-import { promptAction } from '@kit.ArkUI';
 import { AppListItem, AppTitleBar } from '../components/CommonComponents';
 import {
   categories,
@@ -9,9 +8,18 @@ import {
 } from 'data';
 import { Category, parseCategoryColor } from 'domain';
 
+/** 安卓 arrays.xml 的 material_colors（19 色），弹层与颜色选择器共用。 */
+const PALETTE: number[] = [
+  0xFFF44336, 0xFFE91E63, 0xFF9C27B0, 0xFF673AB7, 0xFF3F51B5,
+  0xFF2196F3, 0xFF03A9F4, 0xFF00BCD4, 0xFF009688, 0xFF4CAF50,
+  0xFF8BC34A, 0xFFCDDC39, 0xFFFFEB3B, 0xFFFFC107, 0xFFFF9800,
+  0xFFFF5722, 0xFF795548, 0xFF9E9E9E, 0xFF607D8B,
+];
+
 /**
  * 分类管理页（任务 6.8）：列出全部分类与各自的笔记数量，新增、改名、改颜色、删除。
- * 删除分类后，原来归在它名下的笔记变为未分类（数据层的 deleteCategory 负责）。
+ * 编辑界面按安卓 CategoryActivity（Dialog 主题）实现：宽 60% 的居中白卡，名称居中输入、
+ * 60vp 色圆打开 19 色选择器，删除前有确认弹层（任务 13.4）。
  */
 @Entry
 @ComponentV2
@@ -20,7 +28,16 @@ struct CategoryPage {
   @Local editing: boolean = false;
   @Local editingId: number = 0;
   @Local nameText: string = '';
-  @Local colorText: string = '';
+  @Local colorValue: number = PALETTE[0];
+  @Local nameError: boolean = false;
+  @Local paletteVisible: boolean = false;
+  @Local customMode: boolean = false;
+  @Local red: number = 244;
+  @Local green: number = 67;
+  @Local blue: number = 54;
+  @Local confirmingDelete: boolean = false;
+  /** 打开颜色面板前的颜色，取消时回滚。 */
+  private paletteOriginal: number = 0;
   private context: common.UIAbilityContext | null = null;
 
   aboutToAppear(): void {
@@ -34,74 +51,148 @@ struct CategoryPage {
   }
 
   build() {
-    Column() {
-      AppTitleBar({
-        title: $r('app.string.categories'),
-        showBack: true,
-        actionLabel: $r('app.string.add_category'),
-        onBack: () => {
-          this.getUIContext().getRouter().back();
-        },
-        onAction: () => {
-          this.startAdd();
-        },
-      })
+    Stack() {
+      Column() {
+        AppTitleBar({
+          title: $r('app.string.categories'),
+          showBack: true,
+          actionLabel: $r('app.string.add_category'),
+          onBack: () => {
+            this.getUIContext().getRouter().back();
+          },
+          onAction: () => {
+            this.startAdd();
+          },
+        })
+
+        List() {
+          ForEach(this.categoryList, (category: Category) => {
+            ListItem() {
+              AppListItem({
+                title: $r('app.string.category'),
+                detail: `${category.name} (${category.count})`,
+                showChevron: true,
+                onTap: () => {
+                  // 与安卓一致：点分类看该分类的笔记，长按编辑（任务 13.4 的 L-11 入口）
+                  AppStorage.setOrCreate<number>('flowink.pendingCategory', category.id ?? 0);
+                  this.getUIContext().getRouter().back();
+                },
+                onLongPress: () => {
+                  this.startEdit(category);
+                },
+              })
+            }
+          }, (category: Category) => String(category.id))
+        }
+        .layoutWeight(1)
+        .width('100%')
+      }
+      .width('100%')
+      .height('100%')
 
       if (this.editing) {
-        this.editPanel()
+        this.scrim(() => {
+          this.editing = false;
+          this.paletteVisible = false;
+        })
+        this.editDialog()
       }
 
-      List() {
-        ForEach(this.categoryList, (category: Category) => {
-          ListItem() {
-            AppListItem({
-              title: $r('app.string.category'),
-              detail: `${category.name} (${category.count})`,
-              showChevron: true,
-              onTap: () => {
-                this.startEdit(category);
-              },
-            })
-          }
-        }, (category: Category) => String(category.id))
+      if (this.paletteVisible) {
+        this.scrim(() => {
+          this.closePalette(true);
+        })
+        this.paletteDialog()
       }
-      .layoutWeight(1)
-      .width('100%')
+
+      if (this.confirmingDelete) {
+        this.scrim(() => {
+          this.confirmingDelete = false;
+        })
+        this.deleteDialog()
+      }
     }
     .width('100%')
     .height('100%')
+    .backgroundColor($r('app.color.materialGrey100'))
   }
 
   @Builder
-  editPanel() {
+  scrim(onDismiss: () => void) {
+    Column()
+      .width('100%')
+      .height('100%')
+      .backgroundColor($r('app.color.dialog_scrim'))
+      .onClick(() => {
+        onDismiss();
+      })
+  }
+
+  @Builder
+  editDialog() {
     Column() {
-      TextInput({ text: this.nameText, placeholder: $r('app.string.category') })
+      Text($r('app.string.title_activity_category'))
+        .fontSize(20)
+        .fontWeight(FontWeight.Medium)
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+        .textAlign(TextAlign.Start)
+
+      TextInput({ text: this.nameText, placeholder: $r('app.string.category_title') })
+        .type(InputType.Normal)
+        .textAlign(TextAlign.Center)
+        .fontSize(16)
+        .fontColor($r('app.color.text_color'))
+        .placeholderColor($r('app.color.text_color_lighter'))
+        .backgroundColor(Color.Transparent)
+        .padding({ left: 0, right: 0 })
         .height(40)
+        .width('100%')
+        .margin({ top: 16 })
         .onChange((value: string) => {
           this.nameText = value;
+          this.nameError = false;
         })
-      TextInput({ text: this.colorText, placeholder: '#RRGGBB 或带符号整数' })
-        .height(40)
-        .margin({ top: 8 })
-        .onChange((value: string) => {
-          this.colorText = value;
+
+      Divider()
+        .strokeWidth(1)
+        .color($r('app.color.text_color_lighter'))
+        .opacity(0.5)
+
+      if (this.nameError) {
+        Text($r('app.string.category_missing_title'))
+          .fontSize(12)
+          .fontColor($r('app.color.warning'))
+          .width('100%')
+          .textAlign(TextAlign.Center)
+          .margin({ top: 4 })
+      }
+
+      Column()
+        .width(60)
+        .height(60)
+        .borderRadius(30)
+        .backgroundColor(this.colorValue)
+        .margin({ top: 20 })
+        .onClick(() => {
+          this.syncRgb();
+          this.customMode = false;
+          this.openPalette();
         })
+
       Row() {
+        Blank()
         if (this.editingId !== 0) {
-          Button($r('app.string.delete_this_category'))
+          Button($r('app.string.delete'))
             .buttonStyle(ButtonStyleMode.TEXTUAL)
-            .fontColor($r('sys.color.ohos_id_color_warning'))
+            .fontColor($r('app.color.colorAccent'))
             .onClick(() => {
-              this.remove();
+              this.confirmingDelete = true;
             })
         }
-        Blank()
-        Button($r('app.string.cancel'))
-          .buttonStyle(ButtonStyleMode.TEXTUAL)
-          .onClick(() => {
-            this.editing = false;
-          })
         Button($r('app.string.ok'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .fontColor($r('app.color.colorPrimary'))
           .onClick(() => {
             this.save();
           })
@@ -109,32 +200,249 @@ struct CategoryPage {
       .width('100%')
       .margin({ top: 8 })
     }
+    .width('60%')
+    .padding({ left: 24, right: 24, top: 20, bottom: 8 })
+    .borderRadius(2)
+    .backgroundColor($r('app.color.dialog_background'))
+    .border({ width: { bottom: 2 }, color: { bottom: $r('app.color.note_divider') } })
+    .onClick(() => {
+    })
+  }
+
+  @Builder
+  paletteDialog() {
+    Column() {
+      Text($r('app.string.category_color'))
+        .fontSize(20)
+        .fontWeight(FontWeight.Medium)
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+
+      Grid() {
+        ForEach(PALETTE, (color: number) => {
+          GridItem() {
+            Stack() {
+              Column()
+                .width(40)
+                .height(40)
+                .borderRadius(20)
+                .backgroundColor(color)
+              if ((color >>> 0) === (this.colorValue >>> 0)) {
+                Column()
+                  .width(22)
+                  .height(22)
+                  .borderRadius(11)
+                  .border({ width: 2, color: Color.White })
+              }
+            }
+            .width(40)
+            .height(40)
+            .onClick(() => {
+              this.colorValue = color;
+              if (this.customMode) {
+                this.syncRgb();
+              }
+            })
+          }
+        }, (color: number) => String(color))
+      }
+      .columnsTemplate('1fr 1fr 1fr 1fr 1fr')
+      .columnsGap(12)
+      .rowsGap(12)
+      .height(196)
+      .margin({ top: 16 })
+      .width('100%')
+
+      if (this.customMode) {
+        Column() {
+          this.colorSlider('R', this.red, (value: number) => {
+            this.red = value;
+            this.applyRgb();
+          })
+          this.colorSlider('G', this.green, (value: number) => {
+            this.green = value;
+            this.applyRgb();
+          })
+          this.colorSlider('B', this.blue, (value: number) => {
+            this.blue = value;
+            this.applyRgb();
+          })
+        }
+        .width('100%')
+        .margin({ top: 8 })
+      }
+
+      Row() {
+        Button($r('app.string.custom'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .fontColor($r('app.color.colorPickerAccent'))
+          .onClick(() => {
+            this.customMode = !this.customMode;
+            if (this.customMode) {
+              this.syncRgb();
+            }
+          })
+        Blank()
+        Button($r('app.string.cancel'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .fontColor($r('app.color.colorPickerAccent'))
+          .onClick(() => {
+            this.closePalette(true);
+          })
+        Button($r('app.string.ok'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .fontColor($r('app.color.colorPickerAccent'))
+          .onClick(() => {
+            this.closePalette(false);
+          })
+      }
+      .width('100%')
+      .margin({ top: 12 })
+    }
+    .width('82%')
+    .padding(24)
+    .borderRadius(2)
+    .backgroundColor($r('app.color.dialog_background'))
+    .onClick(() => {
+    })
+  }
+
+  @Builder
+  deleteDialog() {
+    Column() {
+      Text($r('app.string.delete_unused_category_confirmation'))
+        .fontSize(20)
+        .fontWeight(FontWeight.Medium)
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+
+      if (this.editingCount() > 0) {
+        Text($r('app.string.delete_category_confirmation'))
+          .fontSize(16)
+          .fontColor($r('app.color.text_color'))
+          .width('100%')
+          .margin({ top: 16 })
+      }
+
+      Row() {
+        Blank()
+        Button($r('app.string.confirm'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .fontColor($r('app.color.colorAccent'))
+          .onClick(() => {
+            this.remove();
+          })
+      }
+      .width('100%')
+      .margin({ top: 8 })
+    }
+    .width('86%')
+    .padding({ left: 24, right: 24, top: 20, bottom: 8 })
+    .borderRadius(2)
+    .backgroundColor($r('app.color.dialog_background'))
+    .onClick(() => {
+    })
+  }
+
+  /** 自定义颜色的一行：通道名、滑杆与当前值。 */
+  @Builder
+  colorSlider(label: string, value: number, onChange: (value: number) => void) {
+    Row() {
+      Text(label)
+        .fontSize(12)
+        .fontColor($r('app.color.text_color_lighter'))
+        .width(16)
+      Slider({ value: value, min: 0, max: 255, step: 1 })
+        .layoutWeight(1)
+        .trackColor($r('app.color.gray_bg'))
+        .selectedColor(this.colorValue)
+        .onChange((changed: number) => {
+          onChange(Math.round(changed));
+        })
+      Text(String(Math.round(value)))
+        .fontSize(12)
+        .fontColor($r('app.color.text_color_lighter'))
+        .width(32)
+        .textAlign(TextAlign.End)
+    }
     .width('100%')
-    .padding(16)
-    .backgroundColor($r('sys.color.ohos_id_color_sub_background'))
+    .height(36)
+  }
+
+  private openPalette(): void {
+    this.paletteOriginal = this.colorValue;
+    this.paletteVisible = true;
+  }
+
+  /** 关闭颜色面板；取消时回到打开前的颜色。 */
+  private closePalette(rollback: boolean): void {
+    if (rollback) {
+      this.colorValue = this.paletteOriginal;
+    }
+    this.paletteVisible = false;
+  }
+
+  /** 系统返回：先关最上层弹层。 */
+  onBackPress(): boolean {
+    if (this.paletteVisible) {
+      this.closePalette(true);
+      return true;
+    }
+    if (this.confirmingDelete) {
+      this.confirmingDelete = false;
+      return true;
+    }
+    if (this.editing) {
+      this.editing = false;
+      return true;
+    }
+    return false;
+  }
+
+  /** 把当前颜色拆成 RGB，供滑杆显示。 */
+  private syncRgb(): void {
+    const color = this.colorValue >>> 0;
+    this.red = (color >>> 16) & 0xff;
+    this.green = (color >>> 8) & 0xff;
+    this.blue = color & 0xff;
+  }
+
+  /** 滑杆变化后合成颜色（不透明度保持 FF）。 */
+  private applyRgb(): void {
+    this.colorValue = (0xff000000 | (this.red << 16) | (this.green << 8) | this.blue) >>> 0;
+  }
+
+  private editingCount(): number {
+    const current = this.categoryList.find((candidate: Category) => candidate.id === this.editingId);
+    return current === undefined ? 0 : current.count;
   }
 
   private startAdd(): void {
     this.editing = true;
     this.editingId = 0;
     this.nameText = '';
-    this.colorText = '#000000';
+    this.nameError = false;
+    this.colorValue = PALETTE[Math.floor(Math.random() * PALETTE.length)];
   }
 
   private startEdit(category: Category): void {
     this.editing = true;
     this.editingId = category.id ?? 0;
     this.nameText = category.name;
-    this.colorText = category.color;
+    this.nameError = false;
+    const argb = parseCategoryColor(category.color);
+    this.colorValue = (argb === null ? PALETTE[0] : argb) >>> 0;
   }
 
   private async save(): Promise<void> {
     const name = this.nameText.trim();
     if (name === '') {
-      promptAction.showToast({ message: $r('app.string.category_missing_title') });
+      this.nameError = true;
       return;
     }
-    const argb = parseCategoryColor(this.colorText);
+    if (this.context === null) {
+      return;
+    }
     const category = new Category();
     if (this.editingId === 0) {
       let id = Date.now();
@@ -146,7 +454,7 @@ struct CategoryPage {
       category.id = this.editingId;
     }
     category.name = name;
-    category.color = argb === null ? '-16777216' : String(argb);
+    category.color = String(this.colorValue | 0);
     category.description = '';
     await saveCategory(category);
     this.editing = false;
@@ -157,6 +465,7 @@ struct CategoryPage {
     if (this.editingId !== 0) {
       await deleteCategory(this.editingId);
     }
+    this.confirmingDelete = false;
     this.editing = false;
     await this.load();
   }

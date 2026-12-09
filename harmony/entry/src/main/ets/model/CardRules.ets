@@ -1,4 +1,4 @@
-import { Note } from 'domain';
+import { AttachmentKind, Note, kindOf, parseCategoryColor } from 'domain';
 
 /**
  * 桌面卡片与动态快捷方式的规则（任务组 11）：卡片显示哪些笔记、锁定笔记如何遮蔽、
@@ -12,15 +12,38 @@ export class CardNote {
   content: string = '';
   /** 锁定的笔记只显示标题，正文不显示（任务 11.4）。 */
   masked: boolean = false;
+  /** 左侧分类色条的颜色（`#AARRGGBB`）；没有分类时为空。 */
+  categoryColor: string = '';
+  /** 第一张图片/手绘/视频附件的文件名；没有时为空。 */
+  thumbnail: string = '';
+  /** 修改时间，卡片上显示为日期。 */
+  lastModification: number = 0;
 }
 
-/** 把笔记变成卡片上的条目；锁定笔记不显示正文。 */
+/** 把笔记变成卡片上的条目；锁定笔记不显示正文，也不显示缩略图。 */
 export function cardNoteOf(note: Note): CardNote {
   const card = new CardNote();
   card.noteId = note.creation ?? 0;
-  card.title = note.title === '' ? note.content.split('\n')[0] : note.title;
+  // 与安卓 TextHelper.parseTitleAndContent 一致：标题只取 title 字段，不拿正文首行兜底
+  // （锁定笔记的正文是 ENC1 密文，兜底会把密文显示到卡片上）
+  card.title = note.title;
   card.masked = note.locked;
   card.content = note.locked ? '' : note.content;
+  card.lastModification = note.lastModification ?? 0;
+  if (note.category !== null) {
+    const argb = parseCategoryColor(note.category.color);
+    if (argb !== null) {
+      card.categoryColor = `#${(argb >>> 0).toString(16).padStart(8, '0').toUpperCase()}`;
+    }
+  }
+  if (!note.locked) {
+    // 视频首帧不能直接当图片渲染，卡片只取图片/手绘作缩略图（与列表页一致）
+    const thumb = note.attachments.find((attachment) => {
+      const kind = kindOf(attachment);
+      return kind === AttachmentKind.Image || kind === AttachmentKind.Sketch;
+    });
+    card.thumbnail = thumb === undefined ? '' : thumb.uriPath;
+  }
   return card;
 }
 

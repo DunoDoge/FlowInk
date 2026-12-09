@@ -53,7 +53,7 @@ export class TourPage {
 export const TOUR_CONTENT: TourPage[] = [
   new TourPage('tour_listactivity_intro_title', 'tour_listactivity_final_detail'),
   new TourPage('tour_listactivity_home_title', 'tour_listactivity_home_detail'),
-  new TourPage('tour_listactivity_tag_title', 'tour_listactivity_tag_detail'),
+  new TourPage('categories', 'tour_listactivity_tag_detail'),
   new TourPage('tour_detailactivity_attachment_title', 'tour_detailactivity_attachment_detail'),
   new TourPage('tour_detailactivity_links_title', 'tour_detailactivity_links_detail'),
   new TourPage('tour_listactivity_final_title', 'tour_community'),

@@ -37,6 +37,7 @@ export const SETTING_PRETTIFIED_DATES: string = 'settings_prettified_dates';
 export const SETTING_DYNAMIC_MENU: string = 'settings_dynamic_menu';
 export const SETTING_SHOW_CATEGORY_COUNT: string = 'settings_show_category_count';
 export const SETTING_SHOW_UNCATEGORIZED: string = 'settings_show_uncategorized';
+export const SETTING_FILTER_PAST_REMINDERS: string = 'settings_filter_past_reminders';
 export const SETTING_NAVDRAWER_ON_EXIT: string = 'settings_navdrawer_on_exit';
 export const SETTING_NOTIFICATION_VIBRATION: string = 'settings_notification_vibration';
 export const SETTING_NOTIFICATION_RINGTONE: string = 'settings_notification_ringtone';
@@ -47,6 +48,7 @@ export const SETTING_PASSWORD_ACCESS: string = 'settings_password_access';
 export const SETTING_PASSWORD_QUESTION: string = 'settings_password_question';
 export const SETTING_PASSWORD_ANSWER: string = 'settings_password_answer';
 export const SETTING_ENABLE_FILE_LOGGING: string = 'settings_enable_file_logging';
+export const SETTING_ACRA_ENABLE: string = 'acra.enable';
 export const SETTING_BACKUP_FOLDER_URI: string = 'backup_folder';
 export const SETTING_TOUR_COMPLETE: string = 'pref_tour_complete';
 export const SETTING_LAST_UPDATE_CHECK: string = 'last_update_check';
@@ -54,7 +56,6 @@ export const SETTING_KEEP_CHECKED: string = 'keep_checked';
 export const SETTING_KEEP_CHECKMARKS: string = 'show_checkmarks';
 export const SETTING_REMINDER_REGISTRY: string = 'reminder_registry';
 export const SETTING_CARD_REGISTRY: string = 'card_registry';
-export const SETTING_IMMERSIVE_EFFECTS: string = 'settings_immersive_effects';
 
 /** 全部设置项。默认值与安卓版设置页的 `android:defaultValue` 一致；安卓版没有写默认值的按空字符串。 */
 export const SETTINGS: SettingSpec[] = [
@@ -73,6 +74,7 @@ export const SETTINGS: SettingSpec[] = [
   new SettingSpec(SETTING_DYNAMIC_MENU, SettingKind.Boolean, 'true'),
   new SettingSpec(SETTING_SHOW_CATEGORY_COUNT, SettingKind.Boolean, 'true'),
   new SettingSpec(SETTING_SHOW_UNCATEGORIZED, SettingKind.Boolean, 'false'),
+  new SettingSpec(SETTING_FILTER_PAST_REMINDERS, SettingKind.Boolean, 'false'),
   new SettingSpec(SETTING_NAVDRAWER_ON_EXIT, SettingKind.Boolean, 'false'),
   new SettingSpec(SETTING_NOTIFICATION_VIBRATION, SettingKind.Boolean, 'true'),
   new SettingSpec(SETTING_NOTIFICATION_RINGTONE, SettingKind.String, ''),
@@ -83,6 +85,7 @@ export const SETTINGS: SettingSpec[] = [
   new SettingSpec(SETTING_PASSWORD_QUESTION, SettingKind.String, ''),
   new SettingSpec(SETTING_PASSWORD_ANSWER, SettingKind.String, ''),
   new SettingSpec(SETTING_ENABLE_FILE_LOGGING, SettingKind.Boolean, 'false'),
+  new SettingSpec(SETTING_ACRA_ENABLE, SettingKind.Boolean, 'true'),
   new SettingSpec(SETTING_BACKUP_FOLDER_URI, SettingKind.String, ''),
   new SettingSpec(SETTING_TOUR_COMPLETE, SettingKind.Boolean, 'false'),
   new SettingSpec(SETTING_LAST_UPDATE_CHECK, SettingKind.String, '0'),
@@ -90,7 +93,6 @@ export const SETTINGS: SettingSpec[] = [
   new SettingSpec(SETTING_KEEP_CHECKMARKS, SettingKind.Boolean, 'true'),
   new SettingSpec(SETTING_REMINDER_REGISTRY, SettingKind.String, '{}'),
   new SettingSpec(SETTING_CARD_REGISTRY, SettingKind.String, '[]'),
-  new SettingSpec(SETTING_IMMERSIVE_EFFECTS, SettingKind.Boolean, 'true'),
 ];
 
 /** 分类分区里“隐藏归档笔记”的开关键：安卓版按分类各存一份。 */

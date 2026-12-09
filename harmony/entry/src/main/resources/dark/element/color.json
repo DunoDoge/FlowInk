@@ -3,6 +3,102 @@
     {
       "name": "start_window_background",
       "value": "#000000"
+    },
+    {
+      "name": "navigation_bg",
+      "value": "#FF212121"
+    },
+    {
+      "name": "gray_bg",
+      "value": "#FF212121"
+    },
+    {
+      "name": "list_bg",
+      "value": "#EE2D2D2D"
+    },
+    {
+      "name": "list_note_title",
+      "value": "#E6FFFFFF"
+    },
+    {
+      "name": "list_note_dates",
+      "value": "#B3FFFFFF"
+    },
+    {
+      "name": "drawer_text",
+      "value": "#E6FFFFFF"
+    },
+    {
+      "name": "drawer_line",
+      "value": "#EE333333"
+    },
+    {
+      "name": "text_gray",
+      "value": "#E6FFFFFF"
+    },
+    {
+      "name": "text_color",
+      "value": "#E6FFFFFF"
+    },
+    {
+      "name": "text_color_lighter",
+      "value": "#B3FFFFFF"
+    },
+    {
+      "name": "audio_attachment_text",
+      "value": "#B3FFFFFF"
+    },
+    {
+      "name": "materialGrey100",
+      "value": "#FF2A2A2A"
+    },
+    {
+      "name": "white_pressed",
+      "value": "#FF2D2D2D"
+    },
+    {
+      "name": "list_bg_pressed",
+      "value": "#88336699"
+    },
+    {
+      "name": "list_bg_selected",
+      "value": "#4E3F51B5"
+    },
+    {
+      "name": "dialog_scrim",
+      "value": "#99000000"
+    },
+    {
+      "name": "dialog_background",
+      "value": "#FF2D2D2D"
+    },
+    {
+      "name": "note_divider",
+      "value": "#EE333333"
+    },
+    {
+      "name": "radio_unchecked",
+      "value": "#B3FFFFFF"
+    },
+    {
+      "name": "location_text",
+      "value": "#B3FFFFFF"
+    },
+    {
+      "name": "about_link",
+      "value": "#FF66B2FF"
+    },
+    {
+      "name": "confirm",
+      "value": "#FF9FA8DA"
+    },
+    {
+      "name": "warning",
+      "value": "#FFFFB74D"
+    },
+    {
+      "name": "alert",
+      "value": "#FFFF6E6E"
     }
   ]
 }

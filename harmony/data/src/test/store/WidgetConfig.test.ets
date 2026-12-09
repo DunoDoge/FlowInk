@@ -11,6 +11,8 @@ export default function widgetConfigTest() {
       config.categoryId = 7;
       config.searchPattern = '购物';
       config.sortColumn = 2;
+      config.showThumbnails = false;
+      config.showTimestamps = false;
       config.enabled = false;
 
       const restored = WidgetConfig.decode(config.encode());
@@ -20,6 +22,8 @@ export default function widgetConfigTest() {
       eq(copy.categoryId, 7, '分类');
       eq(copy.searchPattern, '购物', '搜索词');
       eq(copy.sortColumn, 2, '排序');
+      ok(!copy.showThumbnails, '缩略图开关');
+      ok(!copy.showTimestamps, '时间戳开关');
       ok(!copy.enabled, '开关');
     });
 

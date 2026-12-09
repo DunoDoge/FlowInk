@@ -28,9 +28,10 @@
 ## 界面与状态
 
 - 状态管理只用 V2：组件统一为 `@ComponentV2`，装饰器只用 `@Local`、`@Param`、`@Event`、`@Provider`、`@Consumer`、`@ObservedV2`、`@Trace`、`@Monitor`、`@Computed`。禁止 V1 装饰器（`@State`、`@Link`、`@Prop`、`@ObjectLink`、`@Observed`）。
+- 唯一例外：桌面卡片的 `SimpleCard` / `ListCard`（含 `CardViews` 子组件）由表单宿主注入 `LocalStorage`，无法使用 V2 的 `@ComponentV2`，保留 V1 装饰器（`@LocalStorageProp`、`@Prop`）；公共组件（如 `CenteredDialog`）与其他页面必须为 V2。
 - V2 装饰器修饰的成员必须显式声明类型。
 - 页面只负责展示与转发事件；可单测的判断（能否保存、是否显示某入口、返回键该做什么）写成 `domain` 里的纯函数或页面外的普通函数。
-- 沉浸光感只在公共组件（标题栏、菜单、弹窗、轻提示、设置控件）的封装处启用，各页面不各自实现，也不在列表内容区、编辑区与媒体上方启用。
+- 本阶段不启用沉浸光感（见 spec `immersive-visuals` 的推迟基线）：公共组件与各页面都用普通样式，后续作为独立变更再引入。
 
 ## 文案与资源
 

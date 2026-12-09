@@ -30,6 +30,7 @@
       "supportDimensions": [
         "4*4"
       ],
+      "formConfigAbility": "ability://WidgetConfigAbility",
       "colorMode": "auto",
       "updateEnabled": false,
       "isDefault": false

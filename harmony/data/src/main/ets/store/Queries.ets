@@ -86,11 +86,14 @@ function orderBy(section: NoteSection, sortColumn: SortColumn): string {
  * @param categoryId          分类分区里的分类标识，其他分区忽略
  * @param filterPastReminders 提醒分区里是否只看还没到的提醒
  * @param now                 当前时间，用于上面的过滤
+ * @param filterArchivedInCategories 分类分区是否隐藏已归档笔记（安卓版按分类各存一份设置）
  */
 export function listNotesQuery(section: NoteSection, sortColumn: SortColumn, categoryId: number,
-  filterPastReminders: boolean, now: number): SqlQuery {
+  filterPastReminders: boolean, now: number, filterArchivedInCategories: boolean = false): SqlQuery {
   const query = new SqlQuery();
-  query.sql = `${NOTE_SELECT} WHERE ${sectionCondition(section, categoryId)}`
+  const archivedFilter = section === NoteSection.Category && filterArchivedInCategories
+    ? ' AND n.archived IS NOT 1' : '';
+  query.sql = `${NOTE_SELECT} WHERE ${sectionCondition(section, categoryId)}${archivedFilter}`
     + `${remindersCondition(section, filterPastReminders, now)} ${orderBy(section, sortColumn)}`;
   return query;
 }

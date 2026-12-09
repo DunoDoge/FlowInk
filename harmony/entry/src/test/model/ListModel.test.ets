@@ -5,6 +5,7 @@ import { NoteSection, SortColumn } from 'data';
 import {
   BatchAction,
   ColorMode,
+  DatePrefix,
   ListItemOptions,
   SORT_OPTIONS,
   SwipeAction,
@@ -13,9 +14,12 @@ import {
   colorLuminance,
   colorModeOf,
   contrastOn,
+  fabAllowed,
   isBatchActionEnabled,
   listItemOf,
   parseArgb,
+  showsArchive,
+  showsUnarchive,
   sortColumnOf,
   swipeAction,
   usesCategoryBackground,
@@ -75,8 +79,9 @@ export default function listModelTest() {
       options.viewMode = ViewMode.Expanded;
       const item = listItemOf(locked, options, NOW);
       ok(item.masked, '标记为遮蔽');
+      eq(item.title, '标题', '锁定笔记的标题原样显示');
       eq(item.content, '', '不显示正文');
-      ok(!item.showThumbnail, '不显示缩略图');
+      eq(item.thumbnailFile, '', '不显示缩略图');
       eq(item.attachmentCount, 1, '附件数量照常统计');
     });
 
@@ -89,22 +94,95 @@ export default function listModelTest() {
       eq(listItemOf(visible, options, NOW).content, '正文', '展开视图显示正文');
     });
 
-    it('fallsBackToTheFirstContentLineAsTitle', 0, () => {
+    it('keepsTheTitleVerbatim', 0, () => {
+      // 安卓版 TextHelper.parseTitleAndContent：标题原样显示，不拿正文首行兜底
       const untitled = note('', '第一行\n第二行');
-      eq(listItemOf(untitled, new ListItemOptions(), NOW).title, '第一行', '没有标题时用正文第一行');
+      eq(listItemOf(untitled, new ListItemOptions(), NOW).title, '', '没有标题就是空标题');
     });
 
-    it('formatsTimesAndBadges', 0, () => {
+    it('rendersChecklistMarksAsSymbols', 0, () => {
+      // 清单在列表里把 “[x] ”“ [ ] ” 换成符号，与安卓版 Html.fromHtml 的结果一致
+      const list = note('清单', '[x] 牛奶\n[ ] 面包\n[ ] 鸡蛋');
+      list.checklist = true;
+      const options = new ListItemOptions();
+      options.viewMode = ViewMode.Expanded;
+      eq(listItemOf(list, options, NOW).content, '\u2713 牛奶\n\u25FB 面包\n\u25FB 鸡蛋', '清单符号');
+    });
+
+    it('prefixesTheDateBySortColumn', 0, () => {
+      // 安卓版 TextHelper.getDateText：按排序方式决定显示哪个时间、带什么说明
       const item_note = note('标题', '');
-      item_note.checklist = true;
-      item_note.content = '[x] a\n[ ] b\n[ ] c';
+      item_note.creation = NOW - 5 * 24 * 60 * 60 * 1000;
+      item_note.alarm = String(NOW + 10 * 60 * 1000);
+
+      const byModification = new ListItemOptions();
+      eq(listItemOf(item_note, byModification, NOW).timePrefix, DatePrefix.LastUpdate, '默认按修改时间');
+      eq(listItemOf(item_note, byModification, NOW).timeText, '3 days ago', '修改时间');
+
+      const byCreation = new ListItemOptions();
+      byCreation.sortColumn = SortColumn.Creation;
+      eq(listItemOf(item_note, byCreation, NOW).timePrefix, DatePrefix.Creation, '按创建时间');
+      eq(listItemOf(item_note, byCreation, NOW).timeText, '5 days ago', '创建时间');
+
+      const byReminder = new ListItemOptions();
+      byReminder.sortColumn = SortColumn.Reminder;
+      const withAlarm = listItemOf(item_note, byReminder, NOW);
+      eq(withAlarm.timePrefix, DatePrefix.AlarmSetOn, '按提醒时间');
+      ok(withAlarm.timeText.length > 0, '提醒时间是完整的日期时间');
+
+      const withoutAlarm = new ListItemOptions();
+      withoutAlarm.sortColumn = SortColumn.Reminder;
+      const noAlarm = listItemOf(note('标题', ''), withoutAlarm, NOW);
+      eq(noAlarm.timePrefix, DatePrefix.NoReminderSet, '没有提醒');
+      eq(noAlarm.timeText, '', '没有提醒时不显示时间');
+    });
+
+    it('marksRemindersAndAttachments', 0, () => {
+      const item_note = note('标题', '');
       item_note.alarm = String(NOW + 10 * 60 * 1000);
       item_note.longitude = 9.2;
-      const item = listItemOf(item_note, new ListItemOptions(), NOW);
-      eq(item.checklistText, '1/3', '清单进度');
-      eq(item.reminderText, '10 minutes from now', '提醒的相对时间');
+      item_note.addAttachment(new Attachment(1, 'a.jpg', 'image/jpeg'));
+      const options = new ListItemOptions();
+      options.viewMode = ViewMode.Expanded;
+      const item = listItemOf(item_note, options, NOW);
+      ok(item.hasReminder, '有提醒');
       ok(item.hasLocation, '有位置');
-      ok(item.timeText.length > 0, '有修改时间文字');
+      eq(item.thumbnailFile, 'a.jpg', '用第一张图片附件作缩略图');
+    });
+
+    it('showsNoThumbnailForNonImageAttachments', 0, () => {
+      const audio = note('标题', '');
+      audio.addAttachment(new Attachment(1, 'a.amr', 'audio/amr'));
+      const options = new ListItemOptions();
+      options.viewMode = ViewMode.Expanded;
+      eq(listItemOf(audio, options, NOW).thumbnailFile, '', '录音没有缩略图');
+
+      const video = note('视频', '');
+      video.addAttachment(new Attachment(2, 'clip.mp4', 'video/mp4'));
+      eq(listItemOf(video, options, NOW).thumbnailFile, '', '视频不能直接用 Image 渲染');
+    });
+
+    it('hidesTheFabInActionModesAndArchiveSections', 0, () => {
+      ok(fabAllowed(NoteSection.Notes, 0, false, false), '普通列表可新建');
+      ok(!fabAllowed(NoteSection.Notes, 1, false, false), '多选时隐藏');
+      ok(!fabAllowed(NoteSection.Notes, 0, true, false), '撤销条出现时隐藏');
+      ok(!fabAllowed(NoteSection.Notes, 0, false, true), '抽屉打开时隐藏');
+      ok(!fabAllowed(NoteSection.Archive, 0, false, false), '归档分区隐藏');
+      ok(!fabAllowed(NoteSection.Reminders, 0, false, false), '提醒分区隐藏');
+      ok(!fabAllowed(NoteSection.Trash, 0, false, false), '回收站隐藏');
+    });
+
+    it('decidesArchiveEntriesPerSelection', 0, () => {
+      ok(showsArchive(NoteSection.Notes, 2, false), '笔记分区多选可归档');
+      ok(showsArchive(NoteSection.Notes, 1, false), '单选未归档可归档');
+      ok(!showsArchive(NoteSection.Notes, 1, true), '单选已归档不再显示归档');
+      ok(!showsArchive(NoteSection.Archive, 1, false), '归档分区不显示归档');
+      ok(!showsArchive(NoteSection.Trash, 1, false), '回收站不显示归档');
+
+      ok(showsUnarchive(NoteSection.Archive, 1, true), '归档分区可取消归档');
+      ok(!showsUnarchive(NoteSection.Archive, 1, false), '未归档不显示取消归档');
+      ok(showsUnarchive(NoteSection.Category, 2, false), '分类分区多选可取消归档');
+      ok(!showsUnarchive(NoteSection.Notes, 1, true), '笔记分区不显示取消归档');
     });
 
     it('mapsTheFourColorModes', 0, () => {

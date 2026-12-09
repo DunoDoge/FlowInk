@@ -1,6 +1,5 @@
 import { common } from '@kit.AbilityKit';
 import { i18n } from '@kit.LocalizationKit';
-import { setImmersiveEnabled } from '../components/CommonComponents';
 import {
   getBooleanSetting,
   getSetting,
@@ -23,11 +22,13 @@ import {
   SETTING_ENABLE_SWIPE,
   SETTING_AUTO_LOCATION,
   SETTING_INSTANT_SEARCH,
-  SETTING_IMMERSIVE_EFFECTS,
   SETTING_SWIPE_TO_TRASH,
+  SETTING_FAB_EXPANSION_BEHAVIOR,
   SETTING_CHECKED_ITEMS_BEHAVIOR,
   SETTING_KEEP_CHECKED,
   SETTING_KEEP_CHECKMARKS,
+  SETTING_PASSWORD_ACCESS,
+  SETTING_ACRA_ENABLE,
 } from 'data';
 
 /**
@@ -50,11 +51,15 @@ export class AppSettings {
   @Trace snoozeDelay: string = '10';
   @Trace fileLogging: boolean = false;
   @Trace instantSearch: boolean = false;
-  @Trace immersiveEffects: boolean = true;
+  @Trace fabExpansionBehavior: boolean = false;
   @Trace swipeToTrash: boolean = false;
   @Trace checkedBehavior: string = '0';
   @Trace keepCheckedOnConvert: boolean = true;
   @Trace keepMarksOnConvert: boolean = true;
+  /** 允许免密码访问：开启后锁定的笔记在列表里照常显示正文与缩略图。 */
+  @Trace passwordAccess: boolean = false;
+  /** 错误报告（安卓版 acra.enable）：端口没有上报实现，只保留设置项。 */
+  @Trace errorReporting: boolean = true;
 }
 
 let context: common.Context | null = null;
@@ -89,11 +94,13 @@ export async function loadSettings(): Promise<AppSettings> {
   settings.snoozeDelay = await getSetting(SETTING_NOTIFICATION_SNOOZE_DELAY);
   settings.fileLogging = await getBooleanSetting(SETTING_ENABLE_FILE_LOGGING);
   settings.instantSearch = await getBooleanSetting(SETTING_INSTANT_SEARCH);
-  settings.immersiveEffects = await getBooleanSetting(SETTING_IMMERSIVE_EFFECTS);
+  settings.fabExpansionBehavior = await getBooleanSetting(SETTING_FAB_EXPANSION_BEHAVIOR);
   settings.swipeToTrash = await getBooleanSetting(SETTING_SWIPE_TO_TRASH);
   settings.checkedBehavior = await getSetting(SETTING_CHECKED_ITEMS_BEHAVIOR);
   settings.keepCheckedOnConvert = await getBooleanSetting(SETTING_KEEP_CHECKED);
   settings.keepMarksOnConvert = await getBooleanSetting(SETTING_KEEP_CHECKMARKS);
+  settings.passwordAccess = await getBooleanSetting(SETTING_PASSWORD_ACCESS);
+  settings.errorReporting = await getBooleanSetting(SETTING_ACRA_ENABLE);
   return settings;
 }
 
@@ -142,9 +149,8 @@ export async function changeSwitch(settings: AppSettings, key: string, value: bo
     case SETTING_INSTANT_SEARCH:
       settings.instantSearch = value;
       break;
-    case SETTING_IMMERSIVE_EFFECTS:
-      settings.immersiveEffects = value;
-      setImmersiveEnabled(value);
+    case SETTING_FAB_EXPANSION_BEHAVIOR:
+      settings.fabExpansionBehavior = value;
       break;
     case SETTING_SWIPE_TO_TRASH:
       settings.swipeToTrash = value;
@@ -154,6 +160,12 @@ export async function changeSwitch(settings: AppSettings, key: string, value: bo
       break;
     case SETTING_KEEP_CHECKMARKS:
       settings.keepMarksOnConvert = value;
+      break;
+    case SETTING_ACRA_ENABLE:
+      settings.errorReporting = value;
+      break;
+    case SETTING_PASSWORD_ACCESS:
+      settings.passwordAccess = value;
       break;
     default:
       break;

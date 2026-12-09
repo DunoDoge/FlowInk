@@ -1,6 +1,6 @@
 import { describe, it } from '@ohos/hypium';
 import { eq, eqList, ok } from '../TestSupport';
-import { Attachment } from '../../main/ets/note/Attachment';
+import { Attachment, MIME_TYPE_AUDIO, MIME_TYPE_FILES, MIME_TYPE_IMAGE, MIME_TYPE_VIDEO } from '../../main/ets/note/Attachment';
 import {
   AttachmentKind,
   areCoordinates,
@@ -9,6 +9,7 @@ import {
   formatFileSize,
   hasThumbnail,
   kindOf,
+  mimeTypeOfName,
   replaceAttachment,
 } from '../../main/ets/note/Attachments';
 
@@ -34,11 +35,23 @@ export default function attachmentsTest() {
       ok(!hasThumbnail(new Attachment(5, 'a.pdf', 'file/*')), '文件没有缩略图');
     });
 
+    it('guessesMimeTypesByExtension', 0, () => {
+      eq(mimeTypeOfName('clip.MP4'), MIME_TYPE_VIDEO, '视频（大小写不敏感）');
+      eq(mimeTypeOfName('photo.jpeg'), MIME_TYPE_IMAGE, '图片');
+      eq(mimeTypeOfName('voice.amr'), MIME_TYPE_AUDIO, '录音');
+      eq(mimeTypeOfName('report.pdf'), MIME_TYPE_FILES, '文件');
+      eq(mimeTypeOfName('README'), MIME_TYPE_FILES, '没有扩展名');
+    });
+
     it('formatsFileSizes', 0, () => {
-      eq(formatFileSize(0), '0 B', '零');
-      eq(formatFileSize(512), '512 B', '字节');
+      // commons-io 2.16.1 的 byteCountToDisplaySize：整除取整，不足 1 KB 写 bytes
+      eq(formatFileSize(0), '0 bytes', '零');
+      eq(formatFileSize(512), '512 bytes', '字节');
+      eq(formatFileSize(1023), '1023 bytes', '不到一千字节');
+      eq(formatFileSize(1024), '1 KB', '刚好一千字节');
       eq(formatFileSize(2048), '2 KB', '千字节');
-      eq(formatFileSize(1536), '1.5 KB', '一位小数');
+      eq(formatFileSize(1536), '1 KB', '整除取整，不带小数');
+      eq(formatFileSize(63570), '62 KB', '安卓真机上 63570 字节的显示');
       eq(formatFileSize(5 * 1024 * 1024), '5 MB', '兆字节');
     });
 

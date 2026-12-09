@@ -1,30 +1,13 @@
-import { immersiveEnabledFor, ImmersiveSurface } from '../model/ImmersiveRules';
-
 /**
- * 沉浸光感的全局开关（任务组 13）。设置页改动后立即生效；
- * 只有公共组件读这个状态，页面不各自实现材质（见 docs/CONVENTIONS.md）。
+ * 公共界面组件（任务 4.11、13.2）。标题栏、设置行、提示都只从这里出。
+ *
+ * 本阶段不呈现沉浸光感（任务 13.3、spec `immersive-visuals` 的推迟基线）：
+ * 组件全部是普通样式；颜色、字号与尺寸取自安卓版映射（docs/ui-baseline.md）。
  */
-@ObservedV2
-export class ImmersiveState {
-  @Trace enabled: boolean = true;
-}
 
-export const immersiveState: ImmersiveState = new ImmersiveState();
+/** 标题栏图标区的可用宽度：48vp 触达目标内放 24vp 图标。 */
+const TITLE_BAR_ICON_SIZE: number = 24;
 
-/** 设置页与启动时同步开关。 */
-export function setImmersiveEnabled(enabled: boolean): void {
-  immersiveState.enabled = enabled;
-}
-
-/** 公共组件是否该画材质：只看位置与开关。 */
-function usesMaterial(surface: ImmersiveSurface): boolean {
-  return immersiveEnabledFor(surface, immersiveState.enabled);
-}
-
-/**
- * 公共界面组件（任务 4.11）。标题栏、设置行、提示都只从这里出，
- * 日后启用沉浸光感时只改这一处（设计 D11 的单一入口）。
- */
 @ComponentV2
 export struct AppTitleBar {
   @Param title: Resource = $r('app.string.app_name');
@@ -38,54 +21,64 @@ export struct AppTitleBar {
   build() {
     Row() {
       if (this.showBack) {
-        Button($r('app.string.common_back'))
-          .buttonStyle(ButtonStyleMode.TEXTUAL)
-          .onClick(() => {
-            this.onBack();
-          })
+        Column() {
+          Image($r('app.media.ic_arrow_back'))
+            .width(TITLE_BAR_ICON_SIZE)
+            .height(TITLE_BAR_ICON_SIZE)
+        }
+        .width(48)
+        .height('100%')
+        .justifyContent(FlexAlign.Center)
+        .onClick(() => {
+          this.onBack();
+        })
       }
       Text(this.title)
-        .fontSize(22)
+        .fontSize($r('app.float.toolbar_title_size'))
         .fontWeight(FontWeight.Medium)
+        .fontColor(Color.White)
         .layoutWeight(1)
-        .margin({ left: 8 })
+        .margin({ left: this.showBack ? 0 : 16 })
       if (this.actionLabel !== null) {
-        Button(this.actionLabel)
-          .buttonStyle(ButtonStyleMode.TEXTUAL)
+        Text(this.actionLabel)
+          .fontSize($r('app.float.text_big'))
+          .fontColor(Color.White)
+          .padding({ left: 16, right: 16 })
           .onClick(() => {
             this.onAction();
           })
       }
     }
     .width('100%')
-    .height(56)
-    .padding({ left: 8, right: 8 })
-    .backgroundBlurStyle(usesMaterial(ImmersiveSurface.TitleBar) ? BlurStyle.COMPONENT_ULTRA_THICK : BlurStyle.NONE)
+    .height($r('app.float.toolbar_height'))
+    .backgroundColor($r('app.color.colorPrimary'))
   }
 }
 
-/** 设置页与列表页的一行：标题、可选的右侧文字、可选的箭头、可选的点击。 */
+/** 设置页与列表页的一行：标题、可选的右侧文字、可选的箭头、可选的点击与长按。 */
 @ComponentV2
 export struct AppListItem {
   @Param title: Resource = $r('app.string.app_name');
   @Param detail: string = '';
   @Param showChevron: boolean = false;
   @Event onTap: () => void = () => {};
+  @Event onLongPress: () => void = () => {};
 
   build() {
     Row() {
       Text(this.title)
-        .fontSize(16)
+        .fontSize($r('app.float.text_big'))
+        .fontColor($r('app.color.text_color'))
         .layoutWeight(1)
       if (this.detail !== '') {
         Text(this.detail)
-          .fontSize(14)
-          .fontColor($r('sys.color.ohos_id_color_secondary'))
+          .fontSize($r('app.float.text_big_widget'))
+          .fontColor($r('app.color.text_color_lighter'))
       }
       if (this.showChevron) {
         Text('›')
-          .fontSize(18)
-          .fontColor($r('sys.color.ohos_id_color_secondary'))
+          .fontSize($r('app.float.text_big_widget'))
+          .fontColor($r('app.color.text_color_lighter'))
           .margin({ left: 6 })
       }
     }
@@ -94,6 +87,9 @@ export struct AppListItem {
     .onClick(() => {
       this.onTap();
     })
+    .gesture(LongPressGesture().onAction(() => {
+      this.onLongPress();
+    }))
   }
 }
 
@@ -104,8 +100,8 @@ export struct AppHint {
 
   build() {
     Text(this.text)
-      .fontSize(16)
-      .fontColor($r('sys.color.ohos_id_color_secondary'))
+      .fontSize($r('app.float.empty_list_text_size'))
+      .fontColor($r('app.color.list_note_dates'))
       .width('100%')
       .textAlign(TextAlign.Center)
   }

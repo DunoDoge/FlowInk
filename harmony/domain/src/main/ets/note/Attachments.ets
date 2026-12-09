@@ -31,20 +31,19 @@ export function kindOf(attachment: Attachment): AttachmentKind {
   }
 }
 
-/** 文件大小的可读写法，如 “1.5 MB”。 */
+/**
+ * 文件大小的可读写法，与安卓版一致：commons-io 2.16.1 的 `FileUtils.byteCountToDisplaySize`
+ * 从大到小找第一个整除后大于 0 的单位，只写整数、不带小数；不足 1 KB 时写 “N bytes”。
+ */
 export function formatFileSize(bytes: number): string {
-  if (bytes < 1024) {
-    return `${bytes} B`;
+  const units: string[] = ['EB', 'PB', 'TB', 'GB', 'MB', 'KB'];
+  for (let i = 0; i < units.length; i++) {
+    const value = Math.floor(bytes / Math.pow(1024, units.length - i));
+    if (value > 0) {
+      return `${value} ${units[i]}`;
+    }
   }
-  const units: string[] = ['KB', 'MB', 'GB', 'TB'];
-  let value = bytes / 1024;
-  let unitIndex = 0;
-  while (value >= 1024 && unitIndex < units.length - 1) {
-    value = value / 1024;
-    unitIndex++;
-  }
-  const rounded = Math.round(value * 10) / 10;
-  return `${rounded} ${units[unitIndex]}`;
+  return `${bytes} bytes`;
 }
 
 function isBlank(text: string | null): boolean {
@@ -101,4 +100,21 @@ export function replaceAttachment(attachments: Attachment[], updated: Attachment
 export function hasThumbnail(attachment: Attachment): boolean {
   const kind = kindOf(attachment);
   return kind === AttachmentKind.Image || kind === AttachmentKind.Sketch || kind === AttachmentKind.Video;
+}
+
+/** 按扩展名判断附件类型（安卓版由内容解析器给出 MIME 类型，这里按常见后缀归类）。 */
+export function mimeTypeOfName(name: string): string {
+  const lower = name.toLowerCase();
+  const dot = lower.lastIndexOf('.');
+  const extension = dot < 0 ? '' : lower.substring(dot);
+  if (['.mp4', '.mov', '.3gp', '.mkv', '.webm', '.avi'].includes(extension)) {
+    return MIME_TYPE_VIDEO;
+  }
+  if (['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp'].includes(extension)) {
+    return MIME_TYPE_IMAGE;
+  }
+  if (['.amr', '.m4a', '.mp3', '.wav', '.aac', '.ogg', '.flac'].includes(extension)) {
+    return MIME_TYPE_AUDIO;
+  }
+  return MIME_TYPE_FILES;
 }

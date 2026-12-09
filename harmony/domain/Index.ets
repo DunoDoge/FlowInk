@@ -58,6 +58,7 @@ export {
   formatFileSize,
   hasThumbnail,
   kindOf,
+  mimeTypeOfName,
   replaceAttachment,
 } from './src/main/ets/note/Attachments';
 export {

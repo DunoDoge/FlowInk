@@ -64,12 +64,12 @@ export function sectionTitleResource(section: number): string {
 }
 
 /**
- * 生成侧边栏菜单的全部入口，按安卓版的顺序：笔记、提醒、归档、回收站、未分类，然后是分类。
+ * 生成侧边栏菜单的全部入口，按安卓版 `navigation_list` 的顺序：笔记、归档、提醒、回收站、未分类，然后是分类。
  * 是否隐藏空入口由 `MenuOptions.dynamic` 决定；未分类入口另外受“显示未分类”开关控制。
  */
 export function buildMenu(sections: SectionCount[], categories: CategoryCount[], options: MenuOptions): MenuEntry[] {
   const entries: MenuEntry[] = [];
-  const sectionNumbers: number[] = [NoteSection.Notes, NoteSection.Reminders, NoteSection.Archive, NoteSection.Trash];
+  const sectionNumbers: number[] = [NoteSection.Notes, NoteSection.Archive, NoteSection.Reminders, NoteSection.Trash];
   for (const section of sectionNumbers) {
     const entry = new MenuEntry();
     entry.id = `section:${section}`;
@@ -77,7 +77,8 @@ export function buildMenu(sections: SectionCount[], categories: CategoryCount[],
     entry.titleResource = sectionTitleResource(section);
     const counted = sections.find((candidate) => candidate.section === section);
     entry.count = counted === undefined ? 0 : counted.count;
-    entry.visible = !options.dynamic || entry.count > 0;
+    // 安卓版 checkSkippableItem 没有笔记分区这一项，“笔记”入口永远显示
+    entry.visible = section === NoteSection.Notes || !options.dynamic || entry.count > 0;
     entries.push(entry);
   }
   const uncategorized = new MenuEntry();

@@ -1,8 +1,8 @@
-import { CardNote } from '../model/CardRules';
+import { WidgetNoteRow, WidgetToolbar } from './CardViews';
 
 /**
- * 简单卡片（任务 11.1）：显示最近修改的一条笔记；点击打开编辑页。
- * 小尺寸时只显示标题，正文按两行截断。
+ * 简单卡片（任务 11.1、13.4）：顶部工具条（列表、新建、拍照），下面显示最近修改的一条笔记。
+ * 笔记行的信息与安卓 note_layout_widget.xml 一致。
  */
 let storage: LocalStorage = new LocalStorage();
 
@@ -11,28 +11,36 @@ let storage: LocalStorage = new LocalStorage();
 struct SimpleCard {
   @LocalStorageProp('title') title: string = '';
   @LocalStorageProp('content') content: string = '';
+  @LocalStorageProp('date') date: string = '';
+  @LocalStorageProp('color') color: string = '';
+  @LocalStorageProp('image') image: string = '';
   @LocalStorageProp('noteId') noteId: string = '';
+  @LocalStorageProp('hasNote') hasNote: string = '0';
 
   build() {
     Column() {
-      Text(this.title === '' ? 'FlowInk' : this.title)
-        .fontSize(16)
-        .fontWeight(FontWeight.Medium)
-        .maxLines(1)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .width('100%')
-      Text(this.content)
-        .fontSize(12)
-        .fontColor($r('sys.color.ohos_id_color_secondary'))
-        .maxLines(2)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .width('100%')
-        .margin({ top: 4 })
+      WidgetToolbar()
+      if (this.hasNote === '1') {
+        WidgetNoteRow({
+          title: this.title,
+          content: this.content,
+          date: this.date,
+          color: this.color,
+          image: this.image,
+          noteId: this.noteId,
+        })
+      } else {
+        Text('FlowInk')
+          .fontSize(14)
+          .fontColor('#AA000000')
+          .width('100%')
+          .layoutWeight(1)
+          .textAlign(TextAlign.Center)
+      }
     }
     .width('100%')
     .height('100%')
-    .padding(12)
     .alignItems(HorizontalAlign.Start)
-    .justifyContent(FlexAlign.Start)
+    .backgroundColor('#FFFFFFFF')
   }
 }

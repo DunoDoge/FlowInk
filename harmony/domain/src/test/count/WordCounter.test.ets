@@ -94,6 +94,9 @@ export default function wordCounterTest() {
       okInstance(wordCounterForLocale('en_US'), 'DefaultWordCounter', '英语');
       okInstance(wordCounterForLocale('it_IT'), 'DefaultWordCounter', '意大利语');
       okInstance(wordCounterForLocale('zh_HK'), 'DefaultWordCounter', '不在名单内的中文地区按默认规则');
+      okInstance(wordCounterForLocale('zh-Hans-CN'), 'IdeogramsWordCounter', '带书写系统的简体中文折回 zh_CN');
+      okInstance(wordCounterForLocale('ja-JP'), 'IdeogramsWordCounter', '横线写法的日语');
+      okInstance(wordCounterForLocale('en-US'), 'DefaultWordCounter', '横线写法的英语按默认规则');
       okInstance(wordCounterForLocale(null), 'DefaultWordCounter', '没有语言信息时按默认规则');
     });
   });

@@ -40,10 +40,11 @@ struct ChangelogPage {
         Text(this.versionName)
           .fontSize(18)
           .fontWeight(FontWeight.Medium)
+          .fontColor($r('app.color.text_color'))
           .width('100%')
         Text($r('app.string.changelog_empty'))
           .fontSize(14)
-          .fontColor($r('sys.color.ohos_id_color_secondary'))
+          .fontColor($r('app.color.text_color_lighter'))
           .width('100%')
           .margin({ top: 8 })
       }
@@ -53,5 +54,6 @@ struct ChangelogPage {
     }
     .width('100%')
     .height('100%')
+    .backgroundColor($r('app.color.materialGrey100'))
   }
 }

@@ -71,6 +71,9 @@ export default function queriesTest() {
       const query = listNotesQuery(NoteSection.Category, SortColumn.Title, 42, false, NOW);
       ok(query.sql.includes('n.category_id = 42'), '按分类过滤');
       ok(query.sql.includes('n.trashed IS NOT 1'), '不含回收站');
+      ok(!query.sql.includes('n.archived IS NOT 1'), '默认不隐藏归档');
+      const filtered = listNotesQuery(NoteSection.Category, SortColumn.Title, 42, false, NOW, true);
+      ok(filtered.sql.includes('n.archived IS NOT 1'), '打开筛选后隐藏归档');
     });
 
     it('joinsCategoryColumns', 0, () => {

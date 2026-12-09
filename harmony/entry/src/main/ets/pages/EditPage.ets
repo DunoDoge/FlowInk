@@ -1,12 +1,15 @@
 import { common } from '@kit.AbilityKit';
 import { pasteboard } from '@kit.BasicServicesKit';
 import { abilityAccessCtrl, Permissions } from '@kit.AbilityKit';
+import { i18n } from '@kit.LocalizationKit';
 import { promptAction } from '@kit.ArkUI';
-import { AppTitleBar } from '../components/CommonComponents';
 import { ChecklistEditor } from '../components/ChecklistEditor';
+import { CenteredDialog } from '../components/CenteredDialog';
+import { VideoThumbnail } from '../components/VideoThumbnail';
 import {
   allNotes,
   attachmentPath,
+  attachmentSize,
   copyIntoAttachments,
   categories,
   newAttachmentName,
@@ -14,6 +17,7 @@ import {
   initializePreferences,
   decryptContent,
   encryptContent,
+  getBooleanSetting,
   getSetting,
   hasPassword,
   isUnlocked,
@@ -21,9 +25,15 @@ import {
   saveNote,
   setBooleanSetting,
   setSetting,
-  unlockWithPassword,
 } from 'data';
-import { SETTING_COLORS_APP, SETTING_KEEP_CHECKED, SETTING_KEEP_CHECKMARKS, SETTING_REMINDER_REGISTRY } from 'data';
+import {
+  SETTING_ATTACHMENTS_ON_BOTTOM,
+  SETTING_COLORS_APP,
+  SETTING_KEEP_CHECKED,
+  SETTING_KEEP_CHECKMARKS,
+  SETTING_PRETTIFIED_DATES,
+  SETTING_REMINDER_REGISTRY,
+} from 'data';
 import {
   Note,
   NoteInfo,
@@ -55,12 +65,19 @@ import {
   linkTarget,
   Attachment,
   AttachmentKind,
+  MIME_TYPE_CONTACT_EXT,
   MIME_TYPE_FILES,
   MIME_TYPE_AUDIO,
   MIME_TYPE_IMAGE,
+  MIME_TYPE_SKETCH,
   MIME_TYPE_VIDEO,
+  ATTACHMENT_NAME_FORMAT,
   formatFileSize,
+  formatShortTime,
+  parseDate,
+  relativeTime,
   kindOf,
+  mimeTypeOfName,
   coordinatesText,
   presetRecurrenceRule,
 } from 'domain';
@@ -75,7 +92,6 @@ import {
   getCurrentLocation,
   mapWant,
   pickFiles,
-  pickImages,
   cancelPinnedNote,
   publishPinnedNote,
   publishReminder,
@@ -126,6 +142,8 @@ struct EditPage {
   @Local linkVisible: boolean = false;
   @Local selectedLink: LinkSpan = new LinkSpan();
   @Local attachmentSheetVisible: boolean = false;
+  @Local attachmentActionsVisible: boolean = false;
+  @Local actionAttachment: Attachment = new Attachment();
   @Local locationSheetVisible: boolean = false;
   @Local recording: boolean = false;
   @Local lockedContentHidden: boolean = false;
@@ -134,12 +152,21 @@ struct EditPage {
   @Local reminderRepeat: string = 'NONE';
   @Local pinned: boolean = false;
   @Local categoryStrip: string = '';
+  @Local creationLabel: string = '';
+  @Local modifiedLabel: string = '';
+  @Local attachmentsOnBottom: boolean = false;
+  @Local prettifiedDates: boolean = true;
   @Local playingAttachmentId: number = 0;
+  @Local attachmentActionLabels: string[] = [];
+  /** 正文区可用宽度与按内容量出来的高度（任务 13.4 的 E-2：正文按内容高度，提醒行紧随）。 */
+  @Local textWidth: number = 0;
+  @Local contentHeight: number = 40;
   private recorder: AudioRecorder = new AudioRecorder();
   private player: MediaPlayer = new MediaPlayer();
   private pendingRecordingName: string = '';
   private passwordChecked: boolean = false;
-  private editor: Note = new Note();
+  /** 编辑中的笔记。普通对象没有属性级响应，附件网格依赖整体重新赋值来刷新。 */
+  @Local editor: Note = new Note();
   private baselines: SaveBaselines = new SaveBaselines(new Note());
   /** 打开编辑页时笔记的标识；新笔记为 null。 */
   private originalCreation: number | null = null;
@@ -158,6 +185,7 @@ struct EditPage {
     if (this.lockedContentHidden && isUnlocked()) {
       this.revealLockedContent();
     }
+    this.syncExternalAttachments();
   }
 
   private async revealLockedContent(): Promise<void> {
@@ -167,18 +195,44 @@ struct EditPage {
     }
     const plain = await decryptContent(stored.content);
     if (plain !== null) {
+      this.passwordChecked = true;
       this.content = plain;
       this.lockedContentHidden = false;
       this.editor.content = plain;
       this.baselines = new SaveBaselines(stored);
       this.baselines.advanceTo(stored.copy());
       this.refreshInfo();
+      this.recomputeContentSoon();
     }
   }
 
   onPageHide(): void {
     // 切到后台时保存（任务 6.1）
     this.save(false);
+  }
+
+  /**
+   * 从涂鸦页等子页面回来时，把别的页面写进数据库的附件同步进编辑器（任务 7.6）。
+   * 编辑器里的附件与数据库一致时（比如单纯前后台切换）什么都不做，避免覆盖正在进行的修改。
+   */
+  private async syncExternalAttachments(): Promise<void> {
+    if (!this.ready || this.saving || this.originalCreation === null) {
+      return;
+    }
+    const stored = await noteById(this.originalCreation);
+    if (stored === null || this.saving) {
+      return;
+    }
+    const same = this.editor.attachments.length === stored.attachments.length
+      && this.editor.attachments.every((one: Attachment) =>
+        stored.attachments.some((other: Attachment) => other.sameAs(one)
+          && other.uriPath === one.uriPath && other.size === one.size));
+    if (same) {
+      return;
+    }
+    this.editor = stored.copy(true);
+    this.baselines = new SaveBaselines(stored);
+    this.refreshTimestamps();
   }
 
   aboutToDisappear(): void {
@@ -193,6 +247,7 @@ struct EditPage {
     const params = this.getUIContext().getRouter().getParams() as EditParams;
     const noteId = params === undefined || params === null ? undefined : params.noteId;
     const captureRequested = params !== undefined && params !== null && params.capture === 'photo';
+    const checklistRequested = params !== undefined && params !== null && params.checklist === true;
     const categoryId = params === undefined || params === null ? undefined : params.categoryId;
     let original = new Note();
     if (noteId !== undefined) {
@@ -225,9 +280,17 @@ struct EditPage {
         this.content = '';
       } else {
         this.content = plain;
+        this.passwordChecked = true;
       }
     }
     this.checklist = original.checklist;
+    // 从悬浮按钮的“清单”进来：新笔记直接以清单模式打开
+    if (checklistRequested && noteId === undefined) {
+      this.checklist = true;
+      this.items = [];
+    }
+    this.attachmentsOnBottom = await getBooleanSetting(SETTING_ATTACHMENTS_ON_BOTTOM);
+    this.prettifiedDates = await getBooleanSetting(SETTING_PRETTIFIED_DATES);
     this.archived = original.archived;
     this.trashed = original.trashed;
     this.locked = original.locked;
@@ -246,6 +309,7 @@ struct EditPage {
     this.items = parseChecklist(original.content);
     this.behavior = behaviorOf('0');
     this.refreshInfo();
+    this.refreshTimestamps();
     this.ready = true;
     if (captureRequested) {
       // 从“拍照笔记”快捷方式进来：直接调起相机（任务 10.4）
@@ -261,139 +325,440 @@ struct EditPage {
     this.links = findLinks(this.content);
   }
 
-  build() {
-    Column() {
-      AppTitleBar({
-        title: $r('app.string.title_activity_detail'),
-        showBack: true,
-        actionLabel: $r('app.string.info'),
-        onBack: () => {
-          this.getUIContext().getRouter().back();
-        },
-        onAction: () => {
-          this.refreshInfo();
-          this.infoVisible = true;
-        },
-      })
-      if (this.categoryStrip !== '') {
-        Row()
-          .width('100%')
-          .height(4)
-          .backgroundColor(this.categoryStrip)
-      }
+  /** 底部的时间戳行（fragment_detail.xml 的 detail_timestamps）：创建与最后修改时间。 */
+  private refreshTimestamps(): void {
+    const creation = this.editor.creation === null ? Date.now() : this.editor.creation;
+    const modified = this.editor.lastModification === null ? creation : this.editor.lastModification;
+    this.creationLabel = this.timestampLabel($r('app.string.creation').id, creation);
+    this.modifiedLabel = this.timestampLabel($r('app.string.last_update').id, modified);
+  }
 
-      if (this.ready && this.lockedContentHidden) {
-        Column() {
-          Text($r('app.string.note_locked'))
-            .fontSize(16)
-            .fontColor($r('sys.color.ohos_id_color_secondary'))
-            .margin({ bottom: 16 })
-          Button($r('app.string.unlock'))
-            .onClick(() => {
-              this.getUIContext().getRouter().pushUrl({ url: 'pages/PasswordPage', params: { unlock: true } });
-            })
-        }
-        .layoutWeight(1)
-        .width('100%')
-        .justifyContent(FlexAlign.Center)
-      } else if (this.ready) {
-        Column() {
-          TextInput({ text: this.title, placeholder: $r('app.string.note_title') })
-            .fontSize(20)
-            .fontWeight(FontWeight.Medium)
-            .width('100%')
-            .onChange((value: string) => {
-              this.title = value;
-            })
-          if (this.checklist) {
-            ChecklistEditor({
-              items: this.items,
-              behavior: this.behavior,
-              onChanged: (items: ChecklistItem[]) => {
-                this.items = items;
-                this.content = serializeChecklist(items, SAVED_CHECKLIST_OPTIONS);
-              },
-            })
-          } else {
-            TextArea({ text: this.content, placeholder: $r('app.string.note_content') })
-              .layoutWeight(1)
-              .width('100%')
-              .margin({ top: 8 })
-              .onChange((value: string) => {
-                this.content = value;
+  /** 按正文内容量出输入框高度（安卓版 EditText 的 wrap_content：卡片随内容增高，提醒行紧随其后）。 */
+  private recomputeContentHeight(): void {
+    if (this.textWidth <= 0) {
+      return;
+    }
+    const size = this.getUIContext().getMeasureUtils().measureTextSize({
+      textContent: this.content === '' ? ' ' : this.content,
+      constraintWidth: Math.max(40, this.textWidth - 14),
+      fontSize: 16,
+    });
+    const height = Math.max(40, Number(size.height) + 18);
+    if (Math.abs(height - this.contentHeight) > 1) {
+      this.contentHeight = height;
+    }
+  }
+
+  /** 程序性改了正文后，等布局刷新一帧再按新内容重算高度。 */
+  private recomputeContentSoon(): void {
+    setTimeout(() => {
+      this.recomputeContentHeight();
+    }, 0);
+  }
+
+  /** 安卓版 initViewFooter：前缀加空格再加日期；“美化日期”开启时用相对时间。 */
+  private timestampLabel(prefixId: number, timestamp: number): string {    const context = this.getUIContext().getHostContext();
+    const prefix = context?.resourceManager.getStringSync(prefixId) ?? '';
+    const date = this.prettifiedDates
+      ? relativeTime(timestamp, Date.now(), i18n.System.getAppPreferredLanguage())
+      : formatDate(timestamp, 'yyyy-MM-dd HH:mm');
+    return date === '' ? '' : `${prefix} ${date}`;
+  }
+
+  build() {
+    Stack() {
+      Column() {
+        this.detailTitleBar()
+
+        if (this.ready && this.lockedContentHidden) {
+          Column() {
+            Text($r('app.string.note_locked'))
+              .fontSize($r('app.float.text_big'))
+              .fontColor($r('app.color.text_color_lighter'))
+              .margin({ bottom: 16 })
+            Button($r('app.string.unlock'))
+              .onClick(() => {
+                this.getUIContext().getRouter().pushUrl({ url: 'pages/PasswordPage', params: { unlock: true } });
               })
           }
+          .layoutWeight(1)
+          .width('100%')
+          .justifyContent(FlexAlign.Center)
+          .backgroundColor($r('app.color.gray_bg'))
+        } else if (this.ready) {
+          // detail_wrapper：灰底、白卡片（fragment_detail.xml）
+          Column() {
+            this.titleCard()
+
+            Scroll() {
+              Column() {
+                if (!this.attachmentsOnBottom && this.editor.attachments.length > 0) {
+                  this.attachmentGrid()
+                }
+                if (this.editor.latitude !== null && this.editor.longitude !== null) {
+                  this.locationRow()
+                }
+                if (this.checklist) {
+                  ChecklistEditor({
+                    items: this.items,
+                    behavior: this.behavior,
+                    onChanged: (items: ChecklistItem[]) => {
+                      this.items = items;
+                      this.content = serializeChecklist(items, SAVED_CHECKLIST_OPTIONS);
+                    },
+                  })
+                } else {
+                  TextArea({ text: this.content, placeholder: $r('app.string.note_content') })
+                    .width('100%')
+                    .height(this.contentHeight)
+                    .fontSize($r('app.float.detail_content_size'))
+                    .fontColor($r('app.color.text_color'))
+                    .placeholderColor($r('app.color.text_color_lighter'))
+                    .backgroundColor(Color.Transparent)
+                    .padding({ left: 6, right: 8, top: 8 })
+                    .onChange((value: string) => {
+                      this.content = value;
+                      this.recomputeContentHeight();
+                    })
+                }
+                this.reminderRow()
+                if (this.links.length > 0) {
+                  this.linkBar()
+                }
+                if (this.attachmentsOnBottom && this.editor.attachments.length > 0) {
+                  this.attachmentGrid()
+                }
+              }
+              .width('100%')
+              .onAreaChange((oldArea: Area, newArea: Area) => {
+                const width = Number(newArea.width);
+                if (Math.abs(width - this.textWidth) > 1) {
+                  this.textWidth = width;
+                  this.recomputeContentHeight();
+                }
+              })
+            }
+            .layoutWeight(1)
+            .width('100%')
+            .scrollBar(BarState.Off)
+            .align(Alignment.Top)
+            .backgroundColor($r('app.color.list_bg'))
+            .borderRadius(2)
+
+            Row() {
+              Text(this.creationLabel)
+                .fontSize($r('app.float.text_small'))
+                .fontColor($r('app.color.text_color_lighter'))
+                .layoutWeight(1)
+              Text(this.modifiedLabel)
+                .fontSize($r('app.float.text_small'))
+                .fontColor($r('app.color.text_color_lighter'))
+            }
+            .width('100%')
+            .padding({
+              left: $r('app.float.horizontal_margin'),
+              right: $r('app.float.horizontal_margin'),
+              top: 3,
+              bottom: 3,
+            })
+          }
+          .layoutWeight(1)
+          .width('100%')
+          .backgroundColor($r('app.color.gray_bg'))
+          .padding({
+            left: $r('app.float.padding_half'),
+            right: $r('app.float.padding_half'),
+            top: $r('app.float.padding_half'),
+          })
         }
-        .layoutWeight(1)
-        .width('100%')
-        .padding({ left: 16, right: 16 })
+      }
+      .width('100%')
+      .height('100%')
+      .gesture(PanGesture({ direction: PanDirection.Horizontal })
+        .onActionEnd((event: GestureEvent) => {
+          // 从左侧往右划：保存当前笔记并新建一条（任务 6.7）
+          if (event.offsetX > 150) {
+            this.saveAndNew();
+          }
+        }))
 
-        this.attachmentGrid()
-
-        if (this.links.length > 0) {
-          this.linkBar()
+      if (this.anySheetOpen()) {
+        CenteredDialog({
+          cardWidth: this.sheetWidth(),
+          maxCardHeight: '80%',
+          onDismiss: () => {
+            this.closeSheets();
+          },
+        }) {
+          this.editSheetBody()
         }
-
-        this.editorToolbar()
       }
     }
     .width('100%')
     .height('100%')
-    .gesture(PanGesture({ direction: PanDirection.Horizontal })
-      .onActionEnd((event: GestureEvent) => {
-        // 从左侧往右划：保存当前笔记并新建一条（任务 6.7）
-        if (event.offsetX > 150) {
-          this.saveAndNew();
-        }
-      }))
-    .bindSheet(this.infoVisible, this.infoSheet(), {
-      height: SheetSize.MEDIUM,
-      onDisappear: () => {
-        this.infoVisible = false;
-      },
+  }
+
+  /**
+   * 详情页所有半模态共用一个 bindSheet（同组件多次 bindSheet 只有最后一个生效），
+   * 通过各自的 visible 状态切换内容。
+   */
+  private anySheetOpen(): boolean {
+    return this.infoVisible || this.conversionVisible || this.categoriesVisible || this.tagsVisible
+      || this.linkVisible || this.attachmentSheetVisible || this.attachmentActionsVisible
+      || this.reminderVisible || this.locationSheetVisible;
+  }
+
+  /** 各弹层的卡片宽度：附件对话框与长按操作对话框按安卓实测略宽。 */
+  private sheetWidth(): string {
+    return this.attachmentSheetVisible || this.attachmentActionsVisible ? '84%' : '80%';
+  }
+
+  private closeSheets(): void {
+    this.infoVisible = false;
+    this.conversionVisible = false;
+    this.categoriesVisible = false;
+    this.tagsVisible = false;
+    this.linkVisible = false;
+    this.attachmentSheetVisible = false;
+    this.attachmentActionsVisible = false;
+    this.reminderVisible = false;
+    this.locationSheetVisible = false;
+  }
+
+  @Builder
+  editSheetBody() {
+    if (this.infoVisible) {
+      this.infoSheet()
+    } else if (this.conversionVisible) {
+      this.conversionSheet()
+    } else if (this.categoriesVisible) {
+      this.categorySheet()
+    } else if (this.tagsVisible) {
+      this.tagsSheet()
+    } else if (this.linkVisible) {
+      this.linkSheet()
+    } else if (this.attachmentSheetVisible) {
+      this.attachmentSheet()
+    } else if (this.attachmentActionsVisible) {
+      this.attachmentActionSheet()
+    } else if (this.reminderVisible) {
+      this.reminderSheet()
+    } else if (this.locationSheetVisible) {
+      this.locationSheet()
+    }
+  }
+
+  /** 详情页标题栏（menu_detail.xml）：返回、附件、分类、标签、分享、溢出菜单。 */
+  @Builder
+  detailTitleBar() {
+    Row() {
+      Image($r('app.media.ic_arrow_back'))
+        .width($r('app.float.menu_icon_size'))
+        .height($r('app.float.menu_icon_size'))
+        .fillColor(Color.White)
+        .margin({ left: 16 })
+        .onClick(() => {
+          this.getUIContext().getRouter().back();
+        })
+      Blank()
+      Image($r('app.media.ic_attachment_white_24dp'))
+        .width($r('app.float.menu_icon_size'))
+        .height($r('app.float.menu_icon_size'))
+        .margin({ left: 12 })
+        .onClick(() => {
+          this.attachmentSheetVisible = true;
+        })
+      Image($r('app.media.ic_folder_special_white_24dp'))
+        .width($r('app.float.menu_icon_size'))
+        .height($r('app.float.menu_icon_size'))
+        .margin({ left: 12 })
+        .onClick(() => {
+          this.openCategories();
+        })
+      Image($r('app.media.ic_loyalty_white_24dp'))
+        .width($r('app.float.menu_icon_size'))
+        .height($r('app.float.menu_icon_size'))
+        .margin({ left: 12 })
+        .onClick(() => {
+          this.openTags();
+        })
+      Image($r('app.media.ic_share_white_24dp'))
+        .width($r('app.float.menu_icon_size'))
+        .height($r('app.float.menu_icon_size'))
+        .margin({ left: 12 })
+        .onClick(() => {
+          this.shareNote();
+        })
+      Image($r('app.media.ic_more_vert'))
+        .width($r('app.float.menu_icon_size'))
+        .height($r('app.float.menu_icon_size'))
+        .fillColor(Color.White)
+        .margin({ left: 12, right: 16 })
+        .bindMenu(this.overflowMenu)
+    }
+    .width('100%')
+    .height($r('app.float.toolbar_height'))
+    .backgroundColor($r('app.color.colorPrimary'))
+  }
+
+  /** 溢出菜单（menu_detail.xml 的 500–1100 项，顺序一致）。 */
+  @Builder
+  overflowMenu() {
+    Column() {
+      Text(this.checklist ? $r('app.string.checklist_off') : $r('app.string.checklist_on'))
+        .fontSize($r('app.float.text_big'))
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+        .textAlign(TextAlign.Start)
+        .onClick(() => {
+          this.toggleChecklist();
+        })
+      Text(this.locked ? $r('app.string.unlock') : $r('app.string.lock'))
+        .fontSize($r('app.float.text_big'))
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+        .textAlign(TextAlign.Start)
+        .onClick(() => {
+          this.toggleLock();
+        })
+      Text($r('app.string.pin_note'))
+        .fontSize($r('app.float.text_big'))
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+        .textAlign(TextAlign.Start)
+        .onClick(() => {
+          this.togglePinned();
+        })
+      Text(this.archived ? $r('app.string.unarchive') : $r('app.string.archive'))
+        .fontSize($r('app.float.text_big'))
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+        .textAlign(TextAlign.Start)
+        .onClick(() => {
+          this.toggleArchived();
+        })
+      Text(this.trashed ? $r('app.string.untrash') : $r('app.string.trash'))
+        .fontSize($r('app.float.text_big'))
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+        .textAlign(TextAlign.Start)
+        .onClick(() => {
+          this.toggleTrashed();
+        })
+      Text($r('app.string.discard_changes'))
+        .fontSize($r('app.float.text_big'))
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+        .textAlign(TextAlign.Start)
+        .onClick(() => {
+          this.discard();
+        })
+      Text($r('app.string.info'))
+        .fontSize($r('app.float.text_big'))
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+        .textAlign(TextAlign.Start)
+        .onClick(() => {
+          this.refreshInfo();
+          this.infoVisible = true;
+        })
+    }
+    .width(177)
+    .borderRadius(8)
+    .backgroundColor($r('app.color.dialog_background'))
+  }
+
+  /** 标题卡片（fragment_detail.xml 的 detail_tile_card）：白色卡、分类色条、16sp 粗体标题。 */
+  @Builder
+  titleCard() {
+    TextInput({ text: this.title, placeholder: $r('app.string.note_title') })
+      .fontSize($r('app.float.detail_title_size'))
+      .fontWeight(FontWeight.Bold)
+      .fontColor($r('app.color.text_color'))
+      .placeholderColor($r('app.color.text_color_lighter'))
+      .padding({ left: 6, right: 16, top: 6, bottom: 6 })
+      .onChange((value: string) => {
+        this.title = value;
+      })
+      .width('100%')
+      .backgroundColor($r('app.color.list_bg'))
+      .borderRadius(2)
+      .border({
+        width: { left: $r('app.float.category_marker_width') },
+        color: { left: this.categoryStrip === '' ? Color.Transparent : this.categoryStrip },
+      })
+      .margin({ bottom: 6 })
+  }
+
+  /** 位置行（fragment_detail_content.xml 的 location）：点开位置操作。 */
+  @Builder
+  locationRow() {
+    Row() {
+      Image($r('app.media.ic_pin_drop_black_24dp'))
+        .width($r('app.float.note_icon_size'))
+        .height($r('app.float.note_icon_size'))
+        .opacity(0.6)
+        .margin({ right: 8 })
+      Text(this.editor.address === null ? '' : this.editor.address)
+        .fontSize($r('app.float.text_small'))
+        .fontColor($r('app.color.location_text'))
+        .layoutWeight(1)
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+    }
+    .width('100%')
+    .padding({ left: $r('app.float.padding_half'), right: $r('app.float.padding_half'),
+      top: 10, bottom: 10 })
+    .onClick(() => {
+      this.locationSheetVisible = true;
     })
-    .bindSheet(this.conversionVisible, this.conversionSheet(), {
-      height: SheetSize.FIT_CONTENT,
-      onDisappear: () => {
-        this.conversionVisible = false;
-      },
+  }
+
+  /** 提醒行（fragment_detail_content.xml 的 reminder_layout）：闹钟图标加时间，点开设置提醒。 */
+  @Builder
+  reminderRow() {
+    Row() {
+      Image($r('app.media.ic_alarm_black_18dp'))
+        .width(20)
+        .height(20)
+        .opacity(0.6)
+        .margin({ right: 5 })
+      if (this.editor.alarm === null) {
+        Text($r('app.string.add_reminder'))
+          .fontSize($r('app.float.text_small'))
+          .fontColor($r('app.color.text_color_lighter'))
+          .layoutWeight(1)
+      } else {
+        Text(new Date(Number(this.editor.alarm)).toLocaleString())
+          .fontSize($r('app.float.text_small'))
+          .fontColor($r('app.color.text_color_lighter'))
+          .layoutWeight(1)
+      }
+    }
+    .width('100%')
+    .padding({
+      left: $r('app.float.padding_half'),
+      right: $r('app.float.padding_half'),
+      top: 10,
+      bottom: 10,
     })
-    .bindSheet(this.categoriesVisible, this.categorySheet(), {
-      height: SheetSize.FIT_CONTENT,
-      onDisappear: () => {
-        this.categoriesVisible = false;
-      },
+    .onClick(() => {
+      this.openReminder();
     })
-    .bindSheet(this.tagsVisible, this.tagsSheet(), {
-      height: SheetSize.MEDIUM,
-      onDisappear: () => {
-        this.tagsVisible = false;
-      },
-    })
-    .bindSheet(this.linkVisible, this.linkSheet(), {
-      height: SheetSize.FIT_CONTENT,
-      onDisappear: () => {
-        this.linkVisible = false;
-      },
-    })
-    .bindSheet(this.attachmentSheetVisible, this.attachmentSheet(), {
-      height: SheetSize.FIT_CONTENT,
-      onDisappear: () => {
-        this.attachmentSheetVisible = false;
-      },
-    })
-    .bindSheet(this.reminderVisible, this.reminderSheet(), {
-      height: SheetSize.FIT_CONTENT,
-      onDisappear: () => {
-        this.reminderVisible = false;
-      },
-    })
-    .bindSheet(this.locationSheetVisible, this.locationSheet(), {
-      height: SheetSize.FIT_CONTENT,
-      onDisappear: () => {
-        this.locationSheetVisible = false;
-      },
-    })
+  }
+
+  /** 打开提醒设置弹层：预填当前提醒或一小时后。 */
+  private openReminder(): void {
+    this.reminderAt = this.editor.alarm === null ? Date.now() + 60 * 60 * 1000 : Number(this.editor.alarm);
+    this.reminderRepeat = this.editor.recurrenceRule === null ? 'NONE' : 'DAILY';
+    this.reminderVisible = true;
   }
 
   @Builder
@@ -436,7 +801,7 @@ struct EditPage {
       Row() {
         Button($r('app.string.remove_reminder'))
           .buttonStyle(ButtonStyleMode.TEXTUAL)
-          .fontColor($r('sys.color.ohos_id_color_warning'))
+          .fontColor($r('app.color.warning'))
           .onClick(() => {
             this.clearReminder();
           })
@@ -559,7 +924,7 @@ struct EditPage {
         })
       Button($r('app.string.remove_location'))
         .width('100%')
-        .fontColor($r('sys.color.ohos_id_color_warning'))
+        .fontColor($r('app.color.warning'))
         .onClick(() => {
           this.editor.latitude = null;
           this.editor.longitude = null;
@@ -575,6 +940,7 @@ struct EditPage {
 
   /** 位置按钮：已有位置时打开菜单，没有时申请权限并取当前位置（任务 7.9）。 */
   private async onLocationClicked(): Promise<void> {
+    this.attachmentSheetVisible = false;
     if (this.editor.latitude !== null && this.editor.longitude !== null) {
       this.locationSheetVisible = true;
       return;
@@ -617,128 +983,175 @@ struct EditPage {
     }
   }
 
-  /** 附件网格（任务 7.1）：缩略图或类别图标，长按删除；末尾加一个“+”选择附件。 */
+  /**
+   * 附件网格（fragment_detail_attachments.xml）：GridView 的 autoresize() 在只有一个附件时用一列、
+   * 其余用两列；格子是正方形（SquareImageView），网格本身没有内边距与间距。
+   */
   @Builder
   attachmentGrid() {
-    Grid() {
+    Flex({ wrap: FlexWrap.Wrap }) {
       ForEach(this.editor.attachments, (attachment: Attachment) => {
-        GridItem() {
-          Stack({ alignContent: Alignment.BottomEnd }) {
-            if (kindOf(attachment) === AttachmentKind.Image || kindOf(attachment) === AttachmentKind.Sketch) {
-              Image(this.context === null ? ''
-                : `file://${attachmentPath(this.context, attachment.uriPath)}`)
-                .width(72)
-                .height(72)
-                .objectFit(ImageFit.Cover)
-                .borderRadius(8)
-            } else {
-              Column() {
-                Text(kindOf(attachment) === AttachmentKind.Video ? '▶'
-                  : (kindOf(attachment) === AttachmentKind.Audio ? '🎤' : '📄'))
-                  .fontSize(24)
-                Text(formatFileSize(attachment.size))
-                  .fontSize(10)
-                  .fontColor($r('sys.color.ohos_id_color_secondary'))
-              }
-              .width(72)
-              .height(72)
-              .justifyContent(FlexAlign.Center)
-              .backgroundColor($r('sys.color.ohos_id_color_sub_background'))
-              .borderRadius(8)
-            }
+        Stack({ alignContent: Alignment.Bottom }) {
+          if (kindOf(attachment) === AttachmentKind.Image || kindOf(attachment) === AttachmentKind.Sketch) {
+            Image(this.context === null ? ''
+              : `file://${attachmentPath(this.context, attachment.uriPath)}`)
+              .width('100%')
+              .height('100%')
+              .objectFit(ImageFit.Cover)
+              .draggable(false)
+          } else if (kindOf(attachment) === AttachmentKind.Video) {
+            VideoThumbnail({
+              path: this.context === null ? '' : attachmentPath(this.context, attachment.uriPath),
+            })
+          } else {
+            // 录音与文件用安卓版 raw 里的整格图片（BitmapHelper.getThumbnailUri）
+            Image(this.attachmentThumbnail(attachment))
+              .width('100%')
+              .height('100%')
+              .objectFit(ImageFit.Contain)
+              .backgroundColor(Color.White)
           }
-          .onClick(() => {
-            this.openViewer(attachment);
-          })
-          .gesture(LongPressGesture().onAction(() => {
-            this.removeAttachment(attachment);
-          }))
+          if (this.attachmentCaption(attachment) !== '') {
+            Text(this.attachmentCaption(attachment))
+              .width('100%')
+              .textAlign(TextAlign.Center)
+              .fontSize(12)
+              .fontColor(Color.White)
+              .backgroundColor('#44000000')
+              .margin({ left: 2, right: 2 })
+              .maxLines(1)
+              .textOverflow({ overflow: TextOverflow.Ellipsis })
+          }
         }
-      }, (attachment: Attachment) => String(attachment.id))
-
-      GridItem() {
-        Column() {
-          Text('+')
-            .fontSize(28)
-            .fontColor($r('sys.color.ohos_id_color_secondary'))
-        }
-        .width(72)
-        .height(72)
-        .justifyContent(FlexAlign.Center)
-        .backgroundColor($r('sys.color.ohos_id_color_sub_background'))
-        .borderRadius(8)
+        .width(this.editor.attachments.length === 1 ? '100%' : '50%')
+        .aspectRatio(1)
         .onClick(() => {
-          this.attachmentSheetVisible = true;
+          this.openViewer(attachment);
         })
-      }
+        .gesture(LongPressGesture().onAction(() => {
+          this.openAttachmentActions(attachment);
+        }))
+      }, (attachment: Attachment) => String(attachment.id))
     }
-    .columnsTemplate('1fr 1fr 1fr 1fr')
-    .rowsGap(8)
-    .columnsGap(8)
-    .height(this.editor.attachments.length === 0 ? 80 : 160)
     .width('100%')
-    .padding({ left: 16, right: 16, top: 8, bottom: 8 })
   }
 
+  /** 附件对话框（attachment_dialog.xml）：相机、视频、文件、录音、涂鸦、位置、时间戳。 */
   @Builder
   attachmentSheet() {
     Column() {
-      Text($r('app.string.add_attachment'))
-        .fontSize(20)
-        .fontWeight(FontWeight.Medium)
-        .width('100%')
-        .margin({ bottom: 12 })
-      Button($r('app.string.attachment_picture'))
-        .width('100%')
-        .margin({ bottom: 8 })
-        .onClick(() => {
-          this.pickAttachments(true);
-        })
-      Button($r('app.string.attachment_file'))
-        .width('100%')
-        .margin({ bottom: 8 })
-        .onClick(() => {
-          this.pickAttachments(false);
-        })
-      Button($r('app.string.capture_photo'))
-        .width('100%')
-        .margin({ bottom: 8 })
-        .onClick(() => {
-          this.capture(CaptureMode.Photo);
-        })
-      Button($r('app.string.capture_video'))
-        .width('100%')
-        .margin({ bottom: 8 })
-        .onClick(() => {
-          this.capture(CaptureMode.Video);
-        })
-      Button(this.recording ? $r('app.string.stop_recording') : $r('app.string.record_audio'))
-        .width('100%')
-        .margin({ bottom: 8 })
-        .onClick(() => {
+      this.attachmentDialogRow($r('app.media.ic_photo_camera_black_24dp'), $r('app.string.camera'), () => {
+        this.capture(CaptureMode.Photo);
+      })
+      this.attachmentDialogRow($r('app.media.ic_videocam_black_24dp'), $r('app.string.video'), () => {
+        this.capture(CaptureMode.Video);
+      })
+      this.attachmentDialogRow($r('app.media.ic_insert_drive_file_black_24dp'), $r('app.string.files'), () => {
+        this.pickAttachments();
+      })
+      this.attachmentDialogRow($r('app.media.ic_mic_black_24dp'),
+        this.recording ? $r('app.string.stop') : $r('app.string.record'), () => {
           this.toggleRecording();
         })
-      Button($r('app.string.sketch'))
-        .width('100%')
-        .onClick(() => {
-          this.openSketch();
-        })
+      this.attachmentDialogRow($r('app.media.ic_action_draw'), $r('app.string.sketch'), () => {
+        this.openSketch();
+      })
+      this.attachmentDialogRow($r('app.media.ic_pin_drop_black_24dp'), $r('app.string.location'), () => {
+        this.onLocationClicked();
+      })
+      this.attachmentDialogRow($r('app.media.ic_clock_outline_black_24dp'), $r('app.string.timestamp'), () => {
+        this.insertTimestamp();
+      })
     }
     .width('100%')
-    .padding(24)
     .alignItems(HorizontalAlign.Start)
   }
 
-  /** 选择附件并复制进沙箱（任务 7.3）。 */
-  private async pickAttachments(images: boolean): Promise<void> {
+  /** 长按附件的操作对话框（安卓版 attachments_actions）：分享、删除、全部删除，涂鸦多一项编辑。 */
+  @Builder
+  attachmentActionSheet() {
+    Column() {
+      Text(this.attachmentActionTitle())
+        .fontSize($r('app.float.text_big'))
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+        .padding({
+          left: $r('app.float.horizontal_margin'),
+          right: $r('app.float.horizontal_margin'),
+          top: $r('app.float.attachment_dialog_items_padding'),
+          bottom: $r('app.float.attachment_dialog_items_padding'),
+        })
+      this.attachmentActionRow(0, () => {
+        this.shareAttachment(this.actionAttachment);
+      })
+      this.attachmentActionRow(1, () => {
+        this.removeAttachment(this.actionAttachment);
+      })
+      this.attachmentActionRow(2, () => {
+        this.confirmRemoveAllAttachments();
+      })
+      if (this.actionAttachment.mimeType === MIME_TYPE_SKETCH) {
+        this.attachmentActionRow(3, () => {
+          this.editSketch(this.actionAttachment);
+        })
+      }
+    }
+    .width('100%')
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  /** 对话框的一行：16sp 文字（attachments_actions 数组里的第 index 项）。 */
+  @Builder
+  attachmentActionRow(index: number, onTap: () => void) {
+    Text(this.attachmentActionLabels[index] ?? '')
+      .fontSize($r('app.float.attachment_dialog_text_size'))
+      .fontColor($r('app.color.text_gray'))
+      .width('100%')
+      .padding({
+        left: $r('app.float.horizontal_margin'),
+        right: $r('app.float.horizontal_margin'),
+        top: $r('app.float.attachment_dialog_items_padding'),
+        bottom: $r('app.float.attachment_dialog_items_padding'),
+      })
+      .onClick(() => {
+        onTap();
+      })
+  }
+
+  /** 对话框的一行：图标加 16sp 文字（attachment_dialog.xml 的条目样式）。 */
+  @Builder
+  attachmentDialogRow(icon: Resource, label: Resource, onTap: () => void) {
+    Row() {
+      Image(icon)
+        .width(24)
+        .height(24)
+      Text(label)
+        .fontSize($r('app.float.attachment_dialog_text_size'))
+        .fontColor($r('app.color.text_gray'))
+        .margin({ left: $r('app.float.attachment_dialog_drawable_padding') })
+    }
+    .width('100%')
+    .padding({
+      left: $r('app.float.horizontal_margin'),
+      right: $r('app.float.horizontal_margin'),
+      top: $r('app.float.attachment_dialog_items_padding'),
+      bottom: $r('app.float.attachment_dialog_items_padding'),
+    })
+    .onClick(() => {
+      onTap();
+    })
+  }
+
+  /** 选择附件并复制进沙箱（任务 7.3）。按扩展名判断图片、视频与录音，其余归为文件。 */
+  private async pickAttachments(): Promise<void> {
     this.attachmentSheetVisible = false;
     if (this.context === null) {
       return;
     }
-    const uris = images ? await pickImages(4) : await pickFiles(4);
+    const uris = await pickFiles(4);
     for (const uri of uris) {
-      const mimeType = images ? MIME_TYPE_IMAGE : MIME_TYPE_FILES;
       const sourceName = fileNameOfUri(uri);
+      const mimeType = mimeTypeOfName(sourceName);
       const fileName = newAttachmentName(this.context, mimeType, sourceName, Date.now());
       try {
         copyIntoAttachments(this.context, uri, fileName);
@@ -844,17 +1257,22 @@ struct EditPage {
     this.save(false);
   }
 
-  /** 打开附件全屏浏览（任务 7.7）。只有图片与涂鸦能浏览。 */
+  /** 打开附件全屏浏览（任务 7.7）。图片、涂鸦与视频能浏览；录音就地播放。 */
   private openViewer(attachment: Attachment): void {
     const kind = kindOf(attachment);
-    if (kind === AttachmentKind.Audio || kind === AttachmentKind.Video) {
+    if (kind === AttachmentKind.Audio) {
       this.togglePlayback(attachment);
       return;
     }
-    if (kind !== AttachmentKind.Image && kind !== AttachmentKind.Sketch) {
+    if (kind !== AttachmentKind.Image && kind !== AttachmentKind.Sketch && kind !== AttachmentKind.Video) {
       return;
     }
-    const index = this.editor.attachments.findIndex((candidate: Attachment) => candidate.sameAs(attachment));
+    const viewable = this.editor.attachments.filter((candidate: Attachment) => {
+      const candidateKind = kindOf(candidate);
+      return candidateKind === AttachmentKind.Image || candidateKind === AttachmentKind.Sketch
+        || candidateKind === AttachmentKind.Video;
+    });
+    const index = viewable.findIndex((candidate: Attachment) => candidate.sameAs(attachment));
     this.getUIContext().getRouter().pushUrl({
       url: 'pages/ViewerPage',
       params: { noteId: this.originalCreation ?? 0, index: index < 0 ? 0 : index },
@@ -874,9 +1292,103 @@ struct EditPage {
     });
   }
 
+  /** 录音与文件的整格图片（安卓版 BitmapHelper.getThumbnailUri：通讯录文件用 vcard）。 */
+  private attachmentThumbnail(attachment: Attachment): Resource {
+    if (kindOf(attachment) === AttachmentKind.Audio) {
+      return $r('app.media.attachment_play');
+    }
+    const name = attachment.name ?? attachment.fileName();
+    return name.toLowerCase().endsWith(MIME_TYPE_CONTACT_EXT)
+      ? $r('app.media.attachment_vcard') : $r('app.media.attachment_files');
+  }
+
+  /**
+   * 附件格子底部的文字（安卓版 AttachmentAdapter.getView）：
+   * 录音有时长显示“分:秒”，没有时长就显示录音日期；文件显示文件名；其余不显示。
+   */
+  private attachmentCaption(attachment: Attachment): string {
+    if (attachment.mimeType === MIME_TYPE_FILES) {
+      return attachment.name ?? attachment.fileName();
+    }
+    if (attachment.mimeType !== MIME_TYPE_AUDIO) {
+      return '';
+    }
+    if (attachment.length > 0) {
+      return formatShortTime(attachment.length);
+    }
+    const recorded = parseDate(attachment.fileName().split('.')[0], ATTACHMENT_NAME_FORMAT);
+    if (recorded === null) {
+      return this.getUIContext().getHostContext()?.resourceManager
+        .getStringSync($r('app.string.attachment').id) ?? '';
+    }
+    return new Date(recorded).toLocaleString();
+  }
+
+  /** 长按附件：弹出标题为“名称 (大小)”的操作对话框（安卓版 DetailFragment 的 MaterialDialog）。 */
+  private openAttachmentActions(attachment: Attachment): void {
+    if (this.playingAttachmentId !== 0) {
+      return;
+    }
+    if (this.attachmentActionLabels.length === 0) {
+      const context = this.getUIContext().getHostContext();
+      if (context !== undefined) {
+        this.attachmentActionLabels =
+          context.resourceManager.getStringArrayValueSync($r('app.strarray.attachments_actions').id);
+      }
+    }
+    this.actionAttachment = attachment;
+    this.attachmentActionsVisible = true;
+  }
+
+  /** 对话框标题里的名称与大小（安卓版 AttachmentsHelper.getSize：没记大小就现取文件长度）。 */
+  private attachmentActionTitle(): string {
+    const attachment = this.actionAttachment;
+    const name = attachment.name ?? attachment.fileName();
+    const size = attachment.size !== 0 || this.context === null
+      ? attachment.size : attachmentSize(this.context, attachment.uriPath);
+    return `${name} (${formatFileSize(size)})`;
+  }
+
+  private async shareAttachment(attachment: Attachment): Promise<void> {
+    this.attachmentActionsVisible = false;
+    if (this.context === null) {
+      return;
+    }
+    const shared = await shareFile(this.context, attachmentPath(this.context, attachment.uriPath), attachment.mimeType);
+    if (!shared) {
+      promptAction.showToast({ message: $r('app.string.feature_not_available_on_this_device') });
+    }
+  }
+
   private removeAttachment(attachment: Attachment): void {
+    this.attachmentActionsVisible = false;
     this.editor.attachments = this.editor.attachments.filter((candidate: Attachment) => !candidate.sameAs(attachment));
     this.save(false);
+  }
+
+  /** 全部删除：安卓版先弹确认框（只有标题与“确定”），确认后清空附件列表。 */
+  private confirmRemoveAllAttachments(): void {
+    this.attachmentActionsVisible = false;
+    this.getUIContext().showAlertDialog({
+      title: $r('app.string.delete_all_attachments'),
+      message: '',
+      confirm: {
+        value: $r('app.string.confirm'),
+        action: () => {
+          this.editor.attachments = [];
+          this.save(false);
+        },
+      },
+    });
+  }
+
+  /** 编辑涂鸦：只有涂鸦附件有这一项（安卓版 attachments_actions 去掉最后一项）。 */
+  private editSketch(attachment: Attachment): void {
+    this.attachmentActionsVisible = false;
+    this.getUIContext().getRouter().pushUrl({
+      url: 'pages/SketchPage',
+      params: { noteId: this.originalCreation ?? 0, attachmentId: attachment.id ?? 0 },
+    });
   }
 
   /** 正文里识别出的链接（任务 6.6）：点一下弹出“打开”与“复制”。 */
@@ -947,79 +1459,6 @@ struct EditPage {
     const data = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, this.selectedLink.text);
     await pasteboard.getSystemPasteboard().setData(data);
     this.linkVisible = false;
-  }
-
-  @Builder
-  editorToolbar() {
-    Row() {
-      Button(this.checklist ? $r('app.string.checklist_off') : $r('app.string.checklist_on'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.toggleChecklist();
-        })
-      Button($r('app.string.timestamp'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.insertTimestamp();
-        })
-      Button($r('app.string.share'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.shareNote();
-        })
-      Button($r('app.string.pined_note'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.togglePinned();
-        })
-      Button($r('app.string.reminder'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.reminderAt = this.editor.alarm === null ? Date.now() + 60 * 60 * 1000 : Number(this.editor.alarm);
-          this.reminderRepeat = this.editor.recurrenceRule === null ? 'NONE' : 'DAILY';
-          this.reminderVisible = true;
-        })
-      Button(this.locked ? $r('app.string.unlock') : $r('app.string.lock'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.toggleLock();
-        })
-      Button($r('app.string.location'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.onLocationClicked();
-        })
-      Button($r('app.string.category'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.openCategories();
-        })
-      Button($r('app.string.tags'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.openTags();
-        })
-      Button(this.archived ? $r('app.string.menu_unarchive') : $r('app.string.menu_archive'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.toggleArchived();
-        })
-      Button(this.trashed ? $r('app.string.menu_untrash') : $r('app.string.menu_trash'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.toggleTrashed();
-        })
-      Blank()
-      Button($r('app.string.menu_discard'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .fontColor($r('sys.color.ohos_id_color_warning'))
-        .onClick(() => {
-          this.discard();
-        })
-    }
-    .width('100%')
-    .height(56)
-    .padding({ left: 8, right: 8 })
   }
 
   @Builder
@@ -1191,56 +1630,57 @@ struct EditPage {
     this.content = content;
     this.tagsVisible = false;
     this.refreshInfo();
+    this.recomputeContentSoon();
     this.save(false);
   }
 
+  /** 清单转纯文本的选项（dialog_remove_checklist_layout.xml）：两个复选框，只有“确定”。 */
   @Builder
   conversionSheet() {
     Column() {
-      Text($r('app.string.remove_checklist'))
-        .fontSize(20)
-        .fontWeight(FontWeight.Medium)
-        .width('100%')
-        .margin({ bottom: 12 })
       Row() {
-        Text($r('app.string.checklist_keep_checked'))
-          .fontSize(16)
-          .layoutWeight(1)
-        Toggle({ type: ToggleType.Switch, isOn: this.convertKeepChecked })
+        Checkbox()
+          .shape(CheckBoxShape.ROUNDED_SQUARE)
+          .select(this.convertKeepChecked)
           .onChange((value: boolean) => {
             this.convertKeepChecked = value;
           })
+        Text($r('app.string.checklist_keep_checked'))
+          .fontSize($r('app.float.text_big'))
+          .fontColor($r('app.color.text_color'))
+          .margin({ left: 8 })
       }
       .width('100%')
-      .padding({ top: 8, bottom: 8 })
+      .margin({ top: 16 })
+
       Row() {
-        Text($r('app.string.checklist_keep_symbols'))
-          .fontSize(16)
-          .layoutWeight(1)
-        Toggle({ type: ToggleType.Switch, isOn: this.convertKeepMarks })
+        Checkbox()
+          .shape(CheckBoxShape.ROUNDED_SQUARE)
+          .select(this.convertKeepMarks)
           .onChange((value: boolean) => {
             this.convertKeepMarks = value;
           })
+        Text($r('app.string.checklist_keep_symbols'))
+          .fontSize($r('app.float.text_big'))
+          .fontColor($r('app.color.text_color'))
+          .margin({ left: 8 })
       }
       .width('100%')
-      .padding({ top: 8, bottom: 8 })
+      .margin({ top: 16, bottom: 16 })
+
       Row() {
         Blank()
-        Button($r('app.string.cancel'))
-          .buttonStyle(ButtonStyleMode.TEXTUAL)
-          .onClick(() => {
-            this.conversionVisible = false;
-          })
         Button($r('app.string.ok'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .fontColor($r('app.color.colorPrimary'))
           .onClick(() => {
             this.convertToText(this.convertKeepChecked, this.convertKeepMarks);
           })
       }
       .width('100%')
-      .margin({ top: 12 })
     }
     .width('100%')
-    .padding(24)
+    .padding($r('app.float.horizontal_margin'))
     .alignItems(HorizontalAlign.Start)
   }
 
@@ -1249,7 +1689,7 @@ struct EditPage {
     Row() {
       Text(label)
         .fontSize(14)
-        .fontColor($r('sys.color.ohos_id_color_secondary'))
+        .fontColor($r('app.color.text_color_lighter'))
         .layoutWeight(1)
       Text(value)
         .fontSize(14)
@@ -1291,19 +1731,21 @@ struct EditPage {
     await setBooleanSetting(SETTING_KEEP_CHECKMARKS, keepMarks);
     this.conversionVisible = false;
     this.refreshInfo();
+    this.recomputeContentSoon();
   }
 
-  /** 在正文末尾插入当前日期时间（任务 6.7）。 */
+  private insertTimestamp(): void {
+    this.attachmentSheetVisible = false;
+    const stamp = formatDate(Date.now(), 'yyyy-MM-dd HH:mm:ss');
+    this.content = this.content.length === 0 ? stamp : `${this.content}\n${stamp}`;
+    this.refreshInfo();
+    this.recomputeContentSoon();
+  }
+
   /** 保存当前笔记后换成一条新的空白笔记（任务 6.7 的边缘横滑）。 */
   private async saveAndNew(): Promise<void> {
     await this.save(false);
     this.getUIContext().getRouter().replaceUrl({ url: 'pages/EditPage' });
-  }
-
-  private insertTimestamp(): void {
-    const stamp = formatDate(Date.now(), 'yyyy-MM-dd HH:mm:ss');
-    this.content = this.content.length === 0 ? stamp : `${this.content}\n${stamp}`;
-    this.refreshInfo();
   }
 
   /** 锁定或解锁这条笔记（任务 8.2）：锁定时要求已设置密码并已解锁。 */
@@ -1320,6 +1762,8 @@ struct EditPage {
         this.getUIContext().getRouter().pushUrl({ url: 'pages/PasswordPage', params: { unlock: true } });
         return;
       }
+      // 已解开数据密钥：本次允许保存锁定内容
+      this.passwordChecked = true;
       this.locked = true;
     } else {
       this.locked = false;
@@ -1438,6 +1882,7 @@ struct EditPage {
       this.editor.archived = this.archived;
       this.editor.trashed = this.trashed;
       this.editor.locked = this.locked;
+      this.editor.passwordChecked = this.passwordChecked;
       const plan = planSave(this.editor, this.baselines.persisted, goingBack, false);
       if (plan.decision === SaveDecision.LockedUnverified || plan.decision === SaveDecision.Unchanged) {
         return;
@@ -1452,18 +1897,18 @@ struct EditPage {
         promptAction.showToast({ message: $r('app.string.shortcut_note_deleted') });
         return;
       }
-      if (this.originalCreation === null) {
-        // 新笔记：标识用毫秒时间戳，撞上已有笔记时加一毫秒重试
-        let candidate = Date.now();
-        while (await noteById(candidate) !== null) {
-          candidate++;
-        }
-        this.editor.creation = candidate;
-      }
       const now = Date.now();
       const toPersist = noteToPersist(this.editor, this.baselines, current, plan.updateLastModification, now);
       if (toPersist === null || this.context === null) {
         return;
+      }
+      if (this.originalCreation === null) {
+        // 新笔记：标识用毫秒时间戳，撞上已有笔记时加一毫秒重试
+        let candidate = toPersist.creation ?? Date.now();
+        while (await noteById(candidate) !== null) {
+          candidate++;
+        }
+        toPersist.creation = candidate;
       }
       // 锁定的正文在写库前加密（任务 8.3）：未解锁时拒绝保存，避免覆盖原密文
       if (toPersist.locked) {
@@ -1482,9 +1927,19 @@ struct EditPage {
       this.baselines.advanceTo(toPersist);
       this.editor = toPersist.copy(true);
       this.originalCreation = toPersist.creation;
+      this.refreshTimestamps();
     } finally {
       this.saving = false;
     }
+  }
+
+  /** 系统返回：弹层打开时只关闭弹层，不保存退出。 */
+  onBackPress(): boolean {
+    if (this.anySheetOpen()) {
+      this.closeSheets();
+      return true;
+    }
+    return false;
   }
 }
 
@@ -1493,4 +1948,5 @@ class EditParams {
   noteId?: number = undefined;
   categoryId?: number = undefined;
   capture?: string = undefined;
+  checklist?: boolean = undefined;
 }

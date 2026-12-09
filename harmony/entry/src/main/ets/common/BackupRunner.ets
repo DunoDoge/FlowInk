@@ -224,3 +224,29 @@ export function existingBackups(context: common.Context): string[] {
   }
   return fileIo.listFileSync(root).sort();
 }
+
+function removeDir(path: string): void {
+  for (const name of fileIo.listFileSync(path)) {
+    const child = `${path}/${name}`;
+    if (fileIo.statSync(child).isDirectory()) {
+      removeDir(child);
+    } else {
+      fileIo.unlinkSync(child);
+    }
+  }
+  fileIo.rmdirSync(path);
+}
+
+/** 删除一个备份目录（安卓版「还原或删除备份」弹层里的删除）。 */
+export function deleteBackup(context: common.Context, name: string): boolean {
+  const target = `${backupRoot(context)}/${name}`;
+  if (!fileIo.accessSync(target)) {
+    return false;
+  }
+  try {
+    removeDir(target);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}

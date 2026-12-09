@@ -1,21 +1,13 @@
-import { FormExtensionAbility, formBindingData, formProvider } from '@kit.FormKit';
+import { FormExtensionAbility, formBindingData } from '@kit.FormKit';
 import { Want } from '@kit.AbilityKit';
-import {
-  NoteSection,
-  SortColumn,
-  getSetting,
-  initializeDatabase,
-  listNotes,
-  setSetting,
-  widgetConfig,
-} from 'data';
+import { getSetting, setSetting } from 'data';
 import { SETTING_CARD_REGISTRY } from 'data';
-import { CardNote, ListCardConfig, cardSignature, listCardNotes, simpleCardNote } from '../model/CardRules';
+import { fillCard } from '../common/CardRefresh';
 import { CardRegistry } from '../model/CardRegistry';
-import { Note } from 'domain';
 
 /**
- * 卡片的表单能力（任务 11.1、11.2）：创建或刷新卡片时按卡片名读取数据并填入表单。
+ * 卡片的表单能力（任务 11.1、11.2、13.4）：创建或刷新卡片时按卡片名读取数据并填入表单。
+ * 简单卡片与列表卡片都显示工具条与笔记行（标题、正文、日期、分类色条、缩略图）。
  */
 export default class EntryFormAbility extends FormExtensionAbility {
   onAddForm(want: Want): formBindingData.FormBindingData {
@@ -51,69 +43,22 @@ export default class EntryFormAbility extends FormExtensionAbility {
   }
 
   onFormEvent(formId: string, message: string): void {
-    this.fill('simple', formId);
+    this.refreshByName(formId);
+  }
+
+  private async refreshByName(formId: string): Promise<void> {
+    const registry = CardRegistry.decode(await getSetting(SETTING_CARD_REGISTRY));
+    const entry = registry.find(formId);
+    await this.fill(entry === null ? 'simple' : entry.name, formId);
   }
 
   /** 读数据并更新对应表单。 */
   private async fill(name: string, formId: string): Promise<string> {
     try {
-      await initializeDatabase(this.context);
-      if (name === 'list') {
-        return await this.fillList(formId);
-      }
-      return await this.fillSimple(formId);
+      return await fillCard(this.context, formId, name);
     } catch (error) {
       // 取数失败时保留上一次的内容
       return '';
     }
-  }
-
-  private async fillSimple(formId: string): Promise<string> {
-    const notes = await listNotes(NoteSection.Notes, SortColumn.LastModification, 0, false, Date.now());
-    const card = simpleCardNote(notes);
-    const shown: Note[] = [];
-    if (card !== null) {
-      const found = notes.find((note) => note.creation === card.noteId);
-      if (found !== undefined) {
-        shown.push(found);
-      }
-    }
-    const signature = cardSignature(shown);
-    const data: Record<string, string> = {};
-    data['title'] = card === null ? 'FlowInk' : card.title;
-    data['content'] = card === null ? '' : (card.masked ? '' : card.content);
-    data['noteId'] = card === null ? '' : String(card.noteId);
-    if (formId !== '') {
-      await formProvider.updateForm(formId, formBindingData.createFormBindingData(data));
-    }
-    return signature;
-  }
-
-  private async fillList(formId: string): Promise<string> {
-    const notes = await listNotes(NoteSection.Notes, SortColumn.LastModification, 0, false, Date.now());
-    const config = formId === '' ? null : await widgetConfig(formId);
-    const listConfig = new ListCardConfig();
-    if (config !== null) {
-      listConfig.categoryId = config.categoryId;
-      listConfig.searchPattern = config.searchPattern;
-    }
-    const cards: CardNote[] = listCardNotes(notes, listConfig);
-    const lines: string[] = [];
-    const shown: Note[] = [];
-    for (const card of cards) {
-      lines.push(card.title);
-      const found = notes.find((note) => note.creation === card.noteId);
-      if (found !== undefined) {
-        shown.push(found);
-      }
-    }
-    const signature = cardSignature(shown);
-    const data: Record<string, string> = {};
-    data['title'] = 'FlowInk';
-    data['items'] = lines.join('\n');
-    if (formId !== '') {
-      await formProvider.updateForm(formId, formBindingData.createFormBindingData(data));
-    }
-    return signature;
   }
 }

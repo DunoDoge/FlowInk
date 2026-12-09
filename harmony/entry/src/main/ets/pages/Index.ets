@@ -1,6 +1,9 @@
 import { common } from '@kit.AbilityKit';
 import { bundleManager } from '@kit.AbilityKit';
-import { AppHint, AppTitleBar, immersiveState, setImmersiveEnabled } from '../components/CommonComponents';
+import { i18n } from '@kit.LocalizationKit';
+import { promptAction, window } from '@kit.ArkUI';
+import { AppHint } from '../components/CommonComponents';
+import { CenteredDialog } from '../components/CenteredDialog';
 import {
   AppSettings,
   changeSorting,
@@ -16,46 +19,108 @@ import {
   publishReminder,
   requestNotificationPermission,
   setFileLogging,
+  shareFile,
+  shareText,
 } from 'platform';
 import {
   NoteSection,
+  allNotes,
+  attachmentPath,
+  categories,
+  countNotes,
+  decryptContent,
+  encryptContent,
+  filterArchivedInCategoriesKey,
   getBooleanSetting,
   getSetting,
   hasPassword,
   initializeDatabase,
   initializePreferences,
+  isUnlocked,
   listNotes,
   noteById,
   notesByTag,
   notesWithUncompletedChecklist,
+  offDataChanged,
+  onDataChanged,
   saveNote,
   searchNotes,
+  setBooleanSetting,
   setSetting,
   deleteNote,
 } from 'data';
-import { SETTING_LAST_UPDATE_CHECK, SETTING_REMINDER_REGISTRY, SETTING_TOUR_COMPLETE } from 'data';
-import { Attachment, Note, mergeNotes } from 'domain';
+import {
+  SETTING_FILTER_PAST_REMINDERS, SETTING_LAST_UPDATE_CHECK, SETTING_PASSWORD_ACCESS,
+  SETTING_REMINDER_REGISTRY, SETTING_TOUR_COMPLETE,
+} from 'data';
+import { Attachment, Category, Note, Tag, mergeNotes, planTagging, preselectedTagIndexes, removeTags, retrieveAllTags, tagLabel } from 'domain';
 import { isDebugVersion, shouldShowChangelog, shouldShowTour } from '../model/Onboarding';
 import { shouldRequirePasswordOnStart } from '../model/LockRules';
 import {
   SORT_OPTIONS,
   SortOption,
+  DatePrefix,
   NoteListItem,
   ListItemOptions,
   SwipeAction,
+  argbCss,
   colorModeOf,
+  fabAllowed as fabVisible,
   listItemOf,
+  showsArchive as archiveVisible,
+  showsUnarchive as unarchiveVisible,
   sortColumnOf,
   swipeAction,
   viewModeOf,
 } from '../model/ListModel';
 import { UndoEntry, UndoKind, UndoState, snapshotOf } from '../model/Undo';
+import {
+  MenuEntry,
+  MenuOptions,
+  SectionCount,
+  buildMenu,
+  visibleEntries,
+} from '../model/Navigation';
 import { ReminderRegistry } from '../model/ReminderRegistry';
 import { isAcceptableReminder } from '../model/ReminderRules';
+import { sharePayload } from '../model/ShareRules';
 import { refreshCards as refreshWidgetCards } from '../common/CardRefresh';
+import {
+  LAUNCH_EVENT,
+  PENDING_NEW_NOTE,
+  PENDING_OPEN_NOTE,
+  PENDING_SHOW_LIST,
+  PENDING_TAG,
+  PENDING_TAKE_PHOTO,
+} from '../entryability/ShareLaunch';
 
 /**
- * 主界面（任务 4.1、4.2、4.3 与任务组 5）：侧边栏加笔记列表。
+ * 列表行的 ForEach 键。不能用笔记标识：编辑后标识不变，行会被复用，标题、正文与日期停在旧值。
+ * 键里带上所有会改变这一行外观的字段；内容变化一定会改 `lastModification`。
+ */
+function noteRowKey(note: Note): string {
+  return `${note.creation}:${note.lastModification}:${note.title}:${note.content.length}:${note.archived}`
+    + `:${note.trashed}:${note.locked}:${note.pinned}:${note.alarm ?? ''}:${note.category?.id ?? ''}`;
+}
+
+/** 抽屉的一行入口（任务 13.2：顺序与图标对齐安卓版 arrays.xml）。 */
+class DrawerEntry {
+  section: NoteSection = NoteSection.Notes;
+  categoryId: number = 0;
+  icon: Resource = $r('app.media.ic_file_document_black_48dp');
+  label: Resource = $r('app.string.notes');
+
+  constructor(section: NoteSection, categoryId: number, icon: Resource, label: Resource) {
+    this.section = section;
+    this.categoryId = categoryId;
+    this.icon = icon;
+    this.label = label;
+  }
+}
+
+/**
+ * 主界面（任务 4.1、4.2、4.3 与任务组 5、任务组 13）：
+ * 侧边栏加笔记列表。颜色、尺寸、字号与图标取自安卓版映射（docs/ui-baseline.md）。
  *
  * 列表的展示与操作规则在 `model/ListModel.ets`、`model/Undo.ets` 里（有主机单测）；
  * 这里负责取数、渲染与把操作写回数据库。
@@ -66,8 +131,11 @@ struct Index {
   @Local settings: AppSettings = new AppSettings();
   @Local section: NoteSection = NoteSection.Notes;
   @Local categoryId: number = 0;
+  /** 分类分区的标题显示分类名（安卓版 Navigation.getCategory 的标题）。 */
+  @Local categoryTitle: string = '';
   @Local drawerOpen: boolean = false;
   @Local fabExpanded: boolean = false;
+  @Local expandedView: boolean = true;
   @Local notes: Note[] = [];
   @Local selectedIds: number[] = [];
   @Local searching: boolean = false;
@@ -76,16 +144,88 @@ struct Index {
   @Local mergeVisible: boolean = false;
   @Local bulkReminderVisible: boolean = false;
   @Local bulkAt: number = 0;
+  @Local bulkCategoryVisible: boolean = false;
+  @Local bulkCategoryOptions: Category[] = [];
+  @Local bulkTagsVisible: boolean = false;
+  @Local bulkTagList: Tag[] = [];
+  @Local bulkTagSelected: number[] = [];
+  /** 排序菜单的文字，取自 `sortable_columns_human_readable` 数组资源。 */
+  @Local sortLabels: string[] = [];
+  /** 归档、提醒、回收站、未分类四个分区的笔记数量，驱动抽屉的动态菜单。 */
+  @Local sectionCounts: SectionCount[] = [];
+  /** 提醒分区是否只看过期之前的提醒（安卓版 menu_filter / menu_filter_remove）。 */
+  @Local filterPastReminders: boolean = false;
+  /** 分类分区是否隐藏已归档笔记（安卓版 menu_filter_category，按分类各存一份设置）。 */
+  @Local filterArchivedInCategory: boolean = false;
   private undo: UndoState = new UndoState();
   private context: common.UIAbilityContext | null = null;
+  /** 被密码验证拦下、等着从密码页回来再执行的操作。 */
+  private pendingGuardedAction: (() => void) | null = null;
+  /** 卡片/快捷方式意图的实时回调；留在前台时也在 onNewWant 后立刻消费。 */
+  private launchHandler: () => void = () => {
+    this.consumeLaunchIntent();
+  };
 
   aboutToAppear(): void {
+    this.loadSortLabels();
     this.bootstrap();
+    const host = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    host.eventHub.on(LAUNCH_EVENT, this.launchHandler);
+    onDataChanged(() => {
+      this.reload();
+    });
   }
 
   onPageShow(): void {
     this.consumeLaunchIntent();
+    this.consumePendingCategory();
+    this.refreshPasswordAccess();
     this.refreshCards();
+    this.resumeGuardedAction();
+    this.applyStatusBar(this.selectedIds.length > 0);
+  }
+
+  /** 设置页可能改过「访问时需输入密码」；回来后同步遮蔽规则。 */
+  private async refreshPasswordAccess(): Promise<void> {
+    const access = await getBooleanSetting(SETTING_PASSWORD_ACCESS);
+    if (access !== this.settings.passwordAccess) {
+      this.settings.passwordAccess = access;
+      await this.reload();
+    }
+  }
+
+  /** 从类别页点某个分类回来：切到分类分区并显示该分类的笔记。 */
+  private consumePendingCategory(): void {
+    const categoryId = AppStorage.get<number>('flowink.pendingCategory');
+    if (categoryId === undefined) {
+      return;
+    }
+    AppStorage.delete('flowink.pendingCategory');
+    this.changeSection(NoteSection.Category, categoryId);
+  }
+
+  /** 多选操作条出现时状态栏换成黑色（安卓版 ActionMode 的表现）。 */
+  @Monitor('selectedIds')
+  onSelectionChanged(): void {
+    this.applyStatusBar(this.selectedIds.length > 0);
+  }
+
+  private async applyStatusBar(selecting: boolean): Promise<void> {
+    const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    const argb = context.resourceManager.getColorSync($r('app.color.colorPrimaryDark').id);
+    const primaryDark = `#${argb.toString(16).padStart(8, '0').toUpperCase()}`;
+    const mainWindow = await window.getLastWindow(context);
+    mainWindow.setWindowSystemBarProperties({
+      statusBarColor: selecting ? '#FF000000' : primaryDark,
+      statusBarContentColor: '#FFFFFFFF',
+    });
+  }
+
+  /** 数组资源不能直接交给 Text，取出来存成普通字符串。 */
+  private loadSortLabels(): void {
+    const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    this.sortLabels = context.resourceManager
+      .getStringArrayValueSync($r('app.strarray.sortable_columns_human_readable'));
   }
 
   /** 数据变化后刷新已添加的卡片（任务 11.3）。 */
@@ -96,25 +236,33 @@ struct Index {
 
   /** 处理启动来源留下的意图（任务 10.2、10.3、10.4）。 */
   private consumeLaunchIntent(): void {
-    const noteId = AppStorage.get<number>('flowink.pendingNote');
+    if (AppStorage.get<boolean>(PENDING_SHOW_LIST) === true) {
+      AppStorage.delete(PENDING_SHOW_LIST);
+      const top = this.getUIContext().getRouter().getState();
+      if (top !== undefined && top.name !== 'Index') {
+        this.getUIContext().getRouter().back({ url: 'pages/Index' });
+      }
+      return;
+    }
+    const noteId = AppStorage.get<number>(PENDING_OPEN_NOTE);
     if (noteId !== undefined) {
-      AppStorage.delete('flowink.pendingNote');
+      AppStorage.delete(PENDING_OPEN_NOTE);
       this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: { noteId: noteId } });
       return;
     }
-    if (AppStorage.get<boolean>('flowink.pendingNewNote') === true) {
-      AppStorage.delete('flowink.pendingNewNote');
+    if (AppStorage.get<boolean>(PENDING_NEW_NOTE) === true) {
+      AppStorage.delete(PENDING_NEW_NOTE);
       this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: {} });
       return;
     }
-    if (AppStorage.get<boolean>('flowink.pendingTakePhoto') === true) {
-      AppStorage.delete('flowink.pendingTakePhoto');
+    if (AppStorage.get<boolean>(PENDING_TAKE_PHOTO) === true) {
+      AppStorage.delete(PENDING_TAKE_PHOTO);
       this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: { capture: 'photo' } });
       return;
     }
-    const tag = AppStorage.get<string>('flowink.pendingTag');
+    const tag = AppStorage.get<string>(PENDING_TAG);
     if (tag !== undefined) {
-      AppStorage.delete('flowink.pendingTag');
+      AppStorage.delete(PENDING_TAG);
       this.searchText = tag;
       this.searching = true;
       this.reload();
@@ -123,6 +271,9 @@ struct Index {
 
   aboutToDisappear(): void {
     this.commitUndo();
+    const host = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    host.eventHub.off(LAUNCH_EVENT, this.launchHandler);
+    offDataChanged();
   }
 
   private async bootstrap(): Promise<void> {
@@ -134,14 +285,17 @@ struct Index {
     this.settings = await loadSettings();
     applyLanguageSetting(this.settings);
     setFileLogging(this.settings.fileLogging);
-    setImmersiveEnabled(this.settings.immersiveEffects);
     await initializeDatabase(context);
+    this.filterPastReminders = await getBooleanSetting(SETTING_FILTER_PAST_REMINDERS);
     logInfo('Index', '主界面已就绪');
-    // 设置了密码且未允许免验证时，启动先要求输入密码（任务 8.2）
+    // 设置了密码且打开了「访问时需输入密码」时，启动先要求输入密码（任务 8.2，安卓 MainActivity.checkPassword）
     const passwordSet = await hasPassword(context);
-    const accessWithoutPassword = await getBooleanSetting('settings_password_access');
-    if (shouldRequirePasswordOnStart(passwordSet, accessWithoutPassword)) {
-      this.getUIContext().getRouter().pushUrl({ url: 'pages/PasswordPage', params: { unlock: true } });
+    const requestPasswordOnAccess = await getBooleanSetting(SETTING_PASSWORD_ACCESS);
+    if (shouldRequirePasswordOnStart(passwordSet, requestPasswordOnAccess)) {
+      this.getUIContext().getRouter().pushUrl({
+        url: 'pages/PasswordPage',
+        params: { unlock: true, startup: true },
+      });
     }
     await this.routeOnboarding();
     await this.reload();
@@ -167,10 +321,13 @@ struct Index {
 
   private listOptions(): ListItemOptions {
     const options = new ListItemOptions();
-    options.viewMode = viewModeOf(false);
+    options.viewMode = viewModeOf(this.expandedView);
     options.colorMode = colorModeOf(this.settings.colorScheme);
     options.prettifiedDates = this.settings.prettifiedDates;
     options.sortColumn = sortColumnOf(this.settings.sortingColumn);
+    options.section = this.section;
+    options.passwordAccess = this.settings.passwordAccess;
+    options.locale = i18n.System.getAppPreferredLanguage();
     return options;
   }
 
@@ -184,215 +341,440 @@ struct Index {
     if (this.searching && text !== '') {
       this.notes = await searchNotes(this.section, text, this.categoryId, sort);
     } else {
-      this.notes = await listNotes(this.section, sort, this.categoryId, false, Date.now());
+      this.notes = await listNotes(this.section, sort, this.categoryId, this.filterPastReminders, Date.now(),
+        this.section === NoteSection.Category && this.filterArchivedInCategory);
     }
+    await this.refreshSectionCounts();
+  }
+
+  /** 各分区的笔记数量，供动态菜单决定隐藏哪些空入口（安卓版 DynamicNavigationLookupTable）。 */
+  private async refreshSectionCounts(): Promise<void> {
+    const sections: number[] = [NoteSection.Archive, NoteSection.Reminders, NoteSection.Trash, NoteSection.Uncategorized];
+    const counts: SectionCount[] = [];
+    for (const section of sections) {
+      const counted = new SectionCount();
+      counted.section = section;
+      counted.count = await countNotes(section, 0);
+      counts.push(counted);
+    }
+    this.sectionCounts = counts;
   }
 
   private async changeSection(section: NoteSection, categoryId: number): Promise<void> {
     this.commitUndo();
     this.section = section;
     this.categoryId = categoryId;
+    this.categoryTitle = '';
     this.selectedIds = [];
     this.drawerOpen = false;
+    // 分类的“隐藏归档”按分类各存一份，切换后读回该分类的设置
+    if (section === NoteSection.Category) {
+      const list = await categories();
+      const found = list.find((category: Category) => category.id === categoryId);
+      this.categoryTitle = found === undefined ? '' : found.name;
+      this.filterArchivedInCategory = await getBooleanSetting(filterArchivedInCategoriesKey(categoryId));
+    } else {
+      this.filterArchivedInCategory = false;
+    }
     await this.reload();
   }
 
+  /** 抽屉入口（任务 13.5）：顺序与安卓版 arrays.xml 一致——Notes、Archive、Reminders、Trash、Uncategorized。 */
+  private drawerEntries(): DrawerEntry[] {
+    const options = new MenuOptions();
+    options.dynamic = this.settings.dynamicMenu;
+    options.showUncategorized = this.settings.showUncategorized;
+    const visible = visibleEntries(buildMenu(this.sectionCounts, [], options))
+      .map((entry: MenuEntry) => entry.section);
+    const all: DrawerEntry[] = [
+      new DrawerEntry(NoteSection.Notes, 0, $r('app.media.ic_file_document_black_48dp'), $r('app.string.notes')),
+      new DrawerEntry(NoteSection.Archive, 0, $r('app.media.ic_archive_black_48dp'), $r('app.string.archive')),
+      new DrawerEntry(NoteSection.Reminders, 0, $r('app.media.ic_alarm_black_48dp'), $r('app.string.reminders')),
+      new DrawerEntry(NoteSection.Trash, 0, $r('app.media.ic_delete_black_48dp'), $r('app.string.trash')),
+      new DrawerEntry(NoteSection.Uncategorized, 0,
+        $r('app.media.ic_folder_open_black_48dp'), $r('app.string.settings_show_uncategorized')),
+    ];
+    return all.filter((entry: DrawerEntry) => visible.includes(entry.section));
+  }
+
   build() {
-    Stack({ alignContent: Alignment.Bottom }) {
+    Stack({ alignContent: Alignment.BottomEnd }) {
       SideBarContainer(SideBarContainerType.Overlay) {
         this.sidebar()
         this.content()
       }
       .showSideBar(this.drawerOpen)
+      .showControlButton(false)
       .onChange((shown: boolean) => {
         this.drawerOpen = shown;
       })
-      .sideBarWidth('72%')
+      .sideBarWidth($r('app.float.navigation_drawer_width'))
       .minContentWidth('60%')
       .width('100%')
       .height('100%')
 
-      Button('+')
-        .width(56)
-        .height(56)
-        .borderRadius(28)
-        .margin({ right: 24, bottom: 24 })
-        .onClick(() => {
-          this.openNewNote();
-        })
-
-      if (this.undoMessage !== '') {
-        this.undoBar()
+      if (this.anyIndexSheet()) {
+        CenteredDialog({
+          cardWidth: '80%',
+          maxCardHeight: '80%',
+          onDismiss: () => {
+            this.closeIndexSheets();
+          },
+        }) {
+          this.indexSheetBody()
+        }
       }
     }
     .width('100%')
     .height('100%')
-    .bindSheet(this.bulkReminderVisible, this.bulkReminderSheet(), {
-      height: SheetSize.FIT_CONTENT,
-      onDisappear: () => {
-        this.bulkReminderVisible = false;
-      },
-    })
-    .bindSheet(this.mergeVisible, this.mergeSheet(), {
-      height: SheetSize.FIT_CONTENT,
-      onDisappear: () => {
-        this.mergeVisible = false;
-      },
-    })
+  }
+
+  private anyIndexSheet(): boolean {
+    return this.bulkCategoryVisible || this.bulkTagsVisible || this.bulkReminderVisible || this.mergeVisible;
+  }
+
+  private closeIndexSheets(): void {
+    this.bulkCategoryVisible = false;
+    this.bulkTagsVisible = false;
+    this.bulkReminderVisible = false;
+    this.mergeVisible = false;
+  }
+
+  /** 列表页四个半模态共用一个 bindSheet（同组件多次 bindSheet 只有最后一个生效）。 */
+  @Builder
+  indexSheetBody() {
+    if (this.bulkCategoryVisible) {
+      this.bulkCategorySheet()
+    } else if (this.bulkTagsVisible) {
+      this.bulkTagsSheet()
+    } else if (this.bulkReminderVisible) {
+      this.bulkReminderSheet()
+    } else {
+      this.mergeSheet()
+    }
   }
 
   @Builder
   sidebar() {
     Column() {
-      Row() {
+      Stack({ alignContent: Alignment.BottomStart }) {
+        Image($r('app.media.material_wall'))
+          .width('100%')
+          .height('100%')
+          .objectFit(ImageFit.Cover)
         Text($r('app.string.app_name'))
-          .fontSize(22)
-          .fontWeight(FontWeight.Medium)
-          .layoutWeight(1)
-        Button($r('app.string.edit_tag'))
-          .buttonStyle(ButtonStyleMode.TEXTUAL)
-          .onClick(() => {
-            this.getUIContext().getRouter().pushUrl({ url: 'pages/CategoryPage' });
-          })
+          .fontSize($r('app.float.drawer_title_size'))
+          .fontColor($r('app.color.white'))
+          .padding({ left: 16, bottom: 8 })
       }
       .width('100%')
-      .padding({ left: 20, right: 8, top: 8, bottom: 8 })
+      .height($r('app.float.navigation_drawer_image_height'))
+
       List() {
-        ListItem() {
-          this.menuRow($r('app.string.notes'), this.section === NoteSection.Notes)
-        }
-        .onClick(() => {
-          this.changeSection(NoteSection.Notes, 0);
-        })
-
-        ListItem() {
-          this.menuRow($r('app.string.reminders'), this.section === NoteSection.Reminders)
-        }
-        .onClick(() => {
-          this.changeSection(NoteSection.Reminders, 0);
-        })
-
-        ListItem() {
-          this.menuRow($r('app.string.archive'), this.section === NoteSection.Archive)
-        }
-        .onClick(() => {
-          this.changeSection(NoteSection.Archive, 0);
-        })
-
-        ListItem() {
-          this.menuRow($r('app.string.trash'), this.section === NoteSection.Trash)
-        }
-        .onClick(() => {
-          this.changeSection(NoteSection.Trash, 0);
-        })
+        ForEach(this.drawerEntries(), (entry: DrawerEntry) => {
+          ListItem() {
+            this.menuRow(entry.label, entry.icon, this.section === entry.section && this.categoryId === entry.categoryId)
+          }
+          .onClick(() => {
+            this.changeSection(entry.section, entry.categoryId);
+          })
+        }, (entry: DrawerEntry) => `${entry.section}${entry.categoryId}`)
       }
       .layoutWeight(1)
-    }
-    .backgroundColor($r('sys.color.ohos_id_color_sub_background'))
-    .width('100%')
-    .height('100%')
-  }
+      .width('100%')
 
-  @Builder
-  menuRow(title: Resource, selected: boolean) {
-    Row() {
-      Text(title)
-        .fontSize(16)
-        .fontWeight(selected ? FontWeight.Medium : FontWeight.Regular)
-        .layoutWeight(1)
-    }
-    .width('100%')
-    .padding({ left: 20, right: 20, top: 14, bottom: 14 })
-    .backgroundColor(selected ? $r('sys.color.ohos_id_color_click_effect') : Color.Transparent)
-  }
+      List() {
+        ListItem() {
+          this.menuRow($r('app.string.categories'), $r('app.media.ic_folder_open_black_48dp'), false)
+        }
+        .onClick(() => {
+          this.drawerOpen = false;
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/CategoryPage' });
+        })
 
-  @Builder
-  content() {
-    Column() {
-      if (this.searching) {
-        this.searchBar()
-      } else if (this.selectedIds.length > 0) {
-        this.selectionBar()
-      } else {
-        Row() {
-          AppTitleBar({
-            title: this.title(),
-            actionLabel: $r('app.string.search'),
-            onAction: () => {
-              this.searching = true;
-            },
-          })
-            .layoutWeight(1)
-          Button($r('app.string.sort'))
-            .buttonStyle(ButtonStyleMode.TEXTUAL)
-            .bindMenu(this.sortMenu)
+        ListItem() {
+          this.menuRow($r('app.string.settings'), $r('app.media.ic_settings_black_36dp'), false)
         }
-        .width('100%')
-      }
-
-      if (this.notes.length === 0) {
-        Column() {
-          AppHint({ text: $r('app.string.no_items_in_list') })
-        }
-        .layoutWeight(1)
-        .width('100%')
-        .justifyContent(FlexAlign.Center)
-      } else {
-        List() {
-          ForEach(this.notes, (note: Note) => {
-            ListItem() {
-              this.noteRow(note)
-            }
-            .swipeAction({ end: this.swipeBuilder(note) })
-            .onClick(() => {
-              this.commitUndo();
-              if (this.selectedIds.length > 0) {
-                this.toggleSelection(note);
-              } else {
-                this.openNote(note);
-              }
-            })
-            .gesture(LongPressGesture().onAction(() => {
-              this.toggleSelection(note);
-            }))
-          }, (note: Note) => String(note.creation))
-        }
-        .layoutWeight(1)
-        .width('100%')
-        .onTouch(() => {
-          this.commitUndo();
+        .onClick(() => {
+          this.drawerOpen = false;
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/SettingsPage' });
         })
       }
+      .width('100%')
+    }
+    .width('100%')
+    .height('100%')
+    .backgroundColor($r('app.color.navigation_bg'))
+    .shadow({ radius: 24, color: '#66000000', offsetX: 8, offsetY: 0 })
+  }
+
+  /** 抽屉行（drawer_list_item.xml）：行高 48vp、图标 28vp、文字 16sp。 */
+  @Builder
+  menuRow(label: Resource, icon: Resource, selected: boolean) {
+    Row() {
+      Image(icon)
+        .width($r('app.float.navigation_drawer_icon_size'))
+        .height($r('app.float.navigation_drawer_icon_size'))
+        .renderMode(selected ? ImageRenderMode.Template : ImageRenderMode.Original)
+        .fillColor(selected ? $r('app.color.colorPrimaryDark') : Color.Transparent)
+      Text(label)
+        .fontSize($r('app.float.text_big'))
+        .fontWeight(selected ? FontWeight.Bold : FontWeight.Normal)
+        .fontColor(selected ? $r('app.color.colorPrimaryDark') : $r('app.color.drawer_text'))
+        .layoutWeight(1)
+        .height('100%')
+        .padding({ left: $r('app.float.icon_text_margin'), right: 16 })
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+    }
+    .width('100%')
+    .height($r('app.float.navigation_drawer_line_height'))
+    .padding({ left: 16, right: 16 })
+  }
+
+  /**
+   * 内容区：工具栏 + 列表 + 悬浮按钮 + 撤销条。
+   * 抽屉打开时叠加半透明蒙层（对齐安卓 DrawerLayout 默认 0x99000000 蒙层），
+   * 点击蒙层收起抽屉；悬浮按钮与撤销条位于蒙层之下，随内容一起被遮罩。
+   */
+  @Builder
+  content() {
+    Stack({ alignContent: Alignment.BottomEnd }) {
+      Column() {
+        if (this.searching) {
+          this.searchBar()
+        } else if (this.selectedIds.length > 0) {
+          this.selectionBar()
+        } else {
+          this.titleBar()
+        }
+
+        if (this.notes.length === 0) {
+          Column() {
+            AppHint({ text: $r('app.string.no_items_in_list') })
+          }
+          .layoutWeight(1)
+          .width('100%')
+          .justifyContent(FlexAlign.Center)
+        } else {
+          List() {
+            ForEach(this.notes, (note: Note) => {
+              ListItem() {
+                this.noteRow(note, this.itemOf(note))
+              }
+              .margin({ bottom: $r('app.float.list_divider') })
+              .swipeAction({ end: this.swipeBuilder(note) })
+              .onClick(() => {
+                this.commitUndo();
+                if (this.selectedIds.length > 0) {
+                  this.toggleSelection(note);
+                } else {
+                  this.openNote(note);
+                }
+              })
+              .gesture(LongPressGesture().onAction(() => {
+                this.toggleSelection(note);
+              }))
+            }, (note: Note) => noteRowKey(note))
+          }
+          .layoutWeight(1)
+          .width('100%')
+          .padding({
+            left: $r('app.float.list_padding'),
+            right: $r('app.float.list_padding'),
+            top: $r('app.float.padding_half'),
+          })
+          .onTouch(() => {
+            this.commitUndo();
+          })
+        }
+      }
+      .width('100%')
+      .height('100%')
+      .backgroundColor($r('app.color.gray_bg'))
+
+      if (this.fabAllowed()) {
+        this.fab()
+      }
+
+      if (this.undoMessage !== '') {
+        this.undoBar()
+      }
+
+      if (this.drawerOpen) {
+        Column()
+          .width('100%')
+          .height('100%')
+          .backgroundColor('#99000000')
+          .transition(TransitionEffect.OPACITY.animation({ duration: 250 }))
+          .onClick(() => {
+            this.drawerOpen = false;
+          })
+      }
     }
     .width('100%')
     .height('100%')
   }
 
-  /** 排序菜单：菜单本身也按沉浸光感开关决定材质（任务 13.1）。 */
+  /** 列表标题栏（toolbar.xml + menu_list.xml）：主色底、白字，右侧依次是搜索、排序与更多选项。 */
+  @Builder
+  titleBar() {
+    Row() {
+      Image($r('app.media.ic_drawer'))
+        .width($r('app.float.menu_icon_size'))
+        .height($r('app.float.menu_icon_size'))
+        .margin({ left: 16, right: 16 })
+        .onClick(() => {
+          this.drawerOpen = true;
+        })
+      Text(this.title())
+        .fontSize($r('app.float.toolbar_title_size'))
+        .fontWeight(FontWeight.Medium)
+        .fontColor(Color.White)
+        .layoutWeight(1)
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+      Image($r('app.media.ic_search_white_24dp'))
+        .width($r('app.float.menu_icon_size'))
+        .height($r('app.float.menu_icon_size'))
+        .margin({ left: 12, right: 12 })
+        .onClick(() => {
+          this.searching = true;
+        })
+      if (this.section !== NoteSection.Reminders) {
+        // 提醒分区不显示排序入口（安卓版 setActionItemsVisibility）
+        Image($r('app.media.ic_sort_white_24dp'))
+          .width($r('app.float.menu_icon_size'))
+          .height($r('app.float.menu_icon_size'))
+          .margin({ left: 12, right: 12 })
+          .bindMenu(this.sortMenu)
+      }
+      Image($r('app.media.ic_more_vert'))
+        .width($r('app.float.menu_icon_size'))
+        .height($r('app.float.menu_icon_size'))
+        .margin({ left: 8, right: 8 })
+        .bindMenu(this.overflowMenu)
+    }
+    .width('100%')
+    .height($r('app.float.toolbar_height'))
+    .backgroundColor($r('app.color.colorPrimary'))
+  }
+
+  /** 排序菜单（menu_list.xml 的 menu_sort 子菜单）：四项单选，选中项是强调色实心圆加白点。 */
   @Builder
   sortMenu() {
     Column() {
       ForEach(SORT_OPTIONS, (option: SortOption) => {
-        Text($r('app.strarray.sortable_columns_human_readable', option.index))
-          .fontSize(15)
-          .width('100%')
-          .padding({ left: 16, right: 16, top: 12, bottom: 12 })
-          .onClick(() => {
-            changeSorting(this.settings, option.value);
-            this.reload();
-          })
+        Row() {
+          Text(this.sortLabels[option.index] ?? '')
+            .fontSize($r('app.float.text_big'))
+            .fontColor($r('app.color.text_color'))
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .layoutWeight(1)
+          Stack() {
+            Circle({ width: 18, height: 18 })
+              .fill(this.settings.sortingColumn === option.value
+                ? $r('app.color.colorAccent') : Color.Transparent)
+              .stroke(this.settings.sortingColumn === option.value
+                ? $r('app.color.colorAccent') : $r('app.color.radio_unchecked'))
+              .strokeWidth(2)
+            if (this.settings.sortingColumn === option.value) {
+              Circle({ width: 8, height: 8 })
+                .fill(Color.White)
+            }
+          }
+          .width(20)
+          .height(20)
+        }
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+        .onClick(() => {
+          changeSorting(this.settings, option.value);
+          this.reload();
+        })
       }, (option: SortOption) => option.value)
     }
-    .width(200)
-    .backgroundBlurStyle(immersiveState.enabled ? BlurStyle.COMPONENT_ULTRA_THICK : BlurStyle.NONE)
+    .width(177)
+    .borderRadius(8)
+    .backgroundColor($r('app.color.dialog_background'))
+  }
+
+  /** 更多选项菜单（menu_list.xml 里 showAsAction="never" 的项）：视图切换，回收站里多一项清空回收站。 */
+  @Builder
+  overflowMenu() {
+    Column() {
+      if (this.section === NoteSection.Reminders) {
+        Text(this.filterPastReminders
+          ? $r('app.string.remove_filter_old_reminders') : $r('app.string.filter_old_reminders'))
+          .fontSize($r('app.float.text_big'))
+          .fontColor($r('app.color.text_color'))
+          .width('100%')
+          .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+          .textAlign(TextAlign.Start)
+          .onClick(() => {
+            this.toggleFilterPastReminders();
+          })
+      }
+      if (this.section === NoteSection.Category) {
+        Text(this.filterArchivedInCategory
+          ? $r('app.string.remove_filter_archived') : $r('app.string.filter_archived'))
+          .fontSize($r('app.float.text_big'))
+          .fontColor($r('app.color.text_color'))
+          .width('100%')
+          .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+          .textAlign(TextAlign.Start)
+          .onClick(() => {
+            this.toggleFilterArchivedInCategory();
+          })
+      }
+      Text(this.expandedView ? $r('app.string.contracted_view') : $r('app.string.expanded_view'))
+        .fontSize($r('app.float.text_big'))
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+        .textAlign(TextAlign.Start)
+        .onClick(() => {
+          this.expandedView = !this.expandedView;
+        })
+      if (this.section === NoteSection.Trash) {
+        Text($r('app.string.empty_trash'))
+          .fontSize($r('app.float.text_big'))
+          .fontColor($r('app.color.text_color'))
+          .width('100%')
+          .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+          .textAlign(TextAlign.Start)
+          .onClick(() => {
+            this.confirmEmptyTrash();
+          })
+      }
+    }
+    .width(177)
+    .borderRadius(8)
+    .backgroundColor($r('app.color.dialog_background'))
   }
 
   @Builder
   searchBar() {
     Row() {
+      Image($r('app.media.ic_arrow_back'))
+        .width($r('app.float.menu_icon_size'))
+        .height($r('app.float.menu_icon_size'))
+        .margin({ left: 16 })
+        .onClick(() => {
+          this.searching = false;
+          this.searchText = '';
+          this.reload();
+        })
       TextInput({ text: this.searchText, placeholder: $r('app.string.search') })
         .layoutWeight(1)
         .height(40)
+        .fontSize($r('app.float.text_big'))
+        .fontColor(Color.White)
+        .placeholderColor($r('app.color.white_overlay'))
+        .placeholderFont({ size: $r('app.float.text_big') })
+        .backgroundColor(Color.Transparent)
+        .margin({ left: 12 })
         .onChange((value: string) => {
           this.searchText = value;
           if (this.settings.instantSearch) {
@@ -402,8 +784,10 @@ struct Index {
         .onSubmit(() => {
           this.reload();
         })
-      Button($r('app.string.cancel'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
+      Image($r('app.media.ic_cancel_white_24dp'))
+        .width($r('app.float.menu_icon_size'))
+        .height($r('app.float.menu_icon_size'))
+        .margin({ left: 12, right: 16 })
         .onClick(() => {
           this.searching = false;
           this.searchText = '';
@@ -411,117 +795,427 @@ struct Index {
         })
     }
     .width('100%')
-    .height(56)
-    .padding({ left: 16, right: 8 })
-    .backgroundBlurStyle(immersiveState.enabled ? BlurStyle.COMPONENT_ULTRA_THICK : BlurStyle.NONE)
+    .height($r('app.float.toolbar_height'))
+    .backgroundColor($r('app.color.colorPrimary'))
   }
 
+  /**
+   * 多选操作栏（安卓版上下文操作条 ModeCallback + prepareActionModeMenu）：
+   * colorPrimaryDark 底、白色图标。常驻图标依次是分享（仅单选）、分类、标签；
+   * 添加提醒、全选、合并、归档、移入回收站按 orderInCategory 收在更多选项里。
+   * 回收站里只剩还原、彻底删除与全选。
+   */
   @Builder
   selectionBar() {
     Row() {
-      Button($r('app.string.cancel'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
+      Image($r('app.media.ic_arrow_back'))
+        .width($r('app.float.menu_icon_size'))
+        .height($r('app.float.menu_icon_size'))
+        .margin({ left: 16, right: 16 })
         .onClick(() => {
           this.selectedIds = [];
         })
       Text(`${this.selectedIds.length}`)
-        .fontSize(18)
+        .fontSize($r('app.float.toolbar_title_size'))
         .fontWeight(FontWeight.Medium)
+        .fontColor(Color.White)
         .layoutWeight(1)
-        .textAlign(TextAlign.Center)
-      Button($r('app.string.select_all'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.selectedIds = this.notes.map((note: Note) => note.creation ?? 0);
-        })
-      Button($r('app.string.archive'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.archiveSelected(true);
-        })
-      Button($r('app.string.trash'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.trashSelected(true);
-        })
-      Button($r('app.string.reminder'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .onClick(() => {
-          this.bulkAt = Date.now() + 60 * 60 * 1000;
-          this.bulkReminderVisible = true;
-        })
-      if (this.selectedIds.length > 1) {
-        Button($r('app.string.merge'))
-          .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .maxLines(1)
+      if (this.section === NoteSection.Trash) {
+        // 回收站里只有“还原”与“永久删除”（安卓版 menu_untrash / menu_delete）
+        Image($r('app.media.ic_undelete_white_24dp'))
+          .width($r('app.float.menu_icon_size'))
+          .height($r('app.float.menu_icon_size'))
+          .margin({ left: 12 })
           .onClick(() => {
-            this.mergeVisible = true;
+            this.withPasswordOnSelection(() => {
+              this.trashSelected(false);
+            });
           })
+        Image($r('app.media.ic_cancel_white_24dp'))
+          .width($r('app.float.menu_icon_size'))
+          .height($r('app.float.menu_icon_size'))
+          .margin({ left: 12 })
+          .onClick(() => {
+            this.withPasswordOnSelection(() => {
+              this.confirmDeleteSelected();
+            });
+          })
+        Image($r('app.media.ic_more_vert'))
+          .width($r('app.float.menu_icon_size'))
+          .height($r('app.float.menu_icon_size'))
+          .margin({ left: 12, right: 16 })
+          .bindMenu(this.trashCabMenu)
+      } else {
+        if (this.selectedIds.length === 1) {
+          Image($r('app.media.ic_share_white_24dp'))
+            .width($r('app.float.menu_icon_size'))
+            .height($r('app.float.menu_icon_size'))
+            .margin({ left: 12 })
+            .onClick(() => {
+              this.withPasswordOnSelection(() => {
+                this.shareSelected();
+              });
+            })
+        }
+        Image($r('app.media.ic_folder_special_white_24dp'))
+          .width($r('app.float.menu_icon_size'))
+          .height($r('app.float.menu_icon_size'))
+          .margin({ left: 12 })
+          .onClick(() => {
+            this.withPasswordOnSelection(() => {
+              this.openBulkCategories();
+            });
+          })
+        Image($r('app.media.ic_loyalty_white_24dp'))
+          .width($r('app.float.menu_icon_size'))
+          .height($r('app.float.menu_icon_size'))
+          .margin({ left: 12 })
+          .onClick(() => {
+            this.withPasswordOnSelection(() => {
+              this.openBulkTags();
+            });
+          })
+        Image($r('app.media.ic_more_vert'))
+          .width($r('app.float.menu_icon_size'))
+          .height($r('app.float.menu_icon_size'))
+          .margin({ left: 12, right: 16 })
+          .bindMenu(this.cabMenu)
       }
     }
     .width('100%')
-    .height(56)
-    .padding({ left: 8, right: 8 })
+    .height($r('app.float.toolbar_height'))
+    .backgroundColor($r('app.color.colorPrimaryDark'))
+  }
+
+  /** 多选操作栏的更多选项，按安卓版 orderInCategory 排列。 */
+  @Builder
+  cabMenu() {
+    Column() {
+      this.cabMenuRow($r('app.string.add_reminder'), () => {
+        this.withPasswordOnSelection(() => {
+          this.bulkAt = Date.now() + 60 * 60 * 1000;
+          this.bulkReminderVisible = true;
+        });
+      })
+      this.cabMenuRow($r('app.string.select_all'), () => {
+        this.selectAll();
+      })
+      if (this.selectedIds.length > 1) {
+        this.cabMenuRow($r('app.string.merge'), () => {
+          this.mergeVisible = true;
+        })
+      }
+      if (this.showArchive()) {
+        this.cabMenuRow($r('app.string.archive'), () => {
+          this.withPasswordOnSelection(() => {
+            this.archiveSelected(true);
+          });
+        })
+      }
+      if (this.showUnarchive()) {
+        this.cabMenuRow($r('app.string.unarchive'), () => {
+          this.withPasswordOnSelection(() => {
+            this.archiveSelected(false);
+          });
+        })
+      }
+      this.cabMenuRow($r('app.string.trash'), () => {
+        this.withPasswordOnSelection(() => {
+          this.trashSelected(true);
+        });
+      })
+    }
+    .width(177)
+    .borderRadius(8)
+    .backgroundColor($r('app.color.dialog_background'))
+  }
+
+  /** 回收站里多选操作栏的更多选项：只剩全选。 */
+  @Builder
+  trashCabMenu() {
+    Column() {
+      this.cabMenuRow($r('app.string.select_all'), () => {
+        this.selectAll();
+      })
+    }
+    .width(177)
+    .borderRadius(8)
+    .backgroundColor($r('app.color.dialog_background'))
   }
 
   @Builder
-  noteRow(note: Note) {
+  cabMenuRow(label: Resource, action: () => void) {
+    Text(label)
+      .fontSize($r('app.float.text_big'))
+      .fontColor($r('app.color.text_color'))
+      .width('100%')
+      .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+      .textAlign(TextAlign.Start)
+      .onClick(() => {
+        action();
+      })
+  }
+
+  /** 全选当前列表里的全部笔记（安卓版 selectAllNotes）。 */
+  private selectAll(): void {
+    this.selectedIds = this.notes.map((note: Note) => note.creation ?? 0);
+  }
+
+  /**
+   * 安卓版 requestPassword：笔记里有锁定笔记且本次还没验证过密码时先跳密码页，
+   * 验证通过后立刻接着做原来的操作（ModeCallback.onActionItemClicked 的回调）。
+   * 没有锁定笔记或已经验证过就直接执行。
+   */
+  private withPassword(notes: Note[], action: () => void): void {
+    const locked = notes.some((note: Note) => note.locked);
+    if (!locked || isUnlocked()) {
+      action();
+      return;
+    }
+    this.pendingGuardedAction = action;
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/PasswordPage', params: { unlock: true } });
+  }
+
+  /** 所选笔记里的操作入口：多选操作条与批量弹层都走这里。 */
+  private withPasswordOnSelection(action: () => void): void {
+    this.withPassword(this.selectedNotes(), action);
+  }
+
+  /** 从密码页回来：验证通过就补做刚才被拦下的操作。 */
+  private resumeGuardedAction(): void {
+    const action = this.pendingGuardedAction;
+    this.pendingGuardedAction = null;
+    if (action !== null && isUnlocked()) {
+      action();
+    }
+  }
+
+  /** 提醒分区里“只看过期之前的提醒”开关（安卓版 filterReminders）。 */
+  private async toggleFilterPastReminders(): Promise<void> {
+    this.filterPastReminders = !this.filterPastReminders;
+    await setBooleanSetting(SETTING_FILTER_PAST_REMINDERS, this.filterPastReminders);
+    await this.reload();
+  }
+
+  /** 分类分区里“隐藏已归档笔记”开关（安卓版 menu_filter_category，按分类各存一份）。 */
+  private async toggleFilterArchivedInCategory(): Promise<void> {
+    this.filterArchivedInCategory = !this.filterArchivedInCategory;
+    await setBooleanSetting(filterArchivedInCategoriesKey(this.categoryId), this.filterArchivedInCategory);
+    await this.reload();
+  }
+
+  /** 清空回收站（安卓版 menu_empty_trash → emptyTrash）。 */
+  private confirmEmptyTrash(): void {
+    this.getUIContext().showAlertDialog({
+      title: $r('app.string.empty_trash'),
+      message: $r('app.string.empty_trash_confirmation'),
+      primaryButton: {
+        value: $r('app.string.cancel'),
+        action: () => {
+        },
+      },
+      secondaryButton: {
+        value: $r('app.string.ok'),
+        action: () => {
+          this.withPassword(this.notes, () => {
+            this.emptyTrash();
+          });
+        },
+      },
+    });
+  }
+
+  private async emptyTrash(): Promise<void> {
+    if (this.context === null) {
+      return;
+    }
+    for (const note of this.notes) {
+      await deleteNote(this.context, note.creation ?? 0);
+    }
+    this.selectedIds = [];
+    promptAction.showToast({ message: $r('app.string.note_deleted') });
+    await this.reload();
+  }
+
+  /** 归档入口是否出现（安卓版 prepareActionModeMenu 的 showArchive）。 */
+  private showArchive(): boolean {
+    const selected = this.selectedNotes();
+    const firstArchived = selected.length > 0 && selected[0].archived;
+    return archiveVisible(this.section, selected.length, firstArchived);
+  }
+
+  /** 取消归档入口是否出现（安卓版 prepareActionModeMenu 的 showUnarchive）。 */
+  private showUnarchive(): boolean {
+    const selected = this.selectedNotes();
+    const firstArchived = selected.length > 0 && selected[0].archived;
+    return unarchiveVisible(this.section, selected.length, firstArchived);
+  }
+
+  /**
+   * 列表卡片（note_layout_expanded.xml / note_layout.xml）。
+   * 展开视图：标题贴顶、正文占满中间、底部一行是日期加状态图标，右侧是 100vp 的附件缩略图。
+   * 紧凑视图：状态图标在标题行右侧，日期右对齐，没有缩略图。
+   */
+  @Builder
+  noteRow(note: Note, item: NoteListItem) {
     Row() {
       if (this.selectedIds.length > 0) {
         Checkbox()
           .select(this.selectedIds.includes(note.creation ?? 0))
-          .margin({ right: 8 })
+          .margin({ left: 8, right: 8 })
       }
       Column() {
-        Text(this.itemOf(note).title)
-          .fontSize(16)
-          .fontWeight(FontWeight.Medium)
-          .maxLines(1)
+        Row() {
+          Text(item.title)
+            .fontSize($r('app.float.text_big'))
+            .fontWeight(FontWeight.Bold)
+            .fontColor($r('app.color.text_color'))
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .layoutWeight(1)
+          if (!this.expandedView) {
+            this.stateIcons(note, item, true)
+          }
+        }
+        .width('100%')
+
+        Text(item.content)
+          .fontSize($r('app.float.text_normal'))
+          .fontColor($r('app.color.text_color'))
+          .maxLines(this.expandedView ? 2 : 1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
-        if (this.itemOf(note).content !== '') {
-          Text(this.itemOf(note).content)
-            .fontSize(14)
-            .fontColor($r('sys.color.ohos_id_color_secondary'))
-            .maxLines(2)
-            .textOverflow({ overflow: TextOverflow.Ellipsis })
-            .width('100%')
-            .margin({ top: 4 })
-        }
+          .visibility(item.content === '' ? Visibility.Hidden : Visibility.Visible)
+
+        Blank()
+
         Row() {
-          Text(this.itemOf(note).timeText)
-            .fontSize(12)
-            .fontColor($r('sys.color.ohos_id_color_tertiary'))
-          if (this.itemOf(note).checklistText !== '') {
-            Text(` ☑ ${this.itemOf(note).checklistText}`)
-              .fontSize(12)
-              .fontColor($r('sys.color.ohos_id_color_tertiary'))
-          }
-          if (this.itemOf(note).reminderText !== '') {
-            Text(` ⏰ ${this.itemOf(note).reminderText}`)
-              .fontSize(12)
-              .fontColor($r('sys.color.ohos_id_color_tertiary'))
+          if (this.expandedView) {
+            Text() {
+              if (item.timePrefix !== DatePrefix.None) {
+                Span(this.datePrefix(item.timePrefix))
+                Span(' ')
+              }
+              if (item.timePrefix !== DatePrefix.NoReminderSet) {
+                Span(item.timeText)
+              }
+            }
+            .fontSize($r('app.float.text_small'))
+            .fontColor($r('app.color.list_note_dates'))
+            .margin({ right: 15 })
+            .opacity(0.6)
+            this.stateIcons(note, item, false)
+          } else {
+            Blank()
+            Text() {
+              if (item.timePrefix !== DatePrefix.None) {
+                Span(this.datePrefix(item.timePrefix))
+                Span(' ')
+              }
+              if (item.timePrefix !== DatePrefix.NoReminderSet) {
+                Span(item.timeText)
+              }
+            }
+            .fontSize($r('app.float.text_small'))
+            .fontColor($r('app.color.list_note_dates'))
+            .opacity(0.6)
           }
         }
-        .margin({ top: 6 })
         .width('100%')
+        .alignItems(VerticalAlign.Bottom)
       }
       .layoutWeight(1)
+      .height('100%')
+      .padding({
+        left: $r('app.float.note_layout_padding_start'),
+        right: 16,
+        top: $r('app.float.note_layout_padding_v'),
+        bottom: $r('app.float.note_layout_padding_v'),
+      })
+
+      if (this.expandedView && item.thumbnailFile !== '' && this.context !== null) {
+        Image(`file://${attachmentPath(this.context, item.thumbnailFile)}`)
+          .width($r('app.float.note_item_min_height_inner'))
+          .height('100%')
+          .objectFit(ImageFit.Cover)
+      }
     }
     .width('100%')
-    .padding({ left: 16, right: 16, top: 12, bottom: 12 })
-    .backgroundColor(this.itemOf(note).background === '' ? Color.Transparent : this.itemOf(note).background)
+    .height(this.expandedView
+      ? $r('app.float.note_item_min_height')
+      : $r('app.float.note_item_min_height_reduced'))
+    .backgroundColor(this.selectedIds.includes(note.creation ?? 0)
+      ? $r('app.color.list_bg_selected')
+      : (item.background === '' ? $r('app.color.list_bg') : item.background))
+    .border({
+      width: { left: $r('app.float.category_marker_width'), bottom: 2 },
+      color: { left: item.categoryColor === null ? Color.Transparent : argbCss(item.categoryColor), bottom: $r('app.color.note_divider') },
+    })
+  }
+
+  /** 日期文字前面的说明（安卓版 TextHelper.getDateText）。 */
+  private datePrefix(prefix: DatePrefix): Resource {
+    if (prefix === DatePrefix.Creation) {
+      return $r('app.string.creation');
+    }
+    if (prefix === DatePrefix.AlarmSetOn) {
+      return $r('app.string.alarm_set_on');
+    }
+    if (prefix === DatePrefix.NoReminderSet) {
+      return $r('app.string.no_reminder_set');
+    }
+    return $r('app.string.last_update');
+  }
+
+  /**
+   * 状态小图标（15vp、60% 不透明度）：提醒、位置、归档、附件、锁定。
+   * 附件图标只在紧凑视图出现；展开视图改用右侧的缩略图。
+   */
+  @Builder
+  stateIcons(note: Note, item: NoteListItem, inTitleRow: boolean) {
+    if (item.hasReminder) {
+      Image($r('app.media.ic_alarm_black_48dp'))
+        .width($r('app.float.note_icon_size'))
+        .height($r('app.float.note_icon_size'))
+        .opacity(0.6)
+    }
+    if (item.hasLocation) {
+      Image($r('app.media.ic_pin_drop_black_18dp'))
+        .width($r('app.float.note_icon_size'))
+        .height($r('app.float.note_icon_size'))
+        .opacity(0.6)
+    }
+    if (note.archived) {
+      Image($r('app.media.ic_archive_black_18dp'))
+        .width($r('app.float.note_icon_size'))
+        .height($r('app.float.note_icon_size'))
+        .opacity(0.6)
+    }
+    if (inTitleRow && item.attachmentCount > 0) {
+      Image($r('app.media.ic_attachment_black_18dp'))
+        .width($r('app.float.note_icon_size'))
+        .height($r('app.float.note_icon_size'))
+        .opacity(0.6)
+    }
+    if (item.masked) {
+      Image($r('app.media.ic_lock_black_24dp'))
+        .width($r('app.float.note_icon_size'))
+        .height($r('app.float.note_icon_size'))
+        .opacity(0.6)
+    }
   }
 
   @Builder
   swipeBuilder(note: Note) {
     Row() {
       Text(this.swipeLabel())
-        .fontSize(14)
+        .fontSize($r('app.float.text_big'))
         .fontColor(Color.White)
         .padding({ left: 16, right: 16 })
     }
     .height('100%')
-    .backgroundColor($r('sys.color.ohos_id_color_warning'))
+    .backgroundColor($r('app.color.colorAccent'))
     .onClick(() => {
       this.performSwipe(note);
     })
@@ -554,11 +1248,89 @@ struct Index {
     }
   }
 
+  /**
+   * 悬浮按钮在哪些状态下不显示（安卓版 isFabAllowed）：
+   * 多选操作条、撤销条、抽屉打开时隐藏；归档、提醒、回收站分区里始终隐藏。
+   */
+  private fabAllowed(): boolean {
+    return fabVisible(this.section, this.selectedIds.length, this.undoMessage !== '', this.drawerOpen);
+  }
+
+  /** 悬浮按钮（fab.xml）：主按钮 colorAccent，展开后相机/清单/文字笔记三个迷你按钮。 */
+  @Builder
+  fab() {
+    Column({ space: 8 }) {
+      if (this.fabExpanded) {
+        this.fabMini($r('app.media.camera_white'), $r('app.string.photo'), $r('app.color.action_color'), () => {
+          this.collapseFab();
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: { capture: 'photo' } });
+        })
+        this.fabMini($r('app.media.checklist_white'), $r('app.string.checklist'), $r('app.color.colorPrimary'), () => {
+          this.collapseFab();
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: { checklist: true } });
+        })
+        this.fabMini($r('app.media.text_box_white'), $r('app.string.add_note'), $r('app.color.colorAccent'), () => {
+          this.collapseFab();
+          this.openNewNote();
+        })
+      }
+      Stack() {
+        Image($r('app.media.ic_add'))
+          .width(24)
+          .height(24)
+      }
+      .width($r('app.float.fab_size_normal'))
+      .height($r('app.float.fab_size_normal'))
+      .borderRadius($r('app.float.fab_radius_normal'))
+      .backgroundColor($r('app.color.colorAccent'))
+      .shadow({ radius: 6, color: '#66000000', offsetX: 0, offsetY: 3 })
+      .onClick(() => {
+        if (this.settings.fabExpansionBehavior) {
+          this.fabExpanded = !this.fabExpanded;
+        } else {
+          this.openNewNote();
+        }
+      })
+    }
+    .alignItems(HorizontalAlign.End)
+    .margin({ right: $r('app.float.fab_right_margin'), bottom: $r('app.float.fab_right_margin') })
+  }
+
+  private collapseFab(): void {
+    this.fabExpanded = false;
+  }
+
+  /** 迷你悬浮按钮：左侧标签（labels_background 底）加 40vp 圆钮。 */
+  @Builder
+  fabMini(icon: Resource, label: Resource, color: Resource, onTap: () => void) {
+    Row() {
+      Text(label)
+        .fontSize($r('app.float.text_normal'))
+        .fontColor($r('app.color.text_color'))
+        .padding({ left: 8, right: 8, top: 4, bottom: 4 })
+        .backgroundColor($r('app.color.labels_background'))
+        .borderRadius(2)
+        .margin({ right: 8 })
+      Stack() {
+        Image(icon)
+          .width(20)
+          .height(20)
+      }
+      .width($r('app.float.fab_size_mini'))
+      .height($r('app.float.fab_size_mini'))
+      .borderRadius($r('app.float.fab_radius_mini'))
+      .backgroundColor(color)
+      .shadow({ radius: 6, color: '#66000000', offsetX: 0, offsetY: 3 })
+    }
+    .onClick(() => {
+      onTap();
+    })
+  }
+
   private async archiveNotes(notes: Note[], archive: boolean): Promise<void> {
     const snapshots = notes.map((note: Note) => snapshotOf(note));
     for (const note of notes) {
       note.archived = archive;
-      note.lastModification = Date.now();
       if (this.context !== null) {
         await saveNote(this.context, note, true);
       }
@@ -572,7 +1344,6 @@ struct Index {
     const snapshots = notes.map((note: Note) => snapshotOf(note));
     for (const note of notes) {
       note.category = null;
-      note.lastModification = Date.now();
       if (this.context !== null) {
         await saveNote(this.context, note, true);
       }
@@ -586,12 +1357,14 @@ struct Index {
   bulkReminderSheet() {
     Column() {
       Text($r('app.string.set_reminder'))
-        .fontSize(20)
+        .fontSize($r('app.float.text_big'))
         .fontWeight(FontWeight.Medium)
+        .fontColor($r('app.color.text_color'))
         .width('100%')
         .margin({ bottom: 12 })
       Text(new Date(this.bulkAt).toLocaleString())
-        .fontSize(16)
+        .fontSize($r('app.float.text_big'))
+        .fontColor($r('app.color.text_color'))
         .width('100%')
       Row() {
         Button($r('app.string.date'))
@@ -676,12 +1449,256 @@ struct Index {
     await this.reload();
   }
 
+  /** 批量设置分类（安卓版 categorizeNotes）：列出全部分类，外加“移除分类”。 */
+  @Builder
+  bulkCategorySheet() {
+    Column() {
+      Text($r('app.string.categorize_as'))
+        .fontSize($r('app.float.text_big'))
+        .fontWeight(FontWeight.Medium)
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+        .margin({ bottom: 12 })
+      List() {
+        ListItem() {
+          Text($r('app.string.remove_category'))
+            .fontSize($r('app.float.text_normal'))
+            .fontColor($r('app.color.text_color'))
+            .width('100%')
+            .padding({ top: 12, bottom: 12 })
+            .onClick(() => {
+              this.applyBulkCategory(null);
+            })
+        }
+
+        ForEach(this.bulkCategoryOptions, (category: Category) => {
+          ListItem() {
+            Text(category.name)
+              .fontSize($r('app.float.text_normal'))
+              .fontColor($r('app.color.text_color'))
+              .width('100%')
+              .padding({ top: 12, bottom: 12 })
+              .onClick(() => {
+                this.applyBulkCategory(category);
+              })
+          }
+        }, (category: Category) => String(category.id))
+      }
+      .width('100%')
+      .constraintSize({ maxHeight: 360 })
+    }
+    .width('100%')
+    .padding(24)
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  private async openBulkCategories(): Promise<void> {
+    this.bulkCategoryOptions = await categories();
+    this.bulkCategoryVisible = true;
+  }
+
+  /**
+   * 把所选笔记统一改成一个分类。分类不属于内容变化，不更新修改时间
+   * （安卓版 NoteProcessorCategorize 走 updateNote(note, false)）。
+   */
+  private async applyBulkCategory(category: Category | null): Promise<void> {
+    this.bulkCategoryVisible = false;
+    if (this.context === null) {
+      return;
+    }
+    for (const note of this.selectedNotes()) {
+      note.category = category;
+      await saveNote(this.context, note, true);
+    }
+    this.selectedIds = [];
+    await this.reload();
+  }
+
+  /** 批量设置标签（安卓版 tagNotes）：多选已有标签，确认后按 planTagging 增删。 */
+  @Builder
+  bulkTagsSheet() {
+    Column() {
+      Text($r('app.string.select_tags'))
+        .fontSize($r('app.float.text_big'))
+        .fontWeight(FontWeight.Medium)
+        .fontColor($r('app.color.text_color'))
+        .width('100%')
+        .margin({ bottom: 12 })
+      List() {
+        ForEach(this.bulkTagList, (tag: Tag, index: number) => {
+          ListItem() {
+            Row() {
+              Checkbox()
+                .select(this.bulkTagSelected.includes(index))
+                .onChange((checked: boolean) => {
+                  this.toggleBulkTag(index, checked);
+                })
+              Text(tagLabel(tag))
+                .fontSize($r('app.float.text_normal'))
+                .fontColor($r('app.color.text_color'))
+                .layoutWeight(1)
+                .margin({ left: 8 })
+            }
+            .width('100%')
+            .padding({ top: 8, bottom: 8 })
+          }
+        }, (tag: Tag, index: number) => `${index}`)
+      }
+      .width('100%')
+      .constraintSize({ maxHeight: 360 })
+      Row() {
+        Blank()
+        Button($r('app.string.cancel'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .onClick(() => {
+            this.bulkTagsVisible = false;
+          })
+        Button($r('app.string.ok'))
+          .onClick(() => {
+            this.applyBulkTags();
+          })
+      }
+      .width('100%')
+      .margin({ top: 8 })
+    }
+    .width('100%')
+    .padding(24)
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  private async openBulkTags(): Promise<void> {
+    this.bulkTagList = retrieveAllTags(await allNotes());
+    if (this.bulkTagList.length === 0) {
+      // 安卓版：没有标签时退出多选并提示
+      this.selectedIds = [];
+      promptAction.showToast({ message: $r('app.string.no_tags_created') });
+      return;
+    }
+    this.bulkTagSelected = preselectedTagIndexes(this.selectedNotes(),
+      this.bulkTagList.map((tag: Tag) => tag.text));
+    this.bulkTagsVisible = true;
+  }
+
+  private toggleBulkTag(index: number, checked: boolean): void {
+    if (checked) {
+      this.bulkTagSelected = this.bulkTagSelected.concat([index]);
+    } else {
+      this.bulkTagSelected = this.bulkTagSelected.filter((candidate) => candidate !== index);
+    }
+  }
+
+  private async applyBulkTags(): Promise<void> {
+    this.bulkTagsVisible = false;
+    if (this.context === null) {
+      return;
+    }
+    const texts = this.bulkTagList.map((tag: Tag) => tag.text);
+    let skipped = 0;
+    for (const listed of this.selectedNotes()) {
+      // 用数据库里的最新内容，避免列表里的是旧快照
+      const stored = await noteById(listed.creation ?? 0);
+      const note = stored === null ? listed : stored;
+      let plain = note.content;
+      if (note.locked) {
+        if (!isUnlocked()) {
+          skipped++;
+          continue;
+        }
+        if (note.content.startsWith('ENC1:')) {
+          const decrypted = await decryptContent(note.content);
+          if (decrypted === null) {
+            skipped++;
+            continue;
+          }
+          plain = decrypted;
+        }
+      }
+      const taggingNote = note.copy();
+      taggingNote.content = plain;
+      const result = planTagging(texts, this.bulkTagSelected, taggingNote);
+      let content = removeTags(plain, result.tagsToRemove) ?? plain;
+      if (result.tagsToAdd !== '') {
+        content = `${content} ${result.tagsToAdd}`;
+      }
+      if (note.locked) {
+        // 锁定笔记必须重新加密后再写库，绝不能把明文或残缺密文存回去
+        const cipher = await encryptContent(content);
+        if (cipher === null) {
+          skipped++;
+          continue;
+        }
+        note.content = cipher;
+      } else {
+        note.content = content;
+      }
+      note.lastModification = Date.now();
+      await saveNote(this.context, note, true);
+    }
+    this.selectedIds = [];
+    promptAction.showToast({
+      message: skipped > 0 ? $r('app.string.locked_notes_need_unlock') : $r('app.string.tags_added'),
+    });
+    await this.reload();
+  }
+
+  /** 分享选中的笔记（安卓版 share）：只允许单选。 */
+  private async shareSelected(): Promise<void> {
+    if (this.context === null) {
+      return;
+    }
+    const notes = this.selectedNotes();
+    if (notes.length !== 1) {
+      return;
+    }
+    const selected = notes[0];
+    const stored = await noteById(selected.creation ?? 0);
+    const note = stored === null ? selected : stored;
+    if (note.locked) {
+      // 锁定笔记分享前必须解锁并解密正文，否则分享出去的是 ENC1 密文
+      if (!isUnlocked()) {
+        promptAction.showToast({ message: $r('app.string.locked_notes_need_unlock') });
+        return;
+      }
+      if (note.content.startsWith('ENC1:')) {
+        const plain = await decryptContent(note.content);
+        if (plain === null) {
+          promptAction.showToast({ message: $r('app.string.password_unlock_failed') });
+          return;
+        }
+        note.content = plain;
+      }
+    }
+    const payload = sharePayload(note, true);
+    if (!payload.shareable) {
+      promptAction.showToast({ message: $r('app.string.empty_note_not_shared') });
+      return;
+    }
+    this.selectedIds = [];
+    if (payload.attachments.length > 0) {
+      let sharedAll = true;
+      for (const attachment of note.attachments) {
+        const shared = await shareFile(this.context, attachmentPath(this.context, attachment.uriPath),
+          attachment.mimeType);
+        sharedAll = sharedAll && shared;
+      }
+      if (!sharedAll) {
+        promptAction.showToast({ message: $r('app.string.no_application_can_perform_this_action') });
+      }
+      return;
+    }
+    const shared = await shareText(this.context, payload.text);
+    if (!shared) {
+      promptAction.showToast({ message: $r('app.string.no_application_can_perform_this_action') });
+    }
+  }
+
   @Builder
   mergeSheet() {
     Column() {
       Text($r('app.string.merge'))
-        .fontSize(20)
+        .fontSize($r('app.float.text_big'))
         .fontWeight(FontWeight.Medium)
+        .fontColor($r('app.color.text_color'))
         .width('100%')
         .margin({ bottom: 12 })
       Button($r('app.string.keep_original_notes'))
@@ -736,26 +1753,33 @@ struct Index {
     this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: { noteId: id } });
   }
 
+  /** 撤销条（undobar.xml + styles.xml）：#323232 底、"撤销" #4CAF50。 */
   @Builder
   undoBar() {
     Row() {
       Text($r('app.string.' + this.undoMessage))
-        .fontSize(14)
+        .fontSize($r('app.float.text_medium'))
+        .fontColor(Color.White)
         .layoutWeight(1)
-        .fontColor(Color.White)
-      Button($r('app.string.undo'))
-        .buttonStyle(ButtonStyleMode.TEXTUAL)
-        .fontColor(Color.White)
+        .margin({ left: 16 })
+        .maxLines(2)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+      Text($r('app.string.undo'))
+        .fontSize($r('app.float.text_medium'))
+        .fontWeight(FontWeight.Bold)
+        .fontColor($r('app.color.card_undobar_material_text_color'))
+        .padding({ left: 16, right: 16 })
         .onClick(() => {
           this.undoLast();
         })
     }
     .width('100%')
-    .padding({ left: 16, right: 8, top: 8, bottom: 8 })
-    .backgroundColor($r('sys.color.ohos_id_color_emphasize'))
+    .height($r('app.float.undobar_height'))
+    .margin({ left: 16, right: 16, bottom: $r('app.float.undobar_margin_bottom') })
+    .backgroundColor($r('app.color.card_undobar_material_background_color'))
   }
 
-  private title(): Resource {
+  private title(): ResourceStr {
     switch (this.section) {
       case NoteSection.Archive:
         return $r('app.string.archive');
@@ -765,6 +1789,8 @@ struct Index {
         return $r('app.string.reminders');
       case NoteSection.Uncategorized:
         return $r('app.string.settings_show_uncategorized');
+      case NoteSection.Category:
+        return this.categoryTitle === '' ? $r('app.string.notes') : this.categoryTitle;
       default:
         return $r('app.string.notes');
     }
@@ -814,11 +1840,41 @@ struct Index {
     this.selectedIds = [];
   }
 
+  /** 回收站里多选后的永久删除（安卓版 deleteNotes）：先弹确认对话框。 */
+  private confirmDeleteSelected(): void {
+    this.getUIContext().showAlertDialog({
+      title: $r('app.string.delete'),
+      message: $r('app.string.delete_note_confirmation'),
+      primaryButton: {
+        value: $r('app.string.cancel'),
+        action: () => {
+        },
+      },
+      secondaryButton: {
+        value: $r('app.string.ok'),
+        action: () => {
+          this.deleteSelected();
+        },
+      },
+    });
+  }
+
+  private async deleteSelected(): Promise<void> {
+    if (this.context === null) {
+      return;
+    }
+    for (const id of this.selectedIds) {
+      await deleteNote(this.context, id);
+    }
+    this.selectedIds = [];
+    promptAction.showToast({ message: $r('app.string.note_deleted') });
+    await this.reload();
+  }
+
   private async trashNotes(notes: Note[], trash: boolean): Promise<void> {
     const snapshots = notes.map((note: Note) => snapshotOf(note));
     for (const note of notes) {
       note.trashed = trash;
-      note.lastModification = Date.now();
       if (this.context !== null) {
         await saveNote(this.context, note, true);
       }
@@ -865,6 +1921,10 @@ struct Index {
   }
 
   onBackPress(): boolean {
+    if (this.anyIndexSheet()) {
+      this.closeIndexSheets();
+      return true;
+    }
     if (this.searching) {
       this.searching = false;
       this.searchText = '';

@@ -1,6 +1,6 @@
 import { describe, it } from '@ohos/hypium';
 import { eq, ok } from '../TestSupport';
-import { Category, Note } from 'domain';
+import { Category, Note, Attachment, MIME_TYPE_IMAGE, MIME_TYPE_VIDEO } from 'domain';
 import {
   ListCardConfig,
   MAX_DYNAMIC_SHORTCUTS,
@@ -49,6 +49,43 @@ export default function cardRulesTest() {
       ok(card.masked, '标记为遮蔽');
       eq(card.content, '', '不显示正文');
       eq(card.title, '机密', '标题照常显示');
+    });
+
+    it('neverFallsBackToCiphertextForLockedNotes', 0, () => {
+      // 锁定笔记没填标题时不能拿 ENC1 正文兜底
+      const locked = note(1, '', 100);
+      locked.locked = true;
+      locked.content = 'ENC1:abcdef';
+      const card = cardNoteOf(locked);
+      eq(card.title, '', '标题为空');
+      ok(!card.title.includes('ENC1'), '不出现密文');
+    });
+
+    it('hidesThumbnailsForLockedNotes', 0, () => {
+      const locked = note(1, '机密', 100);
+      locked.locked = true;
+      locked.addAttachment(new Attachment(1, 'photo.jpg', MIME_TYPE_IMAGE));
+      const card = cardNoteOf(locked);
+      eq(card.thumbnail, '', '锁定笔记不显示缩略图');
+    });
+
+    it('skipsVideoThumbnails', 0, () => {
+      // 视频首帧不能直接当图片渲染
+      const videoOnly = note(1, '视频', 100);
+      videoOnly.addAttachment(new Attachment(1, 'clip.mp4', MIME_TYPE_VIDEO));
+      eq(cardNoteOf(videoOnly).thumbnail, '', '只有视频时不取缩略图');
+
+      const withImage = note(2, '图片', 200);
+      withImage.addAttachment(new Attachment(2, 'clip.mp4', MIME_TYPE_VIDEO));
+      withImage.addAttachment(new Attachment(3, 'photo.jpg', MIME_TYPE_IMAGE));
+      eq(cardNoteOf(withImage).thumbnail, 'photo.jpg', '跳过视频取图片');
+    });
+
+    it('keepsTheCategoryColor', 0, () => {
+      const work = new Category(1, '工作', '', '-16777216');
+      const colored = note(1, '带分类', 100);
+      colored.category = work;
+      eq(cardNoteOf(colored).categoryColor, '#FF000000', '分类色转 ARGB');
     });
 
     it('filtersTheListCard', 0, () => {

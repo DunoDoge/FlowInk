@@ -32,6 +32,19 @@ export default class EntryAbility extends UIAbility {
       }
       hilog.info(DOMAIN, TAG, '%{public}s', 'Succeeded in loading the content.');
     });
+    this.applySystemBarColors(windowStage);
+  }
+
+  /** 安卓版主题把状态栏与导航栏都设成 colorPrimaryDark，这里对齐。 */
+  private applySystemBarColors(windowStage: window.WindowStage): void {
+    const argb = this.context.resourceManager.getColorSync($r('app.color.colorPrimaryDark').id);
+    const color = `#${argb.toString(16).padStart(8, '0').toUpperCase()}`;
+    windowStage.getMainWindowSync().setWindowSystemBarProperties({
+      statusBarColor: color,
+      statusBarContentColor: '#FFFFFFFF',
+      navigationBarColor: color,
+      navigationBarContentColor: '#FFFFFFFF',
+    });
   }
 
   onWindowStageDestroy(): void {

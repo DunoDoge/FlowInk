@@ -75,4 +75,10 @@ export class CardRegistry {
     const entry = this.entries.find((candidate) => candidate.formId === formId);
     return entry === undefined ? null : entry.signature;
   }
+
+  /** 按实例标识找登记项；没登记过时返回 null。 */
+  find(formId: string): CardEntry | null {
+    const entry = this.entries.find((candidate) => candidate.formId === formId);
+    return entry === undefined ? null : entry;
+  }
 }

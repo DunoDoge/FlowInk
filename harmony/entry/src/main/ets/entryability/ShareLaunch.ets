@@ -20,6 +20,14 @@ export const PENDING_OPEN_NOTE: string = 'flowink.pendingNote';
 export const PENDING_NEW_NOTE: string = 'flowink.pendingNewNote';
 export const PENDING_TAKE_PHOTO: string = 'flowink.pendingTakePhoto';
 export const PENDING_TAG: string = 'flowink.pendingTag';
+export const PENDING_SHOW_LIST: string = 'flowink.pendingShowList';
+
+/** 意图写入 AppStorage 后通知主界面立刻消费（应用已在前台时不必等下一次 onPageShow）。 */
+export const LAUNCH_EVENT: string = 'flowink.launchIntent';
+
+function notifyLaunch(context: common.UIAbilityContext): void {
+  context.eventHub.emit(LAUNCH_EVENT);
+}
 
 /**
  * 处理启动来源（任务 10.2、10.3、10.4）：系统分享进来的文字、应用链接与静态快捷方式。
@@ -31,26 +39,57 @@ export async function handleLaunch(context: common.UIAbilityContext, want: Want)
     const link = parseAppLink(want.uri);
     if (link.kind === AppLinkKind.Note) {
       AppStorage.setOrCreate<number>(PENDING_OPEN_NOTE, link.noteId);
+      notifyLaunch(context);
       return;
     }
     if (link.kind === AppLinkKind.Tag) {
       AppStorage.setOrCreate<string>(PENDING_TAG, link.tag);
+      notifyLaunch(context);
       return;
     }
   }
 
   // 静态快捷方式
   const parameters = want.parameters;
+  // 桌面卡片工具条与笔记行的跳转
+  const cardAction = parameters === undefined || parameters === null || parameters['cardAction'] === undefined
+    ? '' : String(parameters['cardAction']);
+  if (cardAction === 'new') {
+    AppStorage.setOrCreate<boolean>(PENDING_NEW_NOTE, true);
+    notifyLaunch(context);
+    return;
+  }
+  if (cardAction === 'photo') {
+    AppStorage.setOrCreate<boolean>(PENDING_TAKE_PHOTO, true);
+    notifyLaunch(context);
+    return;
+  }
+  if (cardAction === 'note') {
+    const raw = parameters === undefined || parameters === null ? '' : String(parameters['noteId'] ?? '');
+    const noteId = Number(raw);
+    if (noteId > 0) {
+      AppStorage.setOrCreate<number>(PENDING_OPEN_NOTE, noteId);
+      notifyLaunch(context);
+    }
+    return;
+  }
+  if (cardAction === 'list') {
+    AppStorage.setOrCreate<boolean>(PENDING_SHOW_LIST, true);
+    notifyLaunch(context);
+    return;
+  }
   const parameter = parameters === undefined || parameters === null
     ? null
     : (parameters['shortcut'] === undefined ? null : String(parameters['shortcut']));
   const shortcut = shortcutOf(want.action ?? null, parameter);
   if (shortcut === ShortcutAction.NewNote) {
     AppStorage.setOrCreate<boolean>(PENDING_NEW_NOTE, true);
+    notifyLaunch(context);
     return;
   }
   if (shortcut === ShortcutAction.TakePhoto) {
     AppStorage.setOrCreate<boolean>(PENDING_TAKE_PHOTO, true);
+    notifyLaunch(context);
     return;
   }
 
@@ -93,4 +132,5 @@ export async function handleLaunch(context: common.UIAbilityContext, want: Want)
   }
   await saveNote(context, note, true);
   AppStorage.setOrCreate<number>(PENDING_OPEN_NOTE, id);
+  notifyLaunch(context);
 }

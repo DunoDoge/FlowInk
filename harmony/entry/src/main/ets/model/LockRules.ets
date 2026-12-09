@@ -26,10 +26,10 @@ export function validateNewPassword(password: string, confirmation: string, answ
 
 /**
  * 启动时是否需要先输入密码。
- * 安卓版：设置了密码，且没有打开“访问时不询问”的开关时，启动要求验证。
+ * 安卓版 MainActivity.checkPassword：设置了密码且打开了「访问时需输入密码」开关时，启动要求验证。
  */
-export function shouldRequirePasswordOnStart(hasPassword: boolean, accessWithoutPassword: boolean): boolean {
-  return hasPassword && !accessWithoutPassword;
+export function shouldRequirePasswordOnStart(hasPassword: boolean, requestPasswordOnAccess: boolean): boolean {
+  return hasPassword && requestPasswordOnAccess;
 }
 
 /**

@@ -1,10 +1,17 @@
-import { DefaultWordCounter, Note, NoteInfo, getNoteInfo, relativeTime, formatDate } from 'domain';
+import { AttachmentKind, CHECKED_SYM, Note, UNCHECKED_SYM, formatDate, kindOf, relativeTime } from 'domain';
 import { NoteSection, SortColumn } from 'data';
 
 /**
  * 列表页的展示规则（任务组 5）：视图模式、排序、锁定遮蔽、分类配色、滑动动作与批量操作。
  * 这些判断都不碰界面与系统能力，可以在主机上单测；页面只负责按结果渲染。
  */
+
+/** 清单标记在列表里显示成的符号，与安卓版 Html.fromHtml 解析出的字符一致。 */
+const CHECKED_GLYPH: string = '\u2713 ';
+const UNCHECKED_GLYPH: string = '\u25FB ';
+
+/** 正文最多显示的字符数（安卓版 TextHelper 里的 CONTENT_SUBSTRING_LENGTH）。 */
+const CONTENT_LIMIT: number = 300;
 
 /** 列表项的视图模式。 */
 export enum ViewMode {
@@ -127,6 +134,36 @@ export function swipeAction(section: NoteSection, swipeEnabled: boolean, swipeTo
   }
 }
 
+/** 悬浮按钮在哪些状态下不显示（安卓版 isFabAllowed）。 */
+export function fabAllowed(section: NoteSection, selectedCount: number, hasUndo: boolean,
+  drawerOpen: boolean): boolean {
+  if (selectedCount > 0 || hasUndo || drawerOpen) {
+    return false;
+  }
+  return section !== NoteSection.Archive && section !== NoteSection.Reminders
+    && section !== NoteSection.Trash;
+}
+
+/** 多选操作栏是否显示「归档」（安卓版 prepareActionModeMenu 的 showArchive）。 */
+export function showsArchive(section: NoteSection, selectedCount: number, firstArchived: boolean): boolean {
+  const allowed = section === NoteSection.Notes || section === NoteSection.Reminders
+    || section === NoteSection.Uncategorized || section === NoteSection.Category;
+  if (!allowed) {
+    return false;
+  }
+  return selectedCount !== 1 || !firstArchived;
+}
+
+/** 多选操作栏是否显示「取消归档」（安卓版 prepareActionModeMenu 的 showUnarchive）。 */
+export function showsUnarchive(section: NoteSection, selectedCount: number, firstArchived: boolean): boolean {
+  const allowed = section === NoteSection.Archive || section === NoteSection.Uncategorized
+    || section === NoteSection.Category;
+  if (!allowed) {
+    return false;
+  }
+  return selectedCount !== 1 || firstArchived;
+}
+
 /** 批量操作。 */
 export enum BatchAction {
   Categorize = 0,
@@ -161,6 +198,18 @@ export function isBatchActionEnabled(action: BatchAction, selectedCount: number,
   return true;
 }
 
+/**
+ * 列表里时间文字前面的说明。取值对应安卓版 TextHelper.getDateText 的三个分支：
+ * 按创建时间排序时是“创建于”，按提醒排序时是“提醒设在”或“没有设置提醒”，其余是“更新于”。
+ */
+export enum DatePrefix {
+  None = 0,
+  Creation = 1,
+  LastUpdate = 2,
+  AlarmSetOn = 3,
+  NoReminderSet = 4,
+}
+
 /** 列表项的展示数据。 */
 export class NoteListItem {
   id: number = 0;
@@ -177,16 +226,16 @@ export class NoteListItem {
   foreground: string = '';
   /** 时间文字：美化日期时用相对时间。 */
   timeText: string = '';
-  /** 清单进度文字，如 “2/5”；不是清单时为空。 */
-  checklistText: string = '';
-  /** 提醒文字；没有提醒时为空。 */
-  reminderText: string = '';
+  /** 时间文字前面的说明，取自安卓版 TextHelper.getDateText 的分支。 */
+  timePrefix: DatePrefix = DatePrefix.None;
+  /** 是否有提醒（决定列表里画不画闹钟图标）。 */
+  hasReminder: boolean = false;
   /** 是否有位置。 */
   hasLocation: boolean = false;
   /** 附件数量。 */
   attachmentCount: number = 0;
-  /** 是否有附件（紧凑视图画缩略图用；锁定的笔记不画）。 */
-  showThumbnail: boolean = false;
+  /** 展开视图右侧缩略图用的附件文件名；不显示缩略图时为空。 */
+  thumbnailFile: string = '';
 }
 
 /** 生成列表项需要的设置。 */
@@ -194,17 +243,69 @@ export class ListItemOptions {
   viewMode: ViewMode = ViewMode.Compact;
   colorMode: ColorMode = ColorMode.Strip;
   prettifiedDates: boolean = true;
-  /** 排序方式；提醒分区会按提醒时间显示。 */
+  /** 排序方式，决定列表里显示哪个时间。 */
   sortColumn: SortColumn = SortColumn.Title;
+  /** 列表分区；提醒分区强制按提醒时间显示日期文字。 */
+  section: NoteSection = NoteSection.Notes;
+  /** “允许免密码访问”开关；关闭时锁定笔记的标题、正文与缩略图都要遮蔽。 */
+  passwordAccess: boolean = false;
+  /** 相对时间的语言；null 时用英语（relativeTime 的回退）。 */
+  locale: string | null = null;
 }
 
-function titleOf(note: Note): string {
-  if (note.title !== '') {
-    return note.title;
+/** 安卓版 limit()：超长时截断并补上三个点。 */
+function limit(text: string, length: number): string {
+  return text.length > length ? `${text.substring(0, length)}...` : text;
+}
+
+/**
+ * 列表里显示的正文：去掉首尾空白并限长，清单把 “[x] ”“ [ ] ” 换成符号。
+ * 与安卓版 TextHelper.parseTitleAndContent 一致。
+ */
+export function displayContent(note: Note): string {
+  const text = limit(note.content.trim(), CONTENT_LIMIT);
+  if (!note.checklist || text === '') {
+    return text;
   }
-  // 没有标题时用正文的第一行，与安卓版一样
-  const firstLine = note.content.split('\n')[0];
-  return firstLine.length > 120 ? `${firstLine.substring(0, 120)}…` : firstLine;
+  return text.split(CHECKED_SYM).join(CHECKED_GLYPH).split(UNCHECKED_SYM).join(UNCHECKED_GLYPH);
+}
+
+/**
+ * 列表里显示的标题（安卓版 TextHelper.parseTitleAndContent）：
+ * 原样显示 note.title，不拿正文首行兜底；锁定的笔记只清空正文，标题不截断
+ * （安卓版那句 `!note.getTitle().equals(titleText)` 恒为假，截断分支进不去）。
+ */
+function titleOf(note: Note): string {
+  return note.title;
+}
+
+/** 美化日期时用相对时间，否则用完整的日期时间。 */
+function formattedDate(timestamp: number | null, options: ListItemOptions, now: number): string {
+  if (timestamp === null) {
+    return '';
+  }
+  return options.prettifiedDates
+    ? relativeTime(timestamp, now, options.locale)
+    : formatDate(timestamp, 'yyyy-MM-dd HH:mm');
+}
+
+/** 按排序方式决定列表里显示哪个时间、带什么说明（安卓版 TextHelper.getDateText）。 */
+function applyDateText(item: NoteListItem, note: Note, options: ListItemOptions, now: number): void {
+  const column = options.section === NoteSection.Reminders ? SortColumn.Reminder : options.sortColumn;
+  if (column === SortColumn.Creation) {
+    item.timePrefix = DatePrefix.Creation;
+    item.timeText = formattedDate(note.creation, options, now);
+  } else if (column === SortColumn.Reminder) {
+    if (note.alarm === null || note.alarm === '') {
+      item.timePrefix = DatePrefix.NoReminderSet;
+    } else {
+      item.timePrefix = DatePrefix.AlarmSetOn;
+      item.timeText = formatDate(Number(note.alarm), 'yyyy-MM-dd HH:mm');
+    }
+  } else {
+    item.timePrefix = DatePrefix.LastUpdate;
+    item.timeText = formattedDate(note.lastModification, options, now);
+  }
 }
 
 /**
@@ -213,30 +314,24 @@ function titleOf(note: Note): string {
  */
 export function listItemOf(note: Note, options: ListItemOptions, now: number): NoteListItem {
   const item = new NoteListItem();
+  const masked = note.locked && !options.passwordAccess;
   item.id = note.creation ?? 0;
   item.title = titleOf(note);
-  item.masked = note.locked;
-  if (!note.locked && options.viewMode === ViewMode.Expanded) {
-    item.content = note.content;
+  item.masked = masked;
+  if (!masked && options.viewMode === ViewMode.Expanded) {
+    item.content = displayContent(note);
   }
   item.attachmentCount = note.attachments.length;
-  item.showThumbnail = !note.locked && note.attachments.length > 0;
-  item.hasLocation = note.longitude !== null && note.longitude !== 0;
-  const info: NoteInfo = getNoteInfo(note, new DefaultWordCounter());
-  if (note.checklist) {
-    item.checklistText = `${info.checklistCompletedItems}/${info.checklistItems}`;
-  }
-  if (note.alarm !== null && note.alarm !== '') {
-    const alarm = Number(note.alarm);
-    if (Number.isFinite(alarm) && alarm > 0) {
-      item.reminderText = options.prettifiedDates ? relativeTime(alarm, now, null) : formatDate(alarm, 'yyyy-MM-dd HH:mm');
+  if (!masked && note.attachments.length > 0) {
+    // 列表用 Image 直接读附件路径；视频首帧需要 AVImageGenerator，不能当图片渲染
+    const kind = kindOf(note.attachments[0]);
+    if (kind === AttachmentKind.Image || kind === AttachmentKind.Sketch) {
+      item.thumbnailFile = note.attachments[0].uriPath;
     }
   }
-  if (options.prettifiedDates && note.lastModification !== null) {
-    item.timeText = relativeTime(note.lastModification, now, null);
-  } else if (note.lastModification !== null) {
-    item.timeText = formatDate(note.lastModification, 'yyyy-MM-dd HH:mm');
-  }
+  item.hasLocation = note.longitude !== null && note.longitude !== 0;
+  item.hasReminder = note.alarm !== null && note.alarm !== '';
+  applyDateText(item, note, options, now);
   if (note.category !== null) {
     const argb = parseArgb(note.category.color);
     item.categoryColor = argb;

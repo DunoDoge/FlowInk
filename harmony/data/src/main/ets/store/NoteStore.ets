@@ -154,8 +154,9 @@ async function queryNotes(query: SqlQuery): Promise<Note[]> {
 
 /** 列表页的一次查询。 */
 export function listNotes(section: NoteSection, sortColumn: SortColumn, categoryId: number,
-  filterPastReminders: boolean, now: number): Promise<Note[]> {
-  return queryNotes(listNotesQuery(section, sortColumn, categoryId, filterPastReminders, now));
+  filterPastReminders: boolean, now: number, filterArchivedInCategories: boolean = false): Promise<Note[]> {
+  return queryNotes(listNotesQuery(section, sortColumn, categoryId, filterPastReminders, now,
+    filterArchivedInCategories));
 }
 
 /** 关键字搜索。 */

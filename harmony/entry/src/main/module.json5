@@ -88,7 +88,16 @@
             "uris": [ { "scheme": "flowink" } ]
           }
         ]
+      },
+      {
+        // 列表卡片的配置页（安卓 WidgetConfigurationActivity）：添加卡片或长按卡片编辑时拉起
+        "name": "WidgetConfigAbility",
+        "srcEntry": "./ets/widgetconfig/WidgetConfigAbility.ets",
+        "label": "$string:EntryAbility_label",
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true
       }
-    ],
+    ]
   }
 }
