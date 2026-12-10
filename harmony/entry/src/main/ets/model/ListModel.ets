@@ -1,5 +1,5 @@
 import { AttachmentKind, CHECKED_SYM, Note, UNCHECKED_SYM, formatDate, kindOf, relativeTime } from 'domain';
-import { NoteSection, SortColumn } from 'data';
+import { ENVELOPE_PREFIX, NoteSection, SortColumn } from 'data';
 
 /**
  * 列表页的展示规则（任务组 5）：视图模式、排序、锁定遮蔽、分类配色、滑动动作与批量操作。
@@ -261,8 +261,12 @@ function limit(text: string, length: number): string {
 /**
  * 列表里显示的正文：去掉首尾空白并限长，清单把 “[x] ”“ [ ] ” 换成符号。
  * 与安卓版 TextHelper.parseTitleAndContent 一致。
+ * 锁定笔记在库里是 `ENC1:` 密文：这里兜底返回空串，任何调用方都不会把密文渲染出来。
  */
 export function displayContent(note: Note): string {
+  if (note.locked && note.content.startsWith(ENVELOPE_PREFIX)) {
+    return '';
+  }
   const text = limit(note.content.trim(), CONTENT_LIMIT);
   if (!note.checklist || text === '') {
     return text;
@@ -314,7 +318,9 @@ function applyDateText(item: NoteListItem, note: Note, options: ListItemOptions,
  */
 export function listItemOf(note: Note, options: ListItemOptions, now: number): NoteListItem {
   const item = new NoteListItem();
-  const masked = note.locked && !options.passwordAccess;
+  // 访问密码关闭时一律遮蔽；开启但正文仍是密文（未解锁或解密失败）时也按未解锁处理，
+  // 这样解密失败不会漏出缩略图，也不会把 ENC1 交给展示层。
+  const masked = note.locked && (!options.passwordAccess || note.content.startsWith(ENVELOPE_PREFIX));
   item.id = note.creation ?? 0;
   item.title = titleOf(note);
   item.masked = masked;
@@ -350,4 +356,63 @@ export function argbCss(argb: number): string {
     hex = `0${hex}`;
   }
   return `#${hex}`;
+}
+
+/**
+ * 列表行的 ForEach 键里的遮蔽状态（任务 3.3）：访问密码开关与本次是否已解锁都算进来，
+ * 切换开关或解锁后行键必然变化，列表行立即重建，不再依赖重启。
+ */
+export function maskingStateOf(passwordAccess: boolean, unlocked: boolean): string {
+  return passwordAccess ? (unlocked ? 'access-unlocked' : 'access-locked') : 'access-off';
+}
+
+/**
+ * 列表行的 ForEach 键。不能用笔记标识：编辑后标识不变，行会被复用，标题、正文与日期停在旧值。
+ * 键里带上所有会改变这一行外观的字段；内容变化一定会改 `lastModification`；
+ * 遮蔽状态变化（切换访问密码、解锁）也要重建行。
+ */
+export function noteRowKey(note: Note, maskingState: string): string {
+  return `${note.creation}:${note.lastModification}:${note.title}:${note.content.length}:${note.archived}`
+    + `:${note.trashed}:${note.locked}:${note.pinned}:${note.alarm ?? ''}:${note.category?.id ?? ''}`
+    + `:${maskingState}`;
+}
+
+/**
+ * 为列表渲染构建“展示副本”（任务 3.2）：访问密码开启且本次已解锁时，把锁定笔记的正文
+ * 替换成解密出的明文；解密失败或未解锁的笔记保持原样（仍是密文，由 `listItemOf` 兜底遮蔽）。
+ *
+ * 解密是异步的，调用方先解出 `decrypted`（密文 → 明文），这里只做纯内存的副本构造，便于单测。
+ * 副本只用于渲染，调用方必须继续用原始笔记执行保存，避免把明文写回锁定笔记。
+ */
+export function displayCopies(notes: Note[], passwordAccess: boolean, unlocked: boolean,
+  decrypted: Map<string, string>): Note[] {
+  if (!passwordAccess || !unlocked) {
+    return notes;
+  }
+  const copies: Note[] = [];
+  for (const note of notes) {
+    const plain = note.locked ? decrypted.get(note.content) : undefined;
+    if (plain === undefined) {
+      copies.push(note);
+      continue;
+    }
+    const copy = note.copy();
+    copy.content = plain;
+    copies.push(copy);
+  }
+  return copies;
+}
+
+/**
+ * 从当前原始笔记里找到与列表行对应的那条。列表行可能拿到解密后的展示副本，
+ * 它只能用于渲染；归档、回收站、移除分类等保存路径必须使用这里返回的原始笔记，
+ * 否则会把明文写回锁定笔记。
+ */
+export function saveSourceOf(notes: Note[], displayed: Note): Note | null {
+  for (const note of notes) {
+    if (note.creation === displayed.creation) {
+      return note;
+    }
+  }
+  return null;
 }

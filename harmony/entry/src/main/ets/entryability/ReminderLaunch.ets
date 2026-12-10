@@ -11,6 +11,7 @@ import {
 import { SETTING_REMINDER_REGISTRY } from 'data';
 import { Note, nextReminderOf, parseAlarm } from 'domain';
 import { cancelReminder, publishReminder, ReminderSpec } from 'platform';
+import { notificationText, reminderBodyOf } from '../model/NotificationRules';
 import { ReminderRegistry } from '../model/ReminderRegistry';
 
 /**
@@ -56,11 +57,13 @@ export async function handleReminderLaunch(context: common.UIAbilityContext, wan
   }
   if (next > 0) {
     const spec = new ReminderSpec();
+    // 锁定笔记的正文不进入通知：这里读到的是 ENC1 密文，且通知在锁屏也可见
+    const text = notificationText(note, true);
     spec.at = next;
     spec.noteId = noteId;
-    spec.title = note.title;
-    spec.content = note.content;
-    spec.expiredContent = note.content;
+    spec.title = text.title;
+    spec.content = reminderBodyOf(text);
+    spec.expiredContent = spec.content;
     const reminderId = await publishReminder(context, spec);
     if (reminderId >= 0) {
       registry.put(noteId, reminderId);

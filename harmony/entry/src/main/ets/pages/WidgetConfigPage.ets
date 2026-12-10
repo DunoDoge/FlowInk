@@ -3,19 +3,26 @@ import { promptAction } from '@kit.ArkUI';
 import { AppTitleBar } from '../components/CommonComponents';
 import {
   categories,
+  getSetting,
   initializeDatabase,
   initializePreferences,
   saveWidgetConfig,
   widgetConfig,
 } from 'data';
 import { WidgetConfig } from 'data';
+import { SETTING_CARD_REGISTRY, SETTING_LAST_LIST_FORM_ID } from 'data';
 import { Category } from 'domain';
-import { fillCard } from '../common/CardRefresh';
+import { fillCard, refreshCards as refreshWidgetCards } from '../common/CardRefresh';
+import { CardRegistry } from '../model/CardRegistry';
+import { resolveWidgetTargets } from '../model/WidgetTargets';
 import { WIDGET_FORM_ID } from '../widgetconfig/WidgetConfigAbility';
 
 /**
- * 卡片配置页（任务 13.4 的 WD-6）：安卓 WidgetConfigurationActivity 的内容——
+ * 卡片配置页（任务 13.4 的 WD-6，本变更任务 5.2）：安卓 WidgetConfigurationActivity 的内容——
  * 「笔记 / 类别」单选、类别下拉、显示缩略图与时间戳两个复选、确定。
+ *
+ * 目标实例按“启动入参 → 最近添加的列表卡片 → 已登记的唯一 list 卡片”解析；
+ * 保存后立即按新配置刷新卡片，再次打开时显示已保存的取值。
  */
 @Entry
 @ComponentV2
@@ -28,6 +35,8 @@ struct WidgetConfigPage {
   @Local showThumbnails: boolean = true;
   @Local showTimestamps: boolean = true;
   @Local ready: boolean = false;
+  /** 解析出的目标卡片实例；正常只有一项，缺失时为空。 */
+  private formIds: string[] = [];
   private appContext: common.UIAbilityContext | null = null;
 
   aboutToAppear(): void {
@@ -36,9 +45,13 @@ struct WidgetConfigPage {
 
   private async load(): Promise<void> {
     this.appContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
-    this.formId = AppStorage.get<string>(WIDGET_FORM_ID) ?? '';
     await initializePreferences(this.appContext);
     await initializeDatabase(this.appContext);
+    const entries = CardRegistry.decode(await getSetting(SETTING_CARD_REGISTRY)).entries;
+    const paramFormId = AppStorage.get<string>(WIDGET_FORM_ID) ?? '';
+    const lastAddedListFormId = await getSetting(SETTING_LAST_LIST_FORM_ID);
+    this.formIds = resolveWidgetTargets(paramFormId, lastAddedListFormId, entries);
+    this.formId = this.formIds.length > 0 ? this.formIds[0] : '';
     const list: Category[] = await categories();
     this.categoryNames = list.map((category: Category): string => category.name);
     this.categoryIds = list.map((category: Category): number => category.id ?? 0);
@@ -53,6 +66,9 @@ struct WidgetConfigPage {
       }
     }
     this.ready = true;
+    if (this.formIds.length === 0) {
+      promptAction.showToast({ message: $r('app.string.feature_not_available_on_this_device') });
+    }
   }
 
   build() {
@@ -165,20 +181,28 @@ struct WidgetConfigPage {
     if (this.appContext === null) {
       return;
     }
-    const config = new WidgetConfig();
-    config.widgetId = this.formId;
-    config.categoryId = this.useCategory && this.categoryIds.length > 0
-      ? this.categoryIds[this.selectedCategoryIndex] : null;
-    config.showThumbnails = this.showThumbnails;
-    config.showTimestamps = this.showTimestamps;
-    await saveWidgetConfig(config);
-    if (this.formId !== '') {
+    if (this.formIds.length === 0) {
+      // 目标缺失时明确提示不可配置，不能静默写到一个空标识上
+      promptAction.showToast({ message: $r('app.string.feature_not_available_on_this_device') });
+      this.finish();
+      return;
+    }
+    for (const formId of this.formIds) {
+      const config = new WidgetConfig();
+      config.widgetId = formId;
+      config.categoryId = this.useCategory && this.categoryIds.length > 0
+        ? this.categoryIds[this.selectedCategoryIndex] : null;
+      config.showThumbnails = this.showThumbnails;
+      config.showTimestamps = this.showTimestamps;
+      await saveWidgetConfig(config);
       try {
-        await fillCard(this.appContext, this.formId, 'list');
+        await fillCard(this.appContext, formId, 'list');
       } catch (error) {
         // 卡片还不在时（第一次添加）由表单能力的 onAddForm 填数据
       }
     }
+    // 同时更新登记签名，避免下一次数据刷新因签名陈旧而跳过这个实例
+    await refreshWidgetCards(this.appContext);
     this.finish();
   }
 

@@ -13,6 +13,7 @@ import backupPlanTest from './model/BackupPlan.test';
 import unlockPlanTest from './model/UnlockPlan.test';
 import colorRulesTest from './model/ColorRules.test';
 import cardEncodingTest from './model/CardEncoding.test';
+import widgetTargetsTest from './model/WidgetTargets.test';
 
 /**
  * entry 模块的本地单测入口。
@@ -37,4 +38,5 @@ export default function testsuite() {
   unlockPlanTest();
   colorRulesTest();
   cardEncodingTest();
+  widgetTargetsTest();
 }

@@ -56,6 +56,11 @@ export const SETTING_KEEP_CHECKED: string = 'keep_checked';
 export const SETTING_KEEP_CHECKMARKS: string = 'show_checkmarks';
 export const SETTING_REMINDER_REGISTRY: string = 'reminder_registry';
 export const SETTING_CARD_REGISTRY: string = 'card_registry';
+/**
+ * 最近添加的列表卡片实例标识：桌面长按“编辑”未带实例参数时用它兜底定位。
+ * 这是应用内部状态，不出现在设置页，因此不放进 SETTINGS（设置页要求列出全部设置项）。
+ */
+export const SETTING_LAST_LIST_FORM_ID: string = 'last_list_form_id';
 
 /** 全部设置项。默认值与安卓版设置页的 `android:defaultValue` 一致；安卓版没有写默认值的按空字符串。 */
 export const SETTINGS: SettingSpec[] = [

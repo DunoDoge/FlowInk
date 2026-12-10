@@ -91,6 +91,7 @@ export {
 } from './src/main/ets/count/WordCounter';
 export {
   TaggingResult,
+  mergeTagCatalog,
   planTagging,
   preselectedTagIndexes,
   removeTags,

@@ -19,6 +19,7 @@ import {
   uncompletedChecklistQuery,
 } from './Queries';
 import { WidgetConfig } from './WidgetConfig';
+import { CLEAR_TAGS_SQL, INSERT_TAG_SQL, LIST_TAGS_SQL, tagsToRegister } from './TagRegistry';
 
 /**
  * 关系型数据库的读写。SQL 文本全部来自 `Schema.ets` 与 `Queries.ets`（纯逻辑，已单测），
@@ -409,7 +410,49 @@ export async function deleteWidgetConfig(widgetId: string): Promise<void> {
   await requireStore().executeSql('DELETE FROM widget_config WHERE widget_id = ?', [widgetId]);
 }
 
-/** 清空全部数据（任务 12.5）：删除笔记、附件、分类与卡片配置的记录。 */
+/** 全部已注册标签，按注册顺序（首个引用出现的顺序）；没有时返回空数组。 */
+export async function listTags(): Promise<string[]> {
+  const resultSet = await requireStore().querySql(LIST_TAGS_SQL);
+  const tags: string[] = [];
+  try {
+    while (resultSet.goToNextRow()) {
+      tags.push(resultSet.getString(resultSet.getColumnIndex('text')));
+    }
+  } finally {
+    resultSet.close();
+  }
+  return tags;
+}
+
+/**
+ * 注册标签（任务 2.2、2.3）：去重后逐个写入，已存在的忽略。
+ * 移除笔记里的标签不会删除注册表条目，只有 clearAllData 才清空。
+ */
+export async function registerTags(tags: string[]): Promise<void> {
+  const toRegister = tagsToRegister(tags);
+  if (toRegister.length === 0) {
+    return;
+  }
+  const rdb = requireStore();
+  rdb.beginTransaction();
+  try {
+    for (const tag of toRegister) {
+      await rdb.executeSql(INSERT_TAG_SQL, [tag]);
+    }
+    rdb.commit();
+  } catch (error) {
+    rdb.rollBack();
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(`注册标签失败：${reason}`);
+  }
+}
+
+/** 清空标签注册表。 */
+export async function clearTags(): Promise<void> {
+  await requireStore().executeSql(CLEAR_TAGS_SQL);
+}
+
+/** 清空全部数据（任务 12.5）：删除笔记、附件、分类、卡片配置与标签注册表的记录。 */
 export async function clearAllData(): Promise<void> {
   const rdb = requireStore();
   rdb.beginTransaction();
@@ -418,6 +461,7 @@ export async function clearAllData(): Promise<void> {
     await rdb.executeSql('DELETE FROM notes');
     await rdb.executeSql('DELETE FROM categories');
     await rdb.executeSql('DELETE FROM widget_config');
+    await rdb.executeSql(CLEAR_TAGS_SQL);
     rdb.commit();
   } catch (error) {
     rdb.rollBack();

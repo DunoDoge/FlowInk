@@ -33,6 +33,45 @@ export function retrieveAllTags(notes: Note[]): Tag[] {
   return tags;
 }
 
+/**
+ * 标签目录（任务 2.1）：注册表顺序优先，末尾追加当前笔记里新识别出的标签。
+ *
+ * - 计数只来自传入的未锁定笔记；锁定笔记的正文是密文，可能一条标签都识别不出来。
+ * - 注册表里已有、但当前没有任何笔记引用的标签计数为 0，仍保留在目录里，
+ *   这样移除最后一个引用后还能再次勾选（spec `note-organization`）。
+ */
+export function mergeTagCatalog(registry: string[], notes: Note[]): Tag[] {
+  const derived = new Map<string, number>();
+  for (const note of notes) {
+    if (note.locked) {
+      continue;
+    }
+    retrieveTags(note).forEach((count, tag) => {
+      derived.set(tag, (derived.get(tag) ?? 0) + count);
+    });
+  }
+  const ordered: string[] = [];
+  const seen = new Set<string>();
+  for (const tag of registry) {
+    if (tag === '' || seen.has(tag)) {
+      continue;
+    }
+    seen.add(tag);
+    ordered.push(tag);
+  }
+  derived.forEach((count, tag) => {
+    if (!seen.has(tag)) {
+      seen.add(tag);
+      ordered.push(tag);
+    }
+  });
+  const tags: Tag[] = [];
+  for (const tag of ordered) {
+    tags.push(new Tag(tag, derived.get(tag) ?? 0));
+  }
+  return tags;
+}
+
 /** 标签选择框一次操作的结果。 */
 export class TaggingResult {
   /** 需要写入笔记的标签，多个之间用空格分隔。 */

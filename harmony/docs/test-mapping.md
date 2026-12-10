@@ -109,6 +109,19 @@
 - 界面流程：`CategoryActivityTest`、`ListFragmentNotesUpdatedTest`、`ListFragmentShortcutRestoreTest`、`UpdateWidgetsTaskTest`、`SaveNoteTaskWidgetRefreshTest`、`NoteProcessorTrashShortcutTest`、`RecyclerViewItemClickSupportTest`、`EditorSequentialBaselineTest`、`NoteEditorPersistenceTest`、`FabCameraNoteTest`、`FabLifecycleTest`、`DrawerMenusEspressoTest`、`NoteListMenuTest`、`NoteListReminderRefreshTest`、`DialogInputsSuggestionsTest`、`DiscardAfterReminderTest`、`CategoryMenuFooterTest`、`MrJingleLifecycleTest`、`AutoBackupTest`。
 - 系统能力：`RemindersLifecycleTest`、`BackupHelperTest`、`DocumentFileHelperTest`、`IntentHelperTest`、`LocationProviderFactoryTest`、`ReminderHelperTest`、`ShortcutHelperEnableTest`。
 
+## 本变更验收口径（`fix-lock-card-share-acceptance`）
+
+本次修复锁定展示、标签注册表、系统分享与卡片刷新，设备验收重跑 P0-2、P0-3、P1-6、P1-11 与深色检查。口径以 `openspec/changes/fix-lock-card-share-acceptance/` 下的 delta 规格为准：
+
+- 批量操作（标签、分类、移入回收站等）与上游一致：所选笔记含锁定笔记时先验证密码，验证通过后对**全部所选笔记**（含锁定）执行；「有锁定笔记已跳过」只在弹层已打开而解锁态丢失时出现，仅作防御提示，**不作为正常验收路径**。分享是单条入口（列表多选时不显示分享按钮），分享锁定笔记前先验密。
+- 锁定内容：访问密码开启且本次已解锁时列表可显示解密正文，其余状态遮蔽；任何界面都不出现 `ENC1:` 存储密文；关闭访问密码返回列表立即恢复遮蔽并丢弃内存数据密钥，打开锁定笔记需重新验密。滑动锁定笔记先验密；锁定笔记的提醒通知只显示标题，提醒到点后重新登记下一次提醒时同样隐藏正文。
+- 分享：文本与附件统一走系统分享面板；带附件时同一次面板包含明文文本与全部附件；锁定笔记分享前验密且内容为明文。
+- 标签：注册表持久化，移除最后一个引用后仍可再次选择；清空所有数据时清空；批量标签的预选与写入使用同一份解密内容，不会误删锁定笔记的既有标签。
+- 卡片：长按“编辑”保存的配置重开仍生效且卡片立即刷新；应用内数据变化（移入回收站/删除）返回桌面立即反映；多卡片且桌面未传实例标识时提示不可配置，不改动其他卡片。
+- 数据库迁移（v1→v2，设备）：把 `tags` 表删除并将 `user_version` 置回 1，保留一条带 `#verifytag` 的笔记；启动后 `user_version` 为 2、`tags` 表存在，打开标签弹层后 `#verifytag` 惰性回填到 `tags` 表。
+
+对应主机单测：`entry/src/test/model/ListModel.test.ets`（密文兜底、展示副本、行键、保存路径取原始笔记）、`entry/src/test/model/ShareRules.test.ets`（分享记录）、`entry/src/test/model/NotificationRules.test.ets`（锁定提醒正文兜底）、`entry/src/test/model/WidgetTargets.test.ets`（卡片实例解析）、`domain/src/test/tag/Tags.test.ets`（标签目录合并）、`data/src/test/store/Schema.test.ets` 与 `TagRegistry.test.ets`（版本 2 迁移与去重/顺序）。
+
 ## 结论
 
 - 单元测试（27 个类）：除安卓特有的工具类（不做 Parcelable、Bitmap、FileProvider 等）外，核心类都已在主机单测里对应；`StorageHelperTest` 的文件操作部分、`DbHelperTest` 与 `UpgradeProcessorTest` 的真实数据库执行需要在设备上补。

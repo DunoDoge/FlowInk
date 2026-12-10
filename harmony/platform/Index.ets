@@ -20,5 +20,5 @@ export {
   pinnedNotificationId,
   publishPinnedNote,
 } from './src/main/ets/notification/NoteNotification';
-export { shareFile, shareText } from './src/main/ets/share/ShareService';
+export { ShareRecord, fileUriOf, share, shareFile } from './src/main/ets/share/ShareService';
 export { isShortcutSupported, setShortcutVisible, shortcutIds } from './src/main/ets/shortcut/ShortcutService';

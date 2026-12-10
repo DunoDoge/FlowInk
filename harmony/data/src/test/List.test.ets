@@ -1,4 +1,5 @@
 import schemaTest from './store/Schema.test';
+import tagRegistryTest from './store/TagRegistry.test';
 import queriesTest from './store/Queries.test';
 import rowsTest from './store/Rows.test';
 import idGeneratorTest from './store/IdGenerator.test';
@@ -17,6 +18,7 @@ import settingsTest from './prefs/Settings.test';
  */
 export default function testsuite() {
   schemaTest();
+  tagRegistryTest();
   queriesTest();
   rowsTest();
   idGeneratorTest();

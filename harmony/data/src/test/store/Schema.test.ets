@@ -7,6 +7,7 @@ import {
   DATABASE_VERSION,
   NOTES_TABLE,
   TABLES,
+  TAGS_TABLE,
   UPGRADE_STEPS,
   UpgradeStep,
   WIDGET_CONFIG_TABLE,
@@ -22,12 +23,13 @@ import {
  */
 export default function schemaTest() {
   describe('SchemaTest', () => {
-    it('definesTheFourTables', 0, () => {
-      eq(TABLES.length, 4, '四张表');
+    it('definesTheFiveTables', 0, () => {
+      eq(TABLES.length, 5, '五张表');
       eq(TABLES[0].name, NOTES_TABLE, '笔记表');
       eq(TABLES[1].name, ATTACHMENTS_TABLE, '附件表');
       eq(TABLES[2].name, CATEGORIES_TABLE, '分类表');
       eq(TABLES[3].name, WIDGET_CONFIG_TABLE, '卡片配置表');
+      eq(TABLES[4].name, TAGS_TABLE, '标签注册表');
     });
 
     it('notesTableHasEveryColumnTheDesignNeeds', 0, () => {
@@ -50,6 +52,7 @@ export default function schemaTest() {
       ok(!attachmentsSql.toUpperCase().includes('AUTOINCREMENT'), '附件主键不自增');
       ok(TABLES[2].createSql.includes('category_id INTEGER PRIMARY KEY NOT NULL'), '分类主键');
       ok(TABLES[3].createSql.includes('widget_id TEXT PRIMARY KEY NOT NULL'), '卡片配置按实例标识');
+      ok(TABLES[4].createSql.includes('text TEXT PRIMARY KEY NOT NULL'), '标签文本即主键');
     });
 
     it('createsIndexesForTheCommonQueries', 0, () => {
@@ -57,7 +60,7 @@ export default function schemaTest() {
       ok(all.includes('idx_attachments_note'), '附件按笔记查');
       ok(all.includes('idx_notes_last_modification'), '按修改时间排序');
       ok(all.includes('idx_notes_trashed'), '回收站与归档过滤');
-      eq(CREATE_STATEMENTS.length, 7, '四条建表加三条建索引');
+      eq(CREATE_STATEMENTS.length, 8, '五条建表加三条建索引');
     });
 
     it('createsTablesIdempotently', 0, () => {
@@ -67,11 +70,16 @@ export default function schemaTest() {
       }
     });
 
-    it('startsAtVersionOneWithoutUpgrades', 0, () => {
-      eq(DATABASE_VERSION, 1, '首次发布是版本 1');
-      eq(UPGRADE_STEPS.length, 0, '版本 1 不需要升级语句');
-      eq(upgradeStatements(1).length, 0, '从版本 1 升级没有语句');
-      eq(upgradeStatements(0).length, 0, '全新安装不走升级');
+    it('upgradesFromVersionOneToVersionTwoWithTheTagsTable', 0, () => {
+      eq(DATABASE_VERSION, 2, '当前版本是 2');
+      eq(UPGRADE_STEPS.length, 1, '只有 1→2 一步');
+      eq(UPGRADE_STEPS[0].version, 2, '升级到版本 2');
+      const statements = upgradeStatements(1);
+      eq(statements.length, 1, '从版本 1 升到 2 只有一句');
+      ok(statements[0].includes(`CREATE TABLE IF NOT EXISTS ${TAGS_TABLE}`), '新增标签注册表');
+      ok(isAdditiveOnly(statements), '新增表不破坏已有数据');
+      eq(upgradeStatements(2).length, 0, '已是最新版本时不执行');
+      eq(upgradeStatements(0).length, 1, '全新安装也会幂等补建标签表');
     });
 
     it('appliesOnlyTheStepsBetweenVersions', 0, () => {
@@ -97,6 +105,12 @@ export default function schemaTest() {
       eq(statements.length, 1, '只有一句语句');
       ok(statements[0].includes('ADD COLUMN pinned'), '新增的是 pinned 列');
       ok(isAdditiveOnly(statements), '只新增列');
+    });
+
+    it('acceptsNewTablesAsAdditive', 0, () => {
+      ok(isAdditiveOnly(['CREATE TABLE IF NOT EXISTS tags (text TEXT PRIMARY KEY NOT NULL)']),
+        '新增表是允许的升级');
+      ok(isAdditiveOnly(['create   table if not exists tags (text TEXT)']), '大小写与空白不影响判断');
     });
 
     it('rejectsDestructiveUpgrades', 0, () => {

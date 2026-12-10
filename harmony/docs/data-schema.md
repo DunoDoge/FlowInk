@@ -1,6 +1,6 @@
 # 表结构说明
 
-数据库文件是应用沙箱内的 `flowink.db`，表结构由 `data/src/main/ets/store/Schema.ets` 定义，读写由 `NoteStore.ets` 执行。约定：主键全局唯一、不自增，后续版本只允许新增列；每次新增列都把 `DATABASE_VERSION` 加一，并在 `UPGRADE_STEPS` 里补一步 `ALTER TABLE ... ADD COLUMN`，由 `isAdditiveOnly` 检查。
+数据库文件是应用沙箱内的 `flowink.db`，表结构由 `data/src/main/ets/store/Schema.ets` 定义，读写由 `NoteStore.ets` 执行。约定：主键全局唯一、不自增，后续版本只允许新增列或新增表；每次变更都把 `DATABASE_VERSION` 加一，并在 `UPGRADE_STEPS` 里补一步（`ALTER TABLE ... ADD COLUMN` 或 `CREATE TABLE IF NOT EXISTS`），由 `isAdditiveOnly` 检查。
 
 本文件与 `Schema.ets` 的一致性由 `tools/test/schema-doc.test.mjs` 检查。
 
@@ -67,6 +67,14 @@
 | `config` | TEXT | 配置的 JSON：分类、搜索词、排序、开关 |
 | `enabled` | INTEGER | 卡片是否启用（0/1） |
 
+## tags
+
+标签注册表（版本 2 新增）：标签文本是主键，本身即去重。标签被应用到任意笔记（含锁定笔记）时写入本表；即使没有任何笔记再引用也保留，直到“清空所有数据”。标签目录的显示顺序按插入顺序（`rowid`），计数来自当前未锁定笔记。
+
+| 列 | 类型 | 说明 |
+|---|---|---|
+| `text` | TEXT | 主键，标签文本（含开头的 `#`，如 `#work`） |
+
 ## 与安卓版的对应关系
 
 | 安卓 | 鸿蒙 | 说明 |
@@ -81,5 +89,6 @@
 ## 升级策略
 
 - 版本 1：首次建库，四张表与三条索引（`CREATE TABLE IF NOT EXISTS` / `CREATE INDEX IF NOT EXISTS`，可重复执行）。
-- 之后每加一版：在 `UPGRADE_STEPS` 里追加一步，语句只允许 `ALTER TABLE ... ADD COLUMN` 与为新增列建索引，不允许删表、改名、删列。已有数据在升级时保持不变。
+- 版本 2：新增 `tags` 表（`CREATE TABLE IF NOT EXISTS tags (text TEXT PRIMARY KEY NOT NULL)`）；老库升级后由标签目录的首次打开惰性回填（从现有未锁定笔记派生并注册）。
+- 之后每加一版：在 `UPGRADE_STEPS` 里追加一步，语句只允许 `ALTER TABLE ... ADD COLUMN`、新增表的 `CREATE TABLE IF NOT EXISTS` 与为新增列建索引，不允许删表、改名、删列。已有数据在升级时保持不变。
 - 升级在 `initializeDatabase` 里执行：先建表（幂等），再执行 `upgradeStatements(已安装版本)`，最后把 `version` 写成 `DATABASE_VERSION`。

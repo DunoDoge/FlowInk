@@ -12,6 +12,7 @@ import { SETTING_REMINDER_REGISTRY } from 'data';
 import { presetRecurrenceRule } from 'domain';
 import { publishReminder, ReminderSpec, requestNotificationPermission } from 'platform';
 import { isAcceptableReminder } from '../model/ReminderRules';
+import { notificationText, reminderBodyOf } from '../model/NotificationRules';
 import { ReminderRegistry } from '../model/ReminderRegistry';
 
 /**
@@ -122,11 +123,13 @@ struct ReminderRelay {
     const granted = await requestNotificationPermission(this.appContext);
     if (granted) {
       const spec = new ReminderSpec();
+      // 与下拉通知一致：锁定笔记只显示标题，不把正文（可能是密文或已解密的私密内容）写进通知
+      const text = notificationText(note, true);
       spec.at = this.at;
       spec.noteId = this.noteId;
-      spec.title = note.title;
-      spec.content = note.content;
-      spec.expiredContent = note.content;
+      spec.title = text.title;
+      spec.content = reminderBodyOf(text);
+      spec.expiredContent = spec.content;
       const reminderId = await publishReminder(this.appContext, spec);
       if (reminderId >= 0) {
         const registry = ReminderRegistry.decode(await getSetting(SETTING_REMINDER_REGISTRY));

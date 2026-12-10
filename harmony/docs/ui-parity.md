@@ -328,11 +328,13 @@
 | WD-7 | 颜色 | 跟随系统深浅色 | 同（HarmonyOS 默认跟随系统，无需 `colorMode` 配置） | 一致 | 深色色板补齐了弹层/菜单底色；卡片表单本身仍按安卓小组件保持浅色（宿主限制） |
 | WD-8 | 字体 | 清单正文按原样显示勾选标记 | 同 | 一致 | — |
 | WD-9 | 组件状态 | 卡片区域有系统按压反馈 | 由宿主提供 | 豁免 E-5 | 宿主交互 |
+| WD-10 | 交互路径 | 长按卡片「编辑」打开配置页，读取并保存该实例的配置，保存后立即按新配置刷新 | 长按编辑时实例标识可能缺失，配置写不进库也不刷新 | 已修复 | `WidgetConfigAbility` 依次解析 `ohos.extra.param.key.form_identity`、`formId`、`form_id` 并用 hilog 记录入参键名；`WidgetConfigPage` 按“入参 → 最近添加的列表卡片 → 唯一已登记 list 卡片”解析目标，逐个 `saveWidgetConfig` + `fillCard`，目标缺失时提示不可配置；保存后 `refreshCards`。复验：`openspec/changes/fix-lock-card-share-acceptance` 的设备验收 |
+| WD-11 | 组件状态 | 应用内数据变化（保存、归档、移入回收站、恢复、删除）后卡片立即刷新 | 卡片停在旧内容，直到下次前台 | 已修复 | `Index` 的数据变更回调增加约 300ms 防抖的 `refreshCards()`；`CardRefresh` 仍按内容签名跳过无变化实例 |
 
 ## 深色模式与密码访问语义
 
 - 深色模式：HarmonyOS 应用默认跟随系统深浅色，不需要在 `app.json5` 写 `colorMode`；`entry/src/main/resources/dark/element/color.json` 已补齐 `dialog_background`、`dialog_scrim`、`radio_unchecked`、`location_text`、`about_link` 等令牌。弹层与菜单原先硬编码的白色底改为 `app.color.dialog_background`，输入框补 `text_color` 与占位色。涂鸦画布与桌面卡片保持白底（前者是绘制介质，后者对齐安卓小组件）。
-- 密码访问开关：`settings_password_access` 与安卓一致——打开时启动要求输入密码，关闭时不要求；默认关闭。没有设置密码时开关禁用，切换前需验证密码。
+- 密码访问开关：`settings_password_access` 与安卓一致——打开时启动要求输入密码，关闭时不要求；默认关闭。没有设置密码时开关禁用，切换前需验证密码。列表只在“访问密码开启且本次已解锁”时解密展示锁定正文，其余状态（关闭开关、未解锁、解密失败）一律遮蔽，任何界面都不出现 `ENC1:` 存储密文；关闭开关返回列表后立即恢复遮蔽，无需重启（行键包含遮蔽相关状态）。关闭开关时同时丢弃内存中的数据密钥，打开锁定笔记、批量标签与分享仍需重新验密。批量标签/分类保持与上游一致的“先验密、验证后对全部所选笔记执行”，分享为单条入口（列表多选不显示分享按钮），「有锁定笔记已跳过」仅作防御提示。
 - 组件状态管理例外：桌面卡片 `SimpleCard` / `ListCard` 因表单宿主使用 `LocalStorage`，仍为 V1；其余组件统一 V2，`CenteredDialog` 已改为 `@ComponentV2`。
 
 ## 书面豁免

@@ -5,7 +5,7 @@ import { promptAction } from '@kit.ArkUI';
 import { AppSettings, changeLanguage, changeSwitch, initializeSettings, loadSettings } from '../common/AppSettings';
 import { AppTitleBar } from '../components/CommonComponents';
 import { CenteredDialog } from '../components/CenteredDialog';
-import { clearAllData, getBooleanSetting, hasPassword, initializeDatabase, unlockWithPassword } from 'data';
+import { clearAllData, getBooleanSetting, hasPassword, initializeDatabase, lock, unlockWithPassword } from 'data';
 import { SETTING_PASSWORD_ACCESS } from 'data';
 import {
   ABOUT_ITEMS,
@@ -405,6 +405,11 @@ struct SettingsPage {
     this.verifyPassword = '';
     this.passwordAccessOn = this.verifyingValue;
     await changeSwitch(this.settings, SETTING_PASSWORD_ACCESS, this.verifyingValue);
+    // 关闭“访问时需输入密码”后同时丢回内存密钥：列表/卡片恢复遮蔽，
+    // 之后打开锁定笔记、批量标签与分享仍需重新验密。
+    if (!this.verifyingValue) {
+      lock();
+    }
   }
 
   /** 「关于」分组里更新日志那一行的摘要：当前版本号。 */

@@ -14,10 +14,15 @@ import {
   colorLuminance,
   colorModeOf,
   contrastOn,
+  displayContent,
+  displayCopies,
   fabAllowed,
   isBatchActionEnabled,
   listItemOf,
+  maskingStateOf,
+  noteRowKey,
   parseArgb,
+  saveSourceOf,
   showsArchive,
   showsUnarchive,
   sortColumnOf,
@@ -83,6 +88,103 @@ export default function listModelTest() {
       eq(item.content, '', '不显示正文');
       eq(item.thumbnailFile, '', '不显示缩略图');
       eq(item.attachmentCount, 1, '附件数量照常统计');
+    });
+
+    it('neverRendersStoredCiphertext', 0, () => {
+      // 任务 3.1：displayContent 对 ENC1: 前缀返回空串，任何调用方都不会渲染密文
+      const cipher = note('标题', 'ENC1:abcdef');
+      cipher.locked = true;
+      eq(displayContent(cipher), '', '密文返回空串');
+      const options = new ListItemOptions();
+      options.viewMode = ViewMode.Expanded;
+      options.passwordAccess = true;
+      const item = listItemOf(cipher, options, NOW);
+      eq(item.content, '', '访问密码开启但正文是密文时也不显示密文');
+      ok(item.masked, '解密失败按未解锁处理（标题可见、正文与缩略图遮蔽）');
+    });
+
+    it('masksWhenTheAccessPasswordIsOff', 0, () => {
+      // spec `note-organization`：关闭访问密码后锁定笔记立即只显示标题
+      const locked = note('标题', '明文正文');
+      locked.locked = true;
+      locked.addAttachment(new Attachment(1, 'a.jpg', 'image/jpeg'));
+      const options = new ListItemOptions();
+      options.viewMode = ViewMode.Expanded;
+      options.passwordAccess = false;
+      const item = listItemOf(locked, options, NOW);
+      ok(item.masked, '关闭访问密码时遮蔽');
+      eq(item.content, '', '不显示正文');
+      eq(item.thumbnailFile, '', '不显示缩略图');
+    });
+
+    it('showsDecryptedContentWhenAccessIsUnlocked', 0, () => {
+      // 任务 3.2：访问密码开启且已解锁时，展示副本里是明文
+      const cipher = note('标题', 'ENC1:abcdef');
+      cipher.locked = true;
+      const decrypted = new Map<string, string>();
+      decrypted.set('ENC1:abcdef', '机密正文');
+      const copies = displayCopies([cipher], true, true, decrypted);
+      eq(copies.length, 1, '每条笔记一份');
+      eq(copies[0].content, '机密正文', '副本里是明文');
+      eq(cipher.content, 'ENC1:abcdef', '原始笔记保持密文，不进入保存路径');
+      const options = new ListItemOptions();
+      options.viewMode = ViewMode.Expanded;
+      options.passwordAccess = true;
+      const item = listItemOf(copies[0], options, NOW);
+      ok(!item.masked, '已解锁时不再遮蔽');
+      eq(item.content, '机密正文', '列表显示解密后的正文');
+    });
+
+    it('keepsMaskingWhenDecryptionFailsOrAccessIsOff', 0, () => {
+      // 任务 3.2：可解密→明文、不可解密→遮蔽、关闭访问密码→遮蔽
+      const cipher = note('标题', 'ENC1:abcdef');
+      cipher.locked = true;
+      const failed = displayCopies([cipher], true, true, new Map<string, string>());
+      eq(failed[0].content, 'ENC1:abcdef', '解密失败保持原样');
+      const off = displayCopies([cipher], false, true, new Map<string, string>());
+      eq(off[0].content, 'ENC1:abcdef', '关闭访问密码保持原样');
+      const options = new ListItemOptions();
+      options.viewMode = ViewMode.Expanded;
+      options.passwordAccess = true;
+      ok(listItemOf(failed[0], options, NOW).masked, '解密失败遮蔽');
+      options.passwordAccess = false;
+      ok(listItemOf(failed[0], options, NOW).masked, '关闭访问密码遮蔽');
+    });
+
+    it('changesTheRowKeyWithTheMaskingState', 0, () => {
+      // 任务 3.3：行键包含访问密码开关与解锁态，切换后行立即重建
+      const locked = note('标题', 'ENC1:abcdef');
+      locked.locked = true;
+      const off = maskingStateOf(false, true);
+      const onLocked = maskingStateOf(true, false);
+      const onUnlocked = maskingStateOf(true, true);
+      ok(off !== onLocked, '开关状态不同');
+      ok(onLocked !== onUnlocked, '解锁前后不同');
+      ok(noteRowKey(locked, off) !== noteRowKey(locked, onLocked), '行键随开关变化');
+      ok(noteRowKey(locked, onLocked) !== noteRowKey(locked, onUnlocked), '行键随解锁态变化');
+      eq(noteRowKey(locked, off), noteRowKey(locked, off), '同一状态下行键稳定');
+    });
+
+    it('doesNotHidePlainTextThatStartsWithTheEnvelopeMarker', 0, () => {
+      // ENC1: 只是锁定密文的约定前缀；非锁定笔记里的同名文本不能被误判
+      const plain = note('标题', 'ENC1:这不是密文');
+      eq(displayContent(plain), 'ENC1:这不是密文', '非锁定笔记照常显示');
+      const options = new ListItemOptions();
+      options.viewMode = ViewMode.Expanded;
+      eq(listItemOf(plain, options, NOW).content, 'ENC1:这不是密文', '列表不误判');
+    });
+
+    it('resolvesTheRawNoteForSaveActions', 0, () => {
+      // 回归：列表行拿到解密副本时，归档/回收站/移除分类必须按标识取回原始密文笔记
+      const cipher = note('标题', 'ENC1:abcdef');
+      cipher.locked = true;
+      const decrypted = new Map<string, string>();
+      decrypted.set('ENC1:abcdef', '机密正文');
+      const copy = displayCopies([cipher], true, true, decrypted)[0];
+      eq(copy.content, '机密正文', '行拿到的是展示副本');
+      const raw = saveSourceOf([cipher], copy);
+      eq(raw === null ? '' : raw.content, 'ENC1:abcdef', '保存路径必须取回原始笔记');
+      ok(saveSourceOf([], copy) === null, '找不到对应原始笔记时不保存');
     });
 
     it('showsContentOnlyInExpandedView', 0, () => {

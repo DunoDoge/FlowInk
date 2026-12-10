@@ -36,3 +36,11 @@ export function pinnedNeedsUpdate(previousTitle: string, previousBody: string, n
 export function reminderBodyAllowed(note: Note, hideLockedContent: boolean): boolean {
   return !(note.locked && hideLockedContent);
 }
+
+/**
+ * 提醒通知的正文：锁定笔记隐藏正文后为空，而系统提醒的 content 不能为空，
+ * 因此用标题兜底；标题本身是锁定态允许展示的内容。
+ */
+export function reminderBodyOf(text: NotificationText): string {
+  return text.body === '' ? text.title : text.body;
+}

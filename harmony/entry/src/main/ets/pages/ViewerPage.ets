@@ -4,6 +4,7 @@ import { promptAction, window } from '@kit.ArkUI';
 import { VideoThumbnail } from '../components/VideoThumbnail';
 import { attachmentPath, initializeDatabase, noteById } from 'data';
 import { Attachment, AttachmentKind, kindOf } from 'domain';
+import { shareFile } from 'platform';
 
 /**
  * 附件全屏浏览（任务 7.7）：在笔记的图片、涂鸦与视频之间左右切换，可把当前附件交给其他应用打开或分享。
@@ -208,21 +209,15 @@ struct ViewerPage {
     }
   }
 
-  /** 把当前附件交给其他应用（分享）。 */
+  /** 把当前附件交给其他应用（分享）：走系统分享面板，不再用隐式 sendData。 */
   private async share(): Promise<void> {
     if (this.appContext === null || this.images.length === 0) {
       return;
     }
     const attachment = this.images[this.index];
     const path = attachmentPath(this.appContext, attachment.uriPath);
-    try {
-      await this.appContext.startAbility({
-        action: 'ohos.want.action.sendData',
-        type: attachment.mimeType,
-        uri: fileUri.getUriFromPath(path),
-        flags: 0x00000001,
-      });
-    } catch (error) {
+    const shared = await shareFile(this.appContext, path, attachment.mimeType);
+    if (!shared) {
       promptAction.showToast({ message: $r('app.string.no_application_can_perform_this_action') });
     }
   }

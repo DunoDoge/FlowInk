@@ -7,6 +7,7 @@ export {
   DATABASE_VERSION,
   NOTES_TABLE,
   TABLES,
+  TAGS_TABLE,
   TableSpec,
   UPGRADE_STEPS,
   UpgradeStep,
@@ -34,6 +35,14 @@ export {
 } from './src/main/ets/store/Queries';
 export { AttachmentRow, CategoryRow, NoteRow } from './src/main/ets/store/Rows';
 export { IdGenerator } from './src/main/ets/store/IdGenerator';
+export {
+  CLEAR_TAGS_SQL,
+  INSERT_TAG_SQL,
+  LIST_TAGS_SQL,
+  catalogOrder,
+  pendingRegistrations,
+  tagsToRegister,
+} from './src/main/ets/store/TagRegistry';
 export { attachmentFileName, extensionForMime, isSafeAttachmentName } from './src/main/ets/store/AttachmentNaming';
 export { WidgetConfig } from './src/main/ets/store/WidgetConfig';
 export {
@@ -52,6 +61,7 @@ export {
   attachmentsOf,
   categories,
   clearAllData,
+  clearTags,
   closeDatabase,
   countNotes,
   deleteCategory,
@@ -59,11 +69,13 @@ export {
   deleteWidgetConfig,
   initializeDatabase,
   listNotes,
+  listTags,
   noteById,
   notesByTag,
   notesWithLocation,
   notesWithReminders,
   notesWithUncompletedChecklist,
+  registerTags,
   saveCategory,
   saveWidgetConfig,
   searchNotes,
@@ -78,6 +90,7 @@ export {
   SETTING_NOTIFICATION_VIBRATION, SETTING_NOTIFICATION_RINGTONE, SETTING_NOTIFICATION_SNOOZE_DELAY, SETTING_NOTIFICATION_SERVICE_LISTENER,
   SETTING_PASSWORD, SETTING_PASSWORD_ACCESS, SETTING_PASSWORD_QUESTION, SETTING_PASSWORD_ANSWER,
   SETTING_ENABLE_FILE_LOGGING, SETTING_ACRA_ENABLE, SETTING_BACKUP_FOLDER_URI, SETTING_TOUR_COMPLETE, SETTING_LAST_UPDATE_CHECK, SETTING_KEEP_CHECKED, SETTING_KEEP_CHECKMARKS, SETTING_REMINDER_REGISTRY, SETTING_CARD_REGISTRY,
+  SETTING_LAST_LIST_FORM_ID,
 } from './src/main/ets/prefs/Settings';
 export {
   SETTINGS,

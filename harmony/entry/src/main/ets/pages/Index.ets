@@ -13,16 +13,18 @@ import {
 } from '../common/AppSettings';
 import {
   ReminderSpec,
+  ShareRecord,
   cancelPinnedNote,
+  fileUriOf,
   logInfo,
   initializeLogging,
   publishReminder,
   requestNotificationPermission,
   setFileLogging,
-  shareFile,
-  shareText,
+  share,
 } from 'platform';
 import {
+  ENVELOPE_PREFIX,
   NoteSection,
   allNotes,
   attachmentPath,
@@ -38,11 +40,13 @@ import {
   initializePreferences,
   isUnlocked,
   listNotes,
+  listTags,
   noteById,
   notesByTag,
   notesWithUncompletedChecklist,
   offDataChanged,
   onDataChanged,
+  registerTags,
   saveNote,
   searchNotes,
   setBooleanSetting,
@@ -53,7 +57,18 @@ import {
   SETTING_FILTER_PAST_REMINDERS, SETTING_LAST_UPDATE_CHECK, SETTING_PASSWORD_ACCESS,
   SETTING_REMINDER_REGISTRY, SETTING_TOUR_COMPLETE,
 } from 'data';
-import { Attachment, Category, Note, Tag, mergeNotes, planTagging, preselectedTagIndexes, removeTags, retrieveAllTags, tagLabel } from 'domain';
+import {
+  Attachment,
+  Category,
+  Note,
+  Tag,
+  mergeNotes,
+  mergeTagCatalog,
+  planTagging,
+  preselectedTagIndexes,
+  removeTags,
+  tagLabel,
+} from 'domain';
 import { isDebugVersion, shouldShowChangelog, shouldShowTour } from '../model/Onboarding';
 import { shouldRequirePasswordOnStart } from '../model/LockRules';
 import {
@@ -65,8 +80,12 @@ import {
   SwipeAction,
   argbCss,
   colorModeOf,
+  displayCopies,
   fabAllowed as fabVisible,
   listItemOf,
+  maskingStateOf,
+  noteRowKey,
+  saveSourceOf,
   showsArchive as archiveVisible,
   showsUnarchive as unarchiveVisible,
   sortColumnOf,
@@ -82,8 +101,9 @@ import {
   visibleEntries,
 } from '../model/Navigation';
 import { ReminderRegistry } from '../model/ReminderRegistry';
+import { notificationText, reminderBodyOf } from '../model/NotificationRules';
 import { isAcceptableReminder } from '../model/ReminderRules';
-import { sharePayload } from '../model/ShareRules';
+import { shareRecords } from '../model/ShareRules';
 import { refreshCards as refreshWidgetCards } from '../common/CardRefresh';
 import {
   LAUNCH_EVENT,
@@ -93,15 +113,6 @@ import {
   PENDING_TAG,
   PENDING_TAKE_PHOTO,
 } from '../entryability/ShareLaunch';
-
-/**
- * 列表行的 ForEach 键。不能用笔记标识：编辑后标识不变，行会被复用，标题、正文与日期停在旧值。
- * 键里带上所有会改变这一行外观的字段；内容变化一定会改 `lastModification`。
- */
-function noteRowKey(note: Note): string {
-  return `${note.creation}:${note.lastModification}:${note.title}:${note.content.length}:${note.archived}`
-    + `:${note.trashed}:${note.locked}:${note.pinned}:${note.alarm ?? ''}:${note.category?.id ?? ''}`;
-}
 
 /** 抽屉的一行入口（任务 13.2：顺序与图标对齐安卓版 arrays.xml）。 */
 class DrawerEntry {
@@ -136,7 +147,10 @@ struct Index {
   @Local drawerOpen: boolean = false;
   @Local fabExpanded: boolean = false;
   @Local expandedView: boolean = true;
+  /** 原始笔记（保存路径只读它，锁定笔记的正文保持密文）。 */
   @Local notes: Note[] = [];
+  /** 渲染用的展示副本：访问密码开启且已解锁时，锁定笔记的正文是解密后的明文。 */
+  @Local displayNotes: Note[] = [];
   @Local selectedIds: number[] = [];
   @Local searching: boolean = false;
   @Local searchText: string = '';
@@ -161,37 +175,89 @@ struct Index {
   private context: common.UIAbilityContext | null = null;
   /** 被密码验证拦下、等着从密码页回来再执行的操作。 */
   private pendingGuardedAction: (() => void) | null = null;
+  /** 首次加载完成前不响应页面回调，避免数据库/设置尚未初始化时取数。 */
+  private bootstrapped: boolean = false;
+  /** 上次 reload 时的遮蔽状态；从设置页或密码页回来时据此判断要不要重建列表。 */
+  private lastMaskingState: string = '';
+  /** 数据变化后卡片刷新的防抖定时器。 */
+  private cardRefreshTimer: number = -1;
   /** 卡片/快捷方式意图的实时回调；留在前台时也在 onNewWant 后立刻消费。 */
   private launchHandler: () => void = () => {
     this.consumeLaunchIntent();
   };
+  /** 数据变更回调：保存/归档/回收站/删除后刷新列表与卡片。 */
+  private dataChangeHandler: () => void = () => {
+    if (!this.bootstrapped) {
+      return;
+    }
+    this.reload().catch(() => {
+      logInfo('Index', '数据变化后刷新列表失败');
+    });
+    // 数据变化后立即刷新桌面卡片（设计 D5：约 300ms 防抖，避免连续操作重复推送）
+    this.scheduleRefreshCards();
+  };
 
   aboutToAppear(): void {
     this.loadSortLabels();
-    this.bootstrap();
+    this.bootstrap().catch(() => {
+      logInfo('Index', '初始化失败');
+    });
     const host = this.getUIContext().getHostContext() as common.UIAbilityContext;
     host.eventHub.on(LAUNCH_EVENT, this.launchHandler);
-    onDataChanged(() => {
-      this.reload();
-    });
+    this.subscribeDataChanges();
   }
 
   onPageShow(): void {
     this.consumeLaunchIntent();
     this.consumePendingCategory();
-    this.refreshPasswordAccess();
-    this.refreshCards();
+    this.refreshPasswordAccess().catch(() => {
+      logInfo('Index', '同步访问密码设置失败');
+    });
+    this.reloadIfMaskingChanged().catch(() => {
+      logInfo('Index', '遮蔽状态变化后刷新失败');
+    });
+    // 页面可能被复用/重建过，重新订阅一次，保证数据变化时仍能刷新卡片
+    this.subscribeDataChanges();
+    this.refreshCards().catch(() => {
+      logInfo('Index', '页面显示后刷新卡片失败');
+    });
     this.resumeGuardedAction();
     this.applyStatusBar(this.selectedIds.length > 0);
   }
 
-  /** 设置页可能改过「访问时需输入密码」；回来后同步遮蔽规则。 */
+  /** 订阅数据变更事件；先清掉旧订阅，避免重建页面后回调叠加或丢失。 */
+  private subscribeDataChanges(): void {
+    offDataChanged();
+    onDataChanged(this.dataChangeHandler);
+  }
+
+  /** 设置页可能改过「访问时需输入密码」；回来后同步遮蔽规则并刷新卡片。 */
   private async refreshPasswordAccess(): Promise<void> {
+    if (!this.bootstrapped) {
+      return;
+    }
     const access = await getBooleanSetting(SETTING_PASSWORD_ACCESS);
     if (access !== this.settings.passwordAccess) {
       this.settings.passwordAccess = access;
       await this.reload();
+      // 卡片不展示锁定正文，但要让登记的签名随遮蔽状态更新，避免保留旧内容
+      await this.refreshCards();
     }
+  }
+
+  /** 从密码页解锁回来（或关闭访问密码）时遮蔽状态变化，列表要立即重建，不能等重启。 */
+  private async reloadIfMaskingChanged(): Promise<void> {
+    if (!this.bootstrapped) {
+      return;
+    }
+    if (this.maskingState() !== this.lastMaskingState) {
+      await this.reload();
+    }
+  }
+
+  /** 当前列表行的遮蔽状态（访问密码开关 + 本次是否已解锁）。 */
+  private maskingState(): string {
+    return maskingStateOf(this.settings.passwordAccess, isUnlocked());
   }
 
   /** 从类别页点某个分类回来：切到分类分区并显示该分类的笔记。 */
@@ -230,8 +296,24 @@ struct Index {
 
   /** 数据变化后刷新已添加的卡片（任务 11.3）。 */
   private async refreshCards(): Promise<void> {
+    if (!this.bootstrapped) {
+      return;
+    }
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
     await refreshWidgetCards(context);
+  }
+
+  /** 防抖的卡片刷新：一次数据变化（含批量操作）只推送最后一次。 */
+  private scheduleRefreshCards(): void {
+    if (this.cardRefreshTimer !== -1) {
+      clearTimeout(this.cardRefreshTimer);
+    }
+    this.cardRefreshTimer = setTimeout(() => {
+      this.cardRefreshTimer = -1;
+      this.refreshCards().catch(() => {
+        logInfo('Index', '刷新卡片失败');
+      });
+    }, 300);
   }
 
   /** 处理启动来源留下的意图（任务 10.2、10.3、10.4）。 */
@@ -271,6 +353,10 @@ struct Index {
 
   aboutToDisappear(): void {
     this.commitUndo();
+    if (this.cardRefreshTimer !== -1) {
+      clearTimeout(this.cardRefreshTimer);
+      this.cardRefreshTimer = -1;
+    }
     const host = this.getUIContext().getHostContext() as common.UIAbilityContext;
     host.eventHub.off(LAUNCH_EVENT, this.launchHandler);
     offDataChanged();
@@ -288,6 +374,7 @@ struct Index {
     await initializeDatabase(context);
     this.filterPastReminders = await getBooleanSetting(SETTING_FILTER_PAST_REMINDERS);
     logInfo('Index', '主界面已就绪');
+    this.bootstrapped = true;
     // 设置了密码且打开了「访问时需输入密码」时，启动先要求输入密码（任务 8.2，安卓 MainActivity.checkPassword）
     const passwordSet = await hasPassword(context);
     const requestPasswordOnAccess = await getBooleanSetting(SETTING_PASSWORD_ACCESS);
@@ -299,6 +386,12 @@ struct Index {
     }
     await this.routeOnboarding();
     await this.reload();
+    // 冷启动时 onPageShow 通常早于 bootstrap 完成，被 bootstrapped 守卫跳过；这里补一次卡片刷新
+    try {
+      await this.refreshCards();
+    } catch (error) {
+      logInfo('Index', '启动后刷新卡片失败');
+    }
   }
 
   private async routeOnboarding(): Promise<void> {
@@ -338,12 +431,30 @@ struct Index {
   private async reload(): Promise<void> {
     const sort = sortColumnOf(this.settings.sortingColumn);
     const text = this.searchText.trim();
+    let loaded: Note[];
     if (this.searching && text !== '') {
-      this.notes = await searchNotes(this.section, text, this.categoryId, sort);
+      loaded = await searchNotes(this.section, text, this.categoryId, sort);
     } else {
-      this.notes = await listNotes(this.section, sort, this.categoryId, this.filterPastReminders, Date.now(),
+      loaded = await listNotes(this.section, sort, this.categoryId, this.filterPastReminders, Date.now(),
         this.section === NoteSection.Category && this.filterArchivedInCategory);
     }
+    this.notes = loaded;
+    // 展示副本只用于渲染：保存路径（归档/回收站/分类/撤销等）继续用 this.notes 里的原始笔记，
+    // 避免把解密后的明文写回锁定笔记（设计 D1）。
+    const decrypted = new Map<string, string>();
+    if (this.settings.passwordAccess && isUnlocked()) {
+      for (const note of loaded) {
+        if (!note.locked || !note.content.startsWith(ENVELOPE_PREFIX)) {
+          continue;
+        }
+        const plain = await decryptContent(note.content);
+        if (plain !== null) {
+          decrypted.set(note.content, plain);
+        }
+      }
+    }
+    this.displayNotes = displayCopies(loaded, this.settings.passwordAccess, isUnlocked(), decrypted);
+    this.lastMaskingState = this.maskingState();
     await this.refreshSectionCounts();
   }
 
@@ -549,7 +660,7 @@ struct Index {
           this.titleBar()
         }
 
-        if (this.notes.length === 0) {
+        if (this.displayNotes.length === 0) {
           Column() {
             AppHint({ text: $r('app.string.no_items_in_list') })
           }
@@ -558,7 +669,7 @@ struct Index {
           .justifyContent(FlexAlign.Center)
         } else {
           List() {
-            ForEach(this.notes, (note: Note) => {
+            ForEach(this.displayNotes, (note: Note) => {
               ListItem() {
                 this.noteRow(note, this.itemOf(note))
               }
@@ -575,7 +686,7 @@ struct Index {
               .gesture(LongPressGesture().onAction(() => {
                 this.toggleSelection(note);
               }))
-            }, (note: Note) => noteRowKey(note))
+            }, (note: Note) => noteRowKey(note, this.maskingState()))
           }
           .layoutWeight(1)
           .width('100%')
@@ -1235,7 +1346,23 @@ struct Index {
     return $r('app.string.trash');
   }
 
-  private async performSwipe(note: Note): Promise<void> {
+  /**
+   * 滑动操作：列表行拿到的可能是解密后的展示副本，绝不能把它交给保存路径。
+   * 先按标识从当前原始笔记里取回密文版本，再走密码守卫与归档/回收站/移除分类。
+   */
+  private performSwipe(note: Note): void {
+    const raw = saveSourceOf(this.notes, note);
+    if (raw === null) {
+      return;
+    }
+    this.withPassword([raw], () => {
+      this.applySwipe(raw).catch(() => {
+        logInfo('Index', '滑动操作保存失败');
+      });
+    });
+  }
+
+  private async applySwipe(note: Note): Promise<void> {
     const action = swipeAction(this.section, this.settings.enableSwipe, this.settings.swipeToTrash);
     if (action === SwipeAction.Archive) {
       await this.archiveNotes([note], true);
@@ -1429,15 +1556,17 @@ struct Index {
     for (const note of this.selectedNotes()) {
       note.alarm = String(this.bulkAt);
       await saveNote(this.context, note, true);
-      if (!granted || note.locked) {
+      if (!granted) {
         continue;
       }
       const spec = new ReminderSpec();
+      // 锁定笔记同样登记提醒，但通知正文用标题兜底，避免密文/私密正文外露
+      const text = notificationText(note, true);
       spec.at = this.bulkAt;
       spec.noteId = note.creation ?? 0;
-      spec.title = note.title;
-      spec.content = note.content;
-      spec.expiredContent = note.content;
+      spec.title = text.title;
+      spec.content = reminderBodyOf(text);
+      spec.expiredContent = spec.content;
       const reminderId = await publishReminder(this.context, spec);
       if (reminderId >= 0) {
         registry.put(note.creation ?? 0, reminderId);
@@ -1567,14 +1696,23 @@ struct Index {
   }
 
   private async openBulkTags(): Promise<void> {
-    this.bulkTagList = retrieveAllTags(await allNotes());
+    const notes = await allNotes();
+    const registry = await listTags();
+    // 注册表 ∪ 当前笔记派生目录；打开时把新派生标签写回注册表（设计 D2 的惰性回填）
+    this.bulkTagList = mergeTagCatalog(registry, notes);
+    // 回填失败只影响“移除最后一个引用后仍可见”的持久性，不应阻断本次标签弹层
+    try {
+      await registerTags(this.bulkTagList.map((tag: Tag) => tag.text));
+    } catch (error) {
+      logInfo('Index', '标签注册表回填失败');
+    }
     if (this.bulkTagList.length === 0) {
-      // 安卓版：没有标签时退出多选并提示
+      // 安卓版：确实一个标签都没有时退出多选并提示；注册表里保留的标签不受影响
       this.selectedIds = [];
       promptAction.showToast({ message: $r('app.string.no_tags_created') });
       return;
     }
-    this.bulkTagSelected = preselectedTagIndexes(this.selectedNotes(),
+    this.bulkTagSelected = preselectedTagIndexes(await this.notesForTagSelection(),
       this.bulkTagList.map((tag: Tag) => tag.text));
     this.bulkTagsVisible = true;
   }
@@ -1593,6 +1731,7 @@ struct Index {
       return;
     }
     const texts = this.bulkTagList.map((tag: Tag) => tag.text);
+    const registered: string[] = [];
     let skipped = 0;
     for (const listed of this.selectedNotes()) {
       // 用数据库里的最新内容，避免列表里的是旧快照
@@ -1619,6 +1758,10 @@ struct Index {
       let content = removeTags(plain, result.tagsToRemove) ?? plain;
       if (result.tagsToAdd !== '') {
         content = `${content} ${result.tagsToAdd}`;
+        // 移除标签不删注册表条目；新增标签写回注册表（任务 2.3）
+        for (const added of result.tagsToAdd.split(' ')) {
+          registered.push(added);
+        }
       }
       if (note.locked) {
         // 锁定笔记必须重新加密后再写库，绝不能把明文或残缺密文存回去
@@ -1634,6 +1777,11 @@ struct Index {
       note.lastModification = Date.now();
       await saveNote(this.context, note, true);
     }
+    try {
+      await registerTags(registered);
+    } catch (error) {
+      logInfo('Index', '标签注册失败');
+    }
     this.selectedIds = [];
     promptAction.showToast({
       message: skipped > 0 ? $r('app.string.locked_notes_need_unlock') : $r('app.string.tags_added'),
@@ -1646,6 +1794,7 @@ struct Index {
     if (this.context === null) {
       return;
     }
+    const context = this.context;
     const notes = this.selectedNotes();
     if (notes.length !== 1) {
       return;
@@ -1668,25 +1817,23 @@ struct Index {
         note.content = plain;
       }
     }
-    const payload = sharePayload(note, true);
-    if (!payload.shareable) {
+    const specs = shareRecords(note, true, (path: string) => fileUriOf(attachmentPath(context, path)));
+    if (specs.length === 0) {
       promptAction.showToast({ message: $r('app.string.empty_note_not_shared') });
       return;
     }
     this.selectedIds = [];
-    if (payload.attachments.length > 0) {
-      let sharedAll = true;
-      for (const attachment of note.attachments) {
-        const shared = await shareFile(this.context, attachmentPath(this.context, attachment.uriPath),
-          attachment.mimeType);
-        sharedAll = sharedAll && shared;
-      }
-      if (!sharedAll) {
-        promptAction.showToast({ message: $r('app.string.no_application_can_perform_this_action') });
-      }
-      return;
+    const records: ShareRecord[] = [];
+    for (const spec of specs) {
+      const record = new ShareRecord();
+      record.utd = spec.utd;
+      record.title = spec.title;
+      record.content = spec.content;
+      record.uri = spec.uri;
+      records.push(record);
     }
-    const shared = await shareText(this.context, payload.text);
+    // 系统分享面板一次携带明文文本与全部附件（任务 4.2、4.3）
+    const shared = await share(context, records);
     if (!shared) {
       promptAction.showToast({ message: $r('app.string.no_application_can_perform_this_action') });
     }
@@ -1728,8 +1875,25 @@ struct Index {
       return;
     }
     const selected = this.selectedNotes();
+    // 合并会拼接正文：锁定笔记必须先解密成副本再合并，合并结果再整体加密，
+    // 否则合并后的正文会夹带 ENC1: 密文并被编辑页/列表当成普通正文展示。
+    const sources: Note[] = [];
+    for (const note of selected) {
+      if (!note.locked || !note.content.startsWith(ENVELOPE_PREFIX)) {
+        sources.push(note);
+        continue;
+      }
+      const plain = isUnlocked() ? await decryptContent(note.content) : null;
+      if (plain === null) {
+        promptAction.showToast({ message: $r('app.string.password_unlock_failed') });
+        return;
+      }
+      const copy = note.copy();
+      copy.content = plain;
+      sources.push(copy);
+    }
     let duplicated = 0;
-    const merged = mergeNotes(selected, keepOriginals, (attachment: Attachment) => {
+    const merged = mergeNotes(sources, keepOriginals, (attachment: Attachment) => {
       duplicated++;
       const copy = attachment.copy();
       copy.id = Date.now() + duplicated;
@@ -1742,6 +1906,14 @@ struct Index {
     }
     merged.creation = id;
     merged.lastModification = id;
+    if (merged.locked) {
+      const cipher = await encryptContent(merged.content);
+      if (cipher === null) {
+        promptAction.showToast({ message: $r('app.string.password_unlock_failed') });
+        return;
+      }
+      merged.content = cipher;
+    }
     await saveNote(this.context, merged, true);
     if (!keepOriginals) {
       for (const note of selected) {
@@ -1827,6 +1999,29 @@ struct Index {
 
   private selectedNotes(): Note[] {
     return this.notes.filter((note: Note) => this.selectedIds.includes(note.creation ?? 0));
+  }
+
+  /**
+   * 批量标签的预选源：必须与 `applyBulkTags` 使用同一份内容。
+   * 已解锁时把锁定笔记解密成副本再预选，否则访问密码关闭但本次已解锁时会用列表里的
+   * 密文副本预选，导致锁定笔记的既有标签在确认时被当作“未勾选”移除。
+   */
+  private async notesForTagSelection(): Promise<Note[]> {
+    const selected = this.selectedNotes();
+    if (!isUnlocked()) {
+      return selected;
+    }
+    const decrypted = new Map<string, string>();
+    for (const note of selected) {
+      if (!note.locked || !note.content.startsWith(ENVELOPE_PREFIX)) {
+        continue;
+      }
+      const plain = await decryptContent(note.content);
+      if (plain !== null) {
+        decrypted.set(note.content, plain);
+      }
+    }
+    return displayCopies(selected, true, true, decrypted);
   }
 
   private async archiveSelected(archive: boolean): Promise<void> {

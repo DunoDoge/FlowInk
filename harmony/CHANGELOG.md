@@ -583,3 +583,13 @@
 
 - 本地单测新增密码解锁计划、卡片编码、颜色与视频缩略图等用例，共 365 个全部通过（domain 198、data 57、entry 109、platform 1）；分层检查与 `assembleHap` 通过。
 - 弹层返回键、卡片动作、视频缩略图、忘记密码与深色模式仍以真机手工验证为准（见交付报告）。
+
+### B15 锁定展示、标签注册表、系统分享与卡片刷新（OpenSpec `fix-lock-card-share-acceptance`）
+
+- 锁定内容展示：列表在“访问密码开启且本次已解锁”时用内存展示副本解密正文（`displayCopies`），解密失败或未解锁保持遮蔽；`displayContent` 对锁定笔记的 `ENC1:` 前缀兜底返回空串，任何界面不再出现存储密文；关闭访问密码返回列表后立即恢复遮蔽（行键纳入遮蔽状态），无需重启。
+- 标签注册表：数据库版本 1→2 新增 `tags` 表；`NoteStore` 增加 `listTags/registerTags/clearTags`，`clearAllData` 一并清空。编辑页与批量标签弹层改用“注册表 ∪ 派生目录”（`mergeTagCatalog`），打开时惰性回填，应用标签时注册新增标签；移除最后一个引用后标签仍在。
+- 分享：改用 `@kit.ShareKit` 的 `systemShare.SharedData` + `ShareController.show(BATCH, DETAIL)`，删除出站隐式 `sendData`（列表、编辑页与查看器分享统一走系统面板）；文本为明文，带附件时一次面板携带文本与全部附件（BATCH 只收文件记录，文本写入缓存 `.txt` 后与附件一起分享，面板关闭后延迟删除并在下次分享前兜底清理）；锁定笔记分享前仍先验密。
+- 提醒通知：锁定笔记的提醒只显示标题，不把正文或 `ENC1:` 密文写进通知；提醒到点后重新登记下一次提醒时同样隐藏正文。
+- 卡片：配置页按“启动入参 → 最近添加的列表卡片 → 唯一已登记 list 卡片”解析实例，支持 `ohos.extra.param.key.form_identity`/`formId`/`form_id` 并记录 hilog；保存后逐个 `fillCard` 并 `refreshCards`，目标缺失时提示不可配置。应用内数据变化（含移入回收站/删除）经约 300ms 防抖立即刷新卡片。
+- 验收口径：批量标签/分类保持与上游一致的“先验密、验证后对全部所选笔记执行”；分享为单条入口（列表多选不显示分享按钮），分享锁定笔记前先验密；跳过的兜底提示不作为正常验收路径。关闭访问密码时同时丢弃内存数据密钥，之后打开锁定笔记仍需重新验密。
+- 文档：`docs/data-schema.md`（`tags` 表与版本 2）、`docs/ui-parity.md`（WD-10/WD-11 与密码访问语义）、`docs/test-mapping.md`（验收口径）。

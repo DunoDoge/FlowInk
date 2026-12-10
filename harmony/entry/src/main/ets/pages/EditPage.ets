@@ -21,7 +21,9 @@ import {
   getSetting,
   hasPassword,
   isUnlocked,
+  listTags,
   noteById,
+  registerTags,
   saveNote,
   setBooleanSetting,
   setSetting,
@@ -54,9 +56,9 @@ import {
   behaviorOf,
   toggleItem,
   Tag,
+  mergeTagCatalog,
   planTagging,
   preselectedTagIndexes,
-  retrieveAllTags,
   removeTags,
   Category,
   LinkKind,
@@ -97,15 +99,18 @@ import {
   publishReminder,
   requestLocationPermission,
   requestNotificationPermission,
+  ShareRecord,
+  fileUriOf,
+  logInfo,
+  share,
   shareFile,
-  shareText,
 } from 'platform';
 import { deleteAttachmentFiles } from 'data';
 import { canSaveLockedContent } from '../model/LockRules';
 import { colorModeOf, parseArgb, usesCategoryStrip } from '../model/ListModel';
 import { ReminderRegistry } from '../model/ReminderRegistry';
-import { notificationText } from '../model/NotificationRules';
-import { sharePayload } from '../model/ShareRules';
+import { notificationText, reminderBodyOf } from '../model/NotificationRules';
+import { shareRecords } from '../model/ShareRules';
 import { isAcceptableReminder, reminderOf, snoozeUntil } from '../model/ReminderRules';
 
 /**
@@ -881,11 +886,13 @@ struct EditPage {
       return;
     }
     const spec = new ReminderSpec();
+    // 锁定笔记的提醒通知只显示标题，避免私密正文出现在锁屏/通知中心
+    const text = notificationText(this.editor, true);
     spec.at = reminder.at;
     spec.noteId = reminder.noteId;
     spec.title = this.editor.title === '' ? $r('app.string.app_name').toString() : this.editor.title;
-    spec.content = this.editor.content;
-    spec.expiredContent = this.editor.content;
+    spec.content = reminderBodyOf(text);
+    spec.expiredContent = spec.content;
     const reminderId = await publishReminder(this.context, spec);
     if (reminderId < 0) {
       return;
@@ -1554,10 +1561,17 @@ struct EditPage {
     .alignItems(HorizontalAlign.Start)
   }
 
-  /** 选择标签（任务 6.9）：预选中笔记里已有的标签，确认后按 planTagging 增删。 */
+  /** 选择标签（任务 6.9；本变更任务 2.2）：注册表 ∪ 当前笔记派生目录，确认后按 planTagging 增删。 */
   private async openTags(): Promise<void> {
     const notes = await allNotes();
-    this.tagList = retrieveAllTags(notes);
+    const registry = await listTags();
+    this.tagList = mergeTagCatalog(registry, notes);
+    // 打开时把新派生标签写回注册表（惰性回填；移除标签不删注册表条目）
+    try {
+      await registerTags(this.tagList.map((tag: Tag) => tag.text));
+    } catch (error) {
+      logInfo('EditPage', '标签注册表回填失败');
+    }
     this.tagSelected = preselectedTagIndexes([this.editor], this.tagList.map((tag: Tag) => tag.text));
     this.tagsVisible = true;
   }
@@ -1620,12 +1634,18 @@ struct EditPage {
     }
   }
 
-  private applyTags(): void {
+  private async applyTags(): Promise<void> {
     const texts = this.tagList.map((tag: Tag) => tag.text);
     const result = planTagging(texts, this.tagSelected, this.editor);
     let content = removeTags(this.content, result.tagsToRemove) ?? this.content;
     if (result.tagsToAdd !== '') {
       content = `${content} ${result.tagsToAdd}`;
+      // 新增标签写回注册表；被移除的标签仍保留在注册表里（任务 2.3）
+      try {
+        await registerTags(result.tagsToAdd.split(' '));
+      } catch (error) {
+        logInfo('EditPage', '标签注册失败');
+      }
     }
     this.content = content;
     this.tagsVisible = false;
@@ -1773,7 +1793,7 @@ struct EditPage {
     await this.save(false);
   }
 
-  /** 分享笔记（任务 10.1）：有附件时先分享第一个附件，否则分享文字。 */
+  /** 分享笔记（任务 10.1；本变更任务 4.3）：系统分享面板一次携带明文文本与全部附件。 */
   private async shareNote(): Promise<void> {
     if (this.context === null) {
       return;
@@ -1787,25 +1807,22 @@ struct EditPage {
         return;
       }
     }
-    const payload = sharePayload(this.editor, this.passwordChecked);
-    if (!payload.shareable) {
+    const specs = shareRecords(this.editor, this.passwordChecked,
+      (path: string) => fileUriOf(attachmentPath(this.context as common.UIAbilityContext, path)));
+    if (specs.length === 0) {
       promptAction.showToast({ message: $r('app.string.empty_note_not_shared') });
       return;
     }
-    if (payload.attachments.length > 0) {
-      // 多个附件逐个交给系统分享（系统的多文件分享需要分享组件，先按单文件处理）
-      let sharedAll = true;
-      for (const attachment of this.editor.attachments) {
-        const shared = await shareFile(this.context, attachmentPath(this.context, attachment.uriPath),
-          attachment.mimeType);
-        sharedAll = sharedAll && shared;
-      }
-      if (!sharedAll) {
-        promptAction.showToast({ message: $r('app.string.no_application_can_perform_this_action') });
-      }
-      return;
+    const records: ShareRecord[] = [];
+    for (const spec of specs) {
+      const record = new ShareRecord();
+      record.utd = spec.utd;
+      record.title = spec.title;
+      record.content = spec.content;
+      record.uri = spec.uri;
+      records.push(record);
     }
-    const shared = await shareText(this.context, payload.text);
+    const shared = await share(this.context, records);
     if (!shared) {
       promptAction.showToast({ message: $r('app.string.no_application_can_perform_this_action') });
     }

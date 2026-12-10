@@ -3,6 +3,7 @@ import { eq, eqList, ok } from '../TestSupport';
 import { Note } from '../../main/ets/note/Note';
 import { Tag } from '../../main/ets/note/Tag';
 import {
+  mergeTagCatalog,
   planTagging,
   preselectedTagIndexes,
   removeTagFromWord,
@@ -158,6 +159,39 @@ export default function tagsTest() {
       second.title = '#beta';
       const tags = retrieveAllTags([first, second]);
       eqList(tags.map((tag) => tagLabel(tag)), ['alpha (1)', 'beta (2)'], '按首次出现的顺序汇总并计数');
+    });
+
+    it('keepsRegistryOrderAndCountsFromUnlockedNotes', 0, () => {
+      // 任务 2.1：注册表顺序优先；计数来自未锁定笔记；注册表独有的计数为 0
+      const note = new Note();
+      note.content = '#travel #idea';
+      const tags = mergeTagCatalog(['#work', '#travel'], [note]);
+      eqList(tags.map((tag) => tagLabel(tag)), ['work (0)', 'travel (1)', 'idea (1)'],
+        '注册表在前，新派生标签追加在后');
+    });
+
+    it('keepsTagsAfterTheLastReferenceIsRemoved', 0, () => {
+      // spec `note-organization`：移除最后一个 #work 后标签目录仍保留 work
+      const note = new Note();
+      note.content = 'no tags now';
+      const tags = mergeTagCatalog(['#work'], [note]);
+      eqList(tags.map((tag) => tagLabel(tag)), ['work (0)'], '没有引用也保留注册表标签');
+    });
+
+    it('ignoresTagsFromLockedNotes', 0, () => {
+      // 锁定笔记正文是密文，不能从它派生计数；注册表里的标签照样保留
+      const locked = new Note();
+      locked.locked = true;
+      locked.content = 'ENC1:secret';
+      const tags = mergeTagCatalog(['#work'], [locked]);
+      eqList(tags.map((tag) => tagLabel(tag)), ['work (0)'], '锁定笔记不计入');
+    });
+
+    it('mergesDuplicatesInTheRegistry', 0, () => {
+      const note = new Note();
+      note.content = '#work';
+      const tags = mergeTagCatalog(['#work', '#work', ''], [note]);
+      eqList(tags.map((tag) => tagLabel(tag)), ['work (1)'], '重复注册表项合并为一个');
     });
   });
 }

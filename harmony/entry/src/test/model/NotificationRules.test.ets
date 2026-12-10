@@ -5,6 +5,7 @@ import {
   notificationText,
   pinnedNeedsUpdate,
   reminderBodyAllowed,
+  reminderBodyOf,
 } from '../../main/ets/model/NotificationRules';
 
 /** 通知内容与置顶通知的规则（任务 9.8、9.9）。 */
@@ -34,6 +35,8 @@ export default function notificationRulesTest() {
       eq(notificationText(note, false).body, '机密', '关闭保护后照常显示');
       ok(!reminderBodyAllowed(note, true), '提醒也不显示正文');
       ok(reminderBodyAllowed(note, false), '关闭保护后提醒显示正文');
+      eq(reminderBodyOf(notificationText(note, true)), '标题', '提醒正文用标题兜底，避免空 content');
+      eq(reminderBodyOf(notificationText(note, false)), '机密', '非锁定提醒照常显示正文');
     });
 
     it('updatesPinnedNotificationOnlyWhenTheContentChanged', 0, () => {
