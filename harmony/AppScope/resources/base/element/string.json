@@ -153,14 +153,6 @@
       "value": "Cancel"
     },
     {
-      "name": "custom",
-      "value": "Custom"
-    },
-    {
-      "name": "flowink_copyright",
-      "value": "Copyleft Feio 2015-2022 · FlowInk 2026"
-    },
-    {
       "name": "note_updated",
       "value": "Note updated"
     },
@@ -343,14 +335,6 @@
     {
       "name": "backup_existing",
       "value": "Backup already exists. It'll be overwritten"
-    },
-    {
-      "name": "backup_folder_sandbox",
-      "value": "App storage/backup"
-    },
-    {
-      "name": "backup_folder_hint",
-      "value": "Backups are kept in app storage"
     },
     {
       "name": "tag",
@@ -571,10 +555,6 @@
     {
       "name": "saturation",
       "value": "Saturation"
-    },
-    {
-      "name": "brightness",
-      "value": "Brightness"
     },
     {
       "name": "opacity",
@@ -1673,6 +1653,26 @@
       "value": "Device location turned off"
     },
     {
+      "name": "custom",
+      "value": "Custom"
+    },
+    {
+      "name": "flowink_copyright",
+      "value": "Copyleft Feio 2015-2022 · FlowInk 2026"
+    },
+    {
+      "name": "backup_folder_sandbox",
+      "value": "App storage/backup"
+    },
+    {
+      "name": "backup_folder_hint",
+      "value": "Backups are kept in app storage"
+    },
+    {
+      "name": "brightness",
+      "value": "Brightness"
+    },
+    {
       "name": "app_name",
       "value": "FlowInk"
     },
@@ -1951,6 +1951,10 @@
     {
       "name": "backup_delete_failed",
       "value": "Could not delete the backup"
+    },
+    {
+      "name": "category_name_exists",
+      "value": "Category name already exists"
     }
   ]
 }

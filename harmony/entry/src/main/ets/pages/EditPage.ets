@@ -107,7 +107,8 @@ import {
 } from 'platform';
 import { deleteAttachmentFiles } from 'data';
 import { canSaveLockedContent } from '../model/LockRules';
-import { colorModeOf, parseArgb, usesCategoryStrip } from '../model/ListModel';
+import { takeCreatedCategoryId } from '../model/CategoryPicker';
+import { argbCss, colorModeOf, parseArgb, usesCategoryStrip } from '../model/ListModel';
 import { ReminderRegistry } from '../model/ReminderRegistry';
 import { notificationText, reminderBodyOf } from '../model/NotificationRules';
 import { shareRecords } from '../model/ShareRules';
@@ -157,6 +158,10 @@ struct EditPage {
   @Local reminderRepeat: string = 'NONE';
   @Local pinned: boolean = false;
   @Local categoryStrip: string = '';
+  /** 「分类配色」设置是否启用编辑页色条（任务 3.2）。 */
+  private stripEnabled: boolean = false;
+  /** 页面重新创建、尚未加载完就收到新建分类结果时，等加载完再消费。 */
+  private consumeOnReady: boolean = false;
   @Local creationLabel: string = '';
   @Local modifiedLabel: string = '';
   @Local attachmentsOnBottom: boolean = false;
@@ -190,7 +195,16 @@ struct EditPage {
     if (this.lockedContentHidden && isUnlocked()) {
       this.revealLockedContent();
     }
-    this.syncExternalAttachments();
+    // 先同步子页面写进数据库的附件，再消费从类别页带回的新建分类，
+    // 避免同步附件时用数据库副本覆盖刚设置的分类（任务 3.4）
+    this.syncExternalAttachments()
+      .catch(() => {
+        logInfo('EditPage', '同步外部附件失败');
+      })
+      .then(() => this.consumeCreatedCategory())
+      .catch(() => {
+        logInfo('EditPage', '关联新建分类失败');
+      });
   }
 
   private async revealLockedContent(): Promise<void> {
@@ -299,23 +313,21 @@ struct EditPage {
     this.archived = original.archived;
     this.trashed = original.trashed;
     this.locked = original.locked;
-    // 标题栏上的分类颜色只以色条呈现，不铺底色（任务 13.4）
+    // 标题栏上的分类颜色只以色条呈现，不铺底色（任务 13.4）；配色设置决定是否显示
     const colorSetting = await getSetting(SETTING_COLORS_APP);
-    if (original.category !== null && usesCategoryStrip(colorModeOf(colorSetting))) {
-      const argb = parseArgb(original.category.color);
-      if (argb !== null) {
-        let hex = (argb & 0xffffff).toString(16);
-        while (hex.length < 6) {
-          hex = `0${hex}`;
-        }
-        this.categoryStrip = `#${hex}`;
-      }
-    }
+    this.stripEnabled = usesCategoryStrip(colorModeOf(colorSetting));
     this.items = parseChecklist(original.content);
     this.behavior = behaviorOf('0');
     this.refreshInfo();
+    this.updateCategoryStrip();
     this.refreshTimestamps();
     this.ready = true;
+    if (this.consumeOnReady) {
+      this.consumeOnReady = false;
+      this.consumeCreatedCategory().catch(() => {
+        logInfo('EditPage', '关联新建分类失败');
+      });
+    }
     if (captureRequested) {
       // 从“拍照笔记”快捷方式进来：直接调起相机（任务 10.4）
       await this.capture(CaptureMode.Photo);
@@ -1504,6 +1516,68 @@ struct EditPage {
     this.categoriesVisible = true;
   }
 
+  /** 新增类别：先关「分类为」对话框，再打开类别页的仅创建模式（任务 3.3）。 */
+  private openCategoryCreation(): void {
+    this.categoriesVisible = false;
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/CategoryPage', params: { createOnly: true } });
+  }
+
+  /** 消费类别页回传的新建分类；键取走后立即删除，避免返回列表时被误消费（任务 3.4）。 */
+  private async consumeCreatedCategory(): Promise<void> {
+    if (!this.ready) {
+      this.consumeOnReady = true;
+      return;
+    }
+    const createdId = takeCreatedCategoryId();
+    if (createdId === null) {
+      return;
+    }
+    const list = await categories();
+    const created = list.find((category: Category) => category.id === createdId);
+    if (created === undefined) {
+      return;
+    }
+    // 编辑页离开时可能还有一次自动保存在飞行；等它结束再写分类，
+    // 否则它随后会用旧分类覆盖编辑器，造成“提示已保存但实际没保存”
+    await this.waitForPendingSave();
+    this.applyCategory(created);
+    const saved = await this.save(false);
+    if (saved) {
+      promptAction.showToast({ message: $r('app.string.category_saved') });
+    }
+  }
+
+  /** 等待正在进行的保存结束（最多约 5 秒），避免并发保存互相覆盖。 */
+  private async waitForPendingSave(): Promise<void> {
+    for (let i = 0; i < 250 && this.saving; i++) {
+      await new Promise<void>((resolve) => {
+        setTimeout(() => {
+          resolve();
+        }, 20);
+      });
+    }
+  }
+
+  /** 选择、移除或新建分类后统一更新编辑状态、色条与信息面板（任务 3.2）。 */
+  private applyCategory(category: Category | null): void {
+    this.editor.category = category;
+    this.updateCategoryStrip();
+    this.refreshInfo();
+  }
+
+  /** 按「分类配色」设置与当前分类重算标题卡左侧色条。 */
+  private updateCategoryStrip(): void {
+    this.categoryStrip = '';
+    const category = this.editor.category;
+    if (!this.stripEnabled || category === null) {
+      return;
+    }
+    const argb = parseArgb(category.color);
+    if (argb !== null) {
+      this.categoryStrip = argbCss(argb);
+    }
+  }
+
   @Builder
   categorySheet() {
     Column() {
@@ -1513,24 +1587,6 @@ struct EditPage {
         .width('100%')
         .margin({ bottom: 12 })
       List() {
-        ListItem() {
-          Row() {
-            Text($r('app.string.remove_category')) 
-              .fontSize(16)
-              .layoutWeight(1)
-            if (this.editor.category === null) {
-              Text('✓')
-                .fontSize(18)
-            }
-          }
-          .width('100%')
-          .padding({ top: 12, bottom: 12 })
-          .onClick(() => {
-            this.editor.category = null;
-            this.categoriesVisible = false;
-            this.save(false);
-          })
-        }
         ForEach(this.categoryOptions, (category: Category) => {
           ListItem() {
             Row() {
@@ -1545,7 +1601,7 @@ struct EditPage {
             .width('100%')
             .padding({ top: 12, bottom: 12 })
             .onClick(() => {
-              this.editor.category = category;
+              this.applyCategory(category);
               this.categoriesVisible = false;
               this.save(false);
             })
@@ -1554,6 +1610,26 @@ struct EditPage {
       }
       .layoutWeight(1)
       .width('100%')
+      // 底部操作区与安卓 MaterialDialog 一致：negative「移除类别」在左，positive「新增类别」在右
+      Row() {
+        Button($r('app.string.remove_category'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .fontColor($r('app.color.colorAccent'))
+          .onClick(() => {
+            this.applyCategory(null);
+            this.categoriesVisible = false;
+            this.save(false);
+          })
+        Blank()
+        Button($r('app.string.add_category'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .fontColor($r('app.color.colorPrimary'))
+          .onClick(() => {
+            this.openCategoryCreation();
+          })
+      }
+      .width('100%')
+      .margin({ top: 8 })
     }
     .width('100%')
     .height(360)
@@ -1886,10 +1962,11 @@ struct EditPage {
   /**
    * 保存一次。与安卓版编辑页的 saveNote 一致：锁定未验证不保存、空笔记不保存、
    * 无变化不写库；已删除的笔记不重新创建。
+   * 返回是否已经处于“已保存”状态（无变化也算），调用方据此决定要不要提示保存成功。
    */
-  private async save(goingBack: boolean): Promise<void> {
+  private async save(goingBack: boolean): Promise<boolean> {
     if (!this.ready || this.saving) {
-      return;
+      return false;
     }
     this.saving = true;
     try {
@@ -1901,23 +1978,26 @@ struct EditPage {
       this.editor.locked = this.locked;
       this.editor.passwordChecked = this.passwordChecked;
       const plan = planSave(this.editor, this.baselines.persisted, goingBack, false);
-      if (plan.decision === SaveDecision.LockedUnverified || plan.decision === SaveDecision.Unchanged) {
-        return;
+      if (plan.decision === SaveDecision.LockedUnverified) {
+        return false;
+      }
+      if (plan.decision === SaveDecision.Unchanged) {
+        return true;
       }
       if (plan.decision === SaveDecision.Empty) {
         promptAction.showToast({ message: $r('app.string.empty_note_not_saved') });
-        return;
+        return false;
       }
       const current = this.originalCreation === null ? null : await noteById(this.originalCreation);
       if (this.originalCreation !== null && current === null) {
         // 编辑期间被删除：不重新创建（任务 6.2）
         promptAction.showToast({ message: $r('app.string.shortcut_note_deleted') });
-        return;
+        return false;
       }
       const now = Date.now();
       const toPersist = noteToPersist(this.editor, this.baselines, current, plan.updateLastModification, now);
       if (toPersist === null || this.context === null) {
-        return;
+        return false;
       }
       if (this.originalCreation === null) {
         // 新笔记：标识用毫秒时间戳，撞上已有笔记时加一毫秒重试
@@ -1931,12 +2011,12 @@ struct EditPage {
       if (toPersist.locked) {
         if (!canSaveLockedContent(true, isUnlocked())) {
           promptAction.showToast({ message: $r('app.string.note_locked') });
-          return;
+          return false;
         }
         const cipher = await encryptContent(toPersist.content);
         if (cipher === null) {
           promptAction.showToast({ message: $r('app.string.note_locked') });
-          return;
+          return false;
         }
         toPersist.content = cipher;
       }
@@ -1945,6 +2025,7 @@ struct EditPage {
       this.editor = toPersist.copy(true);
       this.originalCreation = toPersist.creation;
       this.refreshTimestamps();
+      return true;
     } finally {
       this.saving = false;
     }

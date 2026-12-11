@@ -40,3 +40,32 @@ export function sameCategory(a: Category | null, b: Category | null): boolean {
   }
   return b === null;
 }
+
+/** 分类名称的校验结果。 */
+export enum CategoryNameProblem {
+  /** 名称可以使用。 */
+  None = 0,
+  /** 去掉首尾空白后为空。 */
+  Empty = 1,
+  /** 与已有分类同名（正在编辑的分类自身不算）。 */
+  Duplicate = 2,
+}
+
+/**
+ * 校验分类名称。与安卓版按名称原样保存的行为一致：去掉首尾空白后比较，区分大小写，
+ * 只阻止完全同名的重复分类。
+ *
+ * @param name      输入框里的名称
+ * @param existing  当前已有的分类
+ * @param editingId 正在编辑的分类标识；新建时为 null
+ */
+export function categoryNameProblem(name: string, existing: Category[], editingId: number | null): CategoryNameProblem {
+  const trimmed = name.trim();
+  if (trimmed === '') {
+    return CategoryNameProblem.Empty;
+  }
+  const duplicate = existing.some((category: Category) => {
+    return category.id !== editingId && category.name.trim() === trimmed;
+  });
+  return duplicate ? CategoryNameProblem.Duplicate : CategoryNameProblem.None;
+}

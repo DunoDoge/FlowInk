@@ -113,14 +113,6 @@
       "value": "取消"
     },
     {
-      "name": "custom",
-      "value": "自定义"
-    },
-    {
-      "name": "flowink_copyright",
-      "value": "Copyleft Feio 2015-2022 · FlowInk 2026"
-    },
-    {
       "name": "note_updated",
       "value": "已更新此笔记"
     },
@@ -303,14 +295,6 @@
     {
       "name": "backup_existing",
       "value": "备份已存在，该备份将被覆盖"
-    },
-    {
-      "name": "backup_folder_sandbox",
-      "value": "应用存储/backup"
-    },
-    {
-      "name": "backup_folder_hint",
-      "value": "备份保存在应用存储中"
     },
     {
       "name": "tag",
@@ -531,10 +515,6 @@
     {
       "name": "saturation",
       "value": "饱和度"
-    },
-    {
-      "name": "brightness",
-      "value": "亮度"
     },
     {
       "name": "opacity",
@@ -1629,6 +1609,26 @@
       "value": "设备位置已关闭"
     },
     {
+      "name": "custom",
+      "value": "自定义"
+    },
+    {
+      "name": "flowink_copyright",
+      "value": "Copyleft Feio 2015-2022 · FlowInk 2026"
+    },
+    {
+      "name": "backup_folder_sandbox",
+      "value": "应用存储/backup"
+    },
+    {
+      "name": "backup_folder_hint",
+      "value": "备份保存在应用存储中"
+    },
+    {
+      "name": "brightness",
+      "value": "亮度"
+    },
+    {
       "name": "common_back",
       "value": "返回"
     },
@@ -1903,6 +1903,10 @@
     {
       "name": "backup_delete_failed",
       "value": "备份删除失败"
+    },
+    {
+      "name": "category_name_exists",
+      "value": "已存在同名分类"
     }
   ]
 }

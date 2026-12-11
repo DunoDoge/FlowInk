@@ -1491,6 +1491,10 @@
     {
       "name": "channel_reminders_name",
       "value": "提醒"
+    },
+    {
+      "name": "category_name_exists",
+      "value": "已存在同名分類"
     }
   ]
 }

@@ -16,7 +16,12 @@ export {
   containsAttachment,
   getAddedAttachments,
 } from './src/main/ets/note/Attachment';
-export { Category, sameCategory } from './src/main/ets/note/Category';
+export {
+  Category,
+  CategoryNameProblem,
+  categoryNameProblem,
+  sameCategory,
+} from './src/main/ets/note/Category';
 export { Note } from './src/main/ets/note/Note';
 export { Tag } from './src/main/ets/note/Tag';
 export {

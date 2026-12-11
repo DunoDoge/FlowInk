@@ -1,5 +1,6 @@
 import noteIdTest from './note/NoteId.test';
 import noteModelTest from './note/Note.test';
+import categoryTest from './note/Category.test';
 import checklistCodecTest from './note/ChecklistCodec.test';
 import checklistOrderTest from './note/ChecklistOrder.test';
 import linkRulesTest from './note/LinkRules.test';
@@ -19,6 +20,7 @@ import noteStatsTest from './note/NoteStats.test';
 export default function testsuite() {
   noteIdTest();
   noteModelTest();
+  categoryTest();
   checklistCodecTest();
   checklistOrderTest();
   linkRulesTest();
