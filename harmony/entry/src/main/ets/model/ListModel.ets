@@ -1,5 +1,6 @@
 import { AttachmentKind, CHECKED_SYM, Note, UNCHECKED_SYM, formatDate, kindOf, relativeTime } from 'domain';
 import { ENVELOPE_PREFIX, NoteSection, SortColumn } from 'data';
+import { formatArgbHex } from './ColorRules';
 
 /**
  * 列表页的展示规则（任务组 5）：视图模式、排序、锁定遮蔽、分类配色、滑动动作与批量操作。
@@ -349,13 +350,17 @@ export function listItemOf(note: Note, options: ListItemOptions, now: number): N
   return item;
 }
 
-/** ARGB 整数变成 #RRGGBB。 */
+/** ARGB 整数变成 CSS 颜色：不透明时输出 `#RRGGBB`，半透明时输出 `#AARRGGBB`。 */
 export function argbCss(argb: number): string {
-  let hex = (argb & 0xffffff).toString(16);
-  while (hex.length < 6) {
-    hex = `0${hex}`;
+  const value = argb >>> 0;
+  if ((value >>> 24) === 0xff) {
+    let hex = (value & 0xffffff).toString(16);
+    while (hex.length < 6) {
+      hex = `0${hex}`;
+    }
+    return `#${hex}`;
   }
-  return `#${hex}`;
+  return `#${formatArgbHex(value)}`;
 }
 
 /**

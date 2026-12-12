@@ -302,12 +302,12 @@ export default function listModelTest() {
 
     it('appliesCategoryColorsToListItems', 0, () => {
       const withCategory = note('标题', '');
-      // 0xFF5722 的十进制表示
-      withCategory.category = new Category(1, '工作', '', String(0xff5722 | 0));
+      // 0xFFFF5722 的十进制表示
+      withCategory.category = new Category(1, '工作', '', String(0xFFFF5722 | 0));
       const options = new ListItemOptions();
       options.colorMode = ColorMode.List;
       const item = listItemOf(withCategory, options, NOW);
-      eq(item.categoryColor, 0xff5722 | 0, '分类颜色');
+      eq(item.categoryColor, 0xFFFF5722 | 0, '分类颜色');
       eq(item.background, '#ff5722', '列表背景色');
       eq(item.foreground, '#000000', '亮色背景上用深色文字');
 
@@ -316,14 +316,26 @@ export default function listModelTest() {
       eq(listItemOf(withCategory, disabled, NOW).background, '', '禁用时不显示颜色');
     });
 
+    it('appliesTranslucentCategoryBackground', 0, () => {
+      const withCategory = note('半透明', '');
+      withCategory.category = new Category(2, '工作', '', String(0x80795548 | 0));
+      const options = new ListItemOptions();
+      options.colorMode = ColorMode.List;
+      const item = listItemOf(withCategory, options, NOW);
+      eq(item.categoryColor, 0x80795548 | 0, '分类颜色保留 alpha');
+      eq(item.background, '#80795548', '列表背景保留 alpha');
+    });
+
     it('computesContrastLikeAndroid', 0, () => {
       // 与安卓版 ColorsUtil 的公式一致：亮度超过 100 用深色文字
       eq(Math.round(colorLuminance(0xffffff)), 255, '白色');
       eq(Math.round(colorLuminance(0x000000)), 0, '黑色');
       eq(contrastOn(0xffffff), '#000000', '白底黑字');
       eq(contrastOn(0x000000), '#FFFFFF', '黑底白字');
-      eq(argbCss(0xff5722), '#ff5722', '补足六位');
-      eq(argbCss(0x00000a), '#00000a', '前导零');
+      eq(argbCss(0xFFFF5722), '#ff5722', '补足六位');
+      eq(argbCss(0xFF00000A), '#00000a', '前导零');
+      eq(argbCss(0x80ff5722), '#80FF5722', '半透明保留 alpha');
+      eq(argbCss(0x00ffffff), '#00FFFFFF', '全透明');
       ok(parseArgb('红色') === null, '认不出来的颜色');
     });
 

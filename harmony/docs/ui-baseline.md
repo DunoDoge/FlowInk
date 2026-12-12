@@ -110,7 +110,13 @@
 | empty_list_text_size | 20 (sp) | 空列表提示 |
 | category_dialog_width | 屏幕宽 60% | 分类编辑弹层宽（CategoryActivity 的 0.6 倍屏宽） |
 | category_color_circle | 60 | 分类色圆（`gray_circle.xml` 60dp） |
-| color_dialog_width | 屏幕宽 82% | 颜色选择弹层宽（按真机实测） |
+| color_palette_circle / spacing | 56 / 8 | 预设色板色圆直径 / 间距（`md_colorchooser_circlesize`、网格 8dp） |
+| color_palette_grid_padding | 16 | 预设色板内边距（`md_stub_colorchooser_grid`） |
+| color_custom_preview_height | 120 | 自定义页颜色预览高度（`md_colorIndicator`） |
+| color_custom_ring | 32 / 3 | 选中环内圈直径 / 描边，随 56vp 圆等比 |
+| color_custom_padding | 24 / 12 | 自定义页滑杆左右留白 / 行间距 |
+| color_hex_field | 140 × 40 | 十六进制输入框宽高（20fp，`#` 前缀） |
+| color_dialog_width | 86% 且 maxWidth 356vp（近似 Android min(屏宽 - 56dp, 356dp)，360vp 屏约 310vp） | 颜色选择弹层宽 |
 | category_confirm_width | 屏幕宽 86% | 删除分类确认弹层宽（按真机实测） |
 | category_dialog_radius | 2 | 弹层卡片圆角（`bg_card` 直角 + 窗口 2dp） |
 | checklist_checkbox_width（checklistview 行内留白） | 42 | 复选框容器宽（安卓 CheckBox 42dp），文字左边缘因此为 82vp |
@@ -190,5 +196,5 @@ PNG 图标需要着色时用 `Image().renderMode(ImageRenderMode.TEMPLATE).fillC
 1. 撤销条"撤销"字色：spec（`ui-fidelity`）定为 #4CAF50（card_undobar_material_text_color），安卓 `styles.xml` 的 UndoBarButton 实际引用 colorAccent #F44336。按 spec 实现。
 2. ic_arrow_back / ic_more_vert / ic_add：安卓侧来自框架与第三方库，不在应用资源里；鸿蒙侧按同款 Material 路径重绘为 SVG，视觉一致。
 3. 系统手势区、安全区与不可定制的系统组件（选择器、系统弹窗等）遵循 HarmonyOS 规范，不强行 1:1。
-4. 分类颜色弹层：安卓 MaterialDialogs 的 ColorChooserDialog 没有中文文案，按钮显示 CUSTOM / CANCEL / DONE；鸿蒙按界面语言用字符串资源「自定义 / 取消 / 确定」，按钮色沿用库默认 `#009688`。自定义颜色已改为 R/G/B 滑杆面板（与安卓一致）。
+4. 分类颜色弹层：安卓 MaterialDialogs 的 ColorChooserDialog 没有中文文案，按钮显示 CUSTOM / PRESETS / CANCEL / DONE；鸿蒙按界面语言用字符串资源「自定义 / 预设 / 取消 / 确定」，按钮色沿用库默认 `#009688`。自定义页按库布局实现 120dp 预览、8 位十六进制与 A/R/G/B 滑杆，alpha 端到端保存并参与列表背景、分类色条的渲染；两处有意偏差（十六进制非法长度不跳黑、确定始终应用当前色）见 `ui-parity.md` CG-13/CG-14。
 5. 桌面卡片的颜色沿用 `colorPrimary` 与 `colors.xml` 的取值，但卡片运行时不引用 `@app.color`，模板里写成同值字面量；尺寸采用 `form_config` 的 2×2 / 4×4 规格（系统不提供 3×1），行高与图标按映射值。

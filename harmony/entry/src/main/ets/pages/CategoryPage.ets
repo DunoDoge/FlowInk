@@ -7,6 +7,17 @@ import {
   saveCategory,
 } from 'data';
 import { Category, CategoryNameProblem, categoryNameProblem, parseCategoryColor } from 'domain';
+import {
+  argbChannels,
+  composeArgb,
+  formatArgbHex,
+  gridColumnsForWidth,
+  paletteIndexOf,
+  PALETTE_CIRCLE_SIZE,
+  PALETTE_SPACING,
+  parseArgbHex,
+  sanitizeHexInput,
+} from '../model/ColorRules';
 import { publishCreatedCategory } from '../model/CategoryPicker';
 
 /** 安卓 arrays.xml 的 material_colors（19 色），弹层与颜色选择器共用。 */
@@ -20,7 +31,9 @@ const PALETTE: number[] = [
 /**
  * 分类管理页（任务 6.8）：列出全部分类与各自的笔记数量，新增、改名、改颜色、删除。
  * 编辑界面按安卓 CategoryActivity（Dialog 主题）实现：宽 60% 的居中白卡，名称居中输入、
- * 60vp 色圆打开 19 色选择器，删除前有确认弹层（任务 13.4）。
+ * 60vp 色圆打开颜色弹层，删除前有确认弹层（任务 13.4）。
+ * 颜色弹层按安卓 MaterialDialogs 的 ColorChooserDialog 实现：预设页（19 色）与自定义页
+ * （120vp 预览 + 8 位 ARGB 十六进制 + A/R/G/B 滑杆）在同一弹层内切换，alpha 可保存。
  */
 @Entry
 @ComponentV2
@@ -32,10 +45,16 @@ struct CategoryPage {
   @Local colorValue: number = PALETTE[0];
   @Local nameProblem: CategoryNameProblem = CategoryNameProblem.None;
   @Local paletteVisible: boolean = false;
-  @Local customMode: boolean = false;
+  /** 颜色弹层的当前页：false 为预设色板页，true 为自定义 ARGB 页。 */
+  @Local customPage: boolean = false;
+  @Local alphaValue: number = 255;
   @Local red: number = 244;
   @Local green: number = 67;
   @Local blue: number = 54;
+  /** 十六进制输入框的文本，8 位 ARGB。 */
+  @Local hexText: string = '';
+  /** 预设色板按可用宽度算出的列数。 */
+  @Local paletteColumns: number = 5;
   @Local confirmingDelete: boolean = false;
   /** 从笔记页的「新增类别」进来：只显示新建卡片，保存后返回上一页。 */
   @Local createOnly: boolean = false;
@@ -188,8 +207,6 @@ struct CategoryPage {
         .backgroundColor(this.colorValue)
         .margin({ top: 20 })
         .onClick(() => {
-          this.syncRgb();
-          this.customMode = false;
           this.openPalette();
         })
 
@@ -225,74 +242,28 @@ struct CategoryPage {
   @Builder
   paletteDialog() {
     Column() {
-      Text($r('app.string.category_color'))
+      Text(this.customPage ? $r('app.string.custom') : $r('app.string.category_color'))
         .fontSize(20)
         .fontWeight(FontWeight.Medium)
         .fontColor($r('app.color.text_color'))
         .width('100%')
+        .padding({ left: 24, right: 24, top: 20 })
 
-      Grid() {
-        ForEach(PALETTE, (color: number) => {
-          GridItem() {
-            Stack() {
-              Column()
-                .width(40)
-                .height(40)
-                .borderRadius(20)
-                .backgroundColor(color)
-              if ((color >>> 0) === (this.colorValue >>> 0)) {
-                Column()
-                  .width(22)
-                  .height(22)
-                  .borderRadius(11)
-                  .border({ width: 2, color: Color.White })
-              }
-            }
-            .width(40)
-            .height(40)
-            .onClick(() => {
-              this.colorValue = color;
-              if (this.customMode) {
-                this.syncRgb();
-              }
-            })
-          }
-        }, (color: number) => String(color))
-      }
-      .columnsTemplate('1fr 1fr 1fr 1fr 1fr')
-      .columnsGap(12)
-      .rowsGap(12)
-      .height(196)
-      .margin({ top: 16 })
-      .width('100%')
-
-      if (this.customMode) {
-        Column() {
-          this.colorSlider('R', this.red, (value: number) => {
-            this.red = value;
-            this.applyRgb();
-          })
-          this.colorSlider('G', this.green, (value: number) => {
-            this.green = value;
-            this.applyRgb();
-          })
-          this.colorSlider('B', this.blue, (value: number) => {
-            this.blue = value;
-            this.applyRgb();
-          })
-        }
-        .width('100%')
-        .margin({ top: 8 })
+      if (this.customPage) {
+        this.customColorPage()
+      } else {
+        this.presetColorPage()
       }
 
       Row() {
-        Button($r('app.string.custom'))
+        Button(this.customPage ? $r('app.string.color_presets') : $r('app.string.custom'))
           .buttonStyle(ButtonStyleMode.TEXTUAL)
           .fontColor($r('app.color.colorPickerAccent'))
           .onClick(() => {
-            this.customMode = !this.customMode;
-            if (this.customMode) {
-              this.syncRgb();
+            if (this.customPage) {
+              this.showPresetPage();
+            } else {
+              this.showCustomPage();
             }
           })
         Blank()
@@ -310,14 +281,112 @@ struct CategoryPage {
           })
       }
       .width('100%')
+      .padding({ left: 24, right: 24, bottom: 8 })
       .margin({ top: 12 })
     }
-    .width('82%')
-    .padding(24)
+    .width('86%')
+    .constraintSize({ maxWidth: 356 })
     .borderRadius(2)
     .backgroundColor($r('app.color.dialog_background'))
     .onClick(() => {
     })
+  }
+
+  /** 预设页（安卓 md_stub_colorchooser_grid）：56dp 圆、8dp 间距、16dp 内边距、按宽度自动列数。 */
+  @Builder
+  presetColorPage() {
+    Column() {
+      Grid() {
+        ForEach(PALETTE, (color: number) => {
+          GridItem() {
+            Stack() {
+              Column()
+                .width(PALETTE_CIRCLE_SIZE)
+                .height(PALETTE_CIRCLE_SIZE)
+                .borderRadius(PALETTE_CIRCLE_SIZE / 2)
+                .backgroundColor(color)
+              if ((color >>> 0) === (this.colorValue >>> 0)) {
+                Column()
+                  .width(32)
+                  .height(32)
+                  .borderRadius(16)
+                  .border({ width: 3, color: Color.White })
+              }
+            }
+            .width(PALETTE_CIRCLE_SIZE)
+            .height(PALETTE_CIRCLE_SIZE)
+            .onClick(() => {
+              this.colorValue = color;
+            })
+          }
+        }, (color: number) => String(color))
+      }
+      .columnsTemplate(this.paletteColumnsTemplate())
+      .columnsGap(PALETTE_SPACING)
+      .rowsGap(PALETTE_SPACING)
+      .height(this.paletteGridHeight())
+      .width('100%')
+      .onAreaChange((_oldArea: Area, newArea: Area) => {
+        const width = Number(newArea.width);
+        if (width <= 0) {
+          return;
+        }
+        const columns = gridColumnsForWidth(width);
+        if (columns !== this.paletteColumns) {
+          this.paletteColumns = columns;
+        }
+      })
+    }
+    .width('100%')
+    .padding(16)
+    .margin({ top: 12 })
+  }
+
+  /** 自定义页（安卓 md_stub_colorchooser_custom）：120dp 预览、8 位十六进制、A/R/G/B 滑杆。 */
+  @Builder
+  customColorPage() {
+    Column() {
+      Column()
+        .width('100%')
+        .height(120)
+        .backgroundColor(this.colorValue)
+
+      Row() {
+        // `#` 与技术示例值不是可本地化文案
+        Text('#')
+          .fontSize(20)
+          .fontColor($r('app.color.text_color'))
+          .margin({ right: 2 })
+        TextInput({ text: this.hexText, placeholder: 'FF2196F3' })
+          .type(InputType.Normal)
+          .fontSize(20)
+          .fontColor($r('app.color.text_color'))
+          .placeholderColor($r('app.color.text_color_lighter'))
+          .backgroundColor(Color.Transparent)
+          .padding(0)
+          .height(40)
+          .width(140)
+          .maxLength(8)
+          .inputFilter('[0-9a-fA-F]')
+          .onChange((value: string) => {
+            this.onHexChanged(value);
+          })
+      }
+      .width('100%')
+      .justifyContent(FlexAlign.Center)
+      .margin({ top: 12 })
+
+      Column() {
+        this.channelSlider(0)
+        this.channelSlider(1)
+        this.channelSlider(2)
+        this.channelSlider(3)
+      }
+      .width('100%')
+      .padding({ left: 24, right: 24 })
+    }
+    .width('100%')
+    .padding({ top: 12, bottom: 12 })
   }
 
   @Builder
@@ -357,34 +426,106 @@ struct CategoryPage {
     })
   }
 
-  /** 自定义颜色的一行：通道名、滑杆与当前值。 */
+  /** ARGB 通道的一行（安卓 SeekBar 行）：通道名、滑杆与当前值。 */
   @Builder
-  colorSlider(label: string, value: number, onChange: (value: number) => void) {
+  channelSlider(index: number) {
     Row() {
-      Text(label)
-        .fontSize(12)
-        .fontColor($r('app.color.text_color_lighter'))
-        .width(16)
-      Slider({ value: value, min: 0, max: 255, step: 1 })
+      Text(this.channelLabel(index))
+        .fontSize(16)
+        .fontColor($r('app.color.text_color'))
+        .width(20)
+        .margin({ right: 4 })
+      Slider({ value: this.channelValue(index), min: 0, max: 255, step: 1 })
         .layoutWeight(1)
         .trackColor($r('app.color.gray_bg'))
-        .selectedColor(this.colorValue)
+        .selectedColor($r('app.color.colorAccent'))
         .onChange((changed: number) => {
-          onChange(Math.round(changed));
+          this.setChannel(index, Math.round(changed));
         })
-      Text(String(Math.round(value)))
-        .fontSize(12)
-        .fontColor($r('app.color.text_color_lighter'))
+      Text(String(this.channelValue(index)))
+        .fontSize(16)
+        .fontColor($r('app.color.text_color'))
         .width(32)
         .textAlign(TextAlign.End)
+        .margin({ left: 4 })
     }
     .width('100%')
-    .height(36)
+    .margin({ top: 12 })
+  }
+
+  /** 通道名：0–3 依次为 A、R、G、B。 */
+  private channelLabel(index: number): Resource {
+    if (index === 0) {
+      return $r('app.string.color_channel_alpha');
+    }
+    if (index === 1) {
+      return $r('app.string.color_channel_red');
+    }
+    if (index === 2) {
+      return $r('app.string.color_channel_green');
+    }
+    return $r('app.string.color_channel_blue');
+  }
+
+  /** 通道当前值；直接读状态，保证滑杆拖动时数值标签同步刷新。 */
+  private channelValue(index: number): number {
+    if (index === 0) {
+      return this.alphaValue;
+    }
+    if (index === 1) {
+      return this.red;
+    }
+    if (index === 2) {
+      return this.green;
+    }
+    return this.blue;
+  }
+
+  private setChannel(index: number, value: number): void {
+    if (index === 0) {
+      this.alphaValue = value;
+    } else if (index === 1) {
+      this.red = value;
+    } else if (index === 2) {
+      this.green = value;
+    } else {
+      this.blue = value;
+    }
+    this.applyChannels();
+  }
+
+  /** 预设页的列模板：按当前列数生成等宽列。 */
+  private paletteColumnsTemplate(): string {
+    let template = '1fr';
+    for (let index = 1; index < this.paletteColumns; index++) {
+      template += ' 1fr';
+    }
+    return template;
+  }
+
+  /** 预设色板按列数算出的行数与高度（不含 16vp 内边距）。 */
+  private paletteGridHeight(): number {
+    const rows = Math.ceil(PALETTE.length / this.paletteColumns);
+    return rows * PALETTE_CIRCLE_SIZE + (rows - 1) * PALETTE_SPACING;
   }
 
   private openPalette(): void {
     this.paletteOriginal = this.colorValue;
+    // 与安卓一致：当前颜色不在 19 色预设里时直接落在自定义页
+    this.customPage = paletteIndexOf(this.colorValue, PALETTE) < 0;
+    this.syncChannels();
+    this.hexText = formatArgbHex(this.colorValue);
     this.paletteVisible = true;
+  }
+
+  private showCustomPage(): void {
+    this.customPage = true;
+    this.syncChannels();
+    this.hexText = formatArgbHex(this.colorValue);
+  }
+
+  private showPresetPage(): void {
+    this.customPage = false;
   }
 
   /** 关闭颜色面板；取消时回到打开前的颜色。 */
@@ -421,17 +562,36 @@ struct CategoryPage {
     }
   }
 
-  /** 把当前颜色拆成 RGB，供滑杆显示。 */
-  private syncRgb(): void {
-    const color = this.colorValue >>> 0;
-    this.red = (color >>> 16) & 0xff;
-    this.green = (color >>> 8) & 0xff;
-    this.blue = color & 0xff;
+  /** 把当前颜色拆成 A/R/G/B，供滑杆与十六进制显示。 */
+  private syncChannels(): void {
+    const channels = argbChannels(this.colorValue);
+    this.alphaValue = channels.alpha;
+    this.red = channels.red;
+    this.green = channels.green;
+    this.blue = channels.blue;
   }
 
-  /** 滑杆变化后合成颜色（不透明度保持 FF）。 */
-  private applyRgb(): void {
-    this.colorValue = (0xff000000 | (this.red << 16) | (this.green << 8) | this.blue) >>> 0;
+  /** 滑杆变化后合成 ARGB，并回填规范化的 8 位十六进制。 */
+  private applyChannels(): void {
+    this.colorValue = composeArgb(this.alphaValue, this.red, this.green, this.blue);
+    this.hexText = formatArgbHex(this.colorValue);
+  }
+
+  /**
+   * 十六进制输入：先过滤非十六进制字符并截断到 8 位，再按安卓 parseColor 的规则解析。
+   * 解析失败（不足 3 位或 5/7 位）时保留上一个有效颜色，不把颜色改成黑色。
+   */
+  private onHexChanged(value: string): void {
+    const sanitized = sanitizeHexInput(value, 8);
+    if (sanitized !== value) {
+      this.hexText = sanitized;
+    }
+    const parsed = parseArgbHex(sanitized);
+    if (parsed === null) {
+      return;
+    }
+    this.colorValue = parsed;
+    this.syncChannels();
   }
 
   private editingCount(): number {

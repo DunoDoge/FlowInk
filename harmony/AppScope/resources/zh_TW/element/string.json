@@ -1495,6 +1495,30 @@
     {
       "name": "category_name_exists",
       "value": "已存在同名分類"
+    },
+    {
+      "name": "custom",
+      "value": "自訂"
+    },
+    {
+      "name": "color_presets",
+      "value": "預設"
+    },
+    {
+      "name": "color_channel_alpha",
+      "value": "A"
+    },
+    {
+      "name": "color_channel_red",
+      "value": "R"
+    },
+    {
+      "name": "color_channel_green",
+      "value": "G"
+    },
+    {
+      "name": "color_channel_blue",
+      "value": "B"
     }
   ]
 }

@@ -1657,6 +1657,26 @@
       "value": "Custom"
     },
     {
+      "name": "color_presets",
+      "value": "Presets"
+    },
+    {
+      "name": "color_channel_alpha",
+      "value": "A"
+    },
+    {
+      "name": "color_channel_red",
+      "value": "R"
+    },
+    {
+      "name": "color_channel_green",
+      "value": "G"
+    },
+    {
+      "name": "color_channel_blue",
+      "value": "B"
+    },
+    {
       "name": "flowink_copyright",
       "value": "Copyleft Feio 2015-2022 · FlowInk 2026"
     },
