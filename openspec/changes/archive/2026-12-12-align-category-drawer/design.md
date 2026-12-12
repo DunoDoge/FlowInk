@@ -29,7 +29,9 @@
 
 `Index` 增加一个分类列表状态，在 bootstrap、`reload()` 与 `onPageShow` 时用 `categories()` 刷新。抽屉上部 List 在分区行之后追加分类行，下部 List 只留「设置」；固定「类别」行删除。
 
-这样分类多时只有上部列表滚动，设置入口仍固定在底部，和安卓「分区列表 + 分类列表 + 设置 footer」的结构一致。备选方案是把分类放进独立 `Scroll`，但那会在 `SideBarContainer` 里再套一层滚动，手势与高度更麻烦。
+分类行的 ForEach 键包含名称、颜色、计数、徽标开关与选中态：ArkUI 在键不变时会复用旧行，只换计数不会让徽标重绘（与列表 `noteRowKey` 的原因相同）。
+
+这样分类多时只有上部列表滚动，设置入口仍固定在底部，和安卓「分区列表 + 分类列表 + 设置 footer」的排列顺序一致（安卓的设置 footer 随分类列表滚动，这里固定在底部，保证分类再多也够得到）。备选方案是把分类放进独立 `Scroll`，但那会在 `SideBarContainer` 里再套一层滚动，手势与高度更麻烦。
 
 ### 2. 编辑器抽成 `components/CategoryEditor.ets`
 
@@ -46,20 +48,20 @@
 编辑器只负责数据写入并发出 `onDeleted(id)` / `onSaved(category)`。`Index` 收到后：
 
 - 用纯函数判断被删的是不是当前分类；是则 `changeSection(Notes, 0)`，否则 `reload()` 并刷新分类行与标题。
-- 改名/改色后刷新分类行，并用新名称更新 `categoryTitle`。
+- 改名/改色后 `reload()` 刷新分类行、分区计数与列表行，并用新名称更新 `categoryTitle`。列表的分类色条取笔记里的分类副本，`noteRowKey` 因此把分类颜色算进行键，否则 ForEach 会复用旧行、色条停在旧颜色。
 
 `CategoryPage` 的仅创建流程继续沿用现有 `publishCreatedCategory` + `router.back()`，不改笔记页消费逻辑。
 
 ### 5. 纯规则放 `model/DrawerCategories.ets`
 
-新增 `drawerCategoryRows(categories, showCount)`（id、名称、颜色、计数、是否显示徽标）与 `shouldResetNavigation(section, currentCategoryId, deletedId)`，在主机单测里锁定排序输入、徽标开关、删除复位与“删别的分类不复位”。行数据直接复用 `Category`，不新建展示类型，避免与数据层重复。
+新增 `drawerCategoryRows(categories, showCount)`（每行包装一个 `Category` 并附带是否显示徽标的开关）与 `shouldResetNavigation(section, currentCategoryId, deletedId)`，在主机单测里锁定排序输入、徽标开关、删除复位与“删别的分类不复位”。行数据只包装 `Category`、不复制它的字段，避免与数据层重复。
 
 ### 6. 行外观按安卓 `drawer_list_item.xml` 与 `category_count_bg.xml`
 
 | 元素 | 安卓 | 鸿蒙 |
 | --- | --- | --- |
 | 行高 / 左右留白 | 48dp / 16dp | 48vp / 16vp |
-| 图标 | 28dp 文件夹，按分类色 tint | 28vp `ic_folder_special_white_24dp`，`Template` + `fillColor(分类色)` |
+| 图标 | 28dp 文件夹，按分类色 tint | 28vp `ic_folder_special_white_24dp`，PNG 用 `colorFilter(分类色)` 着色（`fillColor` 单独设置只对 SVG 生效） |
 | 名称 | 16sp，选中加粗并取分类色，否则 `drawer_text` | 同（16fp） |
 | 计数徽标 | `colorPrimary` 圆角 10dp，白字 11sp，内边距 7×1dp | 同（圆角 10vp、11fp、7×1vp），右外边距 16vp |
 | 计数开关 | `settings_show_category_count` | 同，关闭时不渲染徽标 |
