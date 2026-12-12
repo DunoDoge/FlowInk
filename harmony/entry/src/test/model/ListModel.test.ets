@@ -165,6 +165,20 @@ export default function listModelTest() {
       eq(noteRowKey(locked, off), noteRowKey(locked, off), '同一状态下行键稳定');
     });
 
+    it('changesTheRowKeyWithTheCategoryColor', 0, () => {
+      // 分类改色后笔记行的分类色条要重绘；行键不含分类色时 ForEach 会复用旧行
+      const work = new Category(1, '工作', '', String(0xFFF44336 | 0));
+      const red = note('标题', '正文');
+      red.category = work;
+      const recolored = work.copy();
+      recolored.color = String(0xFF3F51B5 | 0);
+      const blue = note('标题', '正文');
+      blue.category = recolored;
+      const off = maskingStateOf(false, true);
+      ok(noteRowKey(red, off) !== noteRowKey(blue, off), '分类改色后行键要变');
+      eq(noteRowKey(red, off), noteRowKey(red, off), '同一颜色下行键稳定');
+    });
+
     it('doesNotHidePlainTextThatStartsWithTheEnvelopeMarker', 0, () => {
       // ENC1: 只是锁定密文的约定前缀；非锁定笔记里的同名文本不能被误判
       const plain = note('标题', 'ENC1:这不是密文');

@@ -4,6 +4,7 @@ import { i18n } from '@kit.LocalizationKit';
 import { promptAction, window } from '@kit.ArkUI';
 import { AppHint } from '../components/CommonComponents';
 import { CenteredDialog } from '../components/CenteredDialog';
+import { CategoryEditor, CategoryEditorController } from '../components/CategoryEditor';
 import {
   AppSettings,
   changeSorting,
@@ -55,7 +56,7 @@ import {
 } from 'data';
 import {
   SETTING_FILTER_PAST_REMINDERS, SETTING_LAST_UPDATE_CHECK, SETTING_PASSWORD_ACCESS,
-  SETTING_REMINDER_REGISTRY, SETTING_TOUR_COMPLETE,
+  SETTING_REMINDER_REGISTRY, SETTING_SHOW_CATEGORY_COUNT, SETTING_TOUR_COMPLETE,
 } from 'data';
 import {
   Attachment,
@@ -101,6 +102,13 @@ import {
   visibleEntries,
 } from '../model/Navigation';
 import { ReminderRegistry } from '../model/ReminderRegistry';
+import {
+  DrawerCategoryRow,
+  drawerCategoryColor,
+  drawerCategoryRowKey,
+  drawerCategoryRows,
+  shouldResetNavigation,
+} from '../model/DrawerCategories';
 import { notificationText, reminderBodyOf } from '../model/NotificationRules';
 import { isAcceptableReminder } from '../model/ReminderRules';
 import { shareRecords } from '../model/ShareRules';
@@ -167,6 +175,13 @@ struct Index {
   @Local sortLabels: string[] = [];
   /** 归档、提醒、回收站、未分类四个分区的笔记数量，驱动抽屉的动态菜单。 */
   @Local sectionCounts: SectionCount[] = [];
+  /** 抽屉里的分类列表（数据层 `categories()` 的名称顺序）。 */
+  @Local drawerCategories: Category[] = [];
+  /** 抽屉里长按分类打开的编辑弹层。 */
+  @Local categoryEditorVisible: boolean = false;
+  @Local editingCategory: Category | null = null;
+  /** 编辑弹层的返回键入口：系统返回先交给弹层关掉内层弹层。 */
+  private categoryEditorController: CategoryEditorController = new CategoryEditorController();
   /** 提醒分区是否只看过期之前的提醒（安卓版 menu_filter / menu_filter_remove）。 */
   @Local filterPastReminders: boolean = false;
   /** 分类分区是否隐藏已归档笔记（安卓版 menu_filter_category，按分类各存一份设置）。 */
@@ -209,7 +224,15 @@ struct Index {
 
   onPageShow(): void {
     this.consumeLaunchIntent();
-    this.consumePendingCategory();
+    // 在笔记页新建分类后回到列表：抽屉的分类行要立即出现
+    if (this.bootstrapped) {
+      this.refreshDrawerCategories().catch(() => {
+        logInfo('Index', '刷新抽屉分类失败');
+      });
+      this.syncShowCategoryCount().catch(() => {
+        logInfo('Index', '同步分类计数设置失败');
+      });
+    }
     this.refreshPasswordAccess().catch(() => {
       logInfo('Index', '同步访问密码设置失败');
     });
@@ -258,16 +281,6 @@ struct Index {
   /** 当前列表行的遮蔽状态（访问密码开关 + 本次是否已解锁）。 */
   private maskingState(): string {
     return maskingStateOf(this.settings.passwordAccess, isUnlocked());
-  }
-
-  /** 从类别页点某个分类回来：切到分类分区并显示该分类的笔记。 */
-  private consumePendingCategory(): void {
-    const categoryId = AppStorage.get<number>('flowink.pendingCategory');
-    if (categoryId === undefined) {
-      return;
-    }
-    AppStorage.delete('flowink.pendingCategory');
-    this.changeSection(NoteSection.Category, categoryId);
   }
 
   /** 多选操作条出现时状态栏换成黑色（安卓版 ActionMode 的表现）。 */
@@ -456,6 +469,20 @@ struct Index {
     this.displayNotes = displayCopies(loaded, this.settings.passwordAccess, isUnlocked(), decrypted);
     this.lastMaskingState = this.maskingState();
     await this.refreshSectionCounts();
+    await this.refreshDrawerCategories();
+  }
+
+  /** 设置页可能改过「显示分类计数」；回到列表时同步，抽屉的徽标立即跟着变。 */
+  private async syncShowCategoryCount(): Promise<void> {
+    const show = await getBooleanSetting(SETTING_SHOW_CATEGORY_COUNT);
+    if (show !== this.settings.showCategoryCount) {
+      this.settings.showCategoryCount = show;
+    }
+  }
+
+  /** 抽屉里的分类行随列表一起刷新（保存、删除分类后计数与名称都会变）。 */
+  private async refreshDrawerCategories(): Promise<void> {
+    this.drawerCategories = await categories();
   }
 
   /** 各分区的笔记数量，供动态菜单决定隐藏哪些空入口（安卓版 DynamicNavigationLookupTable）。 */
@@ -535,9 +562,62 @@ struct Index {
           this.indexSheetBody()
         }
       }
+
+      // 长按抽屉分类打开的编辑弹层：放在最外层 Stack，遮罩才能同时盖住内容区与抽屉
+      if (this.categoryEditorVisible && this.editingCategory !== null) {
+        CategoryEditor({
+          initialCategory: this.editingCategory,
+          createOnly: false,
+          controller: this.categoryEditorController,
+          onSaved: (category: Category) => {
+            this.closeCategoryEditor();
+            this.onCategorySaved(category).catch(() => {
+              logInfo('Index', '分类保存后刷新失败');
+            });
+          },
+          onDeleted: (categoryId: number) => {
+            this.closeCategoryEditor();
+            this.onCategoryDeleted(categoryId).catch(() => {
+              logInfo('Index', '分类删除后刷新失败');
+            });
+          },
+          onCancel: () => {
+            this.closeCategoryEditor();
+          },
+        })
+      }
     }
     .width('100%')
     .height('100%')
+  }
+
+  /** 关闭抽屉里的分类编辑弹层。 */
+  private closeCategoryEditor(): void {
+    this.categoryEditorVisible = false;
+    this.editingCategory = null;
+  }
+
+  private openCategoryEditor(category: Category): void {
+    this.commitUndo();
+    this.editingCategory = category;
+    this.categoryEditorVisible = true;
+  }
+
+  /** 改名或改色后刷新分类行与列表（每行的分类色条取笔记里的分类副本）；正在浏览该分类时同步标题。 */
+  private async onCategorySaved(category: Category): Promise<void> {
+    if (this.section === NoteSection.Category && this.categoryId === (category.id ?? 0)) {
+      this.categoryTitle = category.name;
+    }
+    await this.reload();
+  }
+
+  /** 删除分类后：删的是当前分类就回「笔记」，否则只刷新抽屉与列表。 */
+  private async onCategoryDeleted(categoryId: number): Promise<void> {
+    if (shouldResetNavigation(this.section, this.categoryId, categoryId)) {
+      await this.changeSection(NoteSection.Notes, 0);
+      return;
+    }
+    await this.reload();
   }
 
   private anyIndexSheet(): boolean {
@@ -590,19 +670,25 @@ struct Index {
             this.changeSection(entry.section, entry.categoryId);
           })
         }, (entry: DrawerEntry) => `${entry.section}${entry.categoryId}`)
+
+        // 分类直接列在分区入口之后（安卓 CategoryMenuTask）：点击过滤，长按编辑
+        ForEach(this.categoryRows(), (row: DrawerCategoryRow) => {
+          ListItem() {
+            this.categoryRow(row)
+          }
+          .onClick(() => {
+            this.changeSection(NoteSection.Category, row.category.id ?? 0);
+          })
+          .gesture(LongPressGesture().onAction(() => {
+            this.openCategoryEditor(row.category);
+          }))
+        }, (row: DrawerCategoryRow) => drawerCategoryRowKey(row, this.isCategorySelected(row)))
       }
       .layoutWeight(1)
       .width('100%')
 
+      // 设置入口固定在底部；分类全部在上部列表里随抽屉滚动
       List() {
-        ListItem() {
-          this.menuRow($r('app.string.categories'), $r('app.media.ic_folder_open_black_48dp'), false)
-        }
-        .onClick(() => {
-          this.drawerOpen = false;
-          this.getUIContext().getRouter().pushUrl({ url: 'pages/CategoryPage' });
-        })
-
         ListItem() {
           this.menuRow($r('app.string.settings'), $r('app.media.ic_settings_black_36dp'), false)
         }
@@ -617,6 +703,57 @@ struct Index {
     .height('100%')
     .backgroundColor($r('app.color.navigation_bg'))
     .shadow({ radius: 24, color: '#66000000', offsetX: 8, offsetY: 0 })
+  }
+
+  /** 抽屉分类行的数据：名称顺序沿用数据层，徽标开关来自「显示分类计数」设置。 */
+  private categoryRows(): DrawerCategoryRow[] {
+    return drawerCategoryRows(this.drawerCategories, this.settings.showCategoryCount);
+  }
+
+  private isCategorySelected(row: DrawerCategoryRow): boolean {
+    return this.section === NoteSection.Category && this.categoryId === (row.category.id ?? 0);
+  }
+
+  /**
+   * 抽屉里的分类行（drawer_list_item.xml）：48vp 行高、28vp 文件夹图标按分类色着色、
+   * 16fp 名称（选中加粗并取分类色）、右侧计数徽标（`colorPrimary` 圆角底 + 白色 11fp）。
+   */
+  @Builder
+  categoryRow(row: DrawerCategoryRow) {
+    Row() {
+      Image($r('app.media.ic_folder_special_white_24dp'))
+        .width($r('app.float.navigation_drawer_icon_size'))
+        .height($r('app.float.navigation_drawer_icon_size'))
+        // PNG 图标按分类色着色：fillColor 只对 SVG 生效，PNG 用同色 colorFilter（API 26）
+        .colorFilter(argbCss(drawerCategoryColor(row.category)))
+      Text(row.category.name)
+        .fontSize($r('app.float.text_big'))
+        .fontWeight(this.isCategorySelected(row) ? FontWeight.Bold : FontWeight.Normal)
+        .fontColor(this.isCategorySelected(row)
+          ? argbCss(drawerCategoryColor(row.category))
+          : $r('app.color.drawer_text'))
+        .layoutWeight(1)
+        .height('100%')
+        .padding({ left: $r('app.float.icon_text_margin'), right: 8 })
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+      if (row.showBadge) {
+        Text(String(row.category.count))
+          .fontSize($r('app.float.text_small'))
+          .fontColor($r('app.color.white'))
+          .backgroundColor($r('app.color.colorPrimary'))
+          .borderRadius($r('app.float.category_count_badge_radius'))
+          .padding({
+            left: $r('app.float.category_count_badge_padding_horizontal'),
+            right: $r('app.float.category_count_badge_padding_horizontal'),
+            top: $r('app.float.category_count_badge_padding_vertical'),
+            bottom: $r('app.float.category_count_badge_padding_vertical'),
+          })
+      }
+    }
+    .width('100%')
+    .height($r('app.float.navigation_drawer_line_height'))
+    .padding({ left: 16, right: 16 })
   }
 
   /** 抽屉行（drawer_list_item.xml）：行高 48vp、图标 28vp、文字 16sp。 */
@@ -2116,6 +2253,13 @@ struct Index {
   }
 
   onBackPress(): boolean {
+    if (this.categoryEditorVisible) {
+      // 编辑弹层内部还有颜色/删除确认弹层：先让弹层关最上层，再关整张卡片
+      if (!this.categoryEditorController.handleBack()) {
+        this.closeCategoryEditor();
+      }
+      return true;
+    }
     if (this.anyIndexSheet()) {
       this.closeIndexSheets();
       return true;

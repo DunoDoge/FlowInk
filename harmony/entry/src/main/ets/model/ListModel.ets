@@ -374,12 +374,12 @@ export function maskingStateOf(passwordAccess: boolean, unlocked: boolean): stri
 /**
  * 列表行的 ForEach 键。不能用笔记标识：编辑后标识不变，行会被复用，标题、正文与日期停在旧值。
  * 键里带上所有会改变这一行外观的字段；内容变化一定会改 `lastModification`；
- * 遮蔽状态变化（切换访问密码、解锁）也要重建行。
+ * 遮蔽状态变化（切换访问密码、解锁）与分类改色（分类色条取的是分类颜色）也要重建行。
  */
 export function noteRowKey(note: Note, maskingState: string): string {
   return `${note.creation}:${note.lastModification}:${note.title}:${note.content.length}:${note.archived}`
     + `:${note.trashed}:${note.locked}:${note.pinned}:${note.alarm ?? ''}:${note.category?.id ?? ''}`
-    + `:${maskingState}`;
+    + `:${note.category?.color ?? ''}:${maskingState}`;
 }
 
 /**

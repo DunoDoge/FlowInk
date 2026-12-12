@@ -57,7 +57,7 @@
 | L-8 | 页面结构 | 锁定的笔记只清空正文，标题不截断（截断条件 `!note.getTitle().equals(titleText)` 恒为假） | 锁定笔记的标题截断成前 4 个字符 | 已修复 | 同上 |
 | L-9 | 导航层级 | 回收站的更多选项里有"清空回收站"（`menu_empty_trash`，带确认弹层与密码验证） | 没有这一项 | 已修复 | `overflowMenu()` 在回收站分区加一项，`confirmEmptyTrash()` + `emptyTrash()` |
 | L-10 | 组件状态 | 提醒分区的更多选项里有"筛选过期提醒 / 移除过期提醒筛选"（`menu_filter` / `menu_filter_remove`） | 没有这一项，提醒分区固定显示全部带提醒的笔记 | 已修复 | 新增 `settings_filter_past_reminders` 设置与 `toggleFilterPastReminders()`；查询层早已支持该参数 |
-| L-11 | 组件状态 | 分类分区的更多选项里有"筛选已归档 / 移除已归档筛选"（`menu_filter_category`，按分类各存一份） | 没有这一项 | 已修复 | 数据层 `listNotesQuery` 增加分类隐藏归档（默认关闭）；列表溢出菜单加「隐藏已归档笔记 / 显示已归档笔记」，按分类存 `settings_filter_archived_in_categories_<id>`。类别页点分类进入该分类列表、长按编辑，入口可达。复验：`docs/screenshots/list/harmony-category-filter.jpeg` |
+| L-11 | 组件状态 | 分类分区的更多选项里有"筛选已归档 / 移除已归档筛选"（`menu_filter_category`，按分类各存一份） | 没有这一项 | 已修复 | 数据层 `listNotesQuery` 增加分类隐藏归档（默认关闭）；列表溢出菜单加「隐藏已归档笔记 / 显示已归档笔记」，按分类存 `settings_filter_archived_in_categories_<id>`。抽屉点分类进入该分类列表、长按编辑，入口可达。复验：`docs/screenshots/list/harmony-category-filter.jpeg` |
 | L-12 | 字体 | 清单未完成项符号 `□`，正文行高约 23dp | 符号 `◻` 字形不同，行高约 15vp | 豁免 E-4 | 系统字体渲染差异，按基线只对齐字号 |
 | L-13 | 颜色 | 底部手势条区域是 `colorPrimaryDark` | 底部手势条区域是浅色 | 豁免 E-1 | 系统手势区由系统决定 |
 | L-14 | 颜色 | 撤销条"撤销"字色是 `colorAccent` `#F44336` | `#4CAF50` | 豁免 | `docs/ui-baseline.md` §5 第 1 条：按 `ui-fidelity` 规格实现 |
@@ -68,13 +68,14 @@
 ## 抽屉
 
 - 安卓截图：`docs/screenshots/drawer/android.png`
-- 鸿蒙截图：`docs/screenshots/drawer/harmony.jpeg`；回收站有笔记时：`harmony-dynamic.jpeg`
-- 核对要点：宽度 264vp、行高 48vp、图标 28vp、顺序（笔记、归档、提醒、回收站、未分类、分类、设置）、选中态（图标与文字 `#303F9F`、文字加粗）、品牌头 130vp。
+- 鸿蒙截图：`docs/screenshots/drawer/harmony-categories.jpeg`（分类行与当前抽屉）；长按编辑：`harmony-category-longpress.jpeg`；删除确认：`harmony-category-delete-confirm.jpeg`；`harmony.jpeg`、`harmony-dynamic.jpeg` 是改动前截图，仍含已删除的「类别」入口
+- 对照截图清单：分类行 安卓 `docs/screenshots/drawer/android.png` / 鸿蒙 `docs/screenshots/drawer/harmony-categories.jpeg`；长按编辑 安卓 `docs/screenshots/category/android.png` / 鸿蒙 `docs/screenshots/drawer/harmony-category-longpress.jpeg`；删除确认 安卓 `docs/screenshots/category/android-delete.png` / 鸿蒙 `docs/screenshots/drawer/harmony-category-delete-confirm.jpeg`
+- 核对要点：宽度 264vp、行高 48vp、图标 28vp、顺序（笔记、归档、提醒、回收站、未分类，之后按名称列出分类，设置固定在底部）、选中态（分区入口图标与文字 `#303F9F`、文字加粗；分类行图标与文字取分类色）、品牌头 130vp、分类计数徽标（`colorPrimary` 圆角 10vp、白色 11fp、7×1vp 内边距）。
 
 | 编号 | 维度 | 安卓表现 | 鸿蒙表现 | 结论 | 备注 |
 | --- | --- | --- | --- | --- | --- |
 | D-1 | 组件状态 | “动态菜单”开启时（默认开）隐藏数量为 0 的归档、提醒、回收站；未分类还要“显示未分类”开关打开（`MainMenuTask.checkSkippableItem`） | 归档、提醒、回收站常显 | 已修复 | `Index.reload()` 刷新四个分区的计数，`drawerEntries()` 改走 `buildMenu()` / `visibleEntries()`；回收站有笔记时入口出现 |
-| D-2 | 页面结构 | 分类直接列在抽屉里（图标换成分类色，右边带计数徽标），没有“类别”入口 | 多一行“类别”，分类进二级页面 | 豁免 | 已列入已知差异；计数徽标同样缺失 |
+| D-2 | 页面结构 | 分类直接列在抽屉里（图标换成分类色，右边带计数徽标），没有“类别”入口 | 同：分区入口之后按名称列全部分类（28vp 文件夹图标按分类色着色、16fp 名称、右侧 `colorPrimary` 圆角计数徽标），设置固定底部；分类多时只有上部列表滚动，已无「类别」入口 | 已修复 | 点击分类按分类过滤并关闭抽屉，长按打开 `CategoryEditor` 弹层；计数为 0 的分类仍显示，「显示分类计数」关闭时不渲染徽标。复验：`docs/screenshots/drawer/harmony-categories.jpeg` |
 | D-3 | 颜色 | 品牌头用 `drawable-nodpi/material_wall.jpg` 居中裁切 | 纯 `colorPrimary` | 已修复 | 复制 `material_wall.jpg` 到媒体资源，品牌头改成图片铺底 |
 | D-4 | 间距 | 分区列表与分类、设置之间没有分隔线 | 中间有一条 1vp `drawer_line` | 已修复 | 去掉分隔线 |
 | D-5 | 字体 | 品牌字用内嵌 RobotoSlab 30sp | 系统字体 30fp | 豁免 E-4 | 字体渲染差异，按基线只对齐字号 |
@@ -165,7 +166,7 @@
 ## 分类
 
 - 安卓截图：`docs/screenshots/category/android.png`；颜色选择：`android-colors.png`；删除确认：`android-delete.png`
-- 鸿蒙截图：`docs/screenshots/category/harmony.jpeg`；颜色选择：`harmony-colors.jpeg`、`harmony-argb.jpeg`；删除确认：`harmony-delete.jpeg`；从笔记新增：`harmony-create-from-note.png`；重名：`harmony-name-exists.png`
+- 鸿蒙截图：编辑弹层（改动前在「类别」页内截取，现由抽屉长按打开）：`docs/screenshots/category/harmony.jpeg`；颜色选择：`harmony-colors.jpeg`、`harmony-argb.jpeg`；删除确认：`harmony-delete.jpeg`；从笔记新增：`harmony-create-from-note.png`；重名：`harmony-name-exists.png`
 - 核对要点：居中弹层（宽 60%、白卡、2vp 圆角）、标题「编辑分类」20sp、名称居中输入带下划线、色圆 60vp、删除/确定按钮颜色、颜色弹层的预设页（56vp 圆、按宽度自动列数、选中环）与自定义页（120vp 预览、8 位十六进制、A/R/G/B 滑杆）、两页切换时标题与左下按钮互换、删除确认文案。
 
 | 编号 | 维度 | 安卓表现 | 鸿蒙表现 | 结论 | 备注 |
@@ -176,11 +177,11 @@
 | CG-4 | 布局尺寸 | 色圆 60dp、编辑弹层宽 60%、颜色弹层宽 `min(屏幕宽 - 56dp, 356dp)` | 60vp / 60% / `86%` 且 `maxWidth 356vp` | 已修复 | 颜色弹层由 82% 改为 86% 并封顶 356vp（近似库公式，360vp 屏约 310 对 304）；色板圆由 40vp 改为 56vp |
 | CG-5 | 颜色 | 删除按钮文字 `colorAccent` 红、确定按钮 `colorPrimary` 靛蓝、标题 20sp Medium | 同 | 一致 | — |
 | CG-6 | 交互路径 | 删除先弹确认框：标题「确定要删除此分类吗？」，分类下有笔记时补「该分类已被用于某些笔记。…」，只有一个红色「确定」 | 点删除直接删除 | 已修复 | 新增确认弹层，按分类笔记数决定是否显示正文 |
-| CG-7 | 组件状态 | 新增分类没有删除按钮，标题仍是「编辑分类」，默认颜色随机取自预设色板 | 新增入口在类别页标题栏与笔记「分类为」对话框；弹层无删除按钮，随机预设色 | 一致 | 从笔记页进入时以 `createOnly` 路由复用同一编辑卡片（见 CG-11） |
+| CG-7 | 组件状态 | 新增分类没有删除按钮，标题仍是「编辑分类」，默认颜色随机取自预设色板 | 新增入口在笔记「分类为」对话框；弹层无删除按钮，随机预设色 | 一致 | 从笔记页进入时以 `createOnly` 路由打开 `CategoryEditor`（见 CG-11） |
 | CG-8 | 布局尺寸 | 确认弹层宽约 86%，卡片小圆角、底部 2dp `#cccccc` 描边 | 同 | 一致 | — |
 | CG-9 | 颜色 | 颜色弹层按钮用 MaterialDialogs 库默认青色 `#009688`，按钮文字是库内未本地化的英文 CUSTOM / PRESETS / CANCEL / DONE | 同色，按钮文字为字符串资源「自定义 / 预设 / 取消 / 确定」 | 豁免 | 上游库未提供中文；按端口规则所有文案走字符串资源（与 D-6 品牌名同类处理） |
 | CG-10 | 页面结构 | 「自定义颜色」是同一弹层里的独立页：120dp 预览、`#` + 8 位十六进制、A/R/G/B 四条 0–255 滑杆；进入该页时标题变 CUSTOM、左下按钮变 PRESETS | 同：120vp 预览、8 位十六进制（hint `FF2196F3`）、A/R/G/B 16sp；标题「自定义」、按钮「预设」 | 已修复 | 复验：`docs/screenshots/category/harmony-argb.jpeg`；布局对照 `md_stub_colorchooser_custom.xml`，安卓端自定义页截图待补（未验证项）。半透明色沿用安卓按 RGB 计算前景色的规则，实际对比度随底层背景变化 |
-| CG-11 | 导航层级 | 长按抽屉里的分类直接打开弹层；新增分类从笔记「分类为」对话框进入 | 抽屉「类别」二级页列出分类，标题栏「新增分类」；笔记页「新增分类」以 `createOnly` 打开同一编辑卡片 | 豁免 | 抽屉仍由 D-2 决定（分类不直接列在抽屉）；笔记页新增路径已修复，见 E-11 |
+| CG-11 | 导航层级 | 长按抽屉里的分类直接打开弹层；新增分类从笔记「分类为」对话框进入 | 同：抽屉长按分类在遮罩下的 `CategoryEditor` 里编辑/删除，抽屉保持为背景；新增分类仍从笔记「分类为」→「新增分类」进入并复用同一组件 | 已修复 | 抽屉不再经过「类别」二级页；改名/改色即时刷新分类行，删除当前分类回到「笔记」。复验：`docs/screenshots/drawer/harmony-category-longpress.jpeg`、`docs/screenshots/drawer/harmony-category-delete-confirm.jpeg` |
 | CG-12 | 颜色 | 弹层遮罩为 MaterialDialog 默认暗度（约 50% 黑） | `dialog_scrim` `#80000000` | 一致 | — |
 | CG-13 | 组件状态 | 十六进制输入每次按键都调用 `Color.parseColor`，长度不合法（如 5/7 位）时颜色落到黑色 | 只在 3/4/6/8 位合法时改色，其他长度保留上一个有效色 | 豁免 | 上游行为会让输入过程闪黑并可能把黑色存进分类；按「不照搬上游缺陷」处理 |
 | CG-14 | 交互路径 | 确定仅在自定义页可见或选中过预设时生效（#1019 的 `shouldApplyColor`），否则保持原色 | 确定始终应用弹层里的当前颜色，取消回滚 | 豁免 | 避免「改完自定义→切回预设→确定无效」；本实现没有回退主题色的缺陷，不需要该补丁 |

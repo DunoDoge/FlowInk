@@ -64,12 +64,12 @@
 | `ui/BackNavigationTest` | 已对应 | `entry/src/test/model/Navigation.test.ets`（返回键顺序） |
 | `ui/BaseEspressoTest` | 不适用 | 测试脚手架或匹配器，鸿蒙侧用 hypium 的等价能力 |
 | `ui/CategoryColorPersistenceTest` | 已对应 | `entry/src/test/model/ListModel.test.ets`（颜色模式与对比色） |
-| `ui/CategoryLifecycleTest` | 部分对应 | `data/src/test/store/Rows.test.ets` 与分类相等规则；界面待设备 |
-| `ui/CategoryMenuFooterTest` | 部分对应 | 行为已按批次实现（见 CHANGELOG），设备断言待补 |
+| `ui/CategoryLifecycleTest` | 部分对应 | `data/src/test/store/Rows.test.ets` 与分类相等规则；抽屉长按编辑/删除后的行消失见 `entry/src/test/model/DrawerCategories.test.ets`；界面待设备 |
+| `ui/CategoryMenuFooterTest` | 部分对应 | 分类行与设置入口并存见 `entry/src/test/model/DrawerCategories.test.ets`；footer 点击的设备断言待补 |
 | `ui/DetailTrashRestoreTest` | 已对应 | `entry/src/test/model/UndoSearch.test.ets`（恢复快照） |
 | `ui/DialogInputsSuggestionsTest` | 部分对应 | 行为已按批次实现（见 CHANGELOG），设备断言待补 |
 | `ui/DiscardAfterReminderTest` | 部分对应 | 行为已按批次实现（见 CHANGELOG），设备断言待补 |
-| `ui/DrawerMenusEspressoTest` | 部分对应 | 行为已按批次实现（见 CHANGELOG），设备断言待补 |
+| `ui/DrawerMenusEspressoTest` | 部分对应 | 抽屉分类行与顺序见 `entry/src/test/model/DrawerCategories.test.ets`，分区入口见 `entry/src/test/model/Navigation.test.ets`；界面待设备 |
 | `ui/EditorDeletedNoteNavigationTest` | 部分对应 | `domain/src/test/note/SaveRules.test.ets`（已删除不复活）；导航待设备 |
 | `ui/FabCameraNoteTest` | 部分对应 | 行为已按批次实现（见 CHANGELOG），设备断言待补 |
 | `ui/FabLifecycleTest` | 部分对应 | 行为已按批次实现（见 CHANGELOG），设备断言待补 |

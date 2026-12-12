@@ -2,8 +2,8 @@
  * 分类选择与新建的跨页面约定。
  *
  * 安卓用 Activity 的 `onActivityResult` 把新建的分类带回笔记页；鸿蒙的路由 `back()`
- * 没有返回值，因此沿用 `Index` 与 `CategoryPage` 之间 `flowink.pendingCategory` 的做法，
- * 用 `AppStorage` 传递新建分类的标识。写入与取走都收在这里，读取方取走后立即删除。
+ * 没有返回值，因此用 `AppStorage` 传递新建分类的标识。写入与取走都收在这里，
+ * 读取方（`EditPage`）取走后立即删除。
  */
 const PENDING_CREATED_CATEGORY = 'flowink.pendingCreatedCategory';
 

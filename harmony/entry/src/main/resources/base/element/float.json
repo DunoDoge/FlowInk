@@ -21,6 +21,18 @@
       "value": "130"
     },
     {
+      "name": "category_count_badge_radius",
+      "value": "10"
+    },
+    {
+      "name": "category_count_badge_padding_horizontal",
+      "value": "7"
+    },
+    {
+      "name": "category_count_badge_padding_vertical",
+      "value": "1"
+    },
+    {
       "name": "activity_horizontal_margin",
       "value": "16"
     },

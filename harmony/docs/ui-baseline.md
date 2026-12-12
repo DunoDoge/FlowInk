@@ -56,7 +56,7 @@
 | location_text（位置行文字） | #9B000000 | #B3FFFFFF | 编辑页位置行 |
 | about_link（about.html 链接色） | #FF0099CC | #FF66B2FF | 关于页的上游链接 |
 
-分类预设色板沿用安卓 `arrays.xml` 的 `material_colors`（19 色，`#F44336`…`#607D8B`），写在 `CategoryPage.ets` 的常量里；它不是 `colors.xml` 的语义色。
+分类预设色板沿用安卓 `arrays.xml` 的 `material_colors`（19 色，`#F44336`…`#607D8B`），写在 `components/CategoryEditor.ets` 的常量里；它不是 `colors.xml` 的语义色。抽屉分类行的图标与选中文字直接用分类自身的 ARGB（含 alpha），不做额外对比度补偿。
 
 ### 深色取值的派生规则
 安卓版没有 `values-night` 色板。HarmonyOS 应用默认跟随系统深浅色（无需在 `app.json5` 配置 `colorMode`），`dark/element/color.json` 覆盖的令牌会自动生效。深色值按以下规则从浅色派生（任务 14.3 界面回归的依据）：
@@ -73,10 +73,13 @@
 | dimens.xml / 布局 | 值 (vp) | 用途 |
 | --- | --- | --- |
 | navigation_drawer_width | 264 | 抽屉宽 |
-| navigation_drawer_line_height | 48 | 抽屉行高 |
-| navigation_drawer_icon_size | 28 | 抽屉图标 |
+| navigation_drawer_line_height | 48 | 抽屉行高（分类行同） |
+| navigation_drawer_icon_size | 28 | 抽屉图标（分类行的文件夹图标同） |
 | navigation_drawer_header_height | 90 | 抽屉分区头高 |
 | navigation_drawer_image_height | 130 | 抽屉品牌头高 |
+| category_count_badge_radius | 10 | 抽屉分类计数徽标圆角（`category_count_bg` 10dp） |
+| category_count_badge_padding_horizontal | 7 | 计数徽标左右内边距（7dp） |
+| category_count_badge_padding_vertical | 1 | 计数徽标上下内边距（1dp） |
 | activity_horizontal_margin / horizontal_margin | 16 | 通用边距 |
 | activity_vertical_margin / vertical_margin | 16 | 通用边距 |
 | padding_half | 8 | 半距 |
@@ -128,6 +131,8 @@
 
 桌面卡片模板里的行高（80）、缩略图宽（80）与分类色条宽（10）写在 `card/CardViews.ets` 的字面量里，不经过 `float.json`（表单模板不引用应用资源）；映射值以该文件为准。
 
+抽屉分类行沿用 `navigation_drawer_line_height`（48vp）、`navigation_drawer_icon_size`（28vp）、`icon_text_margin`（12vp）与 `text_big`（16fp）；计数徽标文字用 `text_small`（11fp）、底色 `colorPrimary`，与安卓 `drawer_list_item.xml` + `category_count_bg.xml` 一致。
+
 ## 3. 字号层级（sp → fp 一比一）
 
 | 样式 | sp | 鸿蒙 float 资源 |
@@ -170,7 +175,7 @@
 | ic_search_white_24dp.png | drawable-xxxhdpi | 列表标题栏搜索 |
 | ic_sort_white_24dp.png | drawable-xxxhdpi | 列表标题栏排序 |
 | ic_attachment_white_24dp.png | drawable-xxxhdpi | 编辑页标题栏附件 |
-| ic_folder_special_white_24dp.png | drawable-xxxhdpi | 编辑页标题栏分类 |
+| ic_folder_special_white_24dp.png | drawable-xxxhdpi | 编辑页标题栏分类、抽屉分类行（按分类色着色） |
 | ic_loyalty_white_24dp.png | drawable-xxxhdpi | 编辑页标题栏标签 |
 | ic_share_white_24dp.png | drawable-xxxhdpi | 编辑页标题栏分享 |
 | ic_select_all_white_24dp.png | drawable-xxxhdpi | 多选栏全选 |
@@ -189,7 +194,7 @@
 | ic_add_circle_white_48dp.png | drawable-xxxhdpi | 桌面卡片工具条-新建 |
 | ic_camera_alt_white_48dp.png | drawable-xxxhdpi | 桌面卡片工具条-拍照 |
 
-PNG 图标需要着色时用 `Image().renderMode(ImageRenderMode.TEMPLATE).fillColor(...)`（黑白镂空后填充），对应安卓 `setColorFilter`。
+PNG 图标需要着色时用 `Image().colorFilter(颜色)`（API 26 起可直接传 `ResourceColor`，对应安卓 `setColorFilter`），抽屉分类行用的是这种方式；抽屉入口图标沿用 `renderMode(ImageRenderMode.Template)` + `fillColor(颜色)`，两者都能给 PNG 着色。`fillColor` 单独设置只对 SVG 生效，`renderMode` 不适用于 SVG。
 
 ## 5. 已知差异（书面豁免）
 

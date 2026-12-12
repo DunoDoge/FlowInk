@@ -1,4 +1,5 @@
 import navigationTest from './model/Navigation.test';
+import drawerCategoriesTest from './model/DrawerCategories.test';
 import onboardingTest from './model/Onboarding.test';
 import listModelTest from './model/ListModel.test';
 import undoSearchTest from './model/UndoSearch.test';
@@ -24,6 +25,7 @@ import widgetTargetsTest from './model/WidgetTargets.test';
  */
 export default function testsuite() {
   navigationTest();
+  drawerCategoriesTest();
   onboardingTest();
   listModelTest();
   undoSearchTest();
