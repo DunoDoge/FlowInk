@@ -346,6 +346,19 @@ export default function saveRulesTest() {
       eq(planSave(withAttachment, new Note(), true, false).decision, SaveDecision.Save, '只有附件的笔记不算空笔记');
     });
 
+    it('emptyChecklistModeIsInitialStateNotContent', 0, () => {
+      // 安卓无对应用例；清单入口的初始状态取自 Fab.java（note.setChecklist(true)），
+      // 空笔记不保存取自 DetailFragment 的保存流程。
+      // 停在空白清单里不能因为 checklist 变化而写出空白笔记。
+      const checklist = new Note();
+      checklist.checklist = true;
+      const baseline = checklist.copy();
+      eq(planSave(checklist, baseline, false, false).decision, SaveDecision.Unchanged,
+        '清单模式本身不算改动，自动保存不创建空白笔记');
+      eq(planSave(checklist, baseline, true, false).decision, SaveDecision.Empty,
+        '离开空白清单时不保存');
+    });
+
     it('unchangedNoteIsNotSaved', 0, () => {
       // spec“原样返回”
       const persisted = note('title', 'content');

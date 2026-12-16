@@ -48,7 +48,7 @@
 | 依赖系统 Kit 的代码、界面流程 | `entry/src/ohosTest/` | `hvigorw onDeviceTest`，需要已签名的真机或模拟器 |
 | `tools/` 下的脚本 | `tools/test/` | `node --test "tools/test/*.test.mjs"` |
 
-- 把安卓的测试类当作行为规格：每个鸿蒙用例注明对应的安卓测试类与用例名。
+- 把安卓的测试类当作行为规格：每个鸿蒙用例注明对应的安卓测试类与用例名；安卓端没有对应用例的新增行为，注明“安卓无对应用例”以及安卓实现或本仓库规格来源。
 - 本地单测只能覆盖不依赖系统 API 的代码，所以需要在主机上验证的算法要写成纯 ArkTS。
 - 安卓兼容算法（不补零的 MD5、DES）只允许出现在导入导出的边界模块，不得用于鸿蒙端自身的数据保护；后者使用系统 CryptoArchitectureKit 的 AES-256-GCM。
 - 新增模块时同步补 `src/test/List.test.ets`；`tools/test.mjs` 以该文件识别带本地单测的模块。

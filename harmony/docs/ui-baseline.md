@@ -68,7 +68,7 @@
 
 ## 2. 尺寸映射（dp → vp 一比一）
 
-鸿蒙侧资源：`entry/src/main/resources/base/element/float.json`。资源名沿用 `dimens.xml`。
+鸿蒙侧资源：`entry/src/main/resources/base/element/float.json`。资源名沿用 `dimens.xml`。FAB 主按钮/迷你按钮的尺寸、间距与右边距与动画行程共用同一组几何值，集中定义在 `entry/src/main/ets/model/FabMenuRules.ets`，不另建 float 资源；下表的 FAB 行保留对应 Android 基线供核对。
 
 | dimens.xml / 布局 | 值 (vp) | 用途 |
 | --- | --- | --- |
@@ -96,8 +96,8 @@
 | attachment_dialog_text_size | 16 (sp) | 附件对话框条目字号 |
 | attachment_dialog_drawable_padding | 12 | 附件对话框图标与文字间距 |
 | attachment_dialog_items_padding | 12 | 附件对话框条目内边距 |
-| fab_right_margin | 8 | FAB 右边距 |
-| fab_size_normal / fab_size_mini | 56 / 40 | FAB 主按钮 / 迷你按钮 |
+| fab_right_margin | 8 | FAB 右边距（`FabMenuRules.FAB_EDGE_MARGIN`） |
+| fab_size_normal / fab_size_mini | 56 / 40 | FAB 主按钮 / 迷你按钮（`FabMenuRules.FAB_MAIN_SIZE` / `FAB_MINI_SIZE`） |
 | fab_radius_normal / fab_radius_mini | 28 / 20 | FAB 圆角（= 半径） |
 | intro_top_padding / intro_bottom_padding / intro_side_padding | 32 / 24 / 64 | 引导页图文留白 |
 | tag_circle_padding | 25 | 标签弹层圆形图标留白 |

@@ -1,7 +1,7 @@
 import { common } from '@kit.AbilityKit';
 import { bundleManager } from '@kit.AbilityKit';
 import { i18n } from '@kit.LocalizationKit';
-import { promptAction, window } from '@kit.ArkUI';
+import { curves, promptAction, window } from '@kit.ArkUI';
 import { AppHint } from '../components/CommonComponents';
 import { CenteredDialog } from '../components/CenteredDialog';
 import { CategoryEditor, CategoryEditorController } from '../components/CategoryEditor';
@@ -55,8 +55,8 @@ import {
   deleteNote,
 } from 'data';
 import {
-  SETTING_FILTER_PAST_REMINDERS, SETTING_LAST_UPDATE_CHECK, SETTING_PASSWORD_ACCESS,
-  SETTING_REMINDER_REGISTRY, SETTING_SHOW_CATEGORY_COUNT, SETTING_TOUR_COMPLETE,
+  SETTING_FAB_EXPANSION_BEHAVIOR, SETTING_FILTER_PAST_REMINDERS, SETTING_LAST_UPDATE_CHECK,
+  SETTING_PASSWORD_ACCESS, SETTING_REMINDER_REGISTRY, SETTING_SHOW_CATEGORY_COUNT, SETTING_TOUR_COMPLETE,
 } from 'data';
 import {
   Attachment,
@@ -121,6 +121,37 @@ import {
   PENDING_TAG,
   PENDING_TAKE_PHOTO,
 } from '../entryability/ShareLaunch';
+import {
+  FAB_ANIMATION_DURATION,
+  FAB_EDGE_MARGIN,
+  FAB_MAIN_SIZE,
+  FAB_MINI_RIGHT_MARGIN,
+  FAB_MINI_SIZE,
+  FabCommand,
+  FabGesture,
+  FabItem,
+  fabCommand,
+  fabMiniBottomMargin,
+  fabTravel,
+} from '../model/FabMenuRules';
+
+/** 位移过冲，与安卓 OvershootInterpolator 的观感一致。 */
+const FAB_OVERSHOOT_CURVE = curves.cubicBezierCurve(0.175, 0.885, 0.32, 1.275);
+
+/** 一个快捷新建入口的展示信息，item 同时决定它的动作和动画位置。 */
+class FabItemEntry {
+  item: FabItem;
+  icon: Resource;
+  label: Resource;
+  color: Resource;
+
+  constructor(item: FabItem, icon: Resource, label: Resource, color: Resource) {
+    this.item = item;
+    this.icon = icon;
+    this.label = label;
+    this.color = color;
+  }
+}
 
 /** 抽屉的一行入口（任务 13.2：顺序与图标对齐安卓版 arrays.xml）。 */
 class DrawerEntry {
@@ -223,6 +254,7 @@ struct Index {
   }
 
   onPageShow(): void {
+    this.fabExpanded = false;
     this.consumeLaunchIntent();
     // 在笔记页新建分类后回到列表：抽屉的分类行要立即出现
     if (this.bootstrapped) {
@@ -231,6 +263,9 @@ struct Index {
       });
       this.syncShowCategoryCount().catch(() => {
         logInfo('Index', '同步分类计数设置失败');
+      });
+      this.refreshFabExpansionBehavior().catch(() => {
+        logInfo('Index', '同步悬浮按钮设置失败');
       });
     }
     this.refreshPasswordAccess().catch(() => {
@@ -252,6 +287,14 @@ struct Index {
   private subscribeDataChanges(): void {
     offDataChanged();
     onDataChanged(this.dataChangeHandler);
+  }
+
+  /** 设置页改过“展开按钮的行为”后，列表页必须立刻使用新值（两个页面各有设置实例）。 */
+  private async refreshFabExpansionBehavior(): Promise<void> {
+    const value = await getBooleanSetting(SETTING_FAB_EXPANSION_BEHAVIOR);
+    if (value !== this.settings.fabExpansionBehavior) {
+      this.settings.fabExpansionBehavior = value;
+    }
   }
 
   /** 设置页可能改过「访问时需输入密码」；回来后同步遮蔽规则并刷新卡片。 */
@@ -287,6 +330,14 @@ struct Index {
   @Monitor('selectedIds')
   onSelectionChanged(): void {
     this.applyStatusBar(this.selectedIds.length > 0);
+  }
+
+  /** 多选、撤销条、抽屉或不可用分区出现时，快捷菜单统一收起（安卓版隐藏 FAB 前先收起）。 */
+  @Monitor('selectedIds', 'drawerOpen', 'section', 'undoMessage')
+  onFabEnvironmentChanged(): void {
+    if (!this.fabAllowed()) {
+      this.fabExpanded = false;
+    }
   }
 
   private async applyStatusBar(selecting: boolean): Promise<void> {
@@ -842,7 +893,10 @@ struct Index {
       .backgroundColor($r('app.color.gray_bg'))
 
       if (this.fabAllowed()) {
-        this.fab()
+        ForEach(this.fabItems(), (entry: FabItemEntry) => {
+          this.fabMini(entry)
+        }, (entry: FabItemEntry) => entry.item.toString())
+        this.fabMain()
       }
 
       if (this.undoMessage !== '') {
@@ -1520,74 +1574,118 @@ struct Index {
     return fabVisible(this.section, this.selectedIds.length, this.undoMessage !== '', this.drawerOpen);
   }
 
-  /** 悬浮按钮（fab.xml）：主按钮 colorAccent，展开后相机/清单/文字笔记三个迷你按钮。 */
+  /** 快捷菜单的三个入口，顺序对应 fab.xml：相机、清单、文本笔记。 */
+  private fabItems(): FabItemEntry[] {
+    return [
+      new FabItemEntry(FabItem.Camera, $r('app.media.camera_white'), $r('app.string.photo'),
+        $r('app.color.action_color')),
+      new FabItemEntry(FabItem.Checklist, $r('app.media.checklist_white'), $r('app.string.checklist'),
+        $r('app.color.colorPrimary')),
+      new FabItemEntry(FabItem.TextNote, $r('app.media.text_box_white'), $r('app.string.text_note'),
+        $r('app.color.colorAccent')),
+    ];
+  }
+
+  /**
+   * 悬浮主按钮（fab.xml）：colorAccent，三个子按钮按最终位置叠放在内容区右下角。
+   * 主按钮与子按钮都是内容区 Stack 的直接子节点，收起时只有主按钮自身挡住列表。
+   */
   @Builder
-  fab() {
-    Column({ space: 8 }) {
-      if (this.fabExpanded) {
-        this.fabMini($r('app.media.camera_white'), $r('app.string.photo'), $r('app.color.action_color'), () => {
-          this.collapseFab();
-          this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: { capture: 'photo' } });
-        })
-        this.fabMini($r('app.media.checklist_white'), $r('app.string.checklist'), $r('app.color.colorPrimary'), () => {
-          this.collapseFab();
-          this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: { checklist: true } });
-        })
-        this.fabMini($r('app.media.text_box_white'), $r('app.string.add_note'), $r('app.color.colorAccent'), () => {
-          this.collapseFab();
-          this.openNewNote();
-        })
-      }
-      Stack() {
-        Image($r('app.media.ic_add'))
-          .width(24)
-          .height(24)
-      }
-      .width($r('app.float.fab_size_normal'))
-      .height($r('app.float.fab_size_normal'))
-      .borderRadius($r('app.float.fab_radius_normal'))
-      .backgroundColor($r('app.color.colorAccent'))
-      .shadow({ radius: 6, color: '#66000000', offsetX: 0, offsetY: 3 })
-      .onClick(() => {
-        if (this.settings.fabExpansionBehavior) {
-          this.fabExpanded = !this.fabExpanded;
-        } else {
-          this.openNewNote();
-        }
-      })
+  fabMain() {
+    Stack() {
+      Image($r('app.media.ic_add'))
+        .width(24)
+        .height(24)
+        .rotate({ angle: this.fabExpanded ? 135 : 0 })
+        .animation({ duration: FAB_ANIMATION_DURATION, curve: FAB_OVERSHOOT_CURVE })
+        .hitTestBehavior(HitTestMode.None)
     }
-    .alignItems(HorizontalAlign.End)
-    .margin({ right: $r('app.float.fab_right_margin'), bottom: $r('app.float.fab_right_margin') })
+    .width(FAB_MAIN_SIZE)
+    .height(FAB_MAIN_SIZE)
+    .borderRadius($r('app.float.fab_radius_normal'))
+    .backgroundColor($r('app.color.colorAccent'))
+    .shadow({ radius: 6, color: '#66000000', offsetX: 0, offsetY: 3 })
+    .margin({ right: FAB_EDGE_MARGIN, bottom: FAB_EDGE_MARGIN })
+    .gesture(GestureGroup(GestureMode.Exclusive,
+      LongPressGesture().onAction(() => {
+        this.onFabGesture(FabGesture.LongPress);
+      }),
+      TapGesture().onAction(() => {
+        this.onFabGesture(FabGesture.ShortPress);
+      })
+    ))
+  }
+
+  /** 子按钮点击：先收起菜单，再进入对应入口。 */
+  private activateFabItem(item: FabItem): void {
+    this.collapseFab();
+    if (item === FabItem.Camera) {
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: { capture: 'photo' } });
+    } else if (item === FabItem.Checklist) {
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/EditPage', params: { checklist: true } });
+    } else {
+      this.openNewNote();
+    }
+  }
+
+  /** 主按钮的短按/长按统一走纯规则，菜单展开时两种手势都只收起。 */
+  private onFabGesture(gesture: FabGesture): void {
+    const command = fabCommand(this.fabExpanded, this.settings.fabExpansionBehavior, gesture);
+    if (command === FabCommand.OpenTextNote) {
+      this.collapseFab();
+      this.openNewNote();
+      return;
+    }
+    this.fabExpanded = command === FabCommand.Expand;
   }
 
   private collapseFab(): void {
     this.fabExpanded = false;
   }
 
-  /** 迷你悬浮按钮：左侧标签（labels_background 底）加 40vp 圆钮。 */
+  /**
+   * 迷你悬浮按钮：左侧白底标签（fab_labels_background 九宫格）加 40vp 圆钮。
+   * 位移放在外层、透明度放在内层，两个属性各自使用一条动画曲线。
+   */
   @Builder
-  fabMini(icon: Resource, label: Resource, color: Resource, onTap: () => void) {
+  fabMini(entry: FabItemEntry) {
     Row() {
-      Text(label)
-        .fontSize($r('app.float.text_normal'))
-        .fontColor($r('app.color.text_color'))
-        .padding({ left: 8, right: 8, top: 4, bottom: 4 })
-        .backgroundColor($r('app.color.labels_background'))
-        .borderRadius(2)
-        .margin({ right: 8 })
-      Stack() {
-        Image(icon)
-          .width(20)
-          .height(20)
+      Row() {
+        Text(entry.label)
+          .fontSize($r('app.float.text_normal'))
+          .fontColor($r('app.color.text_color'))
+          .padding({ left: 8, right: 8, top: 4, bottom: 4 })
+          .backgroundColor($r('app.color.white'))
+          .borderRadius(4)
+          .shadow({ radius: 4, color: '#33000000', offsetX: 0, offsetY: 1 })
+          .margin({ right: 8 })
+          .hitTestBehavior(this.fabExpanded ? HitTestMode.Default : HitTestMode.None)
+        Stack() {
+          Image(entry.icon)
+            .width(20)
+            .height(20)
+            .hitTestBehavior(this.fabExpanded ? HitTestMode.Default : HitTestMode.None)
+        }
+        .width(FAB_MINI_SIZE)
+        .height(FAB_MINI_SIZE)
+        .borderRadius($r('app.float.fab_radius_mini'))
+        .backgroundColor(entry.color)
+        .shadow({ radius: 6, color: '#66000000', offsetX: 0, offsetY: 3 })
+        .hitTestBehavior(this.fabExpanded ? HitTestMode.Default : HitTestMode.None)
       }
-      .width($r('app.float.fab_size_mini'))
-      .height($r('app.float.fab_size_mini'))
-      .borderRadius($r('app.float.fab_radius_mini'))
-      .backgroundColor(color)
-      .shadow({ radius: 6, color: '#66000000', offsetX: 0, offsetY: 3 })
+      .opacity(this.fabExpanded ? 1 : 0)
+      .animation({ duration: FAB_ANIMATION_DURATION, curve: Curve.LinearOutSlowIn })
+      .hitTestBehavior(this.fabExpanded ? HitTestMode.Default : HitTestMode.None)
     }
+    .height(FAB_MINI_SIZE)
+    .margin({ right: FAB_MINI_RIGHT_MARGIN, bottom: fabMiniBottomMargin(entry.item) })
+    .translate({ y: this.fabExpanded ? 0 : fabTravel(entry.item) })
+    .animation({ duration: FAB_ANIMATION_DURATION, curve: FAB_OVERSHOOT_CURVE })
+    .hitTestBehavior(this.fabExpanded ? HitTestMode.Default : HitTestMode.None)
     .onClick(() => {
-      onTap();
+      if (this.fabExpanded) {
+        this.activateFabItem(entry.item);
+      }
     })
   }
 

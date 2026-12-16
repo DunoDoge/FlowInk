@@ -285,6 +285,11 @@ struct EditPage {
         original.category = null;
         original.creation = null;
       }
+      if (checklistRequested) {
+        // 清单模式是这个新笔记的初始状态，不算用户改动；
+        // 否则切到后台或返回时，自动保存会把空清单写成一条空白笔记。
+        original.checklist = true;
+      }
     }
     this.editor = original.copy(true);
     this.originalCreation = original.creation;

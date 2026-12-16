@@ -71,8 +71,8 @@
 | `ui/DiscardAfterReminderTest` | 部分对应 | 行为已按批次实现（见 CHANGELOG），设备断言待补 |
 | `ui/DrawerMenusEspressoTest` | 部分对应 | 抽屉分类行与顺序见 `entry/src/test/model/DrawerCategories.test.ets`，分区入口见 `entry/src/test/model/Navigation.test.ets`；界面待设备 |
 | `ui/EditorDeletedNoteNavigationTest` | 部分对应 | `domain/src/test/note/SaveRules.test.ets`（已删除不复活）；导航待设备 |
-| `ui/FabCameraNoteTest` | 部分对应 | 行为已按批次实现（见 CHANGELOG），设备断言待补 |
-| `ui/FabLifecycleTest` | 部分对应 | 行为已按批次实现（见 CHANGELOG），设备断言待补 |
+| `ui/FabCameraNoteTest` | 部分对应 | 模拟器手测确认点击相机入口进入编辑页，日志显示调用 `CameraPicker::Pick`；模拟器缺少系统相机应用（启动 `PickerAbility` 失败），拍照落库与系统相机取消断言待真机；相机无法拉起时停留空白编辑页、返回后不新增笔记已手测 |
+| `ui/FabLifecycleTest` | 部分对应 | `FabLifecycleTest.fabOpenCloseTest` 对应展开/收起，`FabLifecycleTest.fabActionsTest` 对应相机/清单子按钮可见，均由 `entry/src/test/model/FabMenuRules.test.ets` 覆盖；长按与设置开关安卓无对应用例，已在用例注释中标注来源；模拟器手测覆盖三项快捷入口、主按钮旋转、连续展开动画与返回后收起；自动化 UI 断言待补 |
 | `ui/LockedShortcutLifecycleTest` | 部分对应 | `entry/src/test/model/LockRules.test.ets`（验证时机与隐藏正文）；待设备 |
 | `ui/MrJingleLifecycleTest` | 部分对应 | 行为已按批次实现（见 CHANGELOG），设备断言待补 |
 | `ui/NoteLifecycleTest` | 部分对应 | 规则见 `domain/src/test/note/SaveRules.test.ets`；界面流程待设备 |
