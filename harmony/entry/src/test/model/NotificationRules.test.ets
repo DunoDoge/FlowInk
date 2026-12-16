@@ -15,14 +15,15 @@ export default function notificationRulesTest() {
       const note = new Note();
       note.title = '标题';
       note.content = '正文';
-      const text = notificationText(note, true);
+      const text = notificationText(note, true, '流墨');
       eq(text.title, '标题', '标题');
       eq(text.body, '正文', '正文');
     });
 
     it('fallsBackToAppName', 0, () => {
       const note = new Note();
-      eq(notificationText(note, true).title, 'FlowInk', '没有标题时用应用名');
+      eq(notificationText(note, true, 'FlowInk').title, 'FlowInk', '外文版没有标题时用 FlowInk');
+      eq(notificationText(note, true, '流墨').title, '流墨', '中文版没有标题时用流墨');
     });
 
     it('hidesLockedContentWhenConfigured', 0, () => {
@@ -31,12 +32,12 @@ export default function notificationRulesTest() {
       note.title = '标题';
       note.content = '机密';
       note.locked = true;
-      eq(notificationText(note, true).body, '', '保护隐私时不显示正文');
-      eq(notificationText(note, false).body, '机密', '关闭保护后照常显示');
+      eq(notificationText(note, true, '流墨').body, '', '保护隐私时不显示正文');
+      eq(notificationText(note, false, '流墨').body, '机密', '关闭保护后照常显示');
       ok(!reminderBodyAllowed(note, true), '提醒也不显示正文');
       ok(reminderBodyAllowed(note, false), '关闭保护后提醒显示正文');
-      eq(reminderBodyOf(notificationText(note, true)), '标题', '提醒正文用标题兜底，避免空 content');
-      eq(reminderBodyOf(notificationText(note, false)), '机密', '非锁定提醒照常显示正文');
+      eq(reminderBodyOf(notificationText(note, true, '流墨')), '标题', '提醒正文用标题兜底，避免空 content');
+      eq(reminderBodyOf(notificationText(note, false, '流墨')), '机密', '非锁定提醒照常显示正文');
     });
 
     it('updatesPinnedNotificationOnlyWhenTheContentChanged', 0, () => {
@@ -44,9 +45,9 @@ export default function notificationRulesTest() {
       const note = new Note();
       note.title = '标题';
       note.content = '新正文';
-      ok(pinnedNeedsUpdate('标题', '旧正文', note, true), '正文变了要更新');
-      ok(!pinnedNeedsUpdate('标题', '新正文', note, true), '内容没变不更新');
-      ok(pinnedNeedsUpdate('旧标题', '新正文', note, true), '标题变了要更新');
+      ok(pinnedNeedsUpdate('标题', '旧正文', note, true, '流墨'), '正文变了要更新');
+      ok(!pinnedNeedsUpdate('标题', '新正文', note, true, '流墨'), '内容没变不更新');
+      ok(pinnedNeedsUpdate('旧标题', '新正文', note, true, '流墨'), '标题变了要更新');
     });
   });
 }

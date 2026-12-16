@@ -14,7 +14,7 @@
     },
     {
       "name": "title_activity_list",
-      "value": "FlowInk"
+      "value": "流墨"
     },
     {
       "name": "search",
@@ -142,7 +142,7 @@
     },
     {
       "name": "shared_content_sign",
-      "value": "\n【by FlowInk】"
+      "value": "\n【by 流墨】"
     },
     {
       "name": "sort",
@@ -450,7 +450,7 @@
     },
     {
       "name": "crash_dialog_text",
-      "value": "FlowInk\n 出現錯誤，是否向開發者傳送報告？"
+      "value": "流墨\n 出現錯誤，是否向開發者傳送報告？"
     },
     {
       "name": "crash_dialog_comment_prompt",
@@ -458,11 +458,11 @@
     },
     {
       "name": "crash_toast",
-      "value": "FlowInk出現了一些錯誤\n, 將向開發者傳送錯誤報告！"
+      "value": "流墨出現了一些錯誤\n, 將向開發者傳送錯誤報告！"
     },
     {
       "name": "new_update_available",
-      "value": "偵測到新版本 FlowInk，是否更新?"
+      "value": "偵測到新版本流墨，是否更新?"
     },
     {
       "name": "update",
@@ -762,7 +762,7 @@
     },
     {
       "name": "dashclock_description",
-      "value": "顯示FlowInk 統計資料及最近提醒"
+      "value": "顯示流墨統計資料及最近提醒"
     },
     {
       "name": "settings",
@@ -1366,11 +1366,11 @@
     },
     {
       "name": "tour_request_start",
-      "value": "這是您初次使用Omni Note，請問是否希望觀看使用者導覽？"
+      "value": "這是您初次使用流墨，請問是否希望觀看使用者導覽？"
     },
     {
       "name": "tour_listactivity_intro_title",
-      "value": "歡迎使用 FlowInk ！"
+      "value": "歡迎使用流墨！"
     },
     {
       "name": "tour_listactivity_intro_detail",
@@ -1450,7 +1450,7 @@
     },
     {
       "name": "tour_listactivity_final_detail",
-      "value": "感謝您使用 FlowInk\n\n一款幫助您提高工作效率\n記錄生活中精彩時刻的\n開源筆記！"
+      "value": "感謝您使用流墨\n\n一款幫助您提高工作效率\n記錄生活中精彩時刻的\n開源筆記！"
     },
     {
       "name": "drawer_open",
@@ -1493,6 +1493,14 @@
       "value": "提醒"
     },
     {
+      "name": "flowink_copyright",
+      "value": "Copyleft Feio 2015-2022 · 流墨 2026"
+    },
+    {
+      "name": "settings_import_legacy_summary",
+      "value": "允許還原使用流墨第 6 版之前版本建立的舊備份"
+    },
+    {
       "name": "category_name_exists",
       "value": "已存在同名分類"
     },
@@ -1519,6 +1527,10 @@
     {
       "name": "color_channel_blue",
       "value": "B"
+    },
+    {
+      "name": "app_name",
+      "value": "流墨"
     }
   ]
 }

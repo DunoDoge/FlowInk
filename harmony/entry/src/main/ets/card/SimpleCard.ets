@@ -30,7 +30,7 @@ struct SimpleCard {
           noteId: this.noteId,
         })
       } else {
-        Text('FlowInk')
+        Text($r('app.string.app_name'))
           .fontSize(14)
           .fontColor('#AA000000')
           .width('100%')

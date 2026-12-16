@@ -5,6 +5,7 @@ import {
   PICKER_LANGUAGE_CODES,
   androidDirToQualifier,
   applyBrand,
+  brandNameForQualifier,
   decodeAndroidString,
   decodeEntities,
   mergeEntries,
@@ -119,6 +120,37 @@ test('界面文案里的上游品牌名替换为本应用名称', () => {
   assert.deepEqual(applyBrand('Welcome to Omni Notes!'), { text: 'Welcome to FlowInk!', replaced: true });
   assert.deepEqual(applyBrand('【by Omni Notes】\n'), { text: '【by FlowInk】\n', replaced: true });
   assert.deepEqual(applyBrand('Notes'), { text: 'Notes', replaced: false });
+});
+
+test('只有外文版显示 FlowInk，中文版显示流墨', () => {
+  assert.equal(brandNameForQualifier('base'), 'FlowInk');
+  assert.equal(brandNameForQualifier('en_US'), 'FlowInk');
+  assert.equal(brandNameForQualifier('ja_JP'), 'FlowInk');
+  assert.equal(brandNameForQualifier('zh_CN'), '流墨');
+  assert.equal(brandNameForQualifier('zh_TW'), '流墨');
+  assert.deepEqual(applyBrand('Welcome to Omni Notes!', 'en_US'), { text: 'Welcome to FlowInk!', replaced: true });
+  assert.deepEqual(applyBrand('You launched Omni Note for the first time', 'en_US'), {
+    text: 'You launched FlowInk for the first time',
+    replaced: true,
+  });
+  assert.deepEqual(applyBrand('检测到新版本 Omni Notes，是否更新?', 'zh_CN'), {
+    text: '检测到新版本流墨，是否更新?',
+    replaced: true,
+  });
+  assert.deepEqual(applyBrand('顯示Omni Notes 統計資料及最近提醒', 'zh_TW'), {
+    text: '顯示流墨統計資料及最近提醒',
+    replaced: true,
+  });
+  assert.deepEqual(applyBrand('\\n【来自 Omni Notes】', 'zh_CN'), { text: '\\n【来自流墨】', replaced: true });
+  assert.deepEqual(applyBrand('Omni Notes\\n 出错。是否向开发者发送报告?', 'zh_CN'), {
+    text: '流墨\\n 出错。是否向开发者发送报告?',
+    replaced: true,
+  });
+  assert.deepEqual(applyBrand('\\n【by Omni Notes】', 'zh_TW'), { text: '\\n【by 流墨】', replaced: true });
+  assert.deepEqual(applyBrand('這是您初次使用Omni Note，請問是否希望觀看使用者導覽？', 'zh_TW'), {
+    text: '這是您初次使用流墨，請問是否希望觀看使用者導覽？',
+    replaced: true,
+  });
 });
 
 test('合并时同名的以生成的为准，手写的条目保留在后面', () => {

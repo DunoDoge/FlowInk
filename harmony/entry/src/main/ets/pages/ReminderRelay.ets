@@ -14,6 +14,7 @@ import { publishReminder, ReminderSpec, requestNotificationPermission } from 'pl
 import { isAcceptableReminder } from '../model/ReminderRules';
 import { notificationText, reminderBodyOf } from '../model/NotificationRules';
 import { ReminderRegistry } from '../model/ReminderRegistry';
+import { localizedAppName } from '../common/AppName';
 
 /**
  * 提醒动作的透明中转页（任务 9.5 的退路）：通知上的自定义动作无法在不拉起界面的情况下执行时，
@@ -124,7 +125,7 @@ struct ReminderRelay {
     if (granted) {
       const spec = new ReminderSpec();
       // 与下拉通知一致：锁定笔记只显示标题，不把正文（可能是密文或已解密的私密内容）写进通知
-      const text = notificationText(note, true);
+      const text = notificationText(note, true, localizedAppName(this.appContext));
       spec.at = this.at;
       spec.noteId = this.noteId;
       spec.title = text.title;

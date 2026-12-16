@@ -13,6 +13,7 @@ import {
   encodeRows,
   sanitizeField,
 } from '../model/CardEncoding';
+import { localizedAppName } from './AppName';
 
 /**
  * 卡片的数据组装（任务 11.1、11.2、13.4）：简单卡片与列表卡片共用一套行格式与图片传递方式。
@@ -55,7 +56,7 @@ export function cardRows(notes: Note[], cards: CardNote[], showDate: boolean, sh
 }
 
 class CardPayload {
-  title: string = 'FlowInk';
+  title: string = '';
   items: string = '';
   content: string = '';
   noteId: string = '';
@@ -72,6 +73,7 @@ class CardPayload {
  */
 export async function pushCard(context: common.Context, formId: string, data: CardData): Promise<boolean> {
   const payload = new CardPayload();
+  payload.title = localizedAppName(context);
   const files: fileIo.File[] = [];
   try {
     // 先开文件描述符：开不成的行清掉 image，再编码，避免 formImages 里留下空键

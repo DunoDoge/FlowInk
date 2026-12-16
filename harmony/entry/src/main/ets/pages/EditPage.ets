@@ -113,6 +113,7 @@ import { ReminderRegistry } from '../model/ReminderRegistry';
 import { notificationText, reminderBodyOf } from '../model/NotificationRules';
 import { shareRecords } from '../model/ShareRules';
 import { isAcceptableReminder, reminderOf, snoozeUntil } from '../model/ReminderRules';
+import { localizedAppName } from '../common/AppName';
 
 /**
  * 编辑页（任务组 6 的第一部分）：标题与正文编辑、离开或切后台时自动保存、空笔记不保存、
@@ -904,10 +905,10 @@ struct EditPage {
     }
     const spec = new ReminderSpec();
     // 锁定笔记的提醒通知只显示标题，避免私密正文出现在锁屏/通知中心
-    const text = notificationText(this.editor, true);
+    const text = notificationText(this.editor, true, localizedAppName(this.context));
     spec.at = reminder.at;
     spec.noteId = reminder.noteId;
-    spec.title = this.editor.title === '' ? $r('app.string.app_name').toString() : this.editor.title;
+    spec.title = text.title;
     spec.content = reminderBodyOf(text);
     spec.expiredContent = spec.content;
     const reminderId = await publishReminder(this.context, spec);
@@ -1929,7 +1930,7 @@ struct EditPage {
         promptAction.showToast({ message: $r('app.string.denied_notifications_permission') });
         return;
       }
-      const text = notificationText(this.editor, this.editor.locked);
+      const text = notificationText(this.editor, this.editor.locked, localizedAppName(this.context));
       await publishPinnedNote(this.context, this.originalCreation, text.title, text.body);
     } else {
       await cancelPinnedNote(this.originalCreation);

@@ -14,7 +14,7 @@
     },
     {
       "name": "title_activity_list",
-      "value": "FlowInk"
+      "value": "流墨"
     },
     {
       "name": "search",
@@ -150,7 +150,7 @@
     },
     {
       "name": "shared_content_sign",
-      "value": "\n【来自 FlowInk】"
+      "value": "\n【来自流墨】"
     },
     {
       "name": "sort",
@@ -466,7 +466,7 @@
     },
     {
       "name": "crash_dialog_text",
-      "value": "FlowInk\n 出错。是否向开发者发送报告?"
+      "value": "流墨\n 出错。是否向开发者发送报告?"
     },
     {
       "name": "crash_dialog_comment_prompt",
@@ -474,11 +474,11 @@
     },
     {
       "name": "crash_toast",
-      "value": "FlowInk出现了一些错误\n,将向开发者发送错误报告!"
+      "value": "流墨出现了一些错误\n,将向开发者发送错误报告!"
     },
     {
       "name": "new_update_available",
-      "value": "检测到新版本 FlowInk，是否更新?"
+      "value": "检测到新版本流墨，是否更新?"
     },
     {
       "name": "update",
@@ -810,7 +810,7 @@
     },
     {
       "name": "dashclock_description",
-      "value": "显示FlowInk统计数据及最近提醒"
+      "value": "显示流墨统计数据及最近提醒"
     },
     {
       "name": "settings",
@@ -866,7 +866,7 @@
     },
     {
       "name": "settings_import_legacy_summary",
-      "value": "允许恢复 Omni Note 6 之前的旧版备份"
+      "value": "允许恢复流墨 6 之前的旧版备份"
     },
     {
       "name": "settings_import_from_springpad",
@@ -1454,11 +1454,11 @@
     },
     {
       "name": "tour_request_start",
-      "value": "这是您第一次打开 FlowInk，您想看看应用导览吗？"
+      "value": "这是您第一次打开流墨，您想看看应用导览吗？"
     },
     {
       "name": "tour_listactivity_intro_title",
-      "value": "欢迎使用 FlowInk！"
+      "value": "欢迎使用流墨！"
     },
     {
       "name": "tour_listactivity_intro_detail",
@@ -1542,7 +1542,7 @@
     },
     {
       "name": "tour_listactivity_final_detail",
-      "value": "感谢您使用 FlowInk\n\n一款帮助您提高工作效率\n记录生活中精彩时刻的\n开源笔记应用！"
+      "value": "感谢您使用流墨\n\n一款帮助您提高工作效率\n记录生活中精彩时刻的\n开源笔记应用！"
     },
     {
       "name": "tour_community",
@@ -1634,7 +1634,7 @@
     },
     {
       "name": "flowink_copyright",
-      "value": "Copyleft Feio 2015-2022 · FlowInk 2026"
+      "value": "Copyleft Feio 2015-2022 · 流墨 2026"
     },
     {
       "name": "backup_folder_sandbox",
@@ -1927,6 +1927,10 @@
     {
       "name": "category_name_exists",
       "value": "已存在同名分类"
+    },
+    {
+      "name": "app_name",
+      "value": "流墨"
     }
   ]
 }

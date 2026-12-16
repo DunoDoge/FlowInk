@@ -13,6 +13,7 @@ import { Note, nextReminderOf, parseAlarm } from 'domain';
 import { cancelReminder, publishReminder, ReminderSpec } from 'platform';
 import { notificationText, reminderBodyOf } from '../model/NotificationRules';
 import { ReminderRegistry } from '../model/ReminderRegistry';
+import { localizedAppName } from '../common/AppName';
 
 /**
  * 提醒到点后的处理（任务 9.4）：从通知打开应用时，如果笔记的提醒已经过去，
@@ -58,7 +59,7 @@ export async function handleReminderLaunch(context: common.UIAbilityContext, wan
   if (next > 0) {
     const spec = new ReminderSpec();
     // 锁定笔记的正文不进入通知：这里读到的是 ENC1 密文，且通知在锁屏也可见
-    const text = notificationText(note, true);
+    const text = notificationText(note, true, localizedAppName(context));
     spec.at = next;
     spec.noteId = noteId;
     spec.title = text.title;

@@ -113,6 +113,7 @@ import { notificationText, reminderBodyOf } from '../model/NotificationRules';
 import { isAcceptableReminder } from '../model/ReminderRules';
 import { shareRecords } from '../model/ShareRules';
 import { refreshCards as refreshWidgetCards } from '../common/CardRefresh';
+import { localizedAppName } from '../common/AppName';
 import {
   LAUNCH_EVENT,
   PENDING_NEW_NOTE,
@@ -1787,6 +1788,7 @@ struct Index {
       return;
     }
     const granted = await requestNotificationPermission(this.context);
+    const appName = localizedAppName(this.context);
     const registry = ReminderRegistry.decode(await getSetting(SETTING_REMINDER_REGISTRY));
     for (const note of this.selectedNotes()) {
       note.alarm = String(this.bulkAt);
@@ -1796,7 +1798,7 @@ struct Index {
       }
       const spec = new ReminderSpec();
       // 锁定笔记同样登记提醒，但通知正文用标题兜底，避免密文/私密正文外露
-      const text = notificationText(note, true);
+      const text = notificationText(note, true, appName);
       spec.at = this.bulkAt;
       spec.noteId = note.creation ?? 0;
       spec.title = text.title;

@@ -19,11 +19,22 @@ const LEGACY_LANGUAGES = { in: 'id', iw: 'he' };
 /** 安卓资源限定词里非标准的地区代码，对应的标准代码。 */
 const LEGACY_REGIONS = { SP: 'RS' };
 
+/** 外文版的英文应用名。 */
+export const ENGLISH_BRAND_NAME = 'FlowInk';
+/** 简体与繁体中文版的中文应用名。 */
+export const CHINESE_BRAND_NAME = '流墨';
+
 /**
  * 界面文案里的上游品牌名替换为本应用的名称。上游署名属于关于页的专门文案，另行手写，不经过这里。
- * 每个条目为 [原文, 替换为]。
+ * 每个条目为 [原文, 外文版替换为]；中文版统一替换为“流墨”。
+ * 上游部分文案把品牌写成了单数“Omni Note”，一并替换。
  */
-export const BRAND_REPLACEMENTS = [['Omni Notes', 'FlowInk']];
+export const BRAND_REPLACEMENTS = [['Omni Notes', ENGLISH_BRAND_NAME], ['Omni Note', ENGLISH_BRAND_NAME]];
+
+/** 由鸿蒙资源限定词取应用显示名：中文（zh_CN、zh_TW）为“流墨”，其余语言为 FlowInk。 */
+export function brandNameForQualifier(qualifier = '') {
+  return /^zh(?:_|$)/.test(qualifier) ? CHINESE_BRAND_NAME : ENGLISH_BRAND_NAME;
+}
 
 /**
  * 只供程序取值的字符串数组，不进资源，在代码里用常量表达。
@@ -133,15 +144,38 @@ export function decodeAndroidString(raw) {
   return out;
 }
 
-/** 应用品牌名替换，返回替换后的文案与是否发生替换。 */
-export function applyBrand(text) {
+const CJK_CHARACTER = /[\u2e80-\u9fff\uf900-\ufaff\ufe30-\ufe4f\uff00-\uffef]/;
+
+/**
+ * 中文版的品牌名前后不保留英文版用来分隔单词的 ASCII 空格，
+ * 但英文说明里紧挨着品牌名的空格（如“by 流墨”）保持原样。
+ */
+function tidyChineseBrand(text) {
+  return text.replace(/([ \t]*)流墨([ \t]*)/g, (match, left, right, offset, whole) => {
+    const before = whole.charAt(offset - 1);
+    const after = whole.charAt(offset + match.length);
+    const keepLeft = left !== '' && !CJK_CHARACTER.test(before) ? left : '';
+    const keepRight = right !== '' && !CJK_CHARACTER.test(after) ? right : '';
+    return `${keepLeft}${CHINESE_BRAND_NAME}${keepRight}`;
+  });
+}
+
+/**
+ * 应用品牌名替换，返回替换后的文案与是否发生替换。
+ * qualifier 是鸿蒙资源限定词（如 zh_CN、zh_TW、en_US），省略时按外文版处理。
+ */
+export function applyBrand(text, qualifier = '') {
+  const brand = brandNameForQualifier(qualifier);
   let replaced = false;
   let result = text;
-  for (const [from, to] of BRAND_REPLACEMENTS) {
+  for (const [from] of BRAND_REPLACEMENTS) {
     if (result.includes(from)) {
-      result = result.split(from).join(to);
+      result = result.split(from).join(brand);
       replaced = true;
     }
+  }
+  if (replaced && brand === CHINESE_BRAND_NAME) {
+    result = tidyChineseBrand(result);
   }
   return { text: result, replaced };
 }

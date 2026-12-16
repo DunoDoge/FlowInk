@@ -13,10 +13,10 @@ export class NotificationText {
   body: string = '';
 }
 
-/** 取一条笔记的通知文字；锁定且保护隐私时不显示正文。 */
-export function notificationText(note: Note, hideLockedContent: boolean): NotificationText {
+/** 取一条笔记的通知文字；锁定且保护隐私时不显示正文，没有标题时使用传入的当前语言应用名。 */
+export function notificationText(note: Note, hideLockedContent: boolean, appName: string): NotificationText {
   const text = new NotificationText();
-  text.title = note.title === '' ? 'FlowInk' : note.title;
+  text.title = note.title === '' ? appName : note.title;
   if (note.locked && hideLockedContent) {
     text.body = '';
   } else {
@@ -27,8 +27,8 @@ export function notificationText(note: Note, hideLockedContent: boolean): Notifi
 
 /** 置顶通知是否需要更新：内容或标题变了才重新发布。 */
 export function pinnedNeedsUpdate(previousTitle: string, previousBody: string, note: Note,
-  hideLockedContent: boolean): boolean {
-  const text = notificationText(note, hideLockedContent);
+  hideLockedContent: boolean, appName: string): boolean {
+  const text = notificationText(note, hideLockedContent, appName);
   return text.title !== previousTitle || text.body !== previousBody;
 }
 

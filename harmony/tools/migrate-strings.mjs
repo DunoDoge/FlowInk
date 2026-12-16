@@ -29,6 +29,17 @@ const reportPath = join(root, 'docs', 'i18n-report.md');
 const LANGUAGE_DIR = /^values-[a-z]{2,3}-r[A-Z]{2}$/;
 const DEFAULT_DIR = 'values';
 
+/**
+ * 繁体中文在上游缺少、但文案里含应用名的两条翻译：不补的话会回退到英文的 FlowInk。
+ * 键是鸿蒙资源限定词；只在源语言里不存在同名条目时补入，上游以后补上翻译时自动让位。
+ */
+const MANUAL_TRANSLATIONS = {
+  zh_TW: [
+    { name: 'flowink_copyright', value: 'Copyleft Feio 2015-2022 · 流墨 2026' },
+    { name: 'settings_import_legacy_summary', value: '允許還原使用流墨第 6 版之前版本建立的舊備份' },
+  ],
+};
+
 function parseArgs(argv) {
   const options = { androidRes: resolve(root, '..', 'omniNotes', 'src', 'main', 'res'), check: false };
   for (let i = 0; i < argv.length; i++) {
@@ -81,20 +92,20 @@ function codeList(names) {
   return names.map((name) => `\`${name}\``).join(', ');
 }
 
-function brandEntries(entries) {
+function brandEntries(entries, qualifier) {
   return entries.map((entry) => {
-    const result = applyBrand(entry.value);
+    const result = applyBrand(entry.value, qualifier);
     return { name: entry.name, value: result.text, replaced: result.replaced };
   });
 }
 
-function brandValues(values) {
-  return values.map((value) => applyBrand(value).text);
+function brandValues(values, qualifier) {
+  return values.map((value) => applyBrand(value, qualifier).text);
 }
 
 /** 鸿蒙的字符串数组要求每一项是 { value } 对象。 */
-function toArrayResource(array) {
-  return { name: array.name, value: brandValues(array.values).map((value) => ({ value })) };
+function toArrayResource(array, qualifier) {
+  return { name: array.name, value: brandValues(array.values, qualifier).map((value) => ({ value })) };
 }
 
 function withoutFlag(entries) {
@@ -111,7 +122,7 @@ function main() {
 
   const base = readSourceDir(res, DEFAULT_DIR);
   const baseNames = base.strings.map((entry) => entry.name);
-  const brandedBase = brandEntries(base.strings);
+  const brandedBase = brandEntries(base.strings, 'base');
   const baseValues = new Map(brandedBase.map((entry) => [entry.name, entry.value]));
   const baseArrayLengths = new Map(base.arrays.map((array) => [array.name, array.values.length]));
   const pickerQualifiers = new Map(PICKER_LANGUAGE_CODES.map((code) => [pickerCodeToQualifier(code), code]));
@@ -124,7 +135,7 @@ function main() {
   };
 
   planDir(base, 'base', 'string', withoutFlag(brandedBase));
-  planDir(base, 'base', 'strarray', base.arrays.map(toArrayResource));
+  planDir(base, 'base', 'strarray', base.arrays.map((array) => toArrayResource(array, 'base')));
 
   const rows = [];
   const missingLists = [];
@@ -140,8 +151,15 @@ function main() {
       continue;
     }
 
-    const branded = brandEntries(language.strings);
-    const translated = branded.filter((entry) => baseValues.has(entry.name));
+    const branded = brandEntries(language.strings, qualifier);
+    const sourceNames = new Set(language.strings.map((entry) => entry.name));
+    const manual = (MANUAL_TRANSLATIONS[qualifier] ?? [])
+      .filter((entry) => !sourceNames.has(entry.name))
+      .map((entry) => {
+        const result = applyBrand(entry.value, qualifier);
+        return { name: entry.name, value: result.text, replaced: result.replaced };
+      });
+    const translated = [...branded.filter((entry) => baseValues.has(entry.name)), ...manual];
     const orphans = branded.filter((entry) => !baseValues.has(entry.name)).map((entry) => entry.name);
     const translatedNames = new Set(translated.map((entry) => entry.name));
     const missing = baseNames.filter((name) => !translatedNames.has(name));
@@ -156,7 +174,7 @@ function main() {
 
     planDir(language, qualifier, 'string', withoutFlag(translated));
     if (arrays.length > 0) {
-      planDir(language, qualifier, 'strarray', arrays.map(toArrayResource));
+      planDir(language, qualifier, 'strarray', arrays.map((array) => toArrayResource(array, qualifier)));
     }
     brandReplacements.push(...translated.filter((entry) => entry.replaced).map((entry) => `${qualifier}/${entry.name}`));
 
