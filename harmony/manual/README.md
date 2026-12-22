@@ -9,7 +9,7 @@
 - 语言入口：`https://dunodoge.github.io/FlowInk/manual/`
 - 项目站点根地址：`https://dunodoge.github.io/FlowInk/`，自动进入 `manual/` 手册入口。
 
-上面的地址是 GitHub Pages 项目站路径；只有 Pages 已启用、部署工作流成功运行且实际访问通过后，才可以把地址填进应用的 `model/OfficialLinks.ets`。现在 `OFFICIAL_MANUAL_BASE_URL` 保持空字符串，帮助入口会提示暂不可用，不会打开旧短链。
+上面的地址是 GitHub Pages 项目站路径。Pages 已启用、部署工作流成功运行且线上访问通过后，应用的 `model/OfficialLinks.ets` 中 `OFFICIAL_MANUAL_BASE_URL` 已配置为 `https://dunodoge.github.io/FlowInk/manual`；帮助入口会按界面语言打开对应手册。地址失效时入口会提示暂不可用，不会打开旧短链。
 
 ## 目录
 

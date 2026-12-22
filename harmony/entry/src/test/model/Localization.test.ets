@@ -76,7 +76,12 @@ export default function localizationTest() {
       eq(manualUrlForLanguage('de-DE', base), 'https://example.test/FlowInk/manual/en/', '未启用语言使用英文手册');
       eq(manualUrlForLanguage('zh-Hans', 'http://example.test/manual'), '', '拒绝非 HTTPS 地址');
       eq(manualUrlForLanguage('zh-Hans', ''), '', '未配置地址返回不可用');
-      eq(manualUrlForLanguage('zh-Hans'), '', '正式地址未验证前保持不可用');
+      eq(manualUrlForLanguage('zh-Hans'), 'https://dunodoge.github.io/FlowInk/manual/zh-CN/',
+        '正式地址解析到中文手册');
+      eq(manualUrlForLanguage('en'), 'https://dunodoge.github.io/FlowInk/manual/en/',
+        '正式地址解析到英文手册');
+      eq(manualUrlForLanguage('de-DE'), 'https://dunodoge.github.io/FlowInk/manual/en/',
+        '正式地址下未启用语言也回退英文');
     });
 
     it('publishesOnlyConfiguredProjectLinks', 0, () => {

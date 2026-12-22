@@ -4,12 +4,13 @@ import { manualLocaleForLanguage } from './LocaleCatalog';
  * 关于页与帮助里的正式外部地址。
  *
  * Issues 在仓库里尚未开启，保持空字符串，关于页就不会展示无效链接。
- * 手册的 GitHub Pages 地址在发布并验证前也保持空，入口会显示“暂不可用”。
+ * 手册已部署到 GitHub Pages 的项目路径；该 HTTPS 基地址在线上验证后填入。
+ * 若以后地址失效，入口仍会明确提示“暂不可用”而不会回退旧链接。
  */
 export const FLOWINK_SOURCE_URL: string = 'https://github.com/DunoDoge/FlowInk';
 export const FLOWINK_ISSUES_URL: string = '';
 export const FLOWINK_UPSTREAM_URL: string = 'https://github.com/federicoiosue/Omni-Notes';
-export const OFFICIAL_MANUAL_BASE_URL: string = '';
+export const OFFICIAL_MANUAL_BASE_URL: string = 'https://dunodoge.github.io/FlowInk/manual';
 
 export class OfficialLink {
   labelResource: string = '';
