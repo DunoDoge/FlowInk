@@ -153,6 +153,16 @@ if (!existsSync(landing)) {
   }
 }
 
+const rootIndex = join(root, 'site-dist', 'index.html');
+if (!existsSync(rootIndex)) {
+  errors.push('缺少站点根入口 index.html（/FlowInk/ 不能 404）');
+} else {
+  const html = readFileSync(rootIndex, 'utf8');
+  if (!html.includes('./manual/')) {
+    errors.push('站点根入口没有指向 manual/ 手册入口');
+  }
+}
+
 if (errors.length > 0) {
   for (const error of errors) {
     console.error(error);
@@ -161,4 +171,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`手册站点检查通过：${LOCALES.length} 种语言，${TOPICS.length} 个主题，链接、标注截图与搜索索引均已核对`);
+console.log(`手册站点检查通过：${LOCALES.length} 种语言，${TOPICS.length} 个主题，根入口、链接、标注截图与搜索索引均已核对`);

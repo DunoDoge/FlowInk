@@ -54,6 +54,29 @@ const landing = [
 const landingPath = join(root, 'site-dist', 'manual', 'index.html');
 mkdirSync(dirname(landingPath), { recursive: true });
 writeFileSync(landingPath, landing);
+// GitHub Pages 的项目站点根是 /FlowInk/；发布产物根目录也放一个入口，
+// 直接访问仓库根地址时进入 manual/，避免 404。
+const rootRedirect = [
+  '<!doctype html>',
+  '<html lang="zh-CN">',
+  '<head>',
+  '  <meta charset="utf-8">',
+  '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+  '  <meta name="theme-color" content="#16294A">',
+  '  <meta http-equiv="refresh" content="0; url=./manual/">',
+  '  <link rel="canonical" href="./manual/">',
+  '  <title>流墨使用手册 · FlowInk User Manual</title>',
+  '  <script>location.replace("./manual/" + location.search + location.hash);</script>',
+  '</head>',
+  '<body>',
+  '  <p><a href="./manual/">打开流墨使用手册 · Open the FlowInk User Manual</a></p>',
+  '</body>',
+  '</html>',
+  '',
+].join('\n');
+const rootIndexPath = join(root, 'site-dist', 'index.html');
+mkdirSync(dirname(rootIndexPath), { recursive: true });
+writeFileSync(rootIndexPath, rootRedirect);
 const fallbackPages = writeFallbackPages(join(root, 'site-dist', 'manual'), {
   defaultLocale: manifest.defaultLocale,
   locales: manifest.locales,

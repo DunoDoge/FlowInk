@@ -7,6 +7,7 @@
 - 简体中文：`https://dunodoge.github.io/FlowInk/manual/zh-CN/`
 - 英文：`https://dunodoge.github.io/FlowInk/manual/en/`
 - 语言入口：`https://dunodoge.github.io/FlowInk/manual/`
+- 项目站点根地址：`https://dunodoge.github.io/FlowInk/`，自动进入 `manual/` 手册入口。
 
 上面的地址是 GitHub Pages 项目站路径；只有 Pages 已启用、部署工作流成功运行且实际访问通过后，才可以把地址填进应用的 `model/OfficialLinks.ets`。现在 `OFFICIAL_MANUAL_BASE_URL` 保持空字符串，帮助入口会提示暂不可用，不会打开旧短链。
 
@@ -61,7 +62,7 @@ npm run check
 
 ## 发布与回滚
 
-- `.github/workflows/manual.yml` 在 `harmony` 分支的 `harmony/manual/**` 变更或手动触发时，依次运行安装、`npm test`、`npm run build`、`npm run check`，再经 GitHub Pages 发布 `harmony/manual/site-dist`。仓库的 Pages Source 需要是 GitHub Actions。
-- 部署后访问 `/FlowInk/manual/`、`/FlowInk/manual/zh-CN/`、`/FlowInk/manual/en/` 和至少一个内页，确认页面与搜索资源返回成功；再把正式基地址写入应用。地址验证记录为发布清单的一部分。
+- `.github/workflows/manual.yml` 在 `harmony` 分支的 `harmony/manual/**` 变更或手动触发时，依次运行安装、`npm test`、`npm run build`、`npm run check`，再经 GitHub Pages 发布 `harmony/manual/site-dist`。仓库的 Pages Source 需要是 GitHub Actions，`github-pages` 环境的部署分支策略需要允许 `harmony`。
+- 部署后访问 `/FlowInk/`、`/FlowInk/manual/`、`/FlowInk/manual/zh-CN/`、`/FlowInk/manual/en/` 和至少一个内页，确认根入口重定向、页面与搜索资源返回成功；再把正式基地址写入应用。地址验证记录为发布清单的一部分。
 - 发布前重新确认：两种语言全部主题存在、站内链接与语言切换通过、无视频/GIF、没有旧品牌名/旧图标；应用当前版本的设置名和操作步骤已同步。
 - 手册是独立站点；需要回滚时回退 `harmony/manual/` 的提交并重新部署即可。不要在回滚应用时把旧 `goo.gl` 手册地址填回帮助入口。
