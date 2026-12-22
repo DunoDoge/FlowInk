@@ -15,8 +15,10 @@ import { fileURLToPath } from 'node:url';
 import {
   PICKER_LANGUAGE_CODES,
   PROGRAM_ARRAYS,
+  FLOWINK_COPY_PREFIX,
   androidDirToQualifier,
   applyBrand,
+  findFlowInkCopyCollisions,
   mergeEntries,
   parseStringArrays,
   parseStringElements,
@@ -30,12 +32,11 @@ const LANGUAGE_DIR = /^values-[a-z]{2,3}-r[A-Z]{2}$/;
 const DEFAULT_DIR = 'values';
 
 /**
- * 繁体中文在上游缺少、但文案里含应用名的两条翻译：不补的话会回退到英文的 FlowInk。
+ * 繁体中文在上游缺少、但文案里含应用名的一条翻译：不补的话会回退到英文的 FlowInk。
  * 键是鸿蒙资源限定词；只在源语言里不存在同名条目时补入，上游以后补上翻译时自动让位。
  */
 const MANUAL_TRANSLATIONS = {
   zh_TW: [
-    { name: 'flowink_copyright', value: 'Copyleft Feio 2015-2022 · 流墨 2026' },
     { name: 'settings_import_legacy_summary', value: '允許還原使用流墨第 6 版之前版本建立的舊備份' },
   ],
 };
@@ -126,6 +127,9 @@ function main() {
   const baseValues = new Map(brandedBase.map((entry) => [entry.name, entry.value]));
   const baseArrayLengths = new Map(base.arrays.map((array) => [array.name, array.values.length]));
   const pickerQualifiers = new Map(PICKER_LANGUAGE_CODES.map((code) => [pickerCodeToQualifier(code), code]));
+  const reservedCollisions = new Set([
+    ...findFlowInkCopyCollisions([...base.allStringNames, ...base.allArrayNames]),
+  ]);
 
   /** 待写入的文件：限定词目录、资源类型、条目，以及归属转换器的名称。合并手写条目在落盘前进行。 */
   const files = [];
@@ -144,6 +148,9 @@ function main() {
 
   for (const dir of readdirSync(res).filter((name) => LANGUAGE_DIR.test(name)).sort()) {
     const language = readSourceDir(res, dir);
+    for (const name of findFlowInkCopyCollisions([...language.allStringNames, ...language.allArrayNames])) {
+      reservedCollisions.add(name);
+    }
     const qualifier = androidDirToQualifier(dir);
     const pickerCode = pickerQualifiers.get(qualifier) ?? '';
     if (language.strings.length === 0 && language.arrays.length === 0) {
@@ -201,6 +208,11 @@ function main() {
     if (unknownArrays.length > 0) {
       notes.push(`${dir} 中数组 ${codeList(unknownArrays)} 在默认语言里不存在，未迁移`);
     }
+  }
+
+  if (reservedCollisions.size > 0) {
+    console.error(`上游源出现流墨自有文案保留前缀 ${FLOWINK_COPY_PREFIX} 的键，迁移已停止：${[...reservedCollisions].sort().join(', ')}`);
+    process.exit(2);
   }
 
   const languageRows = rows.filter((row) => !row.emptyDir);

@@ -1,13 +1,15 @@
 import { common } from '@kit.AbilityKit';
 import { bundleManager } from '@kit.AbilityKit';
+import { LengthMetrics } from '@kit.ArkUI';
+import { currentLayoutDirection } from '../common/LanguageRuntime';
 import { AppTitleBar } from '../components/CommonComponents';
-import { getSetting, initializePreferences, setSetting } from 'data';
+import { initializePreferences, setSetting } from 'data';
 import { SETTING_LAST_UPDATE_CHECK } from 'data';
+import { RELEASE_NOTES, ReleaseNote } from '../model/ReleaseNotes';
 
 /**
- * 更新日志页（任务 4.7）。安卓版用 changeloglib 内置历次版本的说明；
- * 这里先显示当前版本与“暂无更新说明”，版本条目在内容补齐时写入资源。
- * 打开页面时记住当前版本，下次升级后主界面据此判断是否要显示更新日志。
+ * 更新日志页：展示流墨自己维护的全部版本条目。首次看到某版本后会记下已展示版本，
+ * 后续升级由 Index 的启动逻辑决定是否自动弹出。
  */
 @Entry
 @ComponentV2
@@ -29,31 +31,66 @@ struct ChangelogPage {
   build() {
     Column() {
       AppTitleBar({
-        title: $r('app.string.settings_changelog'),
+        title: $r('app.string.flowink_changelog_title'),
         showBack: true,
         onBack: () => {
           this.getUIContext().getRouter().back();
         },
       })
 
-      Column() {
-        Text(this.versionName)
-          .fontSize(18)
-          .fontWeight(FontWeight.Medium)
-          .fontColor($r('app.color.text_color'))
-          .width('100%')
-        Text($r('app.string.changelog_empty'))
-          .fontSize(14)
-          .fontColor($r('app.color.text_color_lighter'))
-          .width('100%')
-          .margin({ top: 8 })
+      Scroll() {
+        Column() {
+          ForEach(RELEASE_NOTES, (note: ReleaseNote) => {
+            Column() {
+              Text(note.version)
+                .fontSize(21)
+                .fontWeight(FontWeight.Bold)
+                .fontColor($r('app.color.text_color'))
+                .width('100%')
+              Text($r('app.string.' + note.titleResource))
+                .fontSize(16)
+                .fontWeight(FontWeight.Medium)
+                .fontColor($r('app.color.colorAccent'))
+                .width('100%')
+                .margin({ top: 4 })
+              ForEach(note.bulletResources, (resourceName: string) => {
+                Row() {
+                  Text('•')
+                    .fontSize(16)
+                    .fontColor($r('app.color.text_color_lighter'))
+                    .margin({ end: LengthMetrics.vp(8) })
+                  Text($r('app.string.' + resourceName))
+                    .fontSize(14)
+                    .lineHeight(22)
+                    .fontColor($r('app.color.text_color'))
+                    .layoutWeight(1)
+                }
+                .width('100%')
+                .alignItems(VerticalAlign.Top)
+                .margin({ top: 10 })
+              }, (resourceName: string) => resourceName)
+            }
+            .width('100%')
+            .alignItems(HorizontalAlign.Start)
+            .padding({
+              start: LengthMetrics.vp(16),
+              end: LengthMetrics.vp(16),
+              top: LengthMetrics.vp(18),
+              bottom: LengthMetrics.vp(18),
+            })
+            .backgroundColor($r('app.color.materialGrey100'))
+          }, (note: ReleaseNote) => note.version)
+        }
+        .width('100%')
+        .padding({ bottom: 24 })
       }
-      .width('100%')
-      .padding({ left: 16, right: 16, top: 8 })
       .layoutWeight(1)
+      .width('100%')
+      .scrollBar(BarState.Auto)
     }
     .width('100%')
     .height('100%')
     .backgroundColor($r('app.color.materialGrey100'))
+    .direction(currentLayoutDirection())
   }
 }

@@ -4,6 +4,8 @@
  * 本阶段不呈现沉浸光感（任务 13.3、spec `immersive-visuals` 的推迟基线）：
  * 组件全部是普通样式；颜色、字号与尺寸取自安卓版映射（docs/ui-baseline.md）。
  */
+import { LengthMetrics } from '@kit.ArkUI';
+import { currentAppLanguageIsRtl, currentLayoutDirection } from '../common/LanguageRuntime';
 
 /** 标题栏图标区的可用宽度：48vp 触达目标内放 24vp 图标。 */
 const TITLE_BAR_ICON_SIZE: number = 24;
@@ -25,6 +27,7 @@ export struct AppTitleBar {
           Image($r('app.media.ic_arrow_back'))
             .width(TITLE_BAR_ICON_SIZE)
             .height(TITLE_BAR_ICON_SIZE)
+            .rotate({ angle: currentAppLanguageIsRtl() ? 180 : 0 })
         }
         .width(48)
         .height('100%')
@@ -38,12 +41,12 @@ export struct AppTitleBar {
         .fontWeight(FontWeight.Medium)
         .fontColor(Color.White)
         .layoutWeight(1)
-        .margin({ left: this.showBack ? 0 : 16 })
+        .margin({ start: LengthMetrics.vp(this.showBack ? 0 : 16) })
       if (this.actionLabel !== null) {
         Text(this.actionLabel)
           .fontSize($r('app.float.text_big'))
           .fontColor(Color.White)
-          .padding({ left: 16, right: 16 })
+          .padding({ start: LengthMetrics.vp(16), end: LengthMetrics.vp(16) })
           .onClick(() => {
             this.onAction();
           })
@@ -52,6 +55,7 @@ export struct AppTitleBar {
     .width('100%')
     .height($r('app.float.toolbar_height'))
     .backgroundColor($r('app.color.colorPrimary'))
+    .direction(currentLayoutDirection())
   }
 }
 
@@ -76,14 +80,19 @@ export struct AppListItem {
           .fontColor($r('app.color.text_color_lighter'))
       }
       if (this.showChevron) {
-        Text('›')
+        Text(currentAppLanguageIsRtl() ? '‹' : '›')
           .fontSize($r('app.float.text_big_widget'))
           .fontColor($r('app.color.text_color_lighter'))
-          .margin({ left: 6 })
+          .margin({ start: LengthMetrics.vp(6) })
       }
     }
     .width('100%')
-    .padding({ left: 16, right: 16, top: 14, bottom: 14 })
+    .padding({
+      start: LengthMetrics.vp(16),
+      end: LengthMetrics.vp(16),
+      top: LengthMetrics.vp(14),
+      bottom: LengthMetrics.vp(14),
+    })
     .onClick(() => {
       this.onTap();
     })

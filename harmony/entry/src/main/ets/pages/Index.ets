@@ -70,7 +70,10 @@ import {
   removeTags,
   tagLabel,
 } from 'domain';
-import { isDebugVersion, shouldShowChangelog, shouldShowTour } from '../model/Onboarding';
+import BuildProfile from 'entry/BuildProfile';
+import { shouldShowChangelog, shouldShowTour } from '../model/Onboarding';
+import { currentLayoutDirection } from '../common/LanguageRuntime';
+import { RELEASE_NOTES } from '../model/ReleaseNotes';
 import { shouldRequirePasswordOnStart } from '../model/LockRules';
 import {
   SORT_OPTIONS,
@@ -259,6 +262,9 @@ struct Index {
     this.consumeLaunchIntent();
     // 在笔记页新建分类后回到列表：抽屉的分类行要立即出现
     if (this.bootstrapped) {
+      this.routeOnboarding().catch(() => {
+        logInfo('Index', '页面显示后检查导览与更新日志失败');
+      });
       this.refreshDrawerCategories().catch(() => {
         logInfo('Index', '刷新抽屉分类失败');
       });
@@ -434,7 +440,7 @@ struct Index {
     initializeSettings(context);
     await initializePreferences(context);
     this.settings = await loadSettings();
-    applyLanguageSetting(this.settings);
+    await applyLanguageSetting(this.settings);
     setFileLogging(this.settings.fileLogging);
     await initializeDatabase(context);
     this.filterPastReminders = await getBooleanSetting(SETTING_FILTER_PAST_REMINDERS);
@@ -461,14 +467,14 @@ struct Index {
 
   private async routeOnboarding(): Promise<void> {
     const info = bundleManager.getBundleInfoForSelfSync(bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT);
-    const debug = isDebugVersion(info.versionName);
+    const debug = BuildProfile.DEBUG;
     const tourComplete = await getBooleanSetting(SETTING_TOUR_COMPLETE);
     if (shouldShowTour(tourComplete, debug)) {
       this.getUIContext().getRouter().pushUrl({ url: 'pages/TourPage' });
       return;
     }
     const lastVersion = await getSetting(SETTING_LAST_UPDATE_CHECK);
-    if (shouldShowChangelog(lastVersion, info.versionName, debug)) {
+    if (shouldShowChangelog(lastVersion, info.versionName, debug, RELEASE_NOTES.length > 1)) {
       this.getUIContext().getRouter().pushUrl({ url: 'pages/ChangelogPage' });
       return;
     }
@@ -641,6 +647,7 @@ struct Index {
     }
     .width('100%')
     .height('100%')
+    .direction(currentLayoutDirection())
   }
 
   /** 关闭抽屉里的分类编辑弹层。 */

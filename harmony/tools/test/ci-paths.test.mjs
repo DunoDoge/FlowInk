@@ -15,10 +15,11 @@ const readWorkflow = (name) => readFileSync(join(workflowsDir, name), 'utf8');
 const CI = readWorkflow('main.yml');
 const CODEQL = readWorkflow('codeql-analysis.yml');
 const HARMONY = readWorkflow('harmony.yml');
+const MANUAL = readWorkflow('manual.yml');
 
 /** 返回这批改动会触发的工作流名称。 */
 function triggeredBy(changedFiles, event = 'push') {
-  return [CI, CODEQL, HARMONY]
+  return [CI, CODEQL, HARMONY, MANUAL]
     .filter((workflow) => isTriggeredBy(workflow, event, changedFiles))
     .map((workflow) => /^name:\s*(.+)$/m.exec(workflow)[1].replace(/["']/g, ''));
 }
@@ -77,6 +78,14 @@ test('同时改两套工程时两边都触发', () => {
 
 test('改鸿蒙工作流自身时触发鸿蒙工作流，不被安卓工作流忽略', () => {
   assert.deepEqual(triggeredBy(['.github/workflows/harmony.yml']), ['CI', 'CodeQL', 'HarmonyOS CI']);
+});
+
+test('只改在线手册时触发鸿蒙检查和手册发布工作流', () => {
+  assert.deepEqual(triggeredBy(['harmony/manual/zh-CN/notes.md']), ['HarmonyOS CI', 'FlowInk manual']);
+});
+
+test('改手册工作流自身时触发手册工作流，不影响安卓构建路径', () => {
+  assert.deepEqual(triggeredBy(['.github/workflows/manual.yml']), ['CI', 'CodeQL', 'FlowInk manual']);
 });
 
 test('同一套判定对 pull_request 事件同样成立', () => {

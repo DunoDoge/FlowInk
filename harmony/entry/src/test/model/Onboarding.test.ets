@@ -3,11 +3,16 @@ import { eq, ok } from '../TestSupport';
 import {
   TOUR_CONTENT,
   TOUR_PAGES,
-  isDebugVersion,
   shouldShowChangelog,
   shouldShowTour,
 } from '../../main/ets/model/Onboarding';
-import { SETTINGS_GROUPS, allSettingKeys, missingSettingKeys } from '../../main/ets/model/SettingsGroups';
+import {
+  SETTINGS_GROUPS,
+  actionItems,
+  allSettingKeys,
+  missingSettingKeys,
+} from '../../main/ets/model/SettingsGroups';
+import { RELEASE_NOTES, releaseNoteForVersion } from '../../main/ets/model/ReleaseNotes';
 import { SETTINGS } from 'data';
 
 /**
@@ -17,31 +22,41 @@ import { SETTINGS } from 'data';
 export default function onboardingTest() {
   describe('OnboardingTest', () => {
     it('showsTheTourOnFirstRun', 0, () => {
+      // 安卓无单测用例；来源：安卓 IntroActivity 的首次启动判断与本仓库 app-settings 规范
       ok(shouldShowTour(false, false), '首次运行显示引导');
       ok(!shouldShowTour(true, false), '看过之后不再显示');
       ok(!shouldShowTour(false, true), '开发调试版本不显示引导');
     });
 
-    it('hasSixTourPages', 0, () => {
-      eq(TOUR_PAGES, 6, '引导共六页');
-      eq(TOUR_CONTENT.length, 6, '六页内容');
+    it('hasFiveFlowInkTourPages', 0, () => {
+      // 安卓无对应用例；来源：flowink-localized-identity-and-help 的五页流墨导览设计与 app-settings 规范
+      eq(TOUR_PAGES, 5, '流墨导览共五页');
+      eq(TOUR_CONTENT.length, 5, '五页内容');
       for (const page of TOUR_CONTENT) {
-        ok(page.titleResource !== '', '每页都有标题资源');
-        ok(page.detailResource !== '', '每页都有说明资源');
+        ok(page.titleResource.startsWith('flowink_'), '每页标题都用流墨自有键');
+        ok(page.detailResource.startsWith('flowink_'), '每页说明都用流墨自有键');
+        ok(page.imageResource.startsWith('flowink_'), '每页都有流墨自己的配图');
       }
     });
 
-    it('showsChangelogOnlyAfterAnUpgrade', 0, () => {
+    it('showsChangelogAfterUpgradeOrNewerFirstInstall', 0, () => {
+      // 安卓无对应用例；来源：安卓 Changelog 实现预期与本仓库 app-settings 更新日志规范
       ok(shouldShowChangelog('0.9.0', '1.0.0', false), '版本变化后显示');
       ok(!shouldShowChangelog('1.0.0', '1.0.0', false), '版本没变不显示');
-      ok(!shouldShowChangelog('', '1.0.0', false), '首次运行不显示（刚看过引导）');
+      ok(!shouldShowChangelog('', '1.0.0', false, false), '首版首次安装不自动弹日志');
+      ok(shouldShowChangelog('', '1.0.0', false, true), '更新版本首次安装展示当前版本日志');
+      ok(!shouldShowChangelog('0', '0.1.0', false, false), '旧设置默认值 0 不算已升级版本');
+      ok(shouldShowChangelog('0', '0.2.0', false, true), '从默认值 0 首次安装更新版本也显示日志');
       ok(!shouldShowChangelog('0.9.0', '1.0.0', true), '开发调试版本不显示');
     });
 
-    it('detectsDebugVersions', 0, () => {
-      ok(isDebugVersion('0.1.0'), '0.x 视为开发调试版本');
-      ok(isDebugVersion('1.0.0-debug'), '含 debug 的视为开发调试版本');
-      ok(!isDebugVersion('1.0.0'), '正式版本');
+    it('usesExplicitBuildTypeInsteadOfVersionName', 0, () => {
+      // 安卓无对应用例；来源：本仓库 app-settings 的构建类型与 AppTest 首次启动场景
+      ok(!shouldShowTour(true, false), 'release 构建看过导览后不自动显示');
+      ok(!shouldShowTour(false, true), 'debug 构建不自动显示导览');
+      ok(shouldShowTour(false, false), 'release 构建首次启动显示导览');
+      ok(shouldShowChangelog('0.1.0', '0.2.0', false), '0.x 的 release 构建升级后显示日志');
+      ok(!shouldShowChangelog('0.1.0', '0.2.0', true), 'debug 构建不自动显示日志');
     });
 
     it('hasTheSixSettingsGroups', 0, () => {
@@ -49,8 +64,37 @@ export default function onboardingTest() {
       const titles = SETTINGS_GROUPS.map((group) => group.titleResource);
       for (const title of ['settings_screen_data', 'settings_screen_interface', 'settings_screen_navigation',
         'settings_screen_behaviors', 'settings_screen_notifications', 'settings_screen_privacy',
-        'settings_category_about']) {
+        'flowink_help', 'flowink_about']) {
         ok(titles.includes(title), `有分组 ${title}`);
+      }
+    });
+
+    it('hidesBetaAndUsesOwnedInfoEntries', 0, () => {
+      // 安卓无对应用例；来源：flowink-localized-identity-and-help 的测试版分组显示条件与帮助入口规范
+      const items = actionItems();
+      ok(!items.some((item) => item.titleResource === 'settings_beta'), '当前不显示测试版入口');
+      const help = items.find((item) => item.titleResource === 'flowink_help_manual');
+      const tour = items.find((item) => item.titleResource === 'flowink_help_tour');
+      ok(help !== undefined, '帮助包含在线用户手册');
+      ok(tour !== undefined, '帮助包含应用导览');
+      if (help !== undefined) {
+        ok(help.titleResource.startsWith('flowink_'), '手册入口使用流墨自有文案');
+      }
+      if (tour !== undefined) {
+        ok(tour.titleResource.startsWith('flowink_'), '导览入口使用流墨自有文案');
+      }
+    });
+
+    it('hasOwnedReleaseNotesForCurrentVersion', 0, () => {
+      // 安卓无对应用例；来源：flowink-localized-identity-and-help 的更新日志与 ReleaseNotes 设计
+      ok(RELEASE_NOTES.length > 0, '更新日志有真实版本条目');
+      ok(releaseNoteForVersion('0.1.0') !== null, '0.1.0 有流墨自己的更新条目');
+      for (const note of RELEASE_NOTES) {
+        ok(note.titleResource.startsWith('flowink_changelog_'), '版本标题使用自有键');
+        ok(note.bulletResources.length > 0, '版本有至少一条变更');
+        for (const key of note.bulletResources) {
+          ok(key.startsWith('flowink_changelog_'), '更新条目使用自有键');
+        }
       }
     });
 

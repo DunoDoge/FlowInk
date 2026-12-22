@@ -35,6 +35,9 @@ jobs:
       - name: Generated string resources are up to date
         run: node tools/migrate-strings.mjs --check
 
+      - name: FlowInk copy and language gates
+        run: node tools/check-localization.mjs --check
+
   build-and-unit-test:
     name: Build and local unit tests
     needs: tooling-checks

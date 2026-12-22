@@ -2,12 +2,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  FLOWINK_COPY_PREFIX,
   PICKER_LANGUAGE_CODES,
   androidDirToQualifier,
   applyBrand,
   brandNameForQualifier,
   decodeAndroidString,
   decodeEntities,
+  findFlowInkCopyCollisions,
   mergeEntries,
   parseStringArrays,
   parseStringElements,
@@ -170,5 +172,16 @@ test('安卓源文件里出现过的名称归转换器所有，本次未生成�
   assert.deepEqual(mergeEntries(generated, existing, new Set(['a', 'dropped'])), [
     { name: 'a', value: 'a' },
     { name: 'app_name', value: 'FlowInk' },
+  ]);
+});
+
+test('流墨自有文案使用保留前缀，迁移时保留并由冲突检查挡住上游同名键', () => {
+  assert.equal(FLOWINK_COPY_PREFIX, 'flowink_');
+  assert.deepEqual(findFlowInkCopyCollisions(['note_title', 'flowink_help', 'note_title']), ['flowink_help']);
+  const generated = [{ name: 'note_title', value: 'new' }];
+  const existing = [{ name: 'note_title', value: 'old' }, { name: 'flowink_help', value: '自定义帮助' }];
+  assert.deepEqual(mergeEntries(generated, existing), [
+    { name: 'note_title', value: 'new' },
+    { name: 'flowink_help', value: '自定义帮助' },
   ]);
 });

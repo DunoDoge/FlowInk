@@ -14,9 +14,9 @@ import {
 } from '../common/BackupRunner';
 
 /**
- * 同步和备份页（任务 12.2–12.5、13.4）：结构照搬安卓版 settings_sync_import_export.xml——
- * 「备份」（导出）显示备份文件夹摘要、「还原或删除备份」（导入）在没设密码时显示安全提示、
- * 「更改备份文件夹」「从 Springpad 中导入笔记」。导出与还原各自是居中弹层。
+ * 同步和备份页（任务 12.2–12.5、13.4）：只保留当前可用的「备份」（导出）和
+ * 「还原或删除备份」（导入）两行，备份位置固定显示应用存储。旧版「更改备份文件夹」和
+ * 已不可用的 Springpad 入口不再展示；导出与还原各自是居中弹层。
  */
 @Entry
 @ComponentV2
@@ -30,7 +30,7 @@ struct BackupPage {
   @Local deleteConfirmVisible: boolean = false;
   @Local selectedIndex: number = -1;
   @Local selectedBackup: string = '';
-  @Local importSummary: string = '';
+  @Local showImportSummary: boolean = false;
   private appContext: common.UIAbilityContext | null = null;
 
   aboutToAppear(): void {
@@ -44,12 +44,7 @@ struct BackupPage {
     this.name = this.defaultName();
     const password = await getSetting(SETTING_PASSWORD);
     // 安卓版只在没设密码时给“还原或删除备份”补安全提示
-    this.importSummary = password === '' ? this.stringOf('settings_import_summary') : '';
-  }
-
-  private stringOf(resourceName: string): string {
-    const context = this.getUIContext().getHostContext();
-    return context?.resourceManager.getStringByNameSync(resourceName) ?? '';
+    this.showImportSummary = password === '';
   }
 
   /** 带参数的字符串资源（数量摘要）。 */
@@ -87,25 +82,20 @@ struct BackupPage {
 
         List() {
           ListItem() {
-            this.preferenceRow($r('app.string.settings_backup'), this.stringOf('backup_folder_sandbox'), () => {
+            this.preferenceRow($r('app.string.settings_backup'), $r('app.string.backup_folder_sandbox'), () => {
               this.openExport();
             })
           }
           ListItem() {
-            this.preferenceRow($r('app.string.settings_import'), this.importSummary, () => {
-              this.openImport();
-            })
-          }
-          ListItem() {
-            this.preferenceRow($r('app.string.settings_change_backup_folder'), '', () => {
-              promptAction.showToast({ message: $r('app.string.backup_folder_hint') });
-            })
-          }
-          ListItem() {
-            this.preferenceRow($r('app.string.settings_import_from_springpad'),
-              this.stringOf('settings_import_from_springpad_summary'), () => {
-                promptAction.showToast({ message: $r('app.string.feature_not_available_on_this_device') });
+            if (this.showImportSummary) {
+              this.preferenceRow($r('app.string.settings_import'), $r('app.string.settings_import_summary'), () => {
+                this.openImport();
               })
+            } else {
+              this.preferenceRow($r('app.string.settings_import'), '', () => {
+                this.openImport();
+              })
+            }
           }
         }
         .layoutWeight(1)
@@ -157,9 +147,8 @@ struct BackupPage {
             this.importVisible = true;
           },
         }) {
-          this.confirmDialog($r('app.string.confirm_restoring_backup'),
-            `${this.selectedBackup}\n\n${this.stringOf('confirm_restoring_backup_warning')}`,
-            $r('app.string.confirm'), () => {
+          this.confirmDialog($r('app.string.confirm_restoring_backup'), this.selectedBackup,
+            $r('app.string.confirm_restoring_backup_warning'), $r('app.string.confirm'), () => {
               this.restoreConfirmVisible = false;
               this.runImport(this.selectedBackup);
             })
@@ -176,7 +165,7 @@ struct BackupPage {
           },
         }) {
           this.confirmDialog($r('app.string.confirm_removing_backup'), this.selectedBackup,
-            $r('app.string.confirm'), () => {
+            '', $r('app.string.confirm'), () => {
               this.deleteConfirmVisible = false;
               this.runDelete(this.selectedBackup);
             })
@@ -189,7 +178,7 @@ struct BackupPage {
 
   /** 一行设置：标题加可选说明（安卓 Preference 的样式）。 */
   @Builder
-  preferenceRow(title: Resource, summary: string, onTap: () => void) {
+  preferenceRow(title: Resource, summary: ResourceStr, onTap: () => void) {
     Column() {
       Text(title)
         .fontSize(16)
@@ -327,18 +316,27 @@ struct BackupPage {
 
   /** 确认弹层（还原 / 删除）：标题、正文、只有「确定」。 */
   @Builder
-  confirmDialog(title: Resource, message: string, action: Resource, onConfirm: () => void) {
+  confirmDialog(title: Resource, backupName: string, message: ResourceStr, action: Resource, onConfirm: () => void) {
     Column() {
       Text(title)
         .fontSize(20)
         .fontWeight(FontWeight.Medium)
         .fontColor($r('app.color.text_color'))
         .width('100%')
-      Text(message)
-        .fontSize(16)
-        .fontColor($r('app.color.text_color'))
-        .width('100%')
-        .margin({ top: 16 })
+      if (backupName !== '') {
+        Text(backupName)
+          .fontSize(16)
+          .fontColor($r('app.color.text_color'))
+          .width('100%')
+          .margin({ top: 16 })
+      }
+      if (message !== '') {
+        Text(message)
+          .fontSize(16)
+          .fontColor($r('app.color.text_color'))
+          .width('100%')
+          .margin({ top: backupName !== '' ? 12 : 16 })
+      }
       Row() {
         Blank()
         Button(action)

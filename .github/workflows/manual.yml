@@ -1,0 +1,65 @@
+name: FlowInk manual
+# Builds and publishes harmony/manual to the repository's GitHub Pages project site.
+on:
+  push:
+    branches:
+      - harmony
+    paths:
+      - 'harmony/manual/**'
+      - '.github/workflows/manual.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-flowink-manual
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}manual/
+    defaults:
+      run:
+        working-directory: harmony/manual
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: harmony/manual/package-lock.json
+
+      - name: Install manual dependencies
+        run: npm ci
+
+      - name: Test manual tooling
+        run: npm test
+
+      - name: Build the bilingual manual
+        run: npm run build
+
+      - name: Check pages, links, language switch and search
+        run: npm run check
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload the manual artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: harmony/manual/site-dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

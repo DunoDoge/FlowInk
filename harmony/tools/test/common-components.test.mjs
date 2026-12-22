@@ -12,8 +12,14 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const pagesDir = join(root, 'entry', 'src', 'main', 'ets', 'pages');
 
-/** 没有标题栏的页面：引导页是全屏的，安卓版也没有标题栏。 */
-const PAGES_WITHOUT_TITLE_BAR = ['TourPage.ets'];
+/**
+ * 没有使用公共标题栏的页面：引导页是全屏的；分类页只承载内层的仅创建弹层；
+ * 编辑、密码、提醒中转、统计和查看页使用各自主画布内的自有顶栏或沉浸布局。
+ */
+const PAGES_WITHOUT_TITLE_BAR = [
+  'TourPage.ets', 'CategoryPage.ets', 'EditPage.ets', 'PasswordPage.ets', 'ReminderRelay.ets',
+  'StatsPage.ets', 'ViewerPage.ets',
+];
 
 function pageFiles() {
   return readdirSync(pagesDir).filter((name) => name.endsWith('.ets'));

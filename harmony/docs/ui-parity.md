@@ -7,6 +7,8 @@
 - 比对维度（九个）：页面结构、布局尺寸、间距、字体、颜色、图标、组件状态、交互路径、导航层级。
 - 差异处理结论只有三种：**已修复**（改动代码后复测一致）、**豁免**（引用"书面豁免"章节的条目编号 E-1…E-10）、**跟踪中**（建了问题、未关闭）。
 
+> **2026-12-17 范围更新：** OpenSpec 变更 `flowink-localized-identity-and-help` 已把设置页的测试版／帮助／关于信息入口、五页应用导览和关于页改为流墨自有设计与文案。下面这些区域的旧对齐记录只保留作历史对照，不再作为现行验收目标；不得再用旧 Omni-Notes 图标、六页上游引导、上游社区/翻译链接或安卓依赖清单作为“通过”条件。偏好分组的通用布局仍按本表核对；流墨自有内容的验收见该变更的规范、设计与后续截图记录。
+
 ## 使用方法
 
 1. 每页一节，分别在两台真机同一页面状态下截图，存入 `docs/screenshots/<页面>/android.png` 与 `harmony.png`。
@@ -22,13 +24,14 @@
 | 编辑 | 关闭 | 10 | 0 |
 | 清单 | 关闭 | 11 | 0 |
 | 附件 | 关闭 | 12 | 0 |
-| 设置 | 关闭 | 11 | 0 |
+| 设置（偏好分组） | 关闭 | 11 | 0 |
+| 设置（测试版／帮助／关于） | 流墨自有设计，旧记录仅作历史对照 | — | — |
 | 分类 | 关闭 | 12 | 0 |
 | 统计 | 关闭 | 10 | 0 |
 | 备份 | 关闭 | 10 | 0 |
 | 密码 | 关闭 | 9 | 0 |
-| 引导 | 关闭 | 11 | 0 |
-| 关于 | 关闭 | 7 | 0 |
+| 应用导览 | 流墨自有设计，见下方说明 | — | — |
+| 关于 | 流墨自有设计，见下方说明 | — | — |
 | 涂鸦 | 关闭 | 9 | 0 |
 | 浏览 | 关闭 | 9 | 0 |
 | 卡片 | 关闭 | 9 | 0 |
@@ -147,7 +150,7 @@
 ## 设置
 
 - 安卓截图：`docs/screenshots/settings/android.png`；滚到底：`android-2.png`
-- 鸿蒙截图：`docs/screenshots/settings/harmony.jpeg`；两级根页：`harmony-root.jpeg`；隐私子页：`harmony-privacy.jpeg`
+- 鸿蒙截图：隐私子页 `docs/screenshots/settings/harmony-privacy.jpeg`（旧版保留项）。设置根页的现行界面见手册 `manual/zh-CN/public/manual/settings-zh.png`、`manual/en/public/manual/settings-en.png`；语言页见同目录 `language-zh.png`、`language-en.png`。这些是 release 候选包在 HarmonyOS 手机模拟器上的实拍，旧根页截图已删除。
 - 核对要点：分组顺序（数据、界面、导航、行为、通知、隐私、关于）、条目文字与开关、`app.color` 色值。
 
 | 编号 | 维度 | 安卓表现 | 鸿蒙表现 | 结论 | 备注 |
@@ -157,11 +160,11 @@
 | S-3 | 颜色 | 分组标题用 `colorAccent` 红色 | 灰色 | 已修复 | `groupHeader()` 改用 `app.color.colorAccent` |
 | S-4 | 颜色 | 页面底色是 `materialGrey100` `#F5F5F5` | 白色 | 已修复 | 列表底色改用 `app.color.materialGrey100` |
 | S-5 | 间距 | 分组之间有一条分隔线 | 没有 | 已修复 | `ListItemGroup` 加 `footer` 画 1vp `drawer_line` |
-| S-6 | 导航层级 | 两级：“首选项”下六个分组（数据、界面、导航、行为、通知、隐私）各自打开子页 | 所有设置项平铺在一页 | 已修复 | 设置页改为两级：根页六个分组行，子页只放该分组条目，子页返回回根页。复验：`docs/screenshots/settings/harmony-root.jpeg` |
-| S-7 | 页面结构 | 有“测试版”分组（选择加入）与“帮助”分组（在线用户手册、应用导览） | 没有这两个分组，“应用导览”并到“关于”下 | 已修复 | 根页补「测试版」「帮助」分组；应用导览从关于移到帮助，点按先弹确认再进入 |
-| S-8 | 页面结构 | 数据分组里的“同步、导入与导出”是一个子页（导出数据、导入数据、更改备份文件夹、从 Springpad 导入） | 只留“更改备份文件夹”，导入导出在独立的备份页 | 已修复 | 数据分组首项改为「同步和备份」子页，备份页按安卓结构重做。复验：`docs/screenshots/backup/harmony-sync.jpeg` |
+| S-6 | 导航层级 | 两级：“首选项”下六个分组（数据、界面、导航、行为、通知、隐私）各自打开子页 | 所有设置项平铺在一页 | 已修复 | 设置页改为两级：根页六个分组行，子页只放该分组条目，子页返回回根页。现行根页见 `manual/zh-CN/public/manual/settings-zh.png` 与英文对应图；旧根页截图已删除 |
+| S-7 | 页面结构 | 有“测试版”分组（选择加入）与“帮助”分组（在线用户手册、应用导览） | 没有这两个分组，“应用导览”并到“关于”下 | 已被流墨自有设计取代 | 现行要求：AppTest 可用前不显示测试版；帮助提供流墨在线手册与新的应用导览，点击导览不再弹确认；内容与链接以 `flowink-localized-identity-and-help` 为准，旧上游入口不再作为通过条件 |
+| S-8 | 页面结构 | 数据分组里的“同步、导入与导出”是一个子页（导出数据、导入数据、更改备份文件夹、从 Springpad 导入） | 只留“更改备份文件夹”，导入导出在独立的备份页 | 部分由流墨现行设计取代 | 数据分组首项是「同步和备份」子页；备份页现在只保留「备份」「还原或删除备份」两行，移除仅提示固定位置的更改目录入口和不可用的 Springpad 入口。现行截图见 `manual/zh-CN/public/manual/backup-zh.png` 与英文对应图；旧根页截图已删除 |
 | S-9 | 页面结构 | 隐私分组里有“错误报告”（`acra.enable`） | 没有 | 已修复 | 隐私分组补「错误报告」开关，按 `acra.enable` 读写；端口没有上报实现，仅作设置项占位并在此说明。复验：`docs/screenshots/settings/harmony-privacy.jpeg` |
-| S-10 | 页面结构 | “关于”分组里是 更新日志、统计、信息 | 多一项“恢复旧版备份” | 已修复 | 关于分组去掉鸿蒙独有的「恢复旧版备份」，与安卓一致 |
+| S-10 | 页面结构 | “关于”分组里是 更新日志、统计、信息 | 多一项“恢复旧版备份” | 已被流墨自有设计取代 | 现行要求：关于分组使用流墨自有 `flowink_about_*` 文案，保留更新日志、统计入口；旧“恢复旧版备份”的行与备份页旧平台项一起移除；关于页内容见下方“关于”说明 |
 | S-11 | 颜色 | 标题栏 `#3F51B5`，返回箭头与标题白色 | 同 | 一致 | — |
 
 ## 分类
@@ -210,12 +213,12 @@
 ## 备份
 
 - 安卓截图：`docs/screenshots/backup/android.png`；导出弹层：`android-export.png`
-- 鸿蒙截图：`docs/screenshots/backup/harmony.jpeg`；子页：`harmony-sync.jpeg`；导出：`harmony-export.jpeg`；重名提示：`harmony-duplicate.jpeg`；还原列表：`harmony-import.jpeg`；还原确认：`harmony-restore-confirm.jpeg`
+- 鸿蒙截图：导出弹层 `harmony-export.jpeg`；重名提示 `harmony-duplicate.jpeg`；还原列表 `harmony-import.jpeg`；还原确认 `harmony-restore-confirm.jpeg`。旧的整页截图已因移除旧平台入口而删除；现行整页截图见 `manual/zh-CN/public/manual/backup-zh.png` 与英文对应图。
 - 核对要点：备份入口结构、备份名输入、导出/还原按钮、已有备份列表、空态文案。
 
 | 编号 | 维度 | 安卓表现 | 鸿蒙表现 | 结论 | 备注 |
 | --- | --- | --- | --- | --- | --- |
-| BK-1 | 页面结构 | 设置 → 数据 → 同步和备份 是子页：备份、还原或删除备份、更改备份文件夹、从 Springpad 导入；导出/还原各自是弹层 | 单个「同步和备份」页：名称输入 + 备份/还原按钮 + 已有备份列表 | 已修复 | 备份页重做为设置子页结构：四行入口，导出与还原各自是居中弹层。复验：`docs/screenshots/backup/harmony-sync.jpeg` |
+| BK-1 | 页面结构 | 设置 → 数据 → 同步和备份 是子页：备份、还原或删除备份、更改备份文件夹、从 Springpad 导入；导出/还原各自是弹层 | 单个「同步和备份」页：名称输入 + 备份/还原按钮 + 已有备份列表 | 流墨现行设计 | 备份页现在只有「备份」「还原或删除备份」两行及备份位置摘要；导出与还原各自是居中弹层。旧平台入口已移除，详见当前规范与手册 |
 | BK-2 | 页面结构 | 「备份」行下方显示备份文件夹路径摘要 | 页面上没有文件夹路径 | 已修复 | 备份行摘要显示「应用存储/backup」；备份在应用沙箱内，与安卓的公共 Documents 目录不同 |
 | BK-3 | 字体 | 导出弹层名称输入居中、细下划线、无底色 | 已改为居中下划线输入 | 已修复 | — |
 | BK-4 | 颜色/组件状态 | 导出弹层只有右侧「确定」文字按钮（`colorPrimary`） | 两个文字按钮「备份」「还原或删除备份」，同色 | 已修复 | 实心按钮改文字按钮 |
@@ -244,41 +247,24 @@
 | PW-8 | 交互路径 | 移除密码：先确认「是否移除密码并解锁所有已锁定的笔记？」再执行 | 已设置密码时校验旧密码后直接移除，无确认弹层 | 已修复 | 验证旧密码后弹确认框；确认后先解密并解锁锁定笔记，任一失败即中止且不删除数据密钥；成功后同时清空「访问时需输入密码」开关。复验：`docs/screenshots/password/harmony-remove-confirm.jpeg` |
 | PW-9 | 导航层级 | 设置 → 数据 → 密码 | 设置 → 密码 | 已修复 | 原来密码行被设置页 `Action` 分支提前 return 吞掉，点击无反应；调整分发顺序后可达 |
 
-## 引导
+## 应用导览
 
-- 安卓截图：`docs/screenshots/tour/android.png`；末页：`android-last.png`；第 5 页：`android-slide5.png`
-- 鸿蒙截图：`docs/screenshots/tour/harmony.jpeg`；末页：`harmony-last.jpeg`；第 3 页：`harmony-slide3.jpeg`
-- 核对要点：六页一种背景色、顶部 28sp 细体白字标题、居中插图、底部 16sp 说明、圆点指示器、右下角圆形箭头/对勾、全屏隐藏状态栏。
+> 原六页上游引导的对齐记录已由 OpenSpec `flowink-localized-identity-and-help` 取代。安卓旧版截图仅保留在仓库中作上游对照，不再作为流墨现行验收基线；旧的 `docs/screenshots/tour/harmony*.jpeg` 含旧图标与旧文案，已删除。现行导览与编辑页截图见 `manual/zh-CN/public/manual/` 和 `manual/en/public/manual/` 下的 `tour-last-*.png`、`editor-*.png`，由 release 候选包在手机模拟器实拍。
 
-| 编号 | 维度 | 安卓表现 | 鸿蒙表现 | 结论 | 备注 |
-| --- | --- | --- | --- | --- | --- |
-| TG-1 | 页面结构 | 全屏六页引导：每页纯色背景 + 顶部标题 + 居中插图 + 底部说明 | 原为白底、只有标题与说明文字 | 已修复 | 复刻色块背景、插图、标题与说明位置 |
-| TG-2 | 颜色 | 六页背景 `#222222` / `#F44336` / `#8BC34A` / `#2196F3` / `#9C27B0` / `#222222` | 同 | 一致 | — |
-| TG-3 | 字体 | 标题 28sp 细体白色居中；说明 16sp 白色、左右 64dp | 28fp `Lighter` / 16fp | 一致 | — |
-| TG-4 | 图标 | 插图：logo、slide2–5、community | 复制同源图片到媒体资源 | 一致 | — |
-| TG-5 | 页面结构 | 第 3 页标题是「类别」（`R.string.categories`） | 原来用「标签」 | 已修复 | `TOUR_CONTENT` 第 3 页改用 `categories` |
-| TG-6 | 组件状态 | 右下角圆形深色按钮：前五页箭头、末页对勾 | 同 | 一致 | — |
-| TG-7 | 组件状态 | 底部六个圆点，当前页白色 | 同 | 一致 | — |
-| TG-8 | 颜色 | 引导页全屏并隐藏状态栏 | 原保留蓝色状态栏 | 已修复 | 进入时 `setWindowLayoutFullScreen` + 隐藏状态栏，离开恢复 |
-| TG-9 | 颜色 | 底部手势条由系统绘制 | 鸿蒙手势条透明铺在背景上 | 豁免 E-1 | 系统手势区 |
-| TG-10 | 字体 | 品牌文案是 Omni Notes | FlowInk | 豁免 | `design.md` 品牌替换（同 D-6） |
-| TG-11 | 交互路径 | 首次启动或 设置 → 帮助 → 应用导览（确认后）进入；末页对勾完成并记住 | 同一页与同一记标记逻辑，入口在 设置 → 关于 → 应用导览 | 一致 | 入口分组差异记在 S-7 |
+- 现行形态：流墨自己的五页原生介绍页，纸底 `#FFF9EE`、墨色 `#16294A`、朱砂强调；不沿用上游六页、色块背景、旧插图或社区推广。
+- 文案与配图：每页一对 `flowink_tour_*` 文案和自有配图（新标记与 `flowink_tour_capture/organize/remind/keep.svg`），见 `entry/src/main/ets/model/Onboarding.ets`。
+- 交互：首次启动的 release 候选构建和 AppTest 构建从第一页展示一次；跳过、上一步、下一步、进度 `n / 5` 可读；末页「开始记一条」进入空白文本笔记，「稍后再写」回到主界面，二者都标记已看过。设置 → 帮助 → 应用导览直接重看，不重置数据。
+- 构建：仅由 `BuildProfile.DEBUG` 决定是否自动显示；AppTest 沿用 release 构建，不因版本是 `0.x` 隐藏。
+- 验收：`Onboarding.test.ets` 覆盖五页、自有键、配图和显式构建类型；`tools/test/flowink-content.test.mjs` 检查旧素材与旧键不再被引用。真机新截图与全屏/方向手测需在设备可用后补做并记入本变更。
 
 ## 关于
 
-- 安卓截图：`docs/screenshots/about/android.png`
-- 鸿蒙截图：`docs/screenshots/about/harmony.jpeg`；完整内容：`harmony-content.jpeg`
-- 核对要点：标题「信息」、顶部 logo、版权与上游链接、链接颜色。
+> 旧「信息」页的 logo、社区、翻译列表和 Android 库清单对齐记录已由 `flowink-localized-identity-and-help` 取代；不再以这些上游内容或旧图标作为通过条件。旧 `docs/screenshots/about/harmony*.jpeg` 已删除。
 
-| 编号 | 维度 | 安卓表现 | 鸿蒙表现 | 结论 | 备注 |
-| --- | --- | --- | --- | --- | --- |
-| AB-1 | 导航层级 | 页面标题「信息」（`R.string.title_activity_about`） | 原为「关于」 | 已修复 | 改用 `title_activity_about` |
-| AB-2 | 页面结构 | 顶部居中 logo 约 200dp | 原来没有 logo | 已修复 | 复用 `tour_logo`，200vp 居中 |
-| AB-3 | 颜色 | 链接 `#0099cc` 青蓝 | 原用 `colorPrimary` 靛蓝 | 已修复 | 新增 `about_link` `#FF0099CC` |
-| AB-4 | 页面结构 | WebView：版权、上游与更新日志链接、社区、翻译列表、开源库列表 | 精简列表：应用名与版本、上游 GPL 与链接、版权行 | 已修复 | 按 about.html 精简搬运：Logo、版权行、上游与许可、更新日志入口、社区、翻译列表、开源库列表（英文原文与链接保留）。复验：`docs/screenshots/about/harmony-content.jpeg` |
-| AB-5 | 组件状态 | 版本号只出现在设置的「更新日志」摘要里 | 关于页首行右侧显示版本号 | 豁免 | 任务 1.2 要求关于页能读到版本与署名，属有意补充 |
-| AB-6 | 字体 | 页面文案为英文（about.html） | 中文，许可与链接保留英文 | 豁免 | 端口界面语言为中文；品牌名替换见 `design.md` |
-| AB-7 | 颜色 | 标题栏 `#3F51B5` 白字、页面白底 | 同 | 一致 | — |
+- 现行内容：流墨自有名称与标记（`flowink_mark.png`）、版本号、更新日志入口、上游 Omni-Notes 署名与 GPLv3-or-later 许可、实际第三方内容（prettytime 与 DES 常量来源）、源码仓库链接与流墨贡献者版权行。
+- 明确不再显示：`LIBRARIES` 的 Android 清单、上游 Telegram/Crowdin、译者名单、旧应用图标和重复的旧版权行。
+- 链接：Issues 当前未开启，关于页只展示已确认的源码仓库与上游项目链接；许可与来源页可离线显示全文。链接是否可用由 `OfficialLinks.ets` 一处配置与发布检查管理。
+- 验收：`tools/test/flowink-content.test.mjs` 检查禁用内容、GPL 署名保留和旧图片文件已删除；`AboutPage.ets` 的现行截图见 `manual/zh-CN/public/manual/about-zh.png`、`manual/en/public/manual/about-en.png`。`LicensePage.ets` 的 GPL 与 NOTICE 正文已在手机模拟器走查，仍待补入正式截图。
 
 ## 涂鸦
 

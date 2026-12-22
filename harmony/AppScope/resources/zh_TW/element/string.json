@@ -1493,10 +1493,6 @@
       "value": "提醒"
     },
     {
-      "name": "flowink_copyright",
-      "value": "Copyleft Feio 2015-2022 · 流墨 2026"
-    },
-    {
       "name": "settings_import_legacy_summary",
       "value": "允許還原使用流墨第 6 版之前版本建立的舊備份"
     },

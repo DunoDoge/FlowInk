@@ -1,37 +1,16 @@
 import { common, bundleManager } from '@kit.AbilityKit';
-import { promptAction } from '@kit.ArkUI';
+import { LengthMetrics, promptAction } from '@kit.ArkUI';
+import { currentLayoutDirection } from '../common/LanguageRuntime';
 import { AppTitleBar } from '../components/CommonComponents';
-
-/** 安卓 about.html 里的开源库清单（名称与链接原样保留）。 */
-class Library {
-  name: string = '';
-  url: string = '';
-
-  constructor(name: string, url: string) {
-    this.name = name;
-    this.url = url;
-  }
-}
-
-const LIBRARIES: Library[] = [
-  new Library('Acra', 'https://github.com/ACRA/acra'),
-  new Library('AppIntro', 'https://github.com/PaoloRotolo/AppIntro'),
-  new Library('ChangelogLib', 'https://github.com/gabrielemariotti/changeloglib'),
-  new Library('CheckListView', 'https://github.com/federicoiosue/CheckListView'),
-  new Library('Crouton', 'https://github.com/keyboardsurfer/Crouton'),
-  new Library('EventBus', 'https://github.com/greenrobot/EventBus'),
-  new Library('FloatingActionButton', 'https://github.com/futuresimple/android-floating-action-button'),
-  new Library('Glide', 'https://github.com/bumptech/glide'),
-  new Library('HoloColorPicker', 'https://github.com/LarsWerkman/HoloColorPicker'),
-  new Library('Material Dialog', 'https://github.com/afollestad/material-dialogs'),
-  new Library('PixlUI', 'https://github.com/neopixl/PixlUI'),
-  new Library('SimpleGallery', 'https://github.com/federicoiosue/SimpleGallery'),
-  new Library('smart-location-lib', 'https://github.com/mrmans0n/smart-location-lib'),
-];
+import {
+  FLOWINK_UPSTREAM_URL,
+  OfficialLink,
+  officialProjectLinks,
+} from '../model/OfficialLinks';
 
 /**
- * 关于页（任务 4.8、13.4）：与安卓 about.html 的内容范围一致——logo、版权、上游与许可、
- * 更新日志、社区、翻译列表、开源库列表。版本号取自应用包信息。
+ * 关于流墨：自有品牌、版本、更新日志、上游署名与 GPL 说明、实际第三方内容、项目链接。
+ * 不再展示 Android 的依赖库、上游社区、译者名单或旧应用图标。
  */
 @Entry
 @ComponentV2
@@ -46,7 +25,7 @@ struct AboutPage {
   build() {
     Column() {
       AppTitleBar({
-        title: $r('app.string.title_activity_about'),
+        title: $r('app.string.flowink_about_title'),
         showBack: true,
         onBack: () => {
           this.getUIContext().getRouter().back();
@@ -55,81 +34,84 @@ struct AboutPage {
 
       Scroll() {
         Column() {
-          Image($r('app.media.tour_logo'))
-            .width(200)
-            .height(200)
+          Image($r('app.media.flowink_mark'))
+            .width(168)
+            .height(168)
             .objectFit(ImageFit.Contain)
-            .margin({ top: 24 })
+            .margin({ top: 22 })
+            .accessibilityText($r('app.string.app_name'))
 
           Row() {
-            Text($r('app.string.app_name'))
-              .fontSize(18)
-              .fontColor($r('app.color.text_color'))
-              .layoutWeight(1)
-            Text(this.versionName)
-              .fontSize(16)
-              .fontColor($r('app.color.text_color_lighter'))
+            Column() {
+              Text($r('app.string.app_name'))
+                .fontSize(22)
+                .fontWeight(FontWeight.Bold)
+                .fontColor($r('app.color.text_color'))
+              Text($r('app.string.flowink_about_description'))
+                .fontSize(14)
+                .lineHeight(21)
+                .fontColor($r('app.color.text_color_lighter'))
+                .margin({ top: 6 })
+            }
+            .layoutWeight(1)
+            .alignItems(HorizontalAlign.Start)
+
+            Column() {
+              Text($r('app.string.flowink_about_version_label'))
+                .fontSize(12)
+                .fontColor($r('app.color.text_color_lighter'))
+              Text(this.versionName)
+                .fontSize(14)
+                .fontColor($r('app.color.text_color'))
+                .margin({ top: 2 })
+            }
+            .alignItems(HorizontalAlign.End)
+            .margin({ start: LengthMetrics.vp(16) })
           }
           .width('100%')
-          .padding({ left: 16, right: 16, top: 8, bottom: 16 })
+          .padding({
+            start: LengthMetrics.vp(16),
+            end: LengthMetrics.vp(16),
+            top: LengthMetrics.vp(14),
+            bottom: LengthMetrics.vp(6),
+          })
 
-          Text($r('app.string.flowink_copyright'))
+          Text($r('app.string.flowink_about_copyright'))
             .fontSize(12)
             .fontColor($r('app.color.text_color_lighter'))
             .width('100%')
-            .textAlign(TextAlign.Center)
-            .margin({ bottom: 16 })
+            .textAlign(TextAlign.Start)
+            .padding({ start: LengthMetrics.vp(16), end: LengthMetrics.vp(16) })
 
-          this.section($r('app.string.about_upstream'))
-          Text('GNU General Public License v3.0 or later')
-            .fontSize(14)
-            .fontColor($r('app.color.text_color_lighter'))
-            .width('100%')
-            .margin({ top: 4 })
-          this.link('https://github.com/federicoiosue/Omni-Notes',
-            'https://github.com/federicoiosue/Omni-Notes')
-          Text($r('app.string.about_changelog_link'))
-            .fontSize(14)
-            .fontColor($r('app.color.about_link'))
-            .width('100%')
-            .margin({ top: 8 })
-            .onClick(() => {
-              this.getUIContext().getRouter().pushUrl({ url: 'pages/ChangelogPage' });
-            })
+          this.linkRow($r('app.string.flowink_about_changelog_link'), () => {
+            this.getUIContext().getRouter().pushUrl({ url: 'pages/ChangelogPage' });
+          })
 
-          this.section($r('app.string.about_community'))
-          Text($r('app.string.about_community_text'))
-            .fontSize(14)
-            .fontColor($r('app.color.text_color'))
-            .width('100%')
-          this.link('Telegram', 'https://t.me/+VwL2-SGNdTs4ZWY0')
+          this.section($r('app.string.flowink_about_section_upstream'))
+          this.paragraph($r('app.string.flowink_about_upstream_text'))
+          this.paragraph($r('app.string.flowink_about_upstream_license'))
+          this.linkRow($r('app.string.flowink_about_upstream_link'), () => {
+            this.openUrl(FLOWINK_UPSTREAM_URL);
+          })
 
-          this.section($r('app.string.about_translations'))
-          Text($r('app.string.about_translations_list'))
-            .fontSize(14)
-            .fontColor($r('app.color.text_color'))
-            .width('100%')
-          Text($r('app.string.about_translation_project'))
-            .fontSize(14)
-            .fontColor($r('app.color.text_color'))
-            .width('100%')
-            .margin({ top: 8 })
-          this.link('Crowdin', 'https://crowdin.com/project/omni-notes')
+          this.section($r('app.string.flowink_about_section_third_party'))
+          this.paragraph($r('app.string.flowink_about_prettytime'))
+          this.paragraph($r('app.string.flowink_about_des'))
+          this.linkRow($r('app.string.flowink_about_licenses_link'), () => {
+            this.getUIContext().getRouter().pushUrl({ url: 'pages/LicensePage' });
+          })
 
-          this.section($r('app.string.about_libraries'))
-          ForEach(LIBRARIES, (library: Library) => {
-            Text(library.name)
-              .fontSize(14)
-              .fontColor($r('app.color.about_link'))
-              .width('100%')
-              .margin({ top: 6 })
-              .onClick(() => {
-                this.openUrl(library.url);
+          if (officialProjectLinks().length > 0) {
+            this.section($r('app.string.flowink_about_section_project'))
+            ForEach(officialProjectLinks(), (link: OfficialLink) => {
+              this.linkRow($r('app.string.' + link.labelResource), () => {
+                this.openUrl(link.url);
               })
-          }, (library: Library) => library.url)
+            }, (link: OfficialLink) => link.url)
+          }
         }
         .width('100%')
-        .padding({ left: 16, right: 16, bottom: 32 })
+        .padding({ start: LengthMetrics.vp(16), end: LengthMetrics.vp(16), bottom: LengthMetrics.vp(32) })
         .alignItems(HorizontalAlign.Start)
       }
       .layoutWeight(1)
@@ -139,6 +121,7 @@ struct AboutPage {
     .width('100%')
     .height('100%')
     .backgroundColor($r('app.color.materialGrey100'))
+    .direction(currentLayoutDirection())
   }
 
   @Builder
@@ -148,18 +131,28 @@ struct AboutPage {
       .fontWeight(FontWeight.Bold)
       .fontColor($r('app.color.text_color'))
       .width('100%')
-      .margin({ top: 20, bottom: 4 })
+      .margin({ top: 22, bottom: 6 })
   }
 
   @Builder
-  link(label: string, url: string) {
+  paragraph(text: Resource) {
+    Text(text)
+      .fontSize(14)
+      .lineHeight(21)
+      .fontColor($r('app.color.text_color'))
+      .width('100%')
+      .margin({ top: 4 })
+  }
+
+  @Builder
+  linkRow(label: Resource, onTap: () => void) {
     Text(label)
       .fontSize(14)
       .fontColor($r('app.color.about_link'))
       .width('100%')
-      .margin({ top: 4 })
+      .padding({ top: 6, bottom: 6 })
       .onClick(() => {
-        this.openUrl(url);
+        onTap();
       })
   }
 

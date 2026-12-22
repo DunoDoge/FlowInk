@@ -26,9 +26,9 @@ import {
 } from 'data';
 
 /**
- * 设置页的分组与条目（任务 4.4、13.4）。结构照搬安卓版 `settings.xml` 的两级导航：
- * 根页是「首选项」下的六个分组行，进分组才是各开关；「测试版」「帮助」「关于」直接挂在根页。
- * 条目的标题与说明用字符串资源，页面按 `titleResource` 取。
+ * 设置页的分组与条目。根页是「首选项」下的六个分组行，进分组才是各开关；
+ * 帮助与关于直接挂在根页。测试版只在 AppTest 真正可用后才会作为第三个信息分组出现，
+ * 当前不显示任何测试版条目。流墨自有信息入口使用 flowink_* 资源。
  */
 
 export enum SettingsItemKind {
@@ -78,7 +78,7 @@ export const PREFERENCE_GROUPS: SettingsGroup[] = [
     item('', 'settings_reset_all_data', SettingsItemKind.Action),
   ]),
   group('settings_screen_interface', [
-    item(SETTING_LANGUAGE, 'settings_choose_language', SettingsItemKind.Choice),
+    item(SETTING_LANGUAGE, 'flowink_language', SettingsItemKind.Choice),
     item(SETTING_COLORS_APP, 'colors_app', SettingsItemKind.Choice),
     item(SETTING_FAB_EXPANSION_BEHAVIOR, 'settings_fab_expansion_behavior', SettingsItemKind.Switch),
     item(SETTING_ATTACHMENTS_ON_BOTTOM, 'settings_attachments_on_bottom', SettingsItemKind.Switch),
@@ -110,39 +110,31 @@ export const PREFERENCE_GROUPS: SettingsGroup[] = [
   ]),
 ];
 
-/** 「关于」分组，挂在根页；顺序与安卓版一致，不包含鸿蒙独有的入口。 */
+/** 「关于」分组，挂在根页；条目使用流墨自有文案。 */
 export const ABOUT_ITEMS: SettingsItem[] = [
-  item('', 'settings_changelog', SettingsItemKind.Action),
-  item('', 'settings_statistics', SettingsItemKind.Action),
-  item('', 'settings_about', SettingsItemKind.Action),
+  item('', 'flowink_about_changelog', SettingsItemKind.Action),
+  item('', 'flowink_about_statistics', SettingsItemKind.Action),
+  item('', 'flowink_about_title', SettingsItemKind.Action),
 ];
 
-/** 「帮助」分组：在线用户手册与应用导览（安卓版 settings.xml 的 help 分类）。 */
+/** 「帮助」分组：流墨在线用户手册与应用导览。 */
 export const HELP_ITEMS: SettingsItem[] = [
-  item('', 'online_manual', SettingsItemKind.Action),
-  item('', 'settings_tour_show_again', SettingsItemKind.Action, 'settings_tour_show_again_summary'),
-];
-
-/** 「测试版」分组：选择加入（安卓版 settings.xml 的 beta 分类）。 */
-export const BETA_ITEMS: SettingsItem[] = [
-  item('', 'settings_beta', SettingsItemKind.Action, 'settings_beta_summary'),
+  item('', 'flowink_help_manual', SettingsItemKind.Action, 'flowink_help_manual_summary'),
+  item('', 'flowink_help_tour', SettingsItemKind.Action, 'flowink_help_tour_summary'),
 ];
 
 /**
- * 全部设置项（六个分组加「关于」）。保留这个总表给单测做“设置项都有归属”的检查；
- * 页面渲染用 `PREFERENCE_GROUPS` / `ABOUT_ITEMS` / `HELP_ITEMS` / `BETA_ITEMS`。
+ * 全部可导航分组（六个偏好分组加帮助、关于）。保留这个总表给单测做归属与入口检查。
  */
 export const SETTINGS_GROUPS: SettingsGroup[] = PREFERENCE_GROUPS
-  .concat([group('settings_category_about', ABOUT_ITEMS)]);
+  .concat([group('flowink_help', HELP_ITEMS), group('flowink_about', ABOUT_ITEMS)]);
 
-/** 全部可导航条目（含帮助与测试版），用于“设置项都有归属”的检查之外的动作清单。 */
+/** 全部可导航条目（含帮助），用于动作清单与自有文案检查。 */
 export function actionItems(): SettingsItem[] {
   const items: SettingsItem[] = [];
   for (const group of SETTINGS_GROUPS) {
     items.push(...group.items);
   }
-  items.push(...HELP_ITEMS);
-  items.push(...BETA_ITEMS);
   return items;
 }
 

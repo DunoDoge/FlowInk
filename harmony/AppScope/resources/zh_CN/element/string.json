@@ -1633,10 +1633,6 @@
       "value": "B"
     },
     {
-      "name": "flowink_copyright",
-      "value": "Copyleft Feio 2015-2022 · 流墨 2026"
-    },
-    {
       "name": "backup_folder_sandbox",
       "value": "应用存储/backup"
     },
@@ -1931,6 +1927,226 @@
     {
       "name": "app_name",
       "value": "流墨"
+    },
+    {
+      "name": "flowink_help",
+      "value": "帮助"
+    },
+    {
+      "name": "flowink_about",
+      "value": "关于"
+    },
+    {
+      "name": "flowink_language",
+      "value": "语言"
+    },
+    {
+      "name": "flowink_language_follow_system",
+      "value": "跟随系统"
+    },
+    {
+      "name": "flowink_language_follow_system_summary",
+      "value": "使用系统语言，未支持时使用英文"
+    },
+    {
+      "name": "flowink_help_manual",
+      "value": "在线用户手册"
+    },
+    {
+      "name": "flowink_help_manual_summary",
+      "value": "查阅笔记、备份与更多使用说明"
+    },
+    {
+      "name": "flowink_help_tour",
+      "value": "应用导览"
+    },
+    {
+      "name": "flowink_help_tour_summary",
+      "value": "快速了解流墨能做什么"
+    },
+    {
+      "name": "flowink_manual_unavailable",
+      "value": "在线用户手册暂不可用，请稍后再试。"
+    },
+    {
+      "name": "flowink_about_changelog",
+      "value": "更新日志"
+    },
+    {
+      "name": "flowink_about_statistics",
+      "value": "统计"
+    },
+    {
+      "name": "flowink_about_title",
+      "value": "关于流墨"
+    },
+    {
+      "name": "flowink_about_description",
+      "value": "流墨是一款开源笔记应用，帮你记下想法、整理生活。"
+    },
+    {
+      "name": "flowink_about_version_label",
+      "value": "版本"
+    },
+    {
+      "name": "flowink_about_copyright",
+      "value": "版权所有 © 2026 FlowInk contributors（流墨贡献者）"
+    },
+    {
+      "name": "flowink_about_changelog_link",
+      "value": "查看完整更新日志"
+    },
+    {
+      "name": "flowink_about_section_upstream",
+      "value": "上游项目"
+    },
+    {
+      "name": "flowink_about_upstream_text",
+      "value": "流墨是 Federico Iosue 的 Omni-Notes 的鸿蒙原生重写版。"
+    },
+    {
+      "name": "flowink_about_upstream_license",
+      "value": "Omni-Notes 以 GNU General Public License v3.0 或更高版本授权。"
+    },
+    {
+      "name": "flowink_about_upstream_link",
+      "value": "Omni-Notes 项目"
+    },
+    {
+      "name": "flowink_about_section_third_party",
+      "value": "第三方内容"
+    },
+    {
+      "name": "flowink_about_prettytime",
+      "value": "prettytime 3.2.7.Final — 相对时间文案与格式（Apache-2.0）"
+    },
+    {
+      "name": "flowink_about_des",
+      "value": "FIPS PUB 46-3 — DES 置换表与 S 盒（公有领域）"
+    },
+    {
+      "name": "flowink_about_licenses_link",
+      "value": "查看完整许可与来源"
+    },
+    {
+      "name": "flowink_about_section_project",
+      "value": "项目与反馈"
+    },
+    {
+      "name": "flowink_about_source",
+      "value": "源代码"
+    },
+    {
+      "name": "flowink_about_feedback",
+      "value": "问题与反馈"
+    },
+    {
+      "name": "flowink_license_title",
+      "value": "许可与来源"
+    },
+    {
+      "name": "flowink_license_intro",
+      "value": "流墨以 GNU General Public License v3.0 或更高版本发布。以下保留原始许可文本与来源说明。"
+    },
+    {
+      "name": "flowink_license_gpl_heading",
+      "value": "GNU General Public License v3.0"
+    },
+    {
+      "name": "flowink_license_notice_heading",
+      "value": "来源与第三方内容"
+    },
+    {
+      "name": "flowink_license_load_failed",
+      "value": "无法读取许可文本。"
+    },
+    {
+      "name": "flowink_changelog_title",
+      "value": "更新日志"
+    },
+    {
+      "name": "flowink_changelog_0_1_0_summary",
+      "value": "流墨的首个版本"
+    },
+    {
+      "name": "flowink_changelog_0_1_0_1",
+      "value": "写作文本笔记和待办清单，添加照片、录音、文件和手绘。"
+    },
+    {
+      "name": "flowink_changelog_0_1_0_2",
+      "value": "用分类、标签、搜索、置顶和归档整理笔记。"
+    },
+    {
+      "name": "flowink_changelog_0_1_0_3",
+      "value": "设置提醒、锁定笔记，并通过备份和恢复保管数据。"
+    },
+    {
+      "name": "flowink_changelog_0_1_0_4",
+      "value": "在设置中选择简体中文或英文界面。"
+    },
+    {
+      "name": "flowink_changelog_0_1_0_5",
+      "value": "查看全新的应用导览、手册入口和信息页面。"
+    },
+    {
+      "name": "flowink_tour_skip",
+      "value": "跳过"
+    },
+    {
+      "name": "flowink_tour_back",
+      "value": "上一步"
+    },
+    {
+      "name": "flowink_tour_next",
+      "value": "下一步"
+    },
+    {
+      "name": "flowink_tour_start_note",
+      "value": "开始记一条"
+    },
+    {
+      "name": "flowink_tour_later",
+      "value": "稍后再写"
+    },
+    {
+      "name": "flowink_tour_welcome_title",
+      "value": "欢迎使用流墨"
+    },
+    {
+      "name": "flowink_tour_welcome_body",
+      "value": "记下想法，也把生活整理得井井有条。"
+    },
+    {
+      "name": "flowink_tour_capture_title",
+      "value": "一条笔记，装得下更多"
+    },
+    {
+      "name": "flowink_tour_capture_body",
+      "value": "文字之外，还能加入清单、照片、录音、文件和手绘。"
+    },
+    {
+      "name": "flowink_tour_organize_title",
+      "value": "想找的，都在手边"
+    },
+    {
+      "name": "flowink_tour_organize_body",
+      "value": "用分类、标签、搜索和归档，把笔记整理成自己的秩序。"
+    },
+    {
+      "name": "flowink_tour_remind_title",
+      "value": "重要的事，不会错过"
+    },
+    {
+      "name": "flowink_tour_remind_body",
+      "value": "设置提醒、置顶笔记或锁定内容，让该记住的事更安心。"
+    },
+    {
+      "name": "flowink_tour_keep_title",
+      "value": "你的笔记，由你保管"
+    },
+    {
+      "name": "flowink_tour_keep_body",
+      "value": "用备份和恢复照看好笔记，让重要的记录随时找得回来。"
     }
   ]
 }

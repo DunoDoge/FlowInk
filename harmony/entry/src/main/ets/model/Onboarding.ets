@@ -1,60 +1,61 @@
 /**
- * 首次启动的引导与升级后的更新日志（任务 4.6、4.7）。
+ * 首次启动的导览与后续版本的更新日志。
  *
- * 安卓版用首选项 `pref_tour_complete` 记住引导是否看过，用 `settings_current_app_version`
- * 记住上次运行的版本，据此决定是否显示更新日志；开发调试版本不显示更新日志。
- * 这些判断都只依赖几个值，写成纯函数便于单测。
+ * 是否自动显示只依赖几个布尔值/版本值，写成纯函数便于单测。调用方从生成的
+ * BuildProfile.DEBUG 传入真实构建类型，不再通过版本号猜调试构建。
  */
 
-/** 引导的页数。 */
-export const TOUR_PAGES: number = 6;
+/** 导览的页数。 */
+export const TOUR_PAGES: number = 5;
 
 /**
- * 首次启动是否显示引导。与安卓版一致：开发调试版本不显示，看过之后也不再显示。
+ * 首次启动是否自动显示流墨导览。本地 debug 构建跳过自动展示，release 与 AppTest
+ * 构建按是否看过决定；设置中的主动重看不受此限制。
  */
 export function shouldShowTour(tourComplete: boolean, isDebugBuild: boolean): boolean {
   return !isDebugBuild && !tourComplete;
 }
 
 /**
- * 是否需要显示更新日志。
- * @param lastVersion 上次运行的版本名；空字符串表示第一次运行（刚看完引导，不再显示更新日志）
+ * 是否需要自动显示更新日志。
+ * @param lastVersion 上次运行并记下的版本；空字符串或旧设置默认值 "0" 表示没有记录
  * @param currentVersion 当前版本名
- * @param isDebugBuild 是否为开发调试版本
+ * @param isDebugBuild 是否为本地开发调试构建
+ * @param hasEarlierRelease 版本历史里是否已有更早版本；首个版本的全新安装不自动弹日志，
+ *   但更新版本的首次安装和升级都要展示当前版本日志
  */
-export function shouldShowChangelog(lastVersion: string, currentVersion: string, isDebugBuild: boolean): boolean {
+export function shouldShowChangelog(lastVersion: string, currentVersion: string, isDebugBuild: boolean,
+  hasEarlierRelease: boolean = false): boolean {
   if (isDebugBuild) {
     return false;
   }
-  if (lastVersion === '') {
+  if (lastVersion === currentVersion) {
     return false;
   }
-  return lastVersion !== currentVersion;
+  if (lastVersion === '' || lastVersion === '0') {
+    return hasEarlierRelease;
+  }
+  return true;
 }
 
-/** 版本名看起来像开发调试版本（含 debug 或版本号为 0.x）。 */
-export function isDebugVersion(versionName: string): boolean {
-  const lower = versionName.toLowerCase();
-  return lower.includes('debug') || lower.startsWith('0.');
-}
-
-/** 引导的一页。 */
+/** 流墨导览的一页：自有标题、说明与配图资源名。 */
 export class TourPage {
   titleResource: string = '';
   detailResource: string = '';
+  imageResource: string = '';
 
-  constructor(titleResource: string = '', detailResource: string = '') {
+  constructor(titleResource: string = '', detailResource: string = '', imageResource: string = '') {
     this.titleResource = titleResource;
     this.detailResource = detailResource;
+    this.imageResource = imageResource;
   }
 }
 
-/** 引导的六页，与安卓版的 IntroSlide1–6 一一对应。 */
+/** 五页流墨导览：先建立功能地图，不逐个教学，也不使用上游文案或图片。 */
 export const TOUR_CONTENT: TourPage[] = [
-  new TourPage('tour_listactivity_intro_title', 'tour_listactivity_final_detail'),
-  new TourPage('tour_listactivity_home_title', 'tour_listactivity_home_detail'),
-  new TourPage('categories', 'tour_listactivity_tag_detail'),
-  new TourPage('tour_detailactivity_attachment_title', 'tour_detailactivity_attachment_detail'),
-  new TourPage('tour_detailactivity_links_title', 'tour_detailactivity_links_detail'),
-  new TourPage('tour_listactivity_final_title', 'tour_community'),
+  new TourPage('flowink_tour_welcome_title', 'flowink_tour_welcome_body', 'flowink_mark'),
+  new TourPage('flowink_tour_capture_title', 'flowink_tour_capture_body', 'flowink_tour_capture'),
+  new TourPage('flowink_tour_organize_title', 'flowink_tour_organize_body', 'flowink_tour_organize'),
+  new TourPage('flowink_tour_remind_title', 'flowink_tour_remind_body', 'flowink_tour_remind'),
+  new TourPage('flowink_tour_keep_title', 'flowink_tour_keep_body', 'flowink_tour_keep'),
 ];

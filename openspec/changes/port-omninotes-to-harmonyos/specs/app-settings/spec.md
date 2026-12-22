@@ -2,7 +2,7 @@
 
 ## Purpose
 
-定义应用的设置项、界面语言与外观、首次启动引导、更新日志和关于页。设置项的分组与含义 MUST 与安卓版 Omni-Notes 保持一致，使用户无需重新学习。本能力在阶段 R1 交付。
+定义应用的设置项、界面语言与外观、首次启动引导、更新日志和关于页。偏好分组与通用设置项沿用 Omni-Notes 的行为；测试版、帮助、应用导览、关于、更新日志和语言启用已由 `flowink-localized-identity-and-help` 改为流墨自有契约。本能力在阶段 R1 交付。
 
 ## ADDED Requirements
 
@@ -28,14 +28,14 @@
 
 ### Requirement: 界面语言
 
-应用 MUST 提供与安卓版相同的 39 种界面语言，并默认跟随系统语言。切换语言后界面 MUST 立即使用新语言，无需重启应用。
+应用 MUST 默认跟随系统语言，并允许从语言列表选择达到启用门槛的语言；选择后界面 MUST 立即使用新语言，无需重启。未启用语言不被系统自动采用，回退英文。详见 `flowink-localized-identity-and-help` 的 `app-localization` 规范。
 
 #### Scenario: 切换语言
 - **WHEN** 用户把语言切换为英语
 - **THEN** 设置页和返回后的列表页立即显示英文
 
 #### Scenario: 从右到左的语言
-- **WHEN** 用户选择阿拉伯语
+- **WHEN** 某个已达到启用门槛的从右到左语言被选择
 - **THEN** 界面按从右到左的顺序排布
 
 ### Requirement: 深色模式
@@ -104,7 +104,7 @@ WHEN 用户在列表页按返回：展开的新建按钮 MUST 先收起；已开
 
 ### Requirement: 首次启动引导
 
-WHEN 用户首次启动应用，应用 MUST 显示 6 页功能引导。引导只在首次启动出现，用户可在设置中重新查看。
+WHEN 用户首次在 release 候选构建或 AppTest 构建中启动应用，应用 MUST 显示流墨自己的五页应用导览；本地 debug 构建不自动显示。用户可以跳过、前后浏览，或从帮助中重新查看同一内容。导览不自带旧应用图标，详见 `flowink-localized-identity-and-help`。
 
 #### Scenario: 第二次启动
 - **WHEN** 用户完成引导后再次启动应用
@@ -112,7 +112,7 @@ WHEN 用户首次启动应用，应用 MUST 显示 6 页功能引导。引导只
 
 ### Requirement: 更新日志
 
-WHEN 应用被升级到新版本后首次启动，应用 MUST 显示更新日志。开发调试版本 MUST NOT 显示。
+应用 MUST 为每个对外提供的版本（包括 AppTest）提供流墨自己的简中与英文更新日志；升级后首次启动显示当前版本，本地 debug 构建可跳过自动弹出。显示规则依据明确构建类型，不按版本号猜，详见 `flowink-localized-identity-and-help`。
 
 #### Scenario: 升级后启动
 - **WHEN** 用户把应用从旧版本升级后首次打开
@@ -120,7 +120,7 @@ WHEN 应用被升级到新版本后首次启动，应用 MUST 显示更新日志
 
 ### Requirement: 关于页
 
-应用 MUST 提供关于页，显示当前版本、上游项目署名、开源许可信息和项目链接。
+应用 MUST 提供流墨关于页，显示自有名称、流墨标记、版本、流墨贡献者版权行、上游项目署名与 GPL 许可、实际第三方内容及真实项目链接；不得保留旧图标、上游社区/翻译清单或未使用的 Android 库。详见 `flowink-localized-identity-and-help`。
 
 #### Scenario: 打开关于
 - **WHEN** 用户在设置中点击"关于"

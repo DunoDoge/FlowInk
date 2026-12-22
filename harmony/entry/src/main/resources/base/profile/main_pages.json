@@ -2,7 +2,9 @@
   "src": [
     "pages/Index",
     "pages/SettingsPage",
+    "pages/LanguagePage",
     "pages/AboutPage",
+    "pages/LicensePage",
     "pages/TourPage",
     "pages/ChangelogPage",
     "pages/EditPage",

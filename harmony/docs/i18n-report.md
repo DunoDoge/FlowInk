@@ -59,7 +59,7 @@
 | values-uk-rUA | uk_UA | uk_UA | 397 | 16 | 96% | 3 | 0 | 6 |
 | values-ur-rPK | ur_PK | ur_PK | 140 | 273 | 34% | 2 | 0 | 6 |
 | values-zh-rCN | zh_CN | zh_CN | 402 | 11 | 97% | 1 | 0 | 6 |
-| values-zh-rTW | zh_TW | zh_TW | 375 | 39 | 91% | 1 | 0 | 6 |
+| values-zh-rTW | zh_TW | zh_TW | 374 | 39 | 91% | 1 | 0 | 6 |
 
 “选择器”一列为空表示该语言不在安卓版的语言选择器中，只随系统语言生效。“与英文相同”统计与英文原文完全一致的条目，多半是尚未翻译的占位。
 

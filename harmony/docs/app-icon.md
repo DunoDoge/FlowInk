@@ -10,6 +10,7 @@
 | `foreground.png` | `AppScope/resources/base/media/` | 前景层：墨迹 + 两道尾流 + 朱砂句点，1024 × 1024，RGBA 透明 |
 | `layered_image.json` | `AppScope/resources/base/media/` | 分层描述，被 `AppScope/app.json5` 与 `entry/src/main/module.json5` 的 `icon` 引用 |
 | `startIcon.png` | `entry/src/main/resources/base/media/` | 启动页图标：两层合成后的完整图标（含纸缘高光），1024 × 1024，RGBA |
+| `flowink_mark.png` | `entry/src/main/resources/base/media/` | 关于页、导览首页与手册使用的新标记（由完整图标导出），不沿用旧 Omni-Notes 图形 |
 
 `layered_image.json` 内容固定为：
 

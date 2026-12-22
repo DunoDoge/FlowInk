@@ -1677,10 +1677,6 @@
       "value": "B"
     },
     {
-      "name": "flowink_copyright",
-      "value": "Copyleft Feio 2015-2022 · FlowInk 2026"
-    },
-    {
       "name": "backup_folder_sandbox",
       "value": "App storage/backup"
     },
@@ -1975,6 +1971,226 @@
     {
       "name": "category_name_exists",
       "value": "Category name already exists"
+    },
+    {
+      "name": "flowink_help",
+      "value": "Help"
+    },
+    {
+      "name": "flowink_about",
+      "value": "About"
+    },
+    {
+      "name": "flowink_language",
+      "value": "Language"
+    },
+    {
+      "name": "flowink_language_follow_system",
+      "value": "Follow system"
+    },
+    {
+      "name": "flowink_language_follow_system_summary",
+      "value": "Use the system language, falling back to English when unsupported"
+    },
+    {
+      "name": "flowink_help_manual",
+      "value": "Online manual"
+    },
+    {
+      "name": "flowink_help_manual_summary",
+      "value": "Find guides for notes, backup, and more"
+    },
+    {
+      "name": "flowink_help_tour",
+      "value": "App tour"
+    },
+    {
+      "name": "flowink_help_tour_summary",
+      "value": "Take a quick tour of FlowInk"
+    },
+    {
+      "name": "flowink_manual_unavailable",
+      "value": "The online manual is not available yet. Please try again later."
+    },
+    {
+      "name": "flowink_about_changelog",
+      "value": "What's new"
+    },
+    {
+      "name": "flowink_about_statistics",
+      "value": "Statistics"
+    },
+    {
+      "name": "flowink_about_title",
+      "value": "About FlowInk"
+    },
+    {
+      "name": "flowink_about_description",
+      "value": "FlowInk is an open-source notes app for capturing ideas and keeping life organized."
+    },
+    {
+      "name": "flowink_about_version_label",
+      "value": "Version"
+    },
+    {
+      "name": "flowink_about_copyright",
+      "value": "Copyright © 2026 FlowInk contributors"
+    },
+    {
+      "name": "flowink_about_changelog_link",
+      "value": "View the full changelog"
+    },
+    {
+      "name": "flowink_about_section_upstream",
+      "value": "Upstream project"
+    },
+    {
+      "name": "flowink_about_upstream_text",
+      "value": "FlowInk is a HarmonyOS reimplementation of Omni-Notes by Federico Iosue."
+    },
+    {
+      "name": "flowink_about_upstream_license",
+      "value": "Omni-Notes is licensed under the GNU General Public License v3.0 or later."
+    },
+    {
+      "name": "flowink_about_upstream_link",
+      "value": "Omni-Notes project"
+    },
+    {
+      "name": "flowink_about_section_third_party",
+      "value": "Third-party content"
+    },
+    {
+      "name": "flowink_about_prettytime",
+      "value": "prettytime 3.2.7.Final — relative-time messages and formats (Apache-2.0)"
+    },
+    {
+      "name": "flowink_about_des",
+      "value": "FIPS PUB 46-3 — DES permutation tables and S-boxes (public domain)"
+    },
+    {
+      "name": "flowink_about_licenses_link",
+      "value": "View full licenses and notices"
+    },
+    {
+      "name": "flowink_about_section_project",
+      "value": "Project and feedback"
+    },
+    {
+      "name": "flowink_about_source",
+      "value": "Source code"
+    },
+    {
+      "name": "flowink_about_feedback",
+      "value": "Issues and feedback"
+    },
+    {
+      "name": "flowink_license_title",
+      "value": "Licenses and notices"
+    },
+    {
+      "name": "flowink_license_intro",
+      "value": "FlowInk is released under the GNU General Public License v3.0 or later. The original license text and notices are reproduced below."
+    },
+    {
+      "name": "flowink_license_gpl_heading",
+      "value": "GNU General Public License v3.0"
+    },
+    {
+      "name": "flowink_license_notice_heading",
+      "value": "Sources and third-party notices"
+    },
+    {
+      "name": "flowink_license_load_failed",
+      "value": "Could not load the license text."
+    },
+    {
+      "name": "flowink_changelog_title",
+      "value": "What's new"
+    },
+    {
+      "name": "flowink_changelog_0_1_0_summary",
+      "value": "The first version of FlowInk"
+    },
+    {
+      "name": "flowink_changelog_0_1_0_1",
+      "value": "Write notes and checklists, and add photos, recordings, files, and sketches."
+    },
+    {
+      "name": "flowink_changelog_0_1_0_2",
+      "value": "Organize notes with categories, tags, search, pinning, and archive."
+    },
+    {
+      "name": "flowink_changelog_0_1_0_3",
+      "value": "Set reminders, lock notes, and protect your data with backup and restore."
+    },
+    {
+      "name": "flowink_changelog_0_1_0_4",
+      "value": "Choose Simplified Chinese or English in Settings."
+    },
+    {
+      "name": "flowink_changelog_0_1_0_5",
+      "value": "Explore the new tour, manual entry, and information pages."
+    },
+    {
+      "name": "flowink_tour_skip",
+      "value": "Skip"
+    },
+    {
+      "name": "flowink_tour_back",
+      "value": "Back"
+    },
+    {
+      "name": "flowink_tour_next",
+      "value": "Next"
+    },
+    {
+      "name": "flowink_tour_start_note",
+      "value": "Start a note"
+    },
+    {
+      "name": "flowink_tour_later",
+      "value": "Maybe later"
+    },
+    {
+      "name": "flowink_tour_welcome_title",
+      "value": "Welcome to FlowInk"
+    },
+    {
+      "name": "flowink_tour_welcome_body",
+      "value": "Capture your ideas and keep everyday life in order."
+    },
+    {
+      "name": "flowink_tour_capture_title",
+      "value": "More than words"
+    },
+    {
+      "name": "flowink_tour_capture_body",
+      "value": "Add checklists, photos, recordings, files, and sketches to your notes."
+    },
+    {
+      "name": "flowink_tour_organize_title",
+      "value": "Everything within reach"
+    },
+    {
+      "name": "flowink_tour_organize_body",
+      "value": "Bring notes into order with categories, tags, search, and archive."
+    },
+    {
+      "name": "flowink_tour_remind_title",
+      "value": "Never miss what matters"
+    },
+    {
+      "name": "flowink_tour_remind_body",
+      "value": "Set reminders, pin notes, or lock what you want to keep private."
+    },
+    {
+      "name": "flowink_tour_keep_title",
+      "value": "Your notes stay yours"
+    },
+    {
+      "name": "flowink_tour_keep_body",
+      "value": "Back up and restore your notes so the important things stay within reach."
     }
   ]
 }

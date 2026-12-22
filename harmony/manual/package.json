@@ -1,0 +1,16 @@
+{
+  "name": "flowink-manual",
+  "version": "1.0.0",
+  "private": true,
+  "description": "流墨在线用户手册（VitePress 静态站点）",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-site.mjs",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "dev:zh": "vitepress dev zh-CN",
+    "dev:en": "vitepress dev en"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

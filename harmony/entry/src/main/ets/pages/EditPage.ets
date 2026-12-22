@@ -2,7 +2,7 @@ import { common } from '@kit.AbilityKit';
 import { pasteboard } from '@kit.BasicServicesKit';
 import { abilityAccessCtrl, Permissions } from '@kit.AbilityKit';
 import { i18n } from '@kit.LocalizationKit';
-import { promptAction } from '@kit.ArkUI';
+import { LengthMetrics, promptAction } from '@kit.ArkUI';
 import { ChecklistEditor } from '../components/ChecklistEditor';
 import { CenteredDialog } from '../components/CenteredDialog';
 import { VideoThumbnail } from '../components/VideoThumbnail';
@@ -107,6 +107,7 @@ import {
 } from 'platform';
 import { deleteAttachmentFiles } from 'data';
 import { canSaveLockedContent } from '../model/LockRules';
+import { currentAppLanguageIsRtl, currentLayoutDirection } from '../common/LanguageRuntime';
 import { takeCreatedCategoryId } from '../model/CategoryPicker';
 import { argbCss, colorModeOf, parseArgb, usesCategoryStrip } from '../model/ListModel';
 import { ReminderRegistry } from '../model/ReminderRegistry';
@@ -519,6 +520,7 @@ struct EditPage {
     }
     .width('100%')
     .height('100%')
+    .direction(currentLayoutDirection())
   }
 
   /**
@@ -579,7 +581,8 @@ struct EditPage {
         .width($r('app.float.menu_icon_size'))
         .height($r('app.float.menu_icon_size'))
         .fillColor(Color.White)
-        .margin({ left: 16 })
+        .rotate({ angle: currentAppLanguageIsRtl() ? 180 : 0 })
+        .margin({ start: LengthMetrics.vp(16) })
         .onClick(() => {
           this.getUIContext().getRouter().back();
         })

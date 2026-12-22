@@ -40,6 +40,7 @@ FlowInk 是安卓笔记应用 [Omni-Notes](https://github.com/federicoiosue/Omni
 | `platform/` | HAR | 平台适配层：每项系统能力单独封装，对外一行调用，内部做能力降级 |
 | `entry/` | HAP | 界面层：ArkUI 页面、Ability 与应用级编排 |
 | `AppScope/` | 应用级配置 | 包名、版本、图标，以及全部界面文案（`resources/` 下按语言与地区分目录） |
+| `manual/` | 在线用户手册 | VitePress 中英文静态站源、主题、构建检查与发布说明 |
 | `tools/` | 开发工具 | 本地单测入口、分层检查、字符串迁移及其单测 |
 | `docs/` | 文档 | 编码约定、字符串迁移清单 |
 
@@ -56,6 +57,9 @@ FlowInk 是安卓笔记应用 [Omni-Notes](https://github.com/federicoiosue/Omni
 | 设备端测试 | `hvigorw onDeviceTest -p module=entry` |
 | 上游文案更新后重新生成字符串资源 | `node tools/migrate-strings.mjs` |
 | 校验字符串资源与生成结果一致 | `node tools/migrate-strings.mjs --check` |
-| 重新生成占位图标 | `node tools/generate-placeholder-icon.mjs <本目录的绝对路径>` |
+| 校验流墨自有文案与语言启用状态 | `node tools/check-localization.mjs` |
+| 校验并比较本地化报告是否最新 | `node tools/check-localization.mjs --check` |
+| 构建在线手册并检查链接与搜索索引 | `cd manual && npm ci && npm run build && npm run check` |
+| 测试手册工具 | `cd manual && npm test` |
 
 本地单测请始终通过 `node tools/test.mjs` 运行：`hvigorw test` 在用例失败时仍然以退出码 0 结束并打印 `BUILD SUCCESSFUL`，该脚本会解析各模块的结果文件来判定成败。

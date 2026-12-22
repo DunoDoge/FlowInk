@@ -37,7 +37,13 @@
 
 - 用户可见的文字一律用字符串资源 `$r('app.string.xxx')`，代码里不硬编码文案。
 - 从安卓迁移的文案由 `tools/migrate-strings.mjs` 生成并入库，不要手工修改生成的内容；上游文案有更新时重新运行脚本。
-- 鸿蒙新增的文案手工添加到 `AppScope/resources/`，脚本重跑时会保留它们。新增时至少提供 `base`（英文）与 `zh_CN` 两份。
+- 流墨自有的品牌、帮助、手册入口、导览、关于与更新日志使用 `flowink_` 保留前缀，手工维护在 `AppScope/resources/`，迁移脚本不得覆盖或删除它们；上游源若出现同前缀名称，迁移直接失败。英文基准放 `base`，简体中文提供在 `zh_CN`，其他语言通过启用审核后再补齐；`en_US` 由 `base` 回退。
+- 运行 `node tools/check-localization.mjs --check` 校验自有文案基线、占位符一致、重复键与旧品牌词泄漏，并核对 `docs/flowink-localization-report.md`。报告分开统计自有文案、上游迁移译文的参考覆盖与各语言启用状态。
+- 共用按钮等准确的上游译文可以继续使用原键；自有信息页面不读取旧导览、旧关于或旧测试版键。详情与当前启用列表见 `docs/flowink-localization-report.md`。
+- 新增或启用语言以 `entry/src/main/ets/model/LocaleCatalog.ets` 为准：资源目录、BCP 47 设置标签、资源限定词、手册语言和方向要一起维护，`enabled` 只能给通过完整度与走查的语言。候选语言可以缺译，但已启用的语言必须完整；未启用语言不进入选择列表，系统语言命中时回退英文。`zh-Hans` 与 `en` 是现有设置值，不要改名。语言条目要与 `AppScope/resources` 的真实目录一致，`check-localization` 会核对。新增或启用语言后至少重跑 `node tools/check-localization.mjs`、`node tools/migrate-strings.mjs --check`，并按手册章节补齐对应语言。
+- 从右到左语言必须先做方向验收再标为启用。页面根容器使用目录中的方向，公共标题栏和新增信息页使用 start/end 对齐与可翻转图标；设置、帮助、关于、导览以及返回的主界面和编辑页标题栏都要检查。未启用 RTL 语言时可用内部测试语言验证，但不要把未验收的语言放入公开列表。
+- 新增语言或界面改名的验收顺序：资源目录 → `LocaleCatalog.ets` → 自有文案与占位符检查 → 简体中文基线 → 界面走查（包括 RTL 适用项）→ 手册对应章节 → 将语言标为启用。任何一步没有完成都保持 `enabled: false`，由英文回退。
+- 在线手册位于 `manual/`，按主题分为简体中文与英文两套 VitePress 构建；新增章节时同时更新两种语言的 `manual-topics.mjs` 与侧栏。首版只使用文字、表格和标注截图，不加入视频或 GIF。构建后运行 `npm run check` 校验主题、链接、语言切换与搜索索引。
 - 安卓的文案没有格式占位符，需要带数字的提示语时新增带占位符的资源（如 `%d`），不要用字符串拼接。
 
 ## 测试
@@ -60,13 +66,14 @@
 
 ## 持续集成
 
-仓库有三条工作流，按改动的路径分流：
+仓库有四条工作流，按改动的路径分流：
 
 | 工作流 | 触发的改动 | 内容 |
 |---|---|---|
 | `CI`（main.yml） | 除 `harmony/`、`openspec/` 之外的任何改动 | 安卓构建与模拟器测试 |
 | `CodeQL`（codeql-analysis.yml） | 同上，且只在 `develop` 分支或定时 | 安卓代码的静态扫描 |
 | `HarmonyOS CI`（harmony.yml） | `harmony/`、`openspec/` 或该工作流自身 | 工具检查，以及鸿蒙构建与本地单测 |
+| `FlowInk manual`（manual.yml） | `harmony/manual/**` 或该工作流自身，且推送到 `harmony` 分支或手动触发 | 测试、构建并检查中英文手册，部署 GitHub Pages |
 
 路径过滤的预期由 `tools/test/ci-paths.test.mjs` 针对实际的工作流文件做离线核对；真实的触发结果以推送后的运行为准。
 

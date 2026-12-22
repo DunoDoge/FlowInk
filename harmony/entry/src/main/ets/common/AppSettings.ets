@@ -30,6 +30,7 @@ import {
   SETTING_PASSWORD_ACCESS,
   SETTING_ACRA_ENABLE,
 } from 'data';
+import { resolveEffectiveLanguageTag } from '../model/LocaleCatalog';
 
 /**
  * 界面读取的设置项。值在启动时一次性读进来，改动后立即写回并更新这里的字段，
@@ -111,8 +112,9 @@ export async function loadSettings(): Promise<AppSettings> {
 export async function changeLanguage(settings: AppSettings, language: string): Promise<void> {
   settings.language = language;
   await setSetting(SETTING_LANGUAGE, language);
-  const target = language === '' ? i18n.System.getSystemLanguage() : language;
-  requireContext().getApplicationContext().setLanguage(target);
+  const target = resolveEffectiveLanguageTag(language, i18n.System.getSystemLocale());
+  i18n.System.setAppPreferredLanguage(target);
+  await requireContext().getApplicationContext().setLanguage(target);
 }
 
 /** 修改一个开关型设置项。 */
@@ -178,9 +180,14 @@ export async function changeSorting(settings: AppSettings, column: string): Prom
   await setSetting(SETTING_SORTING_COLUMN, column);
 }
 
-/** 应用启动时按设置切换语言。要在窗口与页面加载完成之后调用。 */
-export function applyLanguageSetting(settings: AppSettings): void {
-  if (settings.language !== '') {
-    requireContext().getApplicationContext().setLanguage(settings.language);
-  }
+/**
+ * 应用启动时按设置切换语言。要在窗口与页面加载完成之后调用。
+ *
+ * “跟随系统”也显式设置一次，因为系统语言可能是尚未启用的语言；由语言目录把
+ * 它映射到已启用语言（未匹配时英文），不能把这个选择交给资源系统随部分译文走。
+ */
+export async function applyLanguageSetting(settings: AppSettings): Promise<void> {
+  const target = resolveEffectiveLanguageTag(settings.language, i18n.System.getSystemLocale());
+  i18n.System.setAppPreferredLanguage(target);
+  await requireContext().getApplicationContext().setLanguage(target);
 }

@@ -5,6 +5,9 @@
  * （ResourceParser.cpp 的 FlattenXmlSubTree 与 ResourceUtils.cpp 的 StringBuilder::AppendText）：
  * 解 XML 实体、去掉首尾普通空白、折叠引号外的连续 ASCII 空白、还原反斜杠转义。
  */
+import { FLOWINK_COPY_PREFIX } from './localization.mjs';
+
+export { FLOWINK_COPY_PREFIX };
 
 /** 语言选择器中的 39 种语言，与安卓 arrays.xml 的 languages_codes 一致且顺序相同。 */
 export const PICKER_LANGUAGE_CODES = [
@@ -30,6 +33,11 @@ export const CHINESE_BRAND_NAME = '流墨';
  * 上游部分文案把品牌写成了单数“Omni Note”，一并替换。
  */
 export const BRAND_REPLACEMENTS = [['Omni Notes', ENGLISH_BRAND_NAME], ['Omni Note', ENGLISH_BRAND_NAME]];
+
+/** 返回安卓源里与流墨自有前缀冲突的名称，供迁移前直接失败。 */
+export function findFlowInkCopyCollisions(names) {
+  return [...new Set(names)].filter((name) => name.startsWith(FLOWINK_COPY_PREFIX));
+}
 
 /** 由鸿蒙资源限定词取应用显示名：中文（zh_CN、zh_TW）为“流墨”，其余语言为 FlowInk。 */
 export function brandNameForQualifier(qualifier = '') {

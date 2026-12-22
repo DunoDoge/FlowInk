@@ -8,6 +8,8 @@
 
 修改界面颜色、尺寸、字号或图标时先查本表，再改 `resources` 里的取值；新增引用必须补进映射表。
 
+> **2026-12-17 范围更新：** `flowink-localized-identity-and-help` 已把应用导览、关于页和设置中的信息入口改为流墨自有设计。旧关于页的 `about_bg`、旧六页引导的 `intro_*` 留白等 Android 基线不再约束这些页面；它们仍可被其他上游移植界面使用。自有视觉令牌见下方“流墨自有信息页的视觉令牌”，强对齐范围仍以本表其余规则为准。
+
 ## 1. 颜色映射
 
 鸿蒙侧资源：`entry/src/main/resources/base/element/color.json`（浅色）、`dark/element/color.json`（深色）。
@@ -36,7 +38,7 @@
 | list_bg_selected | #4E3F51B5 | 同浅色 | 列表选中态 |
 | list_note_title | #CC000000 | #E6FFFFFF | 列表标题字 |
 | list_note_dates | #AA000000 | #B3FFFFFF | 列表日期字、空列表字 |
-| about_bg | #DD222222 | 同浅色 | 关于弹窗底 |
+| about_bg | #DD222222 | 同浅色 | 旧关于弹窗底（流墨自有关于页已不使用） |
 | drawer_text | #B9000000 | #E6FFFFFF | 抽屉文字 |
 | drawer_line | #EE222222 | #EE333333 | 抽屉分隔线 |
 | text_gray | #FF2D2D2D | #E6FFFFFF | 附件对话框条目字 |
@@ -54,9 +56,24 @@
 | dialog_background | #FFFFFFFF | #FF2D2D2D | 居中弹层卡片底色、菜单底色 |
 | radio_unchecked（单选未选中） | #FF757575 | #B3FFFFFF | 排序/单选菜单的描边 |
 | location_text（位置行文字） | #9B000000 | #B3FFFFFF | 编辑页位置行 |
-| about_link（about.html 链接色） | #FF0099CC | #FF66B2FF | 关于页的上游链接 |
+| about_link（about.html 链接色） | #FF0099CC | #FF66B2FF | 流墨关于页与许可来源页的链接字色 |
 
 分类预设色板沿用安卓 `arrays.xml` 的 `material_colors`（19 色，`#F44336`…`#607D8B`），写在 `components/CategoryEditor.ets` 的常量里；它不是 `colors.xml` 的语义色。抽屉分类行的图标与选中文字直接用分类自身的 ARGB（含 alpha），不做额外对比度补偿。
+
+### 流墨自有信息页的视觉令牌
+
+以下取值用于设置中的流墨信息入口、五页应用导览、关于页与许可页的自有视觉；不来自 `colors.xml`，也不参与与 Android 的像素比对：
+
+| 令牌 | 取值 | 用途 |
+| --- | --- | --- |
+| paper | `#FFF9EE` | 导览页的浅纸底、导览图标底色和主按钮字色 |
+| paper_deep | `#F7F2E7` | 导览页背景 |
+| ink | `#16294A` | 导览标题、正文主色与主按钮底色 |
+| muted_ink | `#53627A` | 导览说明、次要文字与次级按钮 |
+| cinnabar | `#E2543C` | 流墨标记与导览插图的强调色 |
+| secondary_teal / warm_gold | `#2E7D77` / `#E6B655` | 导览插图里的组织、提示卡片色 |
+
+这些颜色写在 `TourPage.ets` 的自有主题常量中；图标资源为 `flowink_mark.png` 与 `flowink_tour_capture/organize/remind/keep.svg`。
 
 ### 深色取值的派生规则
 安卓版没有 `values-night` 色板。HarmonyOS 应用默认跟随系统深浅色（无需在 `app.json5` 配置 `colorMode`），`dark/element/color.json` 覆盖的令牌会自动生效。深色值按以下规则从浅色派生（任务 14.3 界面回归的依据）：
@@ -99,7 +116,7 @@
 | fab_right_margin | 8 | FAB 右边距（`FabMenuRules.FAB_EDGE_MARGIN`） |
 | fab_size_normal / fab_size_mini | 56 / 40 | FAB 主按钮 / 迷你按钮（`FabMenuRules.FAB_MAIN_SIZE` / `FAB_MINI_SIZE`） |
 | fab_radius_normal / fab_radius_mini | 28 / 20 | FAB 圆角（= 半径） |
-| intro_top_padding / intro_bottom_padding / intro_side_padding | 32 / 24 / 64 | 引导页图文留白 |
+| intro_top_padding / intro_bottom_padding / intro_side_padding | 32 / 24 / 64 | 旧上游引导页图文留白（流墨五页导览已不使用） |
 | tag_circle_padding | 25 | 标签弹层圆形图标留白 |
 | undobar_margin_bottom | 20 | 撤销条底边距 |
 | undobar_height（UndoBar 样式） | 56 | 撤销条高 |

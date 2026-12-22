@@ -1,26 +1,28 @@
 import { common } from '@kit.AbilityKit';
 import { bundleManager } from '@kit.AbilityKit';
 import { fileIo } from '@kit.CoreFileKit';
+import { i18n } from '@kit.LocalizationKit';
 import { promptAction } from '@kit.ArkUI';
-import { AppSettings, changeLanguage, changeSwitch, initializeSettings, loadSettings } from '../common/AppSettings';
+import { AppSettings, changeSwitch, initializeSettings, loadSettings } from '../common/AppSettings';
+import { currentAppLanguageIsRtl, currentLayoutDirection } from '../common/LanguageRuntime';
 import { AppTitleBar } from '../components/CommonComponents';
 import { CenteredDialog } from '../components/CenteredDialog';
 import { clearAllData, getBooleanSetting, hasPassword, initializeDatabase, lock, unlockWithPassword } from 'data';
 import { SETTING_PASSWORD_ACCESS } from 'data';
 import {
   ABOUT_ITEMS,
-  BETA_ITEMS,
   HELP_ITEMS,
   PREFERENCE_GROUPS,
   SettingsGroup,
   SettingsItem,
   SettingsItemKind,
 } from '../model/SettingsGroups';
+import { resolveEffectiveLanguageTag } from '../model/LocaleCatalog';
+import { manualUrlForLanguage } from '../model/OfficialLinks';
 
 /**
- * 设置页（任务 4.4、4.9、13.4）：两级结构，与安卓版 `settings.xml` 一致。
- * 根页是「首选项」下的六个分组行，进分组才是各开关；「测试版」「帮助」「关于」直接挂在根页。
- * 语言切换立即生效。
+ * 设置页：根页是「首选项」下的六个分组行，进分组才是各开关；「帮助」「关于」直接挂在根页。
+ * 测试版未接入 AppTest，不显示入口。语言从独立列表选择，切换后立即生效。
  */
 @Entry
 @ComponentV2
@@ -43,8 +45,12 @@ struct SettingsPage {
   }
 
   onPageShow(): void {
-    // 从密码页回来时密码可能刚设置或刚移除
-    this.refreshPasswordState();
+    if (this.loaded) {
+      // 从密码页或语言页回来时重新读取设置，刷新密码状态与界面语言。
+      this.load();
+    } else {
+      this.refreshPasswordState();
+    }
   }
 
   private async refreshPasswordState(): Promise<void> {
@@ -100,6 +106,7 @@ struct SettingsPage {
     }
     .width('100%')
     .height('100%')
+    .direction(currentLayoutDirection())
   }
 
   /** 切换「访问时需输入密码」前先验证密码（安卓 SettingsFragment 327–344）。 */
@@ -173,7 +180,7 @@ struct SettingsPage {
     return group === undefined ? null : group;
   }
 
-  /** 根页：首选项六个分组、测试版、帮助、关于。 */
+  /** 根页：首选项六个分组、帮助、关于；未接入 AppTest 时不显示测试版。 */
   @Builder
   rootList() {
     List() {
@@ -188,31 +195,21 @@ struct SettingsPage {
         }, (group: SettingsGroup) => group.titleResource)
       }
 
-      ListItemGroup({ header: this.groupHeader($r('app.string.settings_category_beta')), footer: this.groupFooter() }) {
-        ForEach(BETA_ITEMS, (item: SettingsItem) => {
-          ListItem() {
-            this.navigationRow(item.titleResource, this.stringOf(item.summaryResource), () => {
-              this.openUrl('beta_link');
-            })
-          }
-        }, (item: SettingsItem) => item.titleResource)
-      }
-
-      ListItemGroup({ header: this.groupHeader($r('app.string.help')), footer: this.groupFooter() }) {
+      ListItemGroup({ header: this.groupHeader($r('app.string.flowink_help')), footer: this.groupFooter() }) {
         ForEach(HELP_ITEMS, (item: SettingsItem) => {
           ListItem() {
             this.navigationRow(item.titleResource, this.stringOf(item.summaryResource), () => {
-              if (item.titleResource === 'online_manual') {
-                this.openUrl('help_online_url');
+              if (item.titleResource === 'flowink_help_manual') {
+                this.openManual();
               } else {
-                this.confirmTour();
+                this.openTour();
               }
             })
           }
         }, (item: SettingsItem) => item.titleResource)
       }
 
-      ListItemGroup({ header: this.groupHeader($r('app.string.settings_category_about')) }) {
+      ListItemGroup({ header: this.groupHeader($r('app.string.flowink_about')) }) {
         ForEach(ABOUT_ITEMS, (item: SettingsItem) => {
           ListItem() {
             this.navigationRow(item.titleResource, this.aboutSummary(item), () => {
@@ -330,7 +327,7 @@ struct SettingsPage {
             }
           })
       } else {
-        Text('›')
+        Text(currentAppLanguageIsRtl() ? '‹' : '›')
           .fontSize(18)
           .fontColor($r('app.color.text_color_lighter'))
       }
@@ -414,17 +411,16 @@ struct SettingsPage {
 
   /** 「关于」分组里更新日志那一行的摘要：当前版本号。 */
   private aboutSummary(item: SettingsItem): string {
-    if (item.titleResource !== 'settings_changelog') {
+    if (item.titleResource !== 'flowink_about_changelog') {
       return '';
     }
     const info = bundleManager.getBundleInfoForSelfSync(bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT);
     return info.versionName;
   }
 
-  /** 打开设置里的在线链接（测试版选择加入、在线用户手册）。 */
-  private async openUrl(resourceName: string): Promise<void> {
+  /** 打开一个已经解析好的外部地址。 */
+  private async openUrl(url: string): Promise<void> {
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-    const url = context.resourceManager.getStringByNameSync(resourceName);
     try {
       await context.startAbility({ action: 'ohos.want.action.viewData', uri: url });
     } catch (error) {
@@ -432,24 +428,20 @@ struct SettingsPage {
     }
   }
 
-  /** 应用导览：安卓版先弹确认（说明加问号），确定后进入。 */
-  private confirmTour(): void {
-    const context = this.getUIContext().getHostContext();
-    const summary = context?.resourceManager.getStringSync($r('app.string.settings_tour_show_again_summary').id) ?? '';
-    this.getUIContext().showAlertDialog({
-      message: `${summary}?`,
-      primaryButton: {
-        value: $r('app.string.cancel'),
-        action: () => {
-        },
-      },
-      secondaryButton: {
-        value: $r('app.string.confirm'),
-        action: () => {
-          this.getUIContext().getRouter().pushUrl({ url: 'pages/TourPage' });
-        },
-      },
-    });
+  /** 按当前界面语言打开流墨在线手册；没有验证过的正式地址时不打开任何旧链接。 */
+  private openManual(): void {
+    const effective = resolveEffectiveLanguageTag(this.settings.language, i18n.System.getSystemLocale());
+    const url = manualUrlForLanguage(effective);
+    if (url === '') {
+      promptAction.showToast({ message: $r('app.string.flowink_manual_unavailable') });
+      return;
+    }
+    this.openUrl(url);
+  }
+
+  /** 应用导览：直接进入与首次启动相同的流墨内容。 */
+  private openTour(): void {
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/TourPage' });
   }
 
   /** 重置全部数据（任务 12.5）：确认后清空数据库并删除附件文件。 */
@@ -498,21 +490,19 @@ struct SettingsPage {
       return;
     }
     if (item.key === 'settings_language') {
-      // 语言在“界面”分组里，点一下在中文与英文之间切换；完整的 39 种语言选择在后续任务里补齐
-      const next = this.settings.language === 'zh-Hans' ? 'en' : 'zh-Hans';
-      changeLanguage(this.settings, next);
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/LanguagePage' });
       return;
     }
     if (item.kind === SettingsItemKind.Action) {
-      if (item.titleResource === 'settings_changelog') {
+      if (item.titleResource === 'flowink_about_changelog') {
         this.getUIContext().getRouter().pushUrl({ url: 'pages/ChangelogPage' });
         return;
       }
-      if (item.titleResource === 'settings_about') {
+      if (item.titleResource === 'flowink_about_title') {
         this.getUIContext().getRouter().pushUrl({ url: 'pages/AboutPage' });
         return;
       }
-      if (item.titleResource === 'settings_statistics') {
+      if (item.titleResource === 'flowink_about_statistics') {
         this.getUIContext().getRouter().pushUrl({ url: 'pages/StatsPage' });
       }
     }
