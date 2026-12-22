@@ -2,7 +2,11 @@ import { common } from '@kit.AbilityKit';
 import { i18n } from '@kit.LocalizationKit';
 import { LengthMetrics } from '@kit.ArkUI';
 import { AppSettings, changeLanguage, initializeSettings, loadSettings } from '../common/AppSettings';
-import { displayLanguageName, layoutDirectionForLanguageTag } from '../common/LanguageRuntime';
+import {
+  currentTextDirection,
+  displayLanguageName,
+  layoutDirectionForLanguageTag,
+} from '../common/LanguageRuntime';
 import { AppTitleBar } from '../components/CommonComponents';
 import {
   AppLocale,
@@ -90,12 +94,14 @@ struct LanguagePage {
           .fontColor($r('app.color.text_color'))
           .width('100%')
           .textAlign(TextAlign.Start)
+          .textDirection(currentTextDirection())
         if (summary !== '') {
           Text(summary)
             .fontSize(13)
             .fontColor($r('app.color.text_color_lighter'))
             .width('100%')
             .textAlign(TextAlign.Start)
+            .textDirection(currentTextDirection())
             .margin({ top: 2 })
         }
       }

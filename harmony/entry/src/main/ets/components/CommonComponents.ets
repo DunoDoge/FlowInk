@@ -5,7 +5,7 @@
  * 组件全部是普通样式；颜色、字号与尺寸取自安卓版映射（docs/ui-baseline.md）。
  */
 import { LengthMetrics } from '@kit.ArkUI';
-import { currentAppLanguageIsRtl, currentLayoutDirection } from '../common/LanguageRuntime';
+import { currentAppLanguageIsRtl, currentLayoutDirection, currentTextDirection } from '../common/LanguageRuntime';
 
 /** 标题栏图标区的可用宽度：48vp 触达目标内放 24vp 图标。 */
 const TITLE_BAR_ICON_SIZE: number = 24;
@@ -41,6 +41,8 @@ export struct AppTitleBar {
         .fontWeight(FontWeight.Medium)
         .fontColor(Color.White)
         .layoutWeight(1)
+        .textAlign(TextAlign.Start)
+        .textDirection(currentTextDirection())
         .margin({ start: LengthMetrics.vp(this.showBack ? 0 : 16) })
       if (this.actionLabel !== null) {
         Text(this.actionLabel)
@@ -74,6 +76,8 @@ export struct AppListItem {
         .fontSize($r('app.float.text_big'))
         .fontColor($r('app.color.text_color'))
         .layoutWeight(1)
+        .textAlign(TextAlign.Start)
+        .textDirection(currentTextDirection())
       if (this.detail !== '') {
         Text(this.detail)
           .fontSize($r('app.float.text_big_widget'))

@@ -1,6 +1,6 @@
 import { common, bundleManager } from '@kit.AbilityKit';
 import { LengthMetrics, promptAction } from '@kit.ArkUI';
-import { currentLayoutDirection } from '../common/LanguageRuntime';
+import { currentAppLanguageIsRtl, currentLayoutDirection } from '../common/LanguageRuntime';
 import { AppTitleBar } from '../components/CommonComponents';
 import {
   FLOWINK_UPSTREAM_URL,
@@ -20,6 +20,11 @@ struct AboutPage {
   aboutToAppear(): void {
     const info = bundleManager.getBundleInfoForSelfSync(bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT);
     this.versionName = `${info.versionName} (${info.versionCode})`;
+  }
+
+  /** 关于页的自有文案当前只有中英文；在 RTL 界面回退英文时保持英文段落 LTR 并右对齐。 */
+  private contentAlign(): TextAlign {
+    return currentAppLanguageIsRtl() ? TextAlign.End : TextAlign.Start;
   }
 
   build() {
@@ -47,10 +52,16 @@ struct AboutPage {
                 .fontSize(22)
                 .fontWeight(FontWeight.Bold)
                 .fontColor($r('app.color.text_color'))
+                .width('100%')
+                .textAlign(this.contentAlign())
+                .textDirection(TextDirection.LTR)
               Text($r('app.string.flowink_about_description'))
                 .fontSize(14)
                 .lineHeight(21)
                 .fontColor($r('app.color.text_color_lighter'))
+                .width('100%')
+                .textAlign(this.contentAlign())
+                .textDirection(TextDirection.LTR)
                 .margin({ top: 6 })
             }
             .layoutWeight(1)
@@ -60,9 +71,11 @@ struct AboutPage {
               Text($r('app.string.flowink_about_version_label'))
                 .fontSize(12)
                 .fontColor($r('app.color.text_color_lighter'))
+                .textDirection(TextDirection.LTR)
               Text(this.versionName)
                 .fontSize(14)
                 .fontColor($r('app.color.text_color'))
+                .textDirection(TextDirection.LTR)
                 .margin({ top: 2 })
             }
             .alignItems(HorizontalAlign.End)
@@ -80,7 +93,8 @@ struct AboutPage {
             .fontSize(12)
             .fontColor($r('app.color.text_color_lighter'))
             .width('100%')
-            .textAlign(TextAlign.Start)
+            .textAlign(this.contentAlign())
+            .textDirection(TextDirection.LTR)
             .padding({ start: LengthMetrics.vp(16), end: LengthMetrics.vp(16) })
 
           this.linkRow($r('app.string.flowink_about_changelog_link'), () => {
@@ -131,6 +145,8 @@ struct AboutPage {
       .fontWeight(FontWeight.Bold)
       .fontColor($r('app.color.text_color'))
       .width('100%')
+      .textAlign(this.contentAlign())
+      .textDirection(TextDirection.LTR)
       .margin({ top: 22, bottom: 6 })
   }
 
@@ -141,6 +157,8 @@ struct AboutPage {
       .lineHeight(21)
       .fontColor($r('app.color.text_color'))
       .width('100%')
+      .textAlign(this.contentAlign())
+      .textDirection(TextDirection.LTR)
       .margin({ top: 4 })
   }
 
@@ -150,6 +168,8 @@ struct AboutPage {
       .fontSize(14)
       .fontColor($r('app.color.about_link'))
       .width('100%')
+      .textAlign(this.contentAlign())
+      .textDirection(TextDirection.LTR)
       .padding({ top: 6, bottom: 6 })
       .onClick(() => {
         onTap();

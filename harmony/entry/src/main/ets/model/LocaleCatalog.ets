@@ -100,17 +100,37 @@ export function resolveEffectiveLanguageTag(selectedTag: string, systemLocale: s
     const selected = findAppLocale(selectedTag);
     return selected !== null && selected.enabled ? selected.languageTag : 'en';
   }
+  return resolveSystemLocaleTag(systemLocale);
+}
+
+/**
+ * 按“跟随系统”解析。纯函数接受语言目录参数，便于测试新增语言在启用前后的匹配；
+ * 只有 enabled 的语言才可被系统命中，且同一语言有多个启用区域时只有精确标签才匹配。
+ */
+export function resolveSystemLocaleTag(systemLocale: string, locales: AppLocale[] = APP_LOCALES): string {
   const system = normalizeLocaleTag(systemLocale);
-  const simplifiedChinese = findAppLocale('zh-Hans');
+  const simplifiedChinese = locales.find((locale) => locale.languageTag === 'zh-Hans');
   const isTraditional = system.includes('hant') || system.includes('-tw') || system.includes('-hk')
     || system.includes('-mo');
-  if ((system === 'zh' || system.startsWith('zh-')) && !isTraditional && simplifiedChinese !== null
+  if ((system === 'zh' || system.startsWith('zh-')) && !isTraditional && simplifiedChinese !== undefined
     && simplifiedChinese.enabled) {
     return simplifiedChinese.languageTag;
   }
-  const english = findAppLocale('en');
-  if ((system === 'en' || system.startsWith('en-')) && english !== null && english.enabled) {
-    return english.languageTag;
+  if (system === 'zh' || system.startsWith('zh-')) {
+    // 已有译文但尚未启用的繁体中文不能落入简体；只有已启用的精确标签才能匹配。
+    const enabledTraditional = locales.find((locale) => locale.enabled
+      && normalizeLocaleTag(locale.languageTag) === system);
+    return enabledTraditional !== undefined ? enabledTraditional.languageTag : 'en';
+  }
+  const enabled = locales.filter((locale) => locale.enabled);
+  const exact = enabled.find((locale) => normalizeLocaleTag(locale.languageTag) === system);
+  if (exact !== undefined) {
+    return exact.languageTag;
+  }
+  const language = system.split('-')[0];
+  const sameLanguage = enabled.filter((locale) => normalizeLocaleTag(locale.languageTag).split('-')[0] === language);
+  if (sameLanguage.length === 1) {
+    return sameLanguage[0].languageTag;
   }
   return 'en';
 }

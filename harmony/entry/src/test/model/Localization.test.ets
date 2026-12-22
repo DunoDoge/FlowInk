@@ -2,10 +2,12 @@ import { describe, it } from '@ohos/hypium';
 import { eq, ok } from '../TestSupport';
 import {
   APP_LOCALES,
+  AppLocale,
   ENABLED_APP_LOCALES,
   isRtlLanguageTag,
   manualLocaleForLanguage,
   resolveEffectiveLanguageTag,
+  resolveSystemLocaleTag,
 } from '../../main/ets/model/LocaleCatalog';
 import { manualUrlForLanguage, officialProjectLinks } from '../../main/ets/model/OfficialLinks';
 
@@ -58,6 +60,22 @@ export default function localizationTest() {
       eq(manualLocaleForLanguage('en'), 'en', '英文界面打开英文手册');
       eq(manualLocaleForLanguage('de-DE'), 'en', '未启用的德语使用英文手册');
       eq(manualLocaleForLanguage('zh-TW'), 'en', '尚未提供手册的繁体中文使用英文');
+    });
+
+    it('matchesEnabledLanguagesThroughTheCatalog', 0, () => {
+      // 安卓无对应用例；来源：app-localization 的启用门槛与 RTL 内部测试语言要求
+      const enabled = [
+        new AppLocale('ar-SA', 'ar_SA', '', 'rtl', true),
+        new AppLocale('en', 'en_US', 'en', 'ltr', true),
+      ];
+      const disabled = [
+        new AppLocale('ar-SA', 'ar_SA', '', 'rtl', false),
+        new AppLocale('en', 'en_US', 'en', 'ltr', true),
+      ];
+      eq(resolveSystemLocaleTag('ar', enabled), 'ar-SA', '启用后的阿拉伯语可由系统语言区域匹配');
+      eq(resolveSystemLocaleTag('ar-SA', enabled), 'ar-SA', '启用后的阿拉伯语精确标签匹配');
+      eq(resolveSystemLocaleTag('de-DE', enabled), 'en', '未启用语言仍回退英文');
+      eq(resolveSystemLocaleTag('ar', disabled), 'en', '未启用的阿拉伯语不会进入界面');
     });
 
     it('reportsTextDirectionFromTheCatalog', 0, () => {

@@ -2,9 +2,13 @@ import { common } from '@kit.AbilityKit';
 import { bundleManager } from '@kit.AbilityKit';
 import { fileIo } from '@kit.CoreFileKit';
 import { i18n } from '@kit.LocalizationKit';
-import { promptAction } from '@kit.ArkUI';
+import { LengthMetrics, promptAction } from '@kit.ArkUI';
 import { AppSettings, changeSwitch, initializeSettings, loadSettings } from '../common/AppSettings';
-import { currentAppLanguageIsRtl, currentLayoutDirection } from '../common/LanguageRuntime';
+import {
+  currentAppLanguageIsRtl,
+  currentLayoutDirection,
+  currentTextDirection,
+} from '../common/LanguageRuntime';
 import { AppTitleBar } from '../components/CommonComponents';
 import { CenteredDialog } from '../components/CenteredDialog';
 import { clearAllData, getBooleanSetting, hasPassword, initializeDatabase, lock, unlockWithPassword } from 'data';
@@ -259,7 +263,10 @@ struct SettingsPage {
     Text(title)
       .fontSize(14)
       .fontColor($r('app.color.colorAccent'))
-      .padding({ left: 16, top: 16, bottom: 8 })
+      .width('100%')
+      .textAlign(TextAlign.Start)
+      .textDirection(currentTextDirection())
+      .padding({ start: LengthMetrics.vp(16), top: LengthMetrics.vp(16), bottom: LengthMetrics.vp(8) })
   }
 
   /** 分组之间的分隔线。 */
@@ -280,11 +287,15 @@ struct SettingsPage {
         .fontSize(16)
         .fontColor($r('app.color.text_color'))
         .width('100%')
+        .textAlign(TextAlign.Start)
+        .textDirection(currentTextDirection())
       if (summary !== '') {
         Text(summary)
           .fontSize(13)
           .fontColor($r('app.color.text_color_lighter'))
           .width('100%')
+          .textAlign(TextAlign.Start)
+          .textDirection(currentTextDirection())
           .margin({ top: 2 })
       }
     }
@@ -303,11 +314,15 @@ struct SettingsPage {
           .fontSize(16)
           .fontColor($r('app.color.text_color'))
           .width('100%')
+          .textAlign(TextAlign.Start)
+          .textDirection(currentTextDirection())
         if (item.summaryResource !== '') {
           Text($r('app.string.' + item.summaryResource))
             .fontSize(13)
             .fontColor($r('app.color.text_color_lighter'))
             .width('100%')
+            .textAlign(TextAlign.Start)
+            .textDirection(currentTextDirection())
             .margin({ top: 2 })
         }
       }

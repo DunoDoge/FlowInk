@@ -20,6 +20,11 @@ export function currentAppLanguageIsRtl(): boolean {
   return isRtlLanguageTag(currentAppLanguageTag());
 }
 
+/** 用户可见文本的基础段落方向，跟随当前界面语言而不是文本自身的内容语言。 */
+export function currentTextDirection(): TextDirection {
+  return currentAppLanguageIsRtl() ? TextDirection.RTL : TextDirection.LTR;
+}
+
 /** 语言列表里用该语言自己的名称显示它，不在代码里硬编码用户可见名称。 */
 export function displayLanguageName(languageTag: string): string {
   try {

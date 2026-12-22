@@ -36,6 +36,7 @@ struct TourView {
         Text(`${this.index + 1} / ${TOUR_CONTENT.length}`)
           .fontSize(14)
           .fontColor(MUTED_INK)
+          .textDirection(TextDirection.LTR)
       }
       .width('100%')
       .height(56)
