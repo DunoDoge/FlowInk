@@ -35,7 +35,7 @@ To require one verification whenever FlowInk starts, turn on **Settings → Data
 
 ## Change, remove, or forget the password
 
-- **Change**: in **Settings → Data → Password**, enter the current password, then a new one and its confirmation.
+- **Change**: in **Settings → Data → Password**, enter the current password, then a new one and its confirmation, and fill in the security question and answer again.
 - **Remove**: removing the password first verifies it. All locked notes are then unlocked and saved as ordinary notes, and the password, security question, and answer are cleared.
 - **Forgot password**: the Password page offers `Forgot password`, which asks for the security answer. If the data key is not unlocked in this session, the security answer alone cannot recover locked content: you still need the original password to unlock it. Remember the password and back up important notes before setting one.
 

@@ -3,7 +3,7 @@ import { bundleManager } from '@kit.AbilityKit';
 import { fileIo } from '@kit.CoreFileKit';
 import { i18n } from '@kit.LocalizationKit';
 import { LengthMetrics, promptAction } from '@kit.ArkUI';
-import { AppSettings, changeSwitch, initializeSettings, loadSettings } from '../common/AppSettings';
+import { AppSettings, changeSwitch, initializeSettings, loadSettings, switchStateOf } from '../common/AppSettings';
 import {
   currentAppLanguageIsRtl,
   currentLayoutDirection,
@@ -354,36 +354,9 @@ struct SettingsPage {
     })
   }
 
-  /** 开关型设置项的当前值。 */
+  /** 开关型设置项的当前值（显示逻辑集中在 `switchStateOf`，避免漏分支）。 */
   private switchValue(key: string): boolean {
-    switch (key) {
-      case 'settings_dynamic_menu':
-        return this.settings.dynamicMenu;
-      case 'settings_show_category_count':
-        return this.settings.showCategoryCount;
-      case 'settings_show_uncategorized':
-        return this.settings.showUncategorized;
-      case 'settings_navdrawer_on_exit':
-        return this.settings.openDrawerOnExit;
-      case 'settings_prettified_dates':
-        return this.settings.prettifiedDates;
-      case 'settings_attachments_on_bottom':
-        return this.settings.attachmentsOnBottom;
-      case 'settings_enable_swipe':
-        return this.settings.enableSwipe;
-      case 'settings_auto_location':
-        return this.settings.autoLocation;
-      case 'settings_enable_file_logging':
-        return this.settings.fileLogging;
-      case 'acra.enable':
-        return this.settings.errorReporting;
-      case 'settings_fab_expansion_behavior':
-        return this.settings.fabExpansionBehavior;
-      case SETTING_PASSWORD_ACCESS:
-        return this.passwordAccessOn;
-      default:
-        return false;
-    }
+    return switchStateOf(this.settings, key);
   }
 
   /** 打开验证弹层；没有密码时开关保持关闭。 */

@@ -18,8 +18,8 @@ In the note editor, tap the attachment icon and choose an item from the sheet.
 
 ## View and tidy attachments
 
-- **Tap an attachment** to open it. Photos, videos, and sketches open in the viewer; files are handed to an installed app that can open them. Audio uses an available system media app.
-- **Long-press an attachment** to open its actions: share this attachment, delete it, or delete all attachments. Sketch attachments also offer `Edit`, which returns to the drawing canvas.
+- **Tap an attachment** to open it. Photos, videos, and sketches open in the viewer; files are handed to an installed app that can open them; recordings play inside the editor and stop on a second tap.
+- **Long-press an attachment** to open its actions: `Share`, `Delete`, or `Delete All`. Sketch attachments also offer `Edit`, which returns to the drawing canvas.
 - **Where attachments appear** is controlled by **Settings → Interface → Attachments on bottom**. You can show attachments above or below the note content.
 
 Deleting an attachment removes it from the current note. Deleting a note permanently also removes its attachment files. A note moved to Trash can first be restored as a whole.

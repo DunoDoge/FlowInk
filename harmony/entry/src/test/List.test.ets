@@ -17,6 +17,7 @@ import cardEncodingTest from './model/CardEncoding.test';
 import widgetTargetsTest from './model/WidgetTargets.test';
 import fabMenuRulesTest from './model/FabMenuRules.test';
 import localizationTest from './model/Localization.test';
+import appSettingsSwitchTest from './model/AppSettingsSwitch.test';
 
 /**
  * entry 模块的本地单测入口。
@@ -45,4 +46,5 @@ export default function testsuite() {
   widgetTargetsTest();
   fabMenuRulesTest();
   localizationTest();
+  appSettingsSwitchTest();
 }

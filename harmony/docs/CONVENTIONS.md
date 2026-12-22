@@ -43,6 +43,7 @@
 - 新增或启用语言以 `entry/src/main/ets/model/LocaleCatalog.ets` 为准：资源目录、BCP 47 设置标签、资源限定词、手册语言和方向要一起维护，`enabled` 只能给通过完整度与走查的语言。候选语言可以缺译，但已启用的语言必须完整；未启用语言不进入选择列表，系统语言命中时回退英文。`zh-Hans` 与 `en` 是现有设置值，不要改名。语言条目要与 `AppScope/resources` 的真实目录一致，`check-localization` 会核对。新增或启用语言后至少重跑 `node tools/check-localization.mjs`、`node tools/migrate-strings.mjs --check`，并按手册章节补齐对应语言。
 - 从右到左语言必须先做方向验收再标为启用。页面根容器使用目录中的方向，公共标题栏和新增信息页使用 start/end 对齐与可翻转图标；设置、帮助、关于、导览以及返回的主界面和编辑页标题栏都要检查。未启用 RTL 语言时可用内部测试语言验证，但不要把未验收的语言放入公开列表。
 - 新增语言或界面改名的验收顺序：资源目录 → `LocaleCatalog.ets` → 自有文案与占位符检查 → 简体中文基线 → 界面走查（包括 RTL 适用项）→ 手册对应章节 → 将语言标为启用。任何一步没有完成都保持 `enabled: false`，由英文回退。
+- `check-localization` 的品牌词检查只覆盖 `flowink_*` 自有键；启用候选语言前必须另外人工排查上游迁移键里的旧品牌与旧平台名（Springpad、Android、Google Drive 等），并核对这些键在当前界面是否可达。排查证据与启用结论记录在 `docs/locale-candidate-audit.md`，自动检查「通过」不等于达到启用门槛。
 - 在线手册位于 `manual/`，按主题分为简体中文与英文两套 VitePress 构建；新增章节时同时更新两种语言的 `manual-topics.mjs` 与侧栏。首版只使用文字、表格和标注截图，不加入视频或 GIF。构建后运行 `npm run check` 校验主题、链接、语言切换与搜索索引。
 - 安卓的文案没有格式占位符，需要带数字的提示语时新增带占位符的资源（如 `%d`），不要用字符串拼接。
 

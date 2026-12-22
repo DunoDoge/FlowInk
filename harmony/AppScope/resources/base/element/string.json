@@ -2191,6 +2191,10 @@
     {
       "name": "flowink_tour_keep_body",
       "value": "Back up and restore your notes so the important things stay within reach."
+    },
+    {
+      "name": "flowink_backup_restore",
+      "value": "Restore"
     }
   ]
 }

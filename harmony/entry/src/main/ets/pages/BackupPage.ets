@@ -296,7 +296,7 @@ struct BackupPage {
             this.askDelete();
           })
         Blank()
-        Text($r('app.string.data_import_message'))
+        Text($r('app.string.flowink_backup_restore'))
           .fontSize(14)
           .fontColor($r('app.color.colorPrimary'))
           .maxLines(2)

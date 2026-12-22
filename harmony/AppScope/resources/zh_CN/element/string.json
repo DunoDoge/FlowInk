@@ -2147,6 +2147,10 @@
     {
       "name": "flowink_tour_keep_body",
       "value": "用备份和恢复照看好笔记，让重要的记录随时找得回来。"
+    },
+    {
+      "name": "flowink_backup_restore",
+      "value": "还原"
     }
   ]
 }

@@ -14,7 +14,7 @@ FlowInk is still in development and has not been released to an app store. This 
 
 - **Note list**: the home screen, listing notes in the current section. Long-press a note to enter multi-select.
 - **Search**: tap the magnifying glass in the search bar to filter notes in the current section by text.
-- **New-note button**: the round button at the lower right. Open it to choose Camera, Checklist, or Text note. Whether a tap or a long press opens it depends on the `Floating action button` setting.
+- **New-note button**: the round button at the lower right. Open it to choose `Photo`, `Checklist`, or `Text note`. Whether a tap or a long press opens it depends on the `Floating action button` setting.
 - **Navigation drawer**: swipe from the left or tap the menu button. Switch between Notes, Archive, Reminders, Trash, Uncategorized, and your categories. With `Dynamic menu` enabled, empty sections can stay hidden.
 
 ## Write your first note

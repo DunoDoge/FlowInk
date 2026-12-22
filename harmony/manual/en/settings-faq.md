@@ -8,14 +8,14 @@ Settings has two levels: six preference groups, plus Help and About directly on 
 
 ## Where to find common settings
 
-- **Data**: Sync and Backups, Password, Request password on access, Clear all data.
-- **Interface**: Language, category colors, floating action button, attachment position, and date display.
-- **Navigation**: Dynamic menu, note count, uncategorized group, and opening the navigation drawer on exit.
-- **Behaviors**: checked-item behavior for checklists, instant search, swipe options, automatic location, and video attachment size.
-- **Notifications**: vibration, ringtone, and the second reminder delay.
-- **Privacy**: the error-reporting switch and `Save logs to file`.
+- **Data**: Sync and Backups, Password, Request password on access, Erase all data.
+- **Interface**: Language, Application color scheme, Floating action button, Attachments on bottom, Prettified dates.
+- **Navigation**: Dynamic menu, Note count, Group not categorized, Navigation menu on exit.
+- **Behaviors**: Checklists (checked-item behavior), Instant search, Swipe notes, Swipe to trash, Automatic location, Video attachments.
+- **Notifications**: Vibration, Ringtone, Second reminder delay, Enable notifications persistence.
+- **Privacy**: Error reporting and `Save logs to file`.
 
-The preference groups keep the upstream Omni-Notes meaning. FlowInk's own Language, Help, About, and App tour entries live directly on the Settings page and do not use old product links.
+In this build the rows `Application color scheme`, `Checklists`, `Video attachments`, `Ringtone`, and `Second reminder delay` are shown but not adjustable yet; the other switches, the language list, and the backup entries all work. The preference groups keep the upstream Omni-Notes meaning. FlowInk's own Language, Help, About, and App tour entries live directly on the Settings page and do not use old product links.
 
 ## Change the language
 

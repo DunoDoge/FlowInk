@@ -96,6 +96,21 @@ test('备份页不再展示当前版本不可用的旧平台入口', () => {
   assert.ok(!backup.includes('settings_change_backup_folder'), '不显示不会更改位置的备份文件夹入口');
   assert.ok(backup.includes('settings_backup'), '保留备份入口');
   assert.ok(backup.includes('settings_import'), '保留还原或删除备份入口');
+  assert.ok(!backup.includes('data_import_message'), '还原动作不再使用含“长按删除”误导文案的上游键');
+  assert.ok(backup.includes('flowink_backup_restore'), '还原动作使用流墨自有文案');
+  const chinese = JSON.parse(read(join(root, 'AppScope', 'resources', 'zh_CN', 'element', 'string.json'))).string;
+  const restore = chinese.find((entry) => entry.name === 'flowink_backup_restore');
+  assert.equal(restore.value, '还原', '简体中文还原动作文案为单一动词');
+});
+
+test('设置开关的显示值集中在纯函数，覆盖全部开关键', () => {
+  const settings = read(join(entry, 'pages', 'SettingsPage.ets'));
+  const appSettings = read(join(entry, 'common', 'AppSettings.ets'));
+  assert.ok(settings.includes('switchStateOf'), '设置页开关显示委托给纯函数');
+  for (const key of ['SETTING_SWIPE_TO_TRASH', 'SETTING_INSTANT_SEARCH', 'SETTING_NOTIFICATION_VIBRATION',
+    'SETTING_NOTIFICATION_SERVICE_LISTENER']) {
+    assert.ok(appSettings.includes(key), `开关显示与写回覆盖 ${key}`);
+  }
 });
 
 test('所有 @Entry 页面都登记在 main_pages.json，避免路由不可达', () => {

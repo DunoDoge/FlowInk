@@ -29,6 +29,8 @@ import {
   SETTING_KEEP_CHECKMARKS,
   SETTING_PASSWORD_ACCESS,
   SETTING_ACRA_ENABLE,
+  SETTING_NOTIFICATION_VIBRATION,
+  SETTING_NOTIFICATION_SERVICE_LISTENER,
 } from 'data';
 import { resolveEffectiveLanguageTag } from '../model/LocaleCatalog';
 
@@ -59,6 +61,10 @@ export class AppSettings {
   @Trace keepMarksOnConvert: boolean = true;
   /** 允许免密码访问：开启后锁定的笔记在列表里照常显示正文与缩略图。 */
   @Trace passwordAccess: boolean = false;
+  /** 提醒通知的振动开关。 */
+  @Trace vibration: boolean = true;
+  /** 重启后恢复通知监听。 */
+  @Trace notificationPersistence: boolean = false;
   /** 错误报告（安卓版 acra.enable）：端口没有上报实现，只保留设置项。 */
   @Trace errorReporting: boolean = true;
 }
@@ -101,6 +107,8 @@ export async function loadSettings(): Promise<AppSettings> {
   settings.keepCheckedOnConvert = await getBooleanSetting(SETTING_KEEP_CHECKED);
   settings.keepMarksOnConvert = await getBooleanSetting(SETTING_KEEP_CHECKMARKS);
   settings.passwordAccess = await getBooleanSetting(SETTING_PASSWORD_ACCESS);
+  settings.vibration = await getBooleanSetting(SETTING_NOTIFICATION_VIBRATION);
+  settings.notificationPersistence = await getBooleanSetting(SETTING_NOTIFICATION_SERVICE_LISTENER);
   settings.errorReporting = await getBooleanSetting(SETTING_ACRA_ENABLE);
   return settings;
 }
@@ -169,8 +177,57 @@ export async function changeSwitch(settings: AppSettings, key: string, value: bo
     case SETTING_PASSWORD_ACCESS:
       settings.passwordAccess = value;
       break;
+    case SETTING_NOTIFICATION_VIBRATION:
+      settings.vibration = value;
+      break;
+    case SETTING_NOTIFICATION_SERVICE_LISTENER:
+      settings.notificationPersistence = value;
+      break;
     default:
       break;
+  }
+}
+
+/**
+ * 开关型设置项的界面显示值。集中在这里而不是页面里，避免新增开关时漏掉显示分支，
+ * 导致“已保存但开关永远显示关闭”。
+ */
+export function switchStateOf(settings: AppSettings, key: string): boolean {
+  switch (key) {
+    case SETTING_DYNAMIC_MENU:
+      return settings.dynamicMenu;
+    case SETTING_SHOW_CATEGORY_COUNT:
+      return settings.showCategoryCount;
+    case SETTING_SHOW_UNCATEGORIZED:
+      return settings.showUncategorized;
+    case SETTING_NAVDRAWER_ON_EXIT:
+      return settings.openDrawerOnExit;
+    case SETTING_PRETTIFIED_DATES:
+      return settings.prettifiedDates;
+    case SETTING_ATTACHMENTS_ON_BOTTOM:
+      return settings.attachmentsOnBottom;
+    case SETTING_ENABLE_SWIPE:
+      return settings.enableSwipe;
+    case SETTING_AUTO_LOCATION:
+      return settings.autoLocation;
+    case SETTING_ENABLE_FILE_LOGGING:
+      return settings.fileLogging;
+    case SETTING_ACRA_ENABLE:
+      return settings.errorReporting;
+    case SETTING_FAB_EXPANSION_BEHAVIOR:
+      return settings.fabExpansionBehavior;
+    case SETTING_SWIPE_TO_TRASH:
+      return settings.swipeToTrash;
+    case SETTING_INSTANT_SEARCH:
+      return settings.instantSearch;
+    case SETTING_NOTIFICATION_VIBRATION:
+      return settings.vibration;
+    case SETTING_NOTIFICATION_SERVICE_LISTENER:
+      return settings.notificationPersistence;
+    case SETTING_PASSWORD_ACCESS:
+      return settings.passwordAccess;
+    default:
+      return false;
   }
 }
 

@@ -21,7 +21,7 @@ To edit an existing note, open it. Changes are saved when you leave the editor. 
 3. Type in the blank row at the end and confirm to add an item.
 4. Tap the checkbox on the left to tick an item. Hold the drag handle to reorder items.
 
-To turn it back into plain text, choose `Disable checklist` in the same menu. If some items are checked, FlowInk asks what to do with them before converting.
+To turn it back into plain text, choose `Disable checklist` in the same menu. If some items are checked, FlowInk first asks what to do with them (`Keep checked items` or `Keep check marks`) before converting.
 
 Clearing or deleting an item changes only this note. Checking and reordering items never modifies other notes.
 
@@ -31,7 +31,7 @@ Clearing or deleting an item changes only this note. Checking and reordering ite
 - **Category**: the star-marked icon opens `Categorize as`, which puts the note in one category. A note belongs to at most one category.
 - **Tags**: the tag icon lists existing tags. Checking or clearing a tag adds or removes it in this note.
 - **Share**: the share icon hands the note to the system share sheet. See [Sharing and home-screen cards](sharing-widgets.md).
-- **More menu**: checklist on/off, Lock, Pin note, Archive, Move to trash, Discard changes, and Info.
+- **More menu**: `Enable checklist` or `Disable checklist`, `Lock`, `Pin note`, `Archive` (or `Restore from archive` when archived), `Trash` (or `Restore from trash` while in Trash), `Discard changes`, and `Info`. Archiving and trashing save immediately and keep you in the editor.
 
 `Info` shows character and word counts, attachment counts, and the creation and modification times. Word counting follows the language: Chinese and Japanese count non-whitespace characters, while other languages count whitespace-separated words.
 
